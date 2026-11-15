@@ -70,193 +70,31 @@ import { ItemPaintableFactory } from './ItemPaintableFactory.js';
 //sameFolderImports - not GWT import - same folder const ItemPaintableFactory
 import { FormTypeFactory } from './FormTypeFactory.js';
 //sameFolderImports - not GWT import - same folder const FormTypeFactory
-//import { VerticalFormProcessor } from './VerticalFormProcessor.js';
+import { VerticalFormProcessor } from './VerticalFormProcessor.js';
 //sameFolderImports - not GWT import - same folder const VerticalFormProcessor
-//import { VerticalItemIndexDx } from './VerticalItemIndexDx.js';
+import { VerticalItemIndexDx } from './VerticalItemIndexDx.js';
 //sameFolderImports - not GWT import - same folder const VerticalItemIndexDx
-//import { HorizontalFormProcessor } from './HorizontalFormProcessor.js';
+import { HorizontalFormProcessor } from './HorizontalFormProcessor.js';
 //sameFolderImports - not GWT import - same folder const HorizontalFormProcessor
-//import { HorizontalItemIndexDx } from './HorizontalItemIndexDx.js';
+import { HorizontalItemIndexDx } from './HorizontalItemIndexDx.js';
 //sameFolderImports - not GWT import - same folder const HorizontalItemIndexDx
-//import { TempHorizontalFormProcessor } from './TempHorizontalFormProcessor.js';
+import { TempHorizontalFormProcessor } from './TempHorizontalFormProcessor.js';
 //sameFolderImports - not GWT import - same folder const TempHorizontalFormProcessor
-//import { TempHorizontalItemIndexDx } from './TempHorizontalItemIndexDx.js';
+import { TempHorizontalItemIndexDx } from './TempHorizontalItemIndexDx.js';
 //sameFolderImports - not GWT import - same folder const TempHorizontalItemIndexDx
 import { FormType } from './FormType.js';
 //sameFolderImports - not GWT import - same folder const FormType
-type TempHorizontalFormProcessor = InstanceType<ScrollCurrentSelectionForm['TempHorizontalFormProcessor']>;
-type HorizontalFormProcessor = InstanceType<ScrollCurrentSelectionForm['HorizontalFormProcessor']>;
-type VerticalFormProcessor = InstanceType<ScrollCurrentSelectionForm['VerticalFormProcessor']>;
-type TempHorizontalItemIndexDx = InstanceType<ScrollCurrentSelectionForm['TempHorizontalItemIndexDx']>;
-type HorizontalItemIndexDx = InstanceType<ScrollCurrentSelectionForm['HorizontalItemIndexDx']>;
-type VerticalItemIndexDx = InstanceType<ScrollCurrentSelectionForm['VerticalItemIndexDx']>;
 
 export class ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMyFontInterface {
         
 
-//inner= member=true isStatic=
-TempHorizontalFormProcessor = (() => { const outer$ScrollCurrentSelectionForm = this; return class extends Processor {
-        
-
-    private readonly scrollCurrentSelectionForm: ScrollCurrentSelectionForm;
-
- constructor (scrollCurrentSelectionForm: ScrollCurrentSelectionForm){
-
-            super();
-        this.scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public process(){
-this.scrollCurrentSelectionForm!.processTempHorizontalForm();
-    
-this.scrollCurrentSelectionForm!.processor= Processor.getInstance();
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-HorizontalFormProcessor = (() => { const outer$ScrollCurrentSelectionForm = this; return class extends Processor {
-        
-
-    private readonly scrollCurrentSelectionForm: ScrollCurrentSelectionForm;
-
- constructor (scrollCurrentSelectionForm: ScrollCurrentSelectionForm){
-
-            super();
-        this.scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public process(){
-this.scrollCurrentSelectionForm!.processHorizontalForm();
-    
-this.scrollCurrentSelectionForm!.processor= Processor.getInstance();
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-VerticalFormProcessor = (() => { const outer$ScrollCurrentSelectionForm = this; return class extends Processor {
-        
-
-    private readonly scrollCurrentSelectionForm: ScrollCurrentSelectionForm;
-
- constructor (scrollCurrentSelectionForm: ScrollCurrentSelectionForm){
-
-            super();
-        this.scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public process(){
-this.scrollCurrentSelectionForm!.processVerticalForm();
-    
-this.scrollCurrentSelectionForm!.processor= Processor.getInstance();
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-TempHorizontalItemIndexDx = (() => { const outer$ScrollCurrentSelectionForm = this; return class extends ItemIndexDx {
-        
-
-    private readonly scrollCurrentSelectionForm: ScrollCurrentSelectionForm;
-
- constructor (scrollCurrentSelectionForm: ScrollCurrentSelectionForm){
-
-            super();
-        this.scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public getDx(index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollCurrentSelectionForm!.getXTempHorizontalForm(index, item, dx, dy);;
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-HorizontalItemIndexDx = (() => { const outer$ScrollCurrentSelectionForm = this; return class extends ItemIndexDx {
-        
-
-    private readonly scrollCurrentSelectionForm: ScrollCurrentSelectionForm;
-
- constructor (scrollCurrentSelectionForm: ScrollCurrentSelectionForm){
-
-            super();
-        this.scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public getDx(index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollCurrentSelectionForm!.getXHorizontalForm(index, item, dx, dy);;
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-VerticalItemIndexDx = (() => { const outer$ScrollCurrentSelectionForm = this; return class extends ItemIndexDx {
-        
-
-    private readonly scrollCurrentSelectionForm: ScrollCurrentSelectionForm;
-
- constructor (scrollCurrentSelectionForm: ScrollCurrentSelectionForm){
-
-            super();
-        this.scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public getDx(index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollCurrentSelectionForm!.getXVerticalForm(index, item, dx, dy);;
-    
-}
-
-
-}; })();
     private readonly moveForSmallScreen: boolean;
 
     readonly updateMyFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
     myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
-    private processor: Processor = Processor.getInstance()!;
+    processor: Processor = Processor.getInstance()!;
 
     private preItemIndexDx: ItemIndexDx = ItemIndexDx.getInstance()!;
 
@@ -289,9 +127,9 @@ super.init(rectangle, formType);
                         if(formType == formTypeFactory!.TEMP_HORIZONTAL_FORM)
                         
                                     {
-                                    this.processor= new this.TempHorizontalFormProcessor(this);
+                                    this.processor= new TempHorizontalFormProcessor(this);
     
-this.preItemIndexDx= new this.TempHorizontalItemIndexDx(this);
+this.preItemIndexDx= new TempHorizontalItemIndexDx(this);
     
 
                                     }
@@ -300,9 +138,9 @@ this.preItemIndexDx= new this.TempHorizontalItemIndexDx(this);
                         if(formType == formTypeFactory!.HORIZONTAL_FORM)
                         
                                     {
-                                    this.processor= new this.HorizontalFormProcessor(this);
+                                    this.processor= new HorizontalFormProcessor(this);
     
-this.preItemIndexDx= new this.HorizontalItemIndexDx(this);
+this.preItemIndexDx= new HorizontalItemIndexDx(this);
     
 
                                     }
@@ -311,9 +149,9 @@ this.preItemIndexDx= new this.HorizontalItemIndexDx(this);
                         if(formType == formTypeFactory!.VERTICAL_CENTER_FORM)
                         
                                     {
-                                    this.processor= new this.VerticalFormProcessor(this);
+                                    this.processor= new VerticalFormProcessor(this);
     
-this.preItemIndexDx= new this.VerticalItemIndexDx(this);
+this.preItemIndexDx= new VerticalItemIndexDx(this);
     
 
                                     }

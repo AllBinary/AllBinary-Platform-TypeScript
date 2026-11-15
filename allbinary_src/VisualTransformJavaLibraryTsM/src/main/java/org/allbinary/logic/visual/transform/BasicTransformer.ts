@@ -136,7 +136,7 @@ this.setTemplateAsInputStream();
 
  try { outputStream= new ByteArrayOutputStream();
     
-inputStream= new AbFileInputStream(file);
+inputStream= AbFileInputStream.createFromAbFile(file);
     
 outputStream= this.streamUtil!.get(inputStream, outputStream, new Array(16384).fill(0)) as ByteArrayOutputStream;
     
@@ -404,7 +404,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "setTemplateAsInputStream()")
                         if(file.isFile())
                         
                                     {
-                                    inputStream= new AbFileInputStream(file);
+                                    inputStream= AbFileInputStream.createFromAbFile(file);
     
 outputStream= new ByteArrayOutputStream();
     

@@ -103,9 +103,8 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { HelpPaintable } from './HelpPaintable.js';
 //sameFolderImports - not GWT import - same folder const HelpPaintable
-//import { UpdateMyFontProperties } from './UpdateMyFontProperties.js';
+import { UpdateMyFontProperties } from './UpdateMyFontProperties.js';
 //sameFolderImports - not GWT import - same folder const UpdateMyFontProperties
-type UpdateMyFontProperties = InstanceType<InputMappingHelpPaintable['UpdateMyFontProperties']>;
 
 export class InputMappingHelpPaintable extends HelpPaintable {
         
@@ -116,29 +115,6 @@ export class InputMappingHelpPaintable extends HelpPaintable {
 
     private static readonly MORE_THAN_TWO_IN_LIST_AND: string = ", and ";
 
-//inner= member=true isStatic=
-UpdateMyFontProperties = (() => { const outer$InputMappingHelpPaintable = this; return class
-            extends Object
-         {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    actionStringArray: string[] = StringUtil.getInstance()!.getArrayInstance()!;
-
-    keymappingBeginWidthArray: number[] = NullUtil.getInstance()!.NULL_INT_ARRAY;
-
-    actionStringDeltaXArray: number[] = NullUtil.getInstance()!.NULL_INT_ARRAY;
-
-    inputDeltaXArray: number[][] = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY;
-
-    sepArray: string[][] = StringUtil.getInstance()!.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS;
-
-    sepWidthArray: number[][] = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY;
-
-    charHeight: number= 0;
-
-}; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
@@ -164,7 +140,7 @@ UpdateMyFontProperties = (() => { const outer$InputMappingHelpPaintable = this; 
 
     private selectedBasicColor: BasicColor;
 
-    private updateMyFontProperties = new this.UpdateMyFontProperties();
+    private updateMyFontProperties: UpdateMyFontProperties = new UpdateMyFontProperties();
 
 protected constructor (gameInputMappingArray: GameInputMapping[], backgroundBasicColor: BasicColor, basicColor: BasicColor){
             super("Input Mapping", backgroundBasicColor, basicColor);
@@ -199,7 +175,7 @@ this.update(this.NONE, this.NONE);
     let font: Font = graphics.getFont()!;;
     
 
-    let updateMyFontProperties = new this.UpdateMyFontProperties();;
+    let updateMyFontProperties: UpdateMyFontProperties = new UpdateMyFontProperties();;
     
 updateMyFontProperties!.charHeight= font.getHeight();
     

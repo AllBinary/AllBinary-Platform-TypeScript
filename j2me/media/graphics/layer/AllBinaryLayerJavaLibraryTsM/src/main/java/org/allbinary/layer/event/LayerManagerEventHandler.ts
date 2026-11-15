@@ -195,13 +195,13 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance(
     let layerManagerEventListenerInterface: LayerManagerEventListenerInterface;;
     
 
-    let index: number = 0;;
+    let listenerIndex: number = 0;;
     
 
-        while(index < eventListenerInterfaceList!.size())
+        while(listenerIndex < eventListenerInterfaceList!.size())
         {
 
- try { eventListenerInterface= eventListenerInterfaceList!.objectArray[index]! as EventListenerInterface;
+ try { eventListenerInterface= eventListenerInterfaceList!.objectArray[listenerIndex]! as EventListenerInterface;
     
 layerManagerEventListenerInterface= (eventListenerInterface as LayerManagerEventListenerInterface);
     
@@ -218,7 +218,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance(
  }
    }
  
-index++;
+listenerIndex++;
     
 }
 

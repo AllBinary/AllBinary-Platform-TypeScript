@@ -149,10 +149,10 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, "DatabaseEncoder", "decode", e);
     let vector: BasicArrayList = tokenizer.getTokensFromString(value, new BasicArrayListD())!;;
     
 
-    let byteVector: BasicArrayList = new BasicArrayListD();;
+    let size: number = vector.size()!;;
     
 
-    let size: number = vector.size()!;;
+    let decode: number[] = new Array(size).fill(0);;
     
 
     let byteOfData: string;;
@@ -166,31 +166,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, "DatabaseEncoder", "decode", e);
         {
 byteOfData= vector.objectArray[index]! as string;
     
-byteVector!.add(Number(byteOfData));
-    
-}
-
-
-    let decode: number[] = new Array(byteVector!.size()).fill(0);;
-    
-
-    let decodeIndex: number = 0;;
-    
-
-    let aByte: number;;
-    
-
-
-
-
-                        for (
-    let index: number = 0;index < size; index++)
-        {
-aByte= byteVector!.objectArray[index]! as number;
-    
-decode[decodeIndex]= aByte!;
-    
-decodeIndex++;
+decode[index]= number.parseByte(byteOfData);
     
 }
 

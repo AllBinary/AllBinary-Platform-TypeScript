@@ -75,7 +75,7 @@ export class CurrentlyPressedTouchButtonSingletonDebug extends CurrentlyPressedT
 
     private listString: string = StringUtil.getInstance()!.EMPTY_STRING;
 
-    private append: string = StringUtil.getInstance()!.EMPTY_STRING;
+    private appendText: string = StringUtil.getInstance()!.EMPTY_STRING;
 
     private readonly PRESSED_AND_FIRED: string = "pressed & fired";
 
@@ -99,25 +99,25 @@ stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
     
 stringBuffer!.append(append);
     
-this.append= stringBuffer!.toString();
+this.appendText= stringBuffer!.toString();
     
-this.string= new StringMaker().append(this.listString)!.append(this.append)!.toString();
+this.string= new StringMaker().append(this.listString)!.append(this.appendText)!.toString();
     
 }
 
 
     append(append: string){
-this.append= new StringMaker().append(this.append)!.append(append)!.toString();
+this.appendText= new StringMaker().append(this.appendText)!.append(append)!.toString();
     
-this.string= new StringMaker().append(this.listString)!.append(this.append)!.toString();
+this.string= new StringMaker().append(this.listString)!.append(this.appendText)!.toString();
     
 }
 
 
     public clearLog(x: number, y: number){
-this.append= new StringMaker().append(GPoint.toStringStatic(x, y, 0))!.append(CommonSeps.getInstance()!.SPACE)!.toString();
+this.appendText= new StringMaker().append(GPoint.toStringStatic(x, y, 0))!.append(CommonSeps.getInstance()!.SPACE)!.toString();
     
-this.string= new StringMaker().append(this.listString)!.append(this.append)!.toString();
+this.string= new StringMaker().append(this.listString)!.append(this.appendText)!.toString();
     
 }
 
@@ -164,7 +164,7 @@ this.appendTouchButtonInput(this.PRESSED_AND_NOT_FIRED, touchButtonInput);
     
 this.listString= this.list.toString();
     
-this.string= new StringMaker().append(this.listString)!.append(this.append)!.toString();
+this.string= new StringMaker().append(this.listString)!.append(this.appendText)!.toString();
     
 
 
@@ -181,7 +181,7 @@ this.string= new StringMaker().append(this.listString)!.append(this.append)!.toS
     
 this.listString= this.list.toString();
     
-this.string= new StringMaker().append(this.listString)!.append(this.append)!.toString();
+this.string= new StringMaker().append(this.listString)!.append(this.appendText)!.toString();
     
 
 
@@ -197,7 +197,7 @@ super.add(touchButtonInput);
     
 this.listString= this.list.toString();
     
-this.string= new StringMaker().append(this.listString)!.append(this.append)!.toString();
+this.string= new StringMaker().append(this.listString)!.append(this.appendText)!.toString();
     
 }
 

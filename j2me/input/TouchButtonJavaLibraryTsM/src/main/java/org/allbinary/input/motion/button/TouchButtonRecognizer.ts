@@ -72,142 +72,35 @@ import { TouchButtonInput } from './TouchButtonInput.js';
 //sameFolderImports - not GWT import - same folder const TouchButtonInput
 import { CurrentlyPressedTouchButtonSingleton } from './CurrentlyPressedTouchButtonSingleton.js';
 //sameFolderImports - not GWT import - same folder const CurrentlyPressedTouchButtonSingleton
-//import { ReleaseHelper } from './ReleaseHelper.js';
+import { ReleaseHelper } from './ReleaseHelper.js';
 //sameFolderImports - not GWT import - same folder const ReleaseHelper
-import { CancelTouchButtonInputFactory } from './CancelTouchButtonInputFactory.js';
-//sameFolderImports - not GWT import - same folder const CancelTouchButtonInputFactory
 import { TouchScreenFactory } from './TouchScreenFactory.js';
 //sameFolderImports - not GWT import - same folder const TouchScreenFactory
-//import { MultitouchReleaseHelper } from './MultitouchReleaseHelper.js';
+import { MultitouchReleaseHelper } from './MultitouchReleaseHelper.js';
 //sameFolderImports - not GWT import - same folder const MultitouchReleaseHelper
 import { TouchButtonFactory } from './TouchButtonFactory.js';
 //sameFolderImports - not GWT import - same folder const TouchButtonFactory
 import { TouchButton } from './TouchButton.js';
 //sameFolderImports - not GWT import - same folder const TouchButton
-type ReleaseHelper = InstanceType<TouchButtonRecognizer['ReleaseHelper']>;
-type MultitouchReleaseHelper = InstanceType<TouchButtonRecognizer['MultitouchReleaseHelper']>;
 
 export class TouchButtonRecognizer
             extends Object
          {
         
-//CurrentlyPressedTouchButtonSingletonDebug.getInstance();
-//inner= member=true isStatic=
-ReleaseHelper = (() => { const outer$TouchButtonRecognizer = this; return class
-            extends Object
-         {
-        
 
-    readonly touchButtonRecognizer: TouchButtonRecognizer;
-
-public constructor (touchButtonRecognizer: TouchButtonRecognizer){
-
-            super();
-        this.touchButtonRecognizer= touchButtonRecognizer;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public release(touchButtonInput: TouchButtonInput, deviceId: number){
-
-    let nextTouchButtonInput: TouchButtonInput;;
-    
-
-    let gameKeyEvent: GameKeyEvent;;
-    
-
-
-
-
-                        for (
-    let index: number = this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.size() -1;index >= 0; index--)
-        {
-nextTouchButtonInput= this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.get(index);
-    
-gameKeyEvent= nextTouchButtonInput!.getGameKeyEvent();
-    
-this.touchButtonRecognizer!.upGameKeyEventHandler!.fireEvent(gameKeyEvent);
-    
-this.touchButtonRecognizer!.upGameKeyEventHandler!.getInstanceForDevice(deviceId)!.fireEvent(gameKeyEvent);
-    
-this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.removeAt(index);
-    
-}
-
-}
-
-
-}; })();
-//inner= member=true isStatic=
-MultitouchReleaseHelper = (() => { const outer$TouchButtonRecognizer = this; return class extends this.ReleaseHelper {
-        
-
-public constructor (touchButtonRecognizer: TouchButtonRecognizer){
-            super(touchButtonRecognizer);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public release(touchButtonInput: TouchButtonInput, deviceId: number){
-
-    let cancelTouchButtonInput: TouchButtonInput = CancelTouchButtonInputFactory.getInstance()!.getCancel(touchButtonInput)!;;
-    
-
-    let nextTouchButtonInput: TouchButtonInput;;
-    
-
-    let gameKeyEvent: GameKeyEvent;;
-    
-
-
-
-
-                        for (
-    let index: number = this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.size() -1;index >= 0; index--)
-        {
-nextTouchButtonInput= this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.get(index);
-    
-
-                        if(cancelTouchButtonInput == nextTouchButtonInput)
-                        
-                                    {
-                                    gameKeyEvent= nextTouchButtonInput!.getGameKeyEvent();
-    
-this.touchButtonRecognizer!.upGameKeyEventHandler!.fireEvent(gameKeyEvent);
-    
-this.touchButtonRecognizer!.upGameKeyEventHandler!.getInstanceForDevice(deviceId)!.fireEvent(gameKeyEvent);
-    
-this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.removeAt(index);
-    
-
-                                    }
-                                
-}
-
-}
-
-
-}; })();
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     private readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
 
-    private readonly upGameKeyEventHandler: UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()!;
+    readonly upGameKeyEventHandler: UpGameKeyEventHandler = UpGameKeyEventHandler.getInstance()!;
 
     private readonly downGameKeyEventHandler: DownGameKeyEventHandler = DownGameKeyEventHandler.getInstance()!;
 
     private lastPressedTouchButtonInput: TouchButtonInput = BasicTouchInputFactory.getInstance()!.NONE;
 
-    private readonly currentlyPressedTouchButtonSingleton: CurrentlyPressedTouchButtonSingleton = CurrentlyPressedTouchButtonSingleton.getInstance()!;
+    readonly currentlyPressedTouchButtonSingleton: CurrentlyPressedTouchButtonSingleton = CurrentlyPressedTouchButtonSingleton.getInstance()!;
 
-    private readonly releaseHelper;
+    private readonly releaseHelper: ReleaseHelper;
 
 public constructor (){
 
@@ -216,13 +109,13 @@ public constructor (){
                         if(TouchScreenFactory.getInstance()!.isMultiTouch())
                         
                                     {
-                                    this.releaseHelper= new this.MultitouchReleaseHelper(this);
+                                    this.releaseHelper= new MultitouchReleaseHelper(this);
     
 
                                     }
                                 
                         else {
-                            this.releaseHelper= new this.ReleaseHelper(this);
+                            this.releaseHelper= new ReleaseHelper(this);
     
 
                         }

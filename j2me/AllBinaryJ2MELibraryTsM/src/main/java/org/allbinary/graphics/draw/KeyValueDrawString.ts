@@ -102,17 +102,8 @@ graphics.drawString(this.value, this.valueX, y, 0);
 
 
     public update(value: string){
-
-                        if(value != 
-                                    null
-                                )
-                        
-                                    {
-                                    this.value= value;
+this.value= value;
     
-
-                                    }
-                                
 }
 
 

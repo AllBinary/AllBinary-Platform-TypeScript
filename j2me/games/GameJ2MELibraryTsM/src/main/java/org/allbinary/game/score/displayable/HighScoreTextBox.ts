@@ -132,23 +132,8 @@ this.highScoreUtil= new HighScoreUtil(highScoresFactoryInterface, highScoresHelp
                                     
     let username: string = InApplicationPurchaseFactory.getInstance()!.getUserName()!;;
     
-
-                        if(username != 
-                                    null
-                                )
-                        
-                                    {
-                                    this.getTextFieldItem()!.setString(username);
+this.getTextFieldItem()!.setString(username);
     
-
-                                    }
-                                
-                        else {
-                            this.getTextFieldItem()!.setString("NoGamerInfo");
-    
-
-                        }
-                            
 
                                     }
                                 

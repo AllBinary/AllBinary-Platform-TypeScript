@@ -78,7 +78,7 @@ export class CloudStreamUtil
             
     public getFile(file: AbFile): InputStream{
 
-    let inputStream: InputStream = new AbFileInputStream(file);;
+    let inputStream: InputStream = AbFileInputStream.createFromAbFile(file)!;;
     
 
     let available: number = inputStream!.available()!;;
@@ -134,7 +134,7 @@ export class CloudStreamUtil
                                     }
                                 
                         else {
-                            inputStream= new AbFileInputStream(file);
+                            inputStream= AbFileInputStream.createFromAbFile(file);
     
 available= inputStream!.available();
     

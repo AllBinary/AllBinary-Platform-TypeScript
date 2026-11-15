@@ -154,7 +154,7 @@ this.newFile= AbFile.createAbFile(filePathName);
     
 
  try { 
-    let idFile: AbFileInputStream = new AbFileInputStream(this.newFile);;
+    let idFile: AbFileInputStream = AbFileInputStream.createFromAbFile(this.newFile)!;;
     
 idData= new AbDataInputStream(idFile);
     

@@ -113,41 +113,19 @@ import { ThreadPool } from '../../../../../../org/allbinary/thread/ThreadPool.js
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //import { ProgressPaintable } from './ProgressPaintable.js';
+        import { ProgressPaintable } from './ProgressPaintable.js';
 //sameFolderImports - not GWT import - same folder const ProgressPaintable
 import { ProgressEndListener } from './ProgressEndListener.js';
 //sameFolderImports - not GWT import - same folder const ProgressEndListener
-type ProgressPaintable = InstanceType<ProgressCanvas['ProgressPaintable']>;
 
 export class ProgressCanvas extends RunnableCanvas implements PaintableInterface, UpdateMyFontInterface {
         
 
-//inner= member=true isStatic=
-ProgressPaintable = (() => { const outer$ProgressCanvas = this; return class extends Paintable {
-        
-
-    readonly progressCanvas: ProgressCanvas;
-
- constructor (progressCanvas: ProgressCanvas){
-
-            super();
-        this.progressCanvas= progressCanvas;
-    
-}
-
-
-    public paint(graphics: Graphics){
-this.progressCanvas!.paint2(graphics);
-    
-}
-
-
-}; })();
     hasPainted: boolean= false;
 
     private readonly backgroundBasicColor: BasicColor;
 
-    public readonly GAUGE_PAINTABLE: Paintable = new this.ProgressPaintable(this);
+    public readonly GAUGE_PAINTABLE: Paintable = new ProgressPaintable(this);
 
     private readonly maxValue: number = 100.0;
 

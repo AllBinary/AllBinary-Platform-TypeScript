@@ -29,9 +29,6 @@ import { CommandListener } from '../../../../../javax/microedition/lcdui/Command
 import { Graphics } from '../../../../../javax/microedition/lcdui/Graphics.js';
 //not GWT import const Graphics
 
-import { J2MEUtil } from '../../../../../org/allbinary/J2MEUtil.js';
-//not GWT import const J2MEUtil
-
 import { GameInfo } from '../../../../../org/allbinary/game/GameInfo.js';
 //not GWT import const GameInfo
 
@@ -104,16 +101,8 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
-//not plain js import { ARunnable } 
-const ARunnable = globalThis.org.allbinary.thread.ARunnable;
-type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ARunnable;
-
 import { SecondaryThreadPool } from '../../../../../org/allbinary/thread/SecondaryThreadPool.js';
 //not GWT import const SecondaryThreadPool
-
-//not plain js import { ABSystemWrapper } 
-const ABSystemWrapper = globalThis.org.allbinary.logic.ABSystemWrapper;
-type ABSystemWrapper<T = any, U = any> = typeof ABSystemWrapper extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ABSystemWrapper;
 
 
 
@@ -133,7 +122,9 @@ type ABSystemWrapper<T = any, U = any> = typeof ABSystemWrapper extends abstract
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        import { HighScoreRunnable } from './HighScoreRunnable.js';
+//sameFolderImports - not GWT import - same folder const HighScoreRunnable
+
 export class HighScoresCanvas extends GameCommandCanvas implements HighScoresResultsListener {
         
 
@@ -159,7 +150,7 @@ export class HighScoresCanvas extends GameCommandCanvas implements HighScoresRes
 
     private currentCommand: Command = this.highScoreCommandsFactory!.HIGH_SCORE_COMMANDS[0]!;
 
-    private hasPainted: boolean = false;
+    hasPainted: boolean = false;
 
 public constructor (commandListener: CommandListener, allBinaryGameLayerManager: AllBinaryGameLayerManager, gameInfo: GameInfo, paintable: HighScoresPaintable, highScoresFactoryInterface: HighScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface: HighScoresCanvasInputProcessorFactoryInterface){
             super(commandListener, HighScoresCanvas.NAME, allBinaryGameLayerManager!.getBackgroundBasicColor(), allBinaryGameLayerManager!.getForegroundBasicColor());
@@ -184,7 +175,7 @@ this.getHighScoresPaintable()!.setBasicColorP(allBinaryGameLayerManager!.getFore
 this.colorFillPaintable= ColorFillPaintableFactory.getInstance()!.getInstance(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
     
 
-                        if(this.highScoresHelper!.getHighScoresArray() == NoHighScoresFactory.getInstance()!.NO_HIGH_SCORES)
+                        if(this.highScoresHelper!.getHighScoresArray()!.length == NoHighScoresFactory.getInstance()!.NO_HIGH_SCORES.length)
                         
                                     {
                                     this.setPaintable(this.waitPaintable);
@@ -202,98 +193,6 @@ this.setPaintable(this.getHighScoresPaintable());
 
                         }
                             
-
-//inner=true member= isStatic=
-class HighScoreRunnable extends ARunnable {
-        
-
-    readonly highScoresCanvas: HighScoresCanvas;
-
- constructor (highScoresCanvas: HighScoresCanvas){
-
-            super();
-        this.highScoresCanvas= highScoresCanvas;
-    
-}
-
-
-    public run(){
-
-    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
-    
-
-    let logUtil: LogUtil = LogUtil.getInstance()!;;
-    
-
-    let highScoresCanvas: HighScoresCanvas = this.highScoresCanvas;;
-    
-
- try { 
-    let isHTML: boolean = J2MEUtil.isHTML()!;;
-    
-
-                        if(!isHTML)
-                        
-                                    {
-                                    
-        while(!highScoresCanvas!.hasPainted)
-        {
-}
-
-highScoresCanvas!.hasPainted= false;
-    
-
-                                    }
-                                
-
-    let stringMaker: StringMaker = new StringMaker();;
-    
-
-    let systemWrapper: ABSystemWrapper = ABSystemWrapper.getInstance()!;;
-    
-
-    let currentTimeMillis: number = systemWrapper!.currentTimeMillis()!;;
-    
-logUtil!.putF(stringMaker!.append("HighScoresCanvas - Request repaint to be sure: ")!.appendlong(currentTimeMillis)!.toString(), this, commonStrings!.RUN);
-    
-highScoresCanvas!.repaintBehavior!.onChangeRepaint(highScoresCanvas);
-    
-
-                        if(!isHTML)
-                        
-                                    {
-                                    
-        while(!highScoresCanvas!.hasPainted)
-        {
-}
-
-
-                                    }
-                                
-stringMaker!.delete(0, stringMaker!.length());
-    
-logUtil!.putF(stringMaker!.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")!.appendlong(currentTimeMillis)!.toString(), this, commonStrings!.RUN);
-    
-highScoresCanvas!.executeUpdate();
-    
- }
- catch (caught: any) {
- {
-  const e = caught;
-  
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-    
-
- }
-   }
- 
-}
-
-
-}
-
-                    //Otherwise - statement - EmptyStmt
-
 SecondaryThreadPool.getInstance()!.runTask(new HighScoreRunnable(this));
     
 }

@@ -20,14 +20,8 @@
 
             import { Object } from '../../../../java/lang/Object.js';
         
-            import { Exception } from '../../../../java/lang/Exception.js';
-        
             import { Thread } from '../../../../java/lang/Thread.js';
         
-//not plain js import { ARunnable } 
-const ARunnable = globalThis.org.allbinary.thread.ARunnable;
-type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ARunnable;
-
 import { Canvas } from '../../../../javax/microedition/lcdui/Canvas.js';
 //not GWT import const Canvas
 
@@ -70,7 +64,9 @@ type NullRunnable<T = any, U = any> = typeof NullRunnable extends abstract new (
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        import { RepaintRunnable } from './RepaintRunnable.js';
+//sameFolderImports - not GWT import - same folder const RepaintRunnable
+
 export class RepaintBehavior
             extends Object
          {
@@ -114,35 +110,7 @@ export class RepaintBehavior
                                 
                         else {
                             
-    let thread: Thread = new Thread(new class extends ARunnable
-                                {
-                                
-    public run(){
-
- try { canvas.repaint();
-    
-DisplayInfoSingleton.getInstance()!.process();
-    
- }
- catch (caught: any) {
- {
-  const e = caught;
-  
-
-    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
-    
-
-    let logUtil: LogUtil = LogUtil.getInstance()!;;
-    
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
-    
-
- }
-   }
- 
-}
-
-                                }(), this.NAME);;
+    let thread: Thread = new Thread(new RepaintRunnable(canvas), this.NAME);;
     
 thread.start();
     

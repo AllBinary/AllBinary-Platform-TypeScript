@@ -56,15 +56,15 @@ import { PrimitiveLongSingleton } from '../../../../../../../../org/allbinary/lo
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { Timer } from './Timer.js';
-//sameFolderImports - not GWT import - same folder const Timer
+        import { HudTimer } from './HudTimer.js';
+//sameFolderImports - not GWT import - same folder const HudTimer
 
 export class TimeHudWidget extends BasicHud {
         
 
                 //@Throws(Exception.constructor)
             
-    public static getInstance(location: number, direction: number, basicColor: BasicColor, timer: Timer): TimeHudWidget{
+    public static getInstance(location: number, direction: number, basicColor: BasicColor, timer: HudTimer): TimeHudWidget{
 
 
 
@@ -84,9 +84,9 @@ export class TimeHudWidget extends BasicHud {
 
     private totalDigits: number = 1;
 
-    private readonly timer: Timer;
+    private readonly timer: HudTimer;
 
-public constructor (location: number, direction: number, bufferZone: number, basicColor: BasicColor, timer: Timer){
+public constructor (location: number, direction: number, bufferZone: number, basicColor: BasicColor, timer: HudTimer){
             super(location, direction, bufferZone, basicColor);
                     
 
@@ -130,7 +130,7 @@ this.totalDigits= this.timer.getCurrentTotalDigits();
 }
 
 
-    public getTimer(): Timer{
+    public getTimer(): HudTimer{
 
 
 

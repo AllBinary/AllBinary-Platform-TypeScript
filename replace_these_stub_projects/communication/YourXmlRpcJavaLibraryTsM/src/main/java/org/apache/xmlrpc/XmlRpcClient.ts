@@ -81,18 +81,10 @@ public constructor (url: string){
     public setBasicAuthentication(user: string, password: string){
 }
 
-execute(...args: any[]): any {
-   
-   
-    if (args.length === 2 && typeof args[0] === 'string') return this.execute$overload1(args[0], args[1]);
-   
-    if (args.length === 3 && typeof args[0] === 'string') return this.execute$overload2(args[0], args[1], args[2]);
-   
-   throw new TypeError('No matching overload: execute'); }
-  
+
                 //@Throws(XmlRpcException.constructor, IOException.constructor)
             
-    public execute$overload1(method: string, params: BasicArrayList): any{
+    public execute(method: string, params: BasicArrayList): any{
 
 
 
@@ -104,7 +96,7 @@ execute(...args: any[]): any {
 
                 //@Throws(XmlRpcException.constructor, IOException.constructor)
             
-    public execute$overload2(method: string, params: BasicArrayList, cryptInterface: CryptInterface): any{
+    public executeWithCrypt(method: string, params: BasicArrayList, cryptInterface: CryptInterface): any{
 
 
 

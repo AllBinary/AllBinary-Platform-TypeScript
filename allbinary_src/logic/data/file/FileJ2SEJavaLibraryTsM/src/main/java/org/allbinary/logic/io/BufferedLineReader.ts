@@ -84,6 +84,18 @@ public constructor (file: AbFile){
 }
 
 
+                //@Throws(Exception.constructor)
+            
+    public ready(): boolean{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.tmpIn!.ready();;
+    
+}
+
+
     public getSize(): number{
 
 

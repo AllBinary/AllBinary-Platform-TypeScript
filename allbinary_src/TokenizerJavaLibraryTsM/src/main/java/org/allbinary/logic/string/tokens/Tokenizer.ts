@@ -77,9 +77,7 @@ public constructor (sep: string){
 
             super();
         
-                        if(sep == 
-                                    null
-                                 || TsUtil.getInstance()!.compareTo(sep, StringUtil.getInstance()!.EMPTY_STRING) == 0)
+                        if(TsUtil.getInstance()!.compareTo(sep, StringUtil.getInstance()!.EMPTY_STRING) == 0)
                         
                                     {
                                     

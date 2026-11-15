@@ -104,11 +104,36 @@ import { ViewPositionEventListenerInterface } from '../../../../org/allbinary/vi
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { SWTUtil } from './SWTUtil.js';
 //sameFolderImports - not GWT import - same folder const SWTUtil
+import { SWTBlackPaintable } from './SWTBlackPaintable.js';
+//sameFolderImports - not GWT import - same folder const SWTBlackPaintable
 import { GameLayerUtil } from './GameLayerUtil.js';
 //sameFolderImports - not GWT import - same folder const GameLayerUtil
 
 export class AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEventListenerInterface, OpenGLSurfaceChangedInterface {
         
+
+    static createPaintable(): Paintable{
+
+                        if(SWTUtil.isSWT)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return new SWTBlackPaintable();
+    
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return NullPaintable.getInstance();;
+    
+}
+
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
@@ -116,17 +141,7 @@ export class AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEv
 
     readonly RED: BasicColor = BasicColorFactory.getInstance()!.RED;
 
-    private readonly paintable: Paintable = (SWTUtil.isSWT ? new class extends Paintable
-                                {
-                                
-    private readonly basicSetColorUtil: BasicColorSetUtil = BasicColorSetUtil.getInstance()!;
-    private readonly BLACK: BasicColor = BasicColorFactory.getInstance()!.BLACK;
-    public paint(graphics: Graphics){
-this.basicSetColorUtil!.setBasicColorP(graphics, this.BLACK);
-    
-}
-
-                                }() : NullPaintable.getInstance());
+    private readonly paintable: Paintable = createPaintable()!;
 
     private readonly gameKeyEventList: BasicArrayList = new BasicArrayListD();
 

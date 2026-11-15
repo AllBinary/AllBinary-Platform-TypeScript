@@ -121,23 +121,8 @@ public constructor (name: string, rectangle: Rectangle, viewPosition: ViewPositi
 
     let localName: string;;
     
-
-                        if(name == 
-                                    null
-                                )
-                        
-                                    {
-                                    localName= this.constructor.name.toString()!;
+localName= new StringMaker().append(name)!.append(CommonSeps.getInstance()!.COLON)!.append(Integer.toHexString(TsUtil.getInstance()!.hashCode(this)))!.toString();
     
-
-                                    }
-                                
-                        else {
-                            localName= new StringMaker().append(name)!.append(CommonSeps.getInstance()!.COLON)!.append(Integer.toHexString(TsUtil.getInstance()!.hashCode(this)))!.toString();
-    
-
-                        }
-                            
 this.name= localName;
     
 

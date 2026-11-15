@@ -164,23 +164,8 @@ public constructor (){
                                     {
                                     title= newDisplay!.getTitle();
     
-
-                        if(title != 
-                                    null
-                                )
-                        
-                                    {
-                                    this.logUtil!.putF(new StringMaker().append(this.SETTING_)!.append(title)!.append(this._DISPLAY_)!.append(StringUtil.getInstance()!.toString(newDisplay))!.toString(), this, this.SET_DISPLAY);
+this.logUtil!.putF(new StringMaker().append(this.SETTING_)!.append(title)!.append(this._DISPLAY_)!.append(StringUtil.getInstance()!.toString(newDisplay))!.toString(), this, this.SET_DISPLAY);
     
-
-                                    }
-                                
-                        else {
-                            this.logUtil!.putF(new StringMaker().append(this.SETTING_NO_TITLE)!.append(StringUtil.getInstance()!.toString(newDisplay))!.toString(), this, this.SET_DISPLAY);
-    
-
-                        }
-                            
 
                                     }
                                 

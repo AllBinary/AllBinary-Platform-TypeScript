@@ -108,62 +108,14 @@ type CircularIndexUtil<T = any, U = any> = typeof CircularIndexUtil extends abst
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //import { SetAndRemoveProcessor } from './SetAndRemoveProcessor.js';
+        import { SetAndRemoveProcessor } from './SetAndRemoveProcessor.js';
 //sameFolderImports - not GWT import - same folder const SetAndRemoveProcessor
-//import { NextUnremoveableProcessor } from './NextUnremoveableProcessor.js';
+import { NextUnremoveableProcessor } from './NextUnremoveableProcessor.js';
 //sameFolderImports - not GWT import - same folder const NextUnremoveableProcessor
-type SetAndRemoveProcessor = InstanceType<PlayerGameNotificationHud['SetAndRemoveProcessor']>;
-type NextUnremoveableProcessor = InstanceType<PlayerGameNotificationHud['NextUnremoveableProcessor']>;
 
 export class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyFontInterface {
         
 
-//inner= member=true isStatic=
-SetAndRemoveProcessor = (() => { const outer$PlayerGameNotificationHud = this; return class extends Processor {
-        
-
-    private readonly updateMeasurementProcessor: PlayerGameNotificationHud;
-
-public constructor (updateMeasurementProcessor: PlayerGameNotificationHud){
-
-            super();
-        this.updateMeasurementProcessor= updateMeasurementProcessor;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public process(){
-this.updateMeasurementProcessor!.setAndRemoveProcess();
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-NextUnremoveableProcessor = (() => { const outer$PlayerGameNotificationHud = this; return class extends Processor {
-        
-
-    private readonly updateMeasurementProcessor: PlayerGameNotificationHud;
-
-public constructor (updateMeasurementProcessor: PlayerGameNotificationHud){
-
-            super();
-        this.updateMeasurementProcessor= updateMeasurementProcessor;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public process(){
-this.updateMeasurementProcessor!.setNextUnremoveableProcess();
-    
-}
-
-
-}; })();
     private readonly gameTickTimeDelayHelper: GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance()!;
 
     private readonly EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;
@@ -178,9 +130,9 @@ this.updateMeasurementProcessor!.setNextUnremoveableProcess();
 
     private readonly permanentGameNotification: GameNotification = new GameNotification();
 
-    private readonly setAndRemoveProcessor: Processor = new this.SetAndRemoveProcessor(this);
+    private readonly setAndRemoveProcessor: Processor = new SetAndRemoveProcessor(this);
 
-    private readonly nextUnremoveableProcessor: Processor = new this.NextUnremoveableProcessor(this);
+    private readonly nextUnremoveableProcessor: Processor = new NextUnremoveableProcessor(this);
 
     private processor: Processor = Processor.getInstance()!;
 

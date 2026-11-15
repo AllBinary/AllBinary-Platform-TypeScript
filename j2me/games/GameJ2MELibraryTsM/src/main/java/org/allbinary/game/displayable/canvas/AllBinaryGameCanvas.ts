@@ -24,8 +24,6 @@
         
             import { Thread } from '../../../../../java/lang/Thread.js';
         
-            import { Runnable } from '../../../../../java/lang/Runnable.js';
-        
 import { ChoiceGroup } from '../../../../../javax/microedition/lcdui/ChoiceGroup.js';
 //not GWT import const ChoiceGroup
 
@@ -498,6 +496,8 @@ import { GameCanvasInputProcessor } from './GameCanvasInputProcessor.js';
 //sameFolderImports - not GWT import - same folder const GameCanvasInputProcessor
 import { FormInputProcessor } from './FormInputProcessor.js';
 //sameFolderImports - not GWT import - same folder const FormInputProcessor
+import { SaveHighScoreRunnable } from './SaveHighScoreRunnable.js';
+//sameFolderImports - not GWT import - same folder const SaveHighScoreRunnable
 
 export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface, MenuListener, IntermissionCompositeInterface, IntermissionEnableListenerInterface, PopupMenuInterface, DisplayChangeEventListener, UpdateMyFontInterface {
         
@@ -2700,56 +2700,7 @@ this.gameBehavior!.setHighScore(abeClientInformation, this, name, score, autoSub
                         if(autoSubmit)
                         
                                     {
-                                    
-//inner=true member= isStatic=
-class SaveHighScoreRunnable
-            extends Object
-         implements Runnable {
-        
-
-    private readonly progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()!;
-
-    public run(){
-
-    let logUtil: LogUtil = LogUtil.getInstance()!;;
-    
-
- try { 
-                        if(isLast)
-                        
-                                    {
-                                    textBox!.submit();
-    
-
-                                    }
-                                
-                        else {
-                            textBox!.saveHighScore();
-    
-
-                        }
-                            
- }
- catch (caught: any) {
- {
-  const e = caught;
-  
-
-    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
-    
-logUtil!.put(commonStrings!.EXCEPTION, this, "run", e);
-    
-this.progressCanvas!.end();
-    
-
- }
-   }
- 
-}
-
-
-}
-SecondaryThreadPool.getInstance()!.runTask(new SaveHighScoreRunnable());
+                                    SecondaryThreadPool.getInstance()!.runTask(new SaveHighScoreRunnable(isLast, textBox));
     
 
                                     }

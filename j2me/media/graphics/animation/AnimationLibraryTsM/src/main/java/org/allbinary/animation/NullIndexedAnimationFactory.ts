@@ -22,9 +22,6 @@
         
             import { Exception } from '../../../java/lang/Exception.js';
         
-import { Graphics } from '../../../javax/microedition/lcdui/Graphics.js';
-//not GWT import const Graphics
-
 import { ScaleProperties } from '../../../org/allbinary/media/ScaleProperties.js';
 //not GWT import const ScaleProperties
 
@@ -52,15 +49,10 @@ import { ProceduralAnimationInterfaceFactoryInterface } from './ProceduralAnimat
 //sameFolderImports - not GWT import - same folder const ProceduralAnimationInterfaceFactoryInterface
 import { IndexedAnimation } from './IndexedAnimation.js';
 //sameFolderImports - not GWT import - same folder const IndexedAnimation
-import { NullIndexedAnimation } from './NullIndexedAnimation.js';
-//sameFolderImports - not GWT import - same folder const NullIndexedAnimation
-import { IndexedAnimationBehavior } from './IndexedAnimationBehavior.js';
-//sameFolderImports - not GWT import - same folder const IndexedAnimationBehavior
-//import { NullIndexedAnimationInner } from './NullIndexedAnimationInner.js';
+import { NullIndexedAnimationInner } from './NullIndexedAnimationInner.js';
 //sameFolderImports - not GWT import - same folder const NullIndexedAnimationInner
 import { Animation } from './Animation.js';
 //sameFolderImports - not GWT import - same folder const Animation
-type NullIndexedAnimationInner = InstanceType<NullIndexedAnimationFactory['NullIndexedAnimationInner']>;
 
 export class NullIndexedAnimationFactory
             extends Object
@@ -81,27 +73,7 @@ export class NullIndexedAnimationFactory
 }
 
 
-//inner= member=true isStatic=
-NullIndexedAnimationInner = (() => { const outer$NullIndexedAnimationFactory = this; return class extends NullIndexedAnimation {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
- constructor (){
-            super(new IndexedAnimationBehavior(1, 250));
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public paintXY(graphics: Graphics, x: number, y: number){
-}
-
-
-}; })();
-    private readonly NULL_ANIMATION: Animation = new this.NullIndexedAnimationInner();
+    private readonly NULL_ANIMATION: Animation = new NullIndexedAnimationInner();
 
 private constructor (){
 

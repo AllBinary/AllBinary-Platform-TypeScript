@@ -57,6 +57,8 @@ import { PrimitiveFloatUtil } from '../../../../org/allbinary/logic/math/Primiti
 export class AllBinaryOrientationSensor extends AllBinarySensor {
         
 
+    public static readonly NULL_ALLBINARY_ORIENTATION_SENSOR: AllBinaryOrientationSensor = new AllBinaryOrientationSensor();
+
     sensorDataFloatArray: number[] = PrimitiveFloatUtil.getArrayInstance()!;
 
     listener: CompleteMotionGestureInputEventListenerInterface = NoCompleteMotionGestureInputEventListener.getInstance()!;

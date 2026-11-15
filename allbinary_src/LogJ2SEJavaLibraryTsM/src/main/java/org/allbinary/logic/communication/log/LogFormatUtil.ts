@@ -154,17 +154,6 @@ stringBuffer!.append(this.commonSeps!.NEW_LINE);
 
     getF(className: string, functionName: string): StringMaker{
 
-                        if(functionName == 
-                                    null
-                                )
-                        
-                                    {
-                                    functionName= this.NONE;
-    
-
-                                    }
-                                
-
     let stringBuffer: StringMaker = new StringMaker();;
     
 stringBuffer!.append(this.TIME);
@@ -207,23 +196,8 @@ stringBuffer!.append(this.LOG_ERROR);
 
     let exceptionAsString: string = exception.toString()!;;
     
-
-                        if(exceptionAsString != 
-                                    null
-                                )
-                        
-                                    {
-                                    stringBuffer!.append(exceptionAsString);
+stringBuffer!.append(exceptionAsString);
     
-
-                                    }
-                                
-                        else {
-                            stringBuffer!.append(this.EMPTY);
-    
-
-                        }
-                            
 stringBuffer!.append(this.STACK_TRACE);
     
 

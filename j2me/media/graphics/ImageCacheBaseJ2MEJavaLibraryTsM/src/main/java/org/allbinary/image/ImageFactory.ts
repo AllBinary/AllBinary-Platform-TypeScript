@@ -28,6 +28,9 @@ import { InputStream } from '../../../java/io/InputStream.js';
 import { Image } from '../../../javax/microedition/lcdui/Image.js';
 //not GWT import const Image
 
+import { MIDPUtil } from '../../../org/allbinary/MIDPUtil.js';
+//not GWT import const MIDPUtil
+
 
 
 
@@ -83,7 +86,7 @@ export class ImageFactory
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Image.createImage(width, height);;
+                        return MIDPUtil.getInstance()!.createImageWH(width, height);;
     
 }
 
@@ -100,7 +103,7 @@ createImageFromInputStream(...args: any[]): any {
             
     public createImageFromInputStream$overload1(key: any, inputStream: InputStream): Image{
 
-    let image: Image = Image.createImage(inputStream)!;;
+    let image: Image = MIDPUtil.getInstance()!.createImageFromInputStream(inputStream)!;;
     
 
 
@@ -118,7 +121,7 @@ createImageFromInputStream(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Image.createImage(inputStream);;
+                        return MIDPUtil.getInstance()!.createImageFromInputStream(inputStream);;
     
 }
 

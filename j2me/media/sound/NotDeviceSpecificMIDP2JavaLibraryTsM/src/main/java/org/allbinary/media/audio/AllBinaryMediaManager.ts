@@ -34,6 +34,9 @@ import { MediaException } from '../../../../javax/microedition/media/MediaExcept
 import { Player, PlayerI } from '../../../../javax/microedition/media/Player.js';
 //not GWT import const Player
 
+import { MIDPUtil } from '../../../../org/allbinary/MIDPUtil.js';
+//not GWT import const MIDPUtil
+
 import { TsUtil } from '../../../../org/allbinary/TsUtil.js';
 //not GWT import const TsUtil
 
@@ -175,7 +178,7 @@ TsUtil.getInstance()!.gc();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Manager.createPlayer(inputStream, AudioContentTypeDataFactory.getInstance()!.MIME_AUDIO_WAV.getName());;
+                        return MIDPUtil.getInstance()!.createPlayerFromInputStream(inputStream, AudioContentTypeDataFactory.getInstance()!.MIME_AUDIO_WAV.getName());;
     
 
                         }

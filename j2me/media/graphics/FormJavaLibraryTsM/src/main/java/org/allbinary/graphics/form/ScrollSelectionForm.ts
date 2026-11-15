@@ -102,26 +102,20 @@ import { ItemPaintable } from './ItemPaintable.js';
 //sameFolderImports - not GWT import - same folder const ItemPaintable
 import { FormTypeFactory } from './FormTypeFactory.js';
 //sameFolderImports - not GWT import - same folder const FormTypeFactory
-//import { ScrollSelectionFormTempHorizontalPaintable } from './ScrollSelectionFormTempHorizontalPaintable.js';
+import { ScrollSelectionFormTempHorizontalPaintable } from './ScrollSelectionFormTempHorizontalPaintable.js';
 //sameFolderImports - not GWT import - same folder const ScrollSelectionFormTempHorizontalPaintable
-//import { ScrollSelectionFormTempHorizontalDx } from './ScrollSelectionFormTempHorizontalDx.js';
+import { ScrollSelectionFormTempHorizontalDx } from './ScrollSelectionFormTempHorizontalDx.js';
 //sameFolderImports - not GWT import - same folder const ScrollSelectionFormTempHorizontalDx
-//import { ScrollSelectionFormVerticalPaintable } from './ScrollSelectionFormVerticalPaintable.js';
+import { ScrollSelectionFormVerticalPaintable } from './ScrollSelectionFormVerticalPaintable.js';
 //sameFolderImports - not GWT import - same folder const ScrollSelectionFormVerticalPaintable
-//import { ScrollSelectionFormVericalDx } from './ScrollSelectionFormVericalDx.js';
+import { ScrollSelectionFormVericalDx } from './ScrollSelectionFormVericalDx.js';
 //sameFolderImports - not GWT import - same folder const ScrollSelectionFormVericalDx
-//import { ScrollSelectionFormHorizontalPaintable } from './ScrollSelectionFormHorizontalPaintable.js';
+import { ScrollSelectionFormHorizontalPaintable } from './ScrollSelectionFormHorizontalPaintable.js';
 //sameFolderImports - not GWT import - same folder const ScrollSelectionFormHorizontalPaintable
-//import { ScrollSelectionFormHorizontalDx } from './ScrollSelectionFormHorizontalDx.js';
+import { ScrollSelectionFormHorizontalDx } from './ScrollSelectionFormHorizontalDx.js';
 //sameFolderImports - not GWT import - same folder const ScrollSelectionFormHorizontalDx
 import { FormType } from './FormType.js';
 //sameFolderImports - not GWT import - same folder const FormType
-type ScrollSelectionFormHorizontalPaintable = InstanceType<ScrollSelectionForm['ScrollSelectionFormHorizontalPaintable']>;
-type ScrollSelectionFormVerticalPaintable = InstanceType<ScrollSelectionForm['ScrollSelectionFormVerticalPaintable']>;
-type ScrollSelectionFormTempHorizontalPaintable = InstanceType<ScrollSelectionForm['ScrollSelectionFormTempHorizontalPaintable']>;
-type ScrollSelectionFormHorizontalDx = InstanceType<ScrollSelectionForm['ScrollSelectionFormHorizontalDx']>;
-type ScrollSelectionFormVericalDx = InstanceType<ScrollSelectionForm['ScrollSelectionFormVericalDx']>;
-type ScrollSelectionFormTempHorizontalDx = InstanceType<ScrollSelectionForm['ScrollSelectionFormTempHorizontalDx']>;
 
 export class ScrollSelectionForm extends PaintableForm {
         
@@ -233,180 +227,6 @@ logUtil!.put(commonStrings!.EXCEPTION, logUtil, commonStrings!.EXCEPTION, e);
 
     private static readonly GET_SELECTED_INDEX: string = "getSelectedIndexForPoint";
 
-//inner= member=true isStatic=
-ScrollSelectionFormHorizontalPaintable = (() => { const outer$ScrollSelectionForm = this; return class extends ItemIndexPaintable {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    private readonly scrollSelectionForm: ScrollSelectionForm;
-
- constructor (scrollSelectionForm: ScrollSelectionForm){
-
-            super();
-        this.scrollSelectionForm= scrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public paint(graphics: Graphics, index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollSelectionForm!.paintItemHorizontal(graphics, index, item, dx, dy);;
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-ScrollSelectionFormVerticalPaintable = (() => { const outer$ScrollSelectionForm = this; return class extends ItemIndexPaintable {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    private readonly scrollSelectionForm: ScrollSelectionForm;
-
- constructor (scrollSelectionForm: ScrollSelectionForm){
-
-            super();
-        this.scrollSelectionForm= scrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public paint(graphics: Graphics, index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollSelectionForm!.paintItemVertical(graphics, index, item, dx, dy);;
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-ScrollSelectionFormTempHorizontalPaintable = (() => { const outer$ScrollSelectionForm = this; return class extends ItemIndexPaintable {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    private readonly scrollSelectionForm: ScrollSelectionForm;
-
- constructor (scrollSelectionForm: ScrollSelectionForm){
-
-            super();
-        this.scrollSelectionForm= scrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public paint(graphics: Graphics, index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollSelectionForm!.paintItemTempHorizontal(graphics, index, item, dx, dy);;
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-ScrollSelectionFormHorizontalDx = (() => { const outer$ScrollSelectionForm = this; return class extends ItemIndexDx {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    private readonly scrollSelectionForm: ScrollSelectionForm;
-
- constructor (multipleScrollSelectionForm: ScrollSelectionForm){
-
-            super();
-        this.scrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public getDx(index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollSelectionForm!.getSelectedIndexForPointHorizontalDx(index, item, dx, dy);;
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-ScrollSelectionFormVericalDx = (() => { const outer$ScrollSelectionForm = this; return class extends ItemIndexDx {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    private readonly scrollSelectionForm: ScrollSelectionForm;
-
- constructor (multipleScrollSelectionForm: ScrollSelectionForm){
-
-            super();
-        this.scrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public getDx(index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollSelectionForm!.getSelectedIndexForPointVerticalDx(index, item, dx, dy);;
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-ScrollSelectionFormTempHorizontalDx = (() => { const outer$ScrollSelectionForm = this; return class extends ItemIndexDx {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    private readonly scrollSelectionForm: ScrollSelectionForm;
-
- constructor (multipleScrollSelectionForm: ScrollSelectionForm){
-
-            super();
-        this.scrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public getDx(index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.scrollSelectionForm!.getSelectedIndexForPointTempHorizontalDx(index, item, dx, dy);;
-    
-}
-
-
-}; })();
     private readonly rectangleCollisionUtil: RectangleCollisionUtil = RectangleCollisionUtil.getInstance()!;
 
     readonly border: number;
@@ -454,9 +274,9 @@ super.init(rectangle, formType);
                         if(formType == formTypeFactory!.HORIZONTAL_FORM)
                         
                                     {
-                                    this.scrollSelectionFormFormTypeItemIndexPaintable= new this.ScrollSelectionFormHorizontalPaintable(this);
+                                    this.scrollSelectionFormFormTypeItemIndexPaintable= new ScrollSelectionFormHorizontalPaintable(this);
     
-this.formTypeItemIndexDx= new this.ScrollSelectionFormHorizontalDx(this);
+this.formTypeItemIndexDx= new ScrollSelectionFormHorizontalDx(this);
     
 
                                     }
@@ -465,9 +285,9 @@ this.formTypeItemIndexDx= new this.ScrollSelectionFormHorizontalDx(this);
                         if(formType == formTypeFactory!.VERTICAL_CENTER_FORM)
                         
                                     {
-                                    this.scrollSelectionFormFormTypeItemIndexPaintable= new this.ScrollSelectionFormVerticalPaintable(this);
+                                    this.scrollSelectionFormFormTypeItemIndexPaintable= new ScrollSelectionFormVerticalPaintable(this);
     
-this.formTypeItemIndexDx= new this.ScrollSelectionFormVericalDx(this);
+this.formTypeItemIndexDx= new ScrollSelectionFormVericalDx(this);
     
 
                                     }
@@ -476,9 +296,9 @@ this.formTypeItemIndexDx= new this.ScrollSelectionFormVericalDx(this);
                         if(formType == formTypeFactory!.TEMP_HORIZONTAL_FORM)
                         
                                     {
-                                    this.scrollSelectionFormFormTypeItemIndexPaintable= new this.ScrollSelectionFormTempHorizontalPaintable(this);
+                                    this.scrollSelectionFormFormTypeItemIndexPaintable= new ScrollSelectionFormTempHorizontalPaintable(this);
     
-this.formTypeItemIndexDx= new this.ScrollSelectionFormTempHorizontalDx(this);
+this.formTypeItemIndexDx= new ScrollSelectionFormTempHorizontalDx(this);
     
 
                                     }

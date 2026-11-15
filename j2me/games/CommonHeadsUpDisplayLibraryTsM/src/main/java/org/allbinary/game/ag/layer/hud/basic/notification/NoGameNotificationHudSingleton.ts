@@ -56,6 +56,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { GameNotificationHud } from './GameNotificationHud.js';
 //sameFolderImports - not GWT import - same folder const GameNotificationHud
+import { NoGameGameNotificationHud } from './NoGameGameNotificationHud.js';
+//sameFolderImports - not GWT import - same folder const NoGameGameNotificationHud
 
 export class NoGameNotificationHudSingleton
             extends Object
@@ -85,28 +87,6 @@ private constructor (){
  try { 
     let basicHudFactory: BasicHudFactory = BasicHudFactory.getInstance()!;;
     
-
-//inner=true member= isStatic=
-class NoGameGameNotificationHud extends GameNotificationHud {
-        
-
- constructor (){
-            super(basicHudFactory!.TOPCENTER, basicHudFactory!.HORIZONTAL, 2, BasicColorFactory.getInstance()!.RED);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-this.updateMaxWidth= 40;
-    
-this.updateMaxHeight= 14;
-    
-}
-
-
-}
-
-                    //Otherwise - statement - EmptyStmt
-
 this.gameNotificationHud= new NoGameGameNotificationHud();
     
  }

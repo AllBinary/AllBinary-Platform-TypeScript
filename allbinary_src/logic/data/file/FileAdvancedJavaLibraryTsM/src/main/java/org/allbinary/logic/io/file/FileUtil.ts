@@ -724,7 +724,7 @@ this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
     let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(toFile)!;;
     
 
-    let fileInputStream: AbFileInputStream = new AbFileInputStream(fromFile);;
+    let fileInputStream: AbFileInputStream = AbFileInputStream.createFromAbFile(fromFile)!;;
     
 this.copy(fileInputStream, dataOutputStream);
     

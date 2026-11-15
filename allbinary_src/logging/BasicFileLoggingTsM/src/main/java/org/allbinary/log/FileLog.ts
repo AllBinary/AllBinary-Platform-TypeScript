@@ -193,10 +193,10 @@ FileLog.logFileBak= new File(logPath, stringMaker!.append(backupFileName)!.appen
     let tmpIn: BufferedReader = new BufferedReader(new FileReader(logFile));;
     
 
-        while((line= tmpIn!.readLine()) != 
-                                    null
-                                )
+        while(tmpIn!.ready())
         {
+line= tmpIn!.readLine();
+    
 tmpOut!.write(line, 0, line.length);
     
 tmpOut!.newLine();

@@ -20,6 +20,10 @@
 
             import { Exception } from '../../../../../../../java/lang/Exception.js';
         
+//not plain js import { StringUtil } 
+const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
+type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringUtil;
+
 import { IOException } from '../../../../../../../java/io/IOException.js';
 //not GWT import const IOException
 
@@ -139,9 +143,7 @@ serverUrl= serverUrl!.substring(0, index +1) +this.PAGE;
     
 this.setClient(xmlRpcClient);
     
-xmlRpcClient!.setBasicAuthentication(
-                            null, 
-                            null);
+xmlRpcClient!.setBasicAuthentication(StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING);
     
 
     let hashtable: ABHashtable<any, any> = anyType as ABHashtable<any, any>;;
@@ -151,7 +153,7 @@ this.logUtil!.putF(CLIENT_INFO +hashtable.toString(), this, this.commonStrings!.
 param.add(hashtable);
     
 
-    let result: any = xmlRpcClient!.execute(this.getRemoteMethod(), param, cryptInterface)!;;
+    let result: any = xmlRpcClient!.executeWithCrypt(this.getRemoteMethod(), param, cryptInterface)!;;
     
 this.logUtil!.putF(RESULT +result.toString(), this, this.commonStrings!.GET);
     

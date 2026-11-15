@@ -28,6 +28,9 @@ import { CommandListener } from '../../../../javax/microedition/lcdui/CommandLis
 import { TextField } from '../../../../javax/microedition/lcdui/TextField.js';
 //not GWT import const TextField
 
+import { MIDPUtil } from '../../../../org/allbinary/MIDPUtil.js';
+//not GWT import const MIDPUtil
+
 import { GameCommandsFactory } from '../../../../org/allbinary/game/commands/GameCommandsFactory.js';
 //not GWT import const GameCommandsFactory
 
@@ -40,9 +43,6 @@ import { CommandForm } from '../../../../org/allbinary/graphics/displayable/scre
 //not plain js import { ABSystemWrapper } 
 const ABSystemWrapper = globalThis.org.allbinary.logic.ABSystemWrapper;
 type ABSystemWrapper<T = any, U = any> = typeof ABSystemWrapper extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ABSystemWrapper;
-
-import { MEUtil } from '../../../../org/allbinary/logic/MEUtil.js';
-//not GWT import const MEUtil
 
 
 
@@ -92,7 +92,7 @@ SaveGameForm.FORM= new SaveGameForm(commandListener, title, backgrounBasicColor,
 }
 
 
-    private readonly meUtil: MEUtil = MEUtil.getInstance()!;
+    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
 
 private constructor (commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
             super(commandListener, title, backgrounBasicColor, foregroundBasicColor);

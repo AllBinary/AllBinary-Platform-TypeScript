@@ -52,7 +52,7 @@ export class AbFileLocalInputStream extends AbFileInputStream {
         
 
 public constructor (file: AbFile){
-            super(AbFileNativeUtil.get(file));
+            super(AbFileNativeUtil.get(file)!.getPath());
                     
 
                             //For kotlin this is before the body of the constructor.

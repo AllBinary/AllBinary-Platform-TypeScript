@@ -179,9 +179,7 @@ private constructor (){
 
     public isValidRequired(value: string, min: number, max: number): boolean{
 
-                        if(value == 
-                                    null
-                                 || value.length < min || value.length > max)
+                        if(value.length < min || value.length > max)
                         
                                     {
                                     
@@ -240,9 +238,7 @@ private constructor (){
 
     public isValidNotRequired(value: string, min: number, max: number): boolean{
 
-                        if(value != 
-                                    null
-                                )
+                        if(value.length > 0)
                         
                                     {
                                     
@@ -272,9 +268,7 @@ private constructor (){
 
     public isValidNotRequiredNumber(value: string, min: number, max: number): boolean{
 
-                        if(value != 
-                                    null
-                                )
+                        if(value.length > 0)
                         
                                     {
                                     
@@ -317,9 +311,7 @@ private constructor (){
 
     public isEmpty(string: string): boolean{
 
-                        if(string != 
-                                    null
-                                 && this.tsUtil!.compareTo(string, this.stringUtil!.NULL_STRING) != 0 && this.tsUtil!.compareTo(string, this.stringUtil!.EMPTY_STRING) != 0)
+                        if(this.tsUtil!.compareTo(string, this.stringUtil!.NULL_STRING) != 0 && this.tsUtil!.compareTo(string, this.stringUtil!.EMPTY_STRING) != 0)
                         
                                     {
                                     

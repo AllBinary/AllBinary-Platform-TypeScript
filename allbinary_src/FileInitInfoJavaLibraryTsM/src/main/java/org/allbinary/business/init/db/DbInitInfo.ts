@@ -262,7 +262,7 @@ this.hasRead= false;
                         
                                     {
                                     
-    let iFile: AbFileInputStream = new AbFileInputStream(file);;
+    let iFile: AbFileInputStream = AbFileInputStream.createFromAbFile(file)!;;
     
 
     let iData: AbDataInputStream = new AbDataInputStream(iFile);;

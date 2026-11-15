@@ -180,9 +180,7 @@ this.textChangeListener= textChangeListener;
     let list: BasicArrayList = new BasicArrayListD();;
     
 
-                        if(text != 
-                                    null
-                                 && text.length > 0)
+                        if(text.length > 0)
                         
                                     {
                                     

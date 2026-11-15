@@ -37,6 +37,9 @@ import { Item } from '../../../../javax/microedition/lcdui/Item.js';
 import { TextField } from '../../../../javax/microedition/lcdui/TextField.js';
 //not GWT import const TextField
 
+import { MIDPUtil } from '../../../../org/allbinary/MIDPUtil.js';
+//not GWT import const MIDPUtil
+
 import { GameCommandsFactory } from '../../../../org/allbinary/game/commands/GameCommandsFactory.js';
 //not GWT import const GameCommandsFactory
 
@@ -72,9 +75,6 @@ import { CommandForm } from '../../../../org/allbinary/graphics/displayable/scre
 
 import { OrientationData } from '../../../../org/allbinary/input/gyro/OrientationData.js';
 //not GWT import const OrientationData
-
-import { MEUtil } from '../../../../org/allbinary/logic/MEUtil.js';
-//not GWT import const MEUtil
 
 //not plain js import { StringMaker } 
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
@@ -133,7 +133,7 @@ import { GameConfigurationCentral } from './GameConfigurationCentral.js';
 export class GameOptionsForm extends CommandForm {
         
 
-    private readonly meUtil: MEUtil = MEUtil.getInstance()!;
+    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
 
 public constructor (commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor){
             super(commandListener, title, backgrounBasicColor, foregroundBasicColor);
@@ -360,7 +360,7 @@ GameConfigurationUtil.getInstance()!.updateCompetitionValue();
 
     let SCALE: GameConfiguration = GameConfigurationCentral.getInstance()!.SCALE;;
     
-hashtable.put(SCALE.getName(), SCALE.getValue()!.toString());
+hashtable.put(SCALE.getName(), Integer.toString(SCALE.getValue()!.intValue()));
     
 
     let keyValuePersistance: KeyValuePersistance = GameConfigurationPersistanceSingleton.getInstance()!;;

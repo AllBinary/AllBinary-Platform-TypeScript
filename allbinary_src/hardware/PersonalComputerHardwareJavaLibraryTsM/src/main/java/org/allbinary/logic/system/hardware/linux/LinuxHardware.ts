@@ -376,9 +376,7 @@ lineNumberReader= new LineNumberReader(new FileReader(file.getPath()));
     let nextLine: string = lineNumberReader!.readLine()!;;
     
 
-        while(lineNumberReader != 
-                                    null
-                                 && nextLine != 
+        while(nextLine != 
                                     null
                                 )
         {
@@ -421,9 +419,7 @@ nextLine= lineNumberReader!.readLine();
     let componentType: string = PCComponentFactory.getInstance()!.java.componentType!;;
     
 
-        while(lineNumberReader != 
-                                    null
-                                )
+        while(true)
         {
 componentData!.append(nextLine);
     

@@ -55,51 +55,38 @@ import { AbFileNativeUtil } from '../../../../org/allbinary/logic/io/file/AbFile
 export class AbFileInputStream extends FileInputStream {
         
 
-    public constructor(...args: any[]) {
-        if(args.length === 1 && typeof args[0] === 'string') {
-            const name = args[0];
+                //@Throws(FileNotFoundException.constructor)
+            
+    public static createFromAbFile(file: AbFile): AbFileInputStream{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return new AbFileInputStream(AbFileNativeUtil.get(file)!.getPath());
+    
+}
+
+
+                //@Throws(FileNotFoundException.constructor)
+            
+    public static createFromFile(file: File): AbFileInputStream{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return new AbFileInputStream(file.getPath());
+    
+}
+
+
+public constructor (name: string){
             super(name);
-            this.constructor$0(name);
-            
-        }
-        else if(args.length === 1 && args[0] instanceof AbFile) {
-            const file = args[0];
-            super(AbFileNativeUtil.get(file));
-            this.constructor$1(file);
-            
-        }
-        else if(args.length === 1) {
-            const file = args[0];
-            super(file);
-            this.constructor$2(file);
-            
-        }
-        
-    }
-    
-    private constructor$0(name: string): void {
-        
+                    
 
                             //For kotlin this is before the body of the constructor.
                     
+}
 
-    }
-    
-    private constructor$1(file: AbFile): void {
-        
 
-                            //For kotlin this is before the body of the constructor.
-                    
-
-    }
-    
-    private constructor$2(file: File): void {
-        
-
-                            //For kotlin this is before the body of the constructor.
-                    
-
-    }
-    
 }
 

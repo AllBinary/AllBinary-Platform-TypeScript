@@ -200,6 +200,82 @@ export class CommonDataFileStrings
 
     public readonly _EXS: string = ".exs";
 
+    public readonly M: string = "m";
+
+    public readonly _M: string = ".m";
+
+    public readonly SWIFT: string = "swift";
+
+    public readonly _SWIFT: string = ".swift";
+
+    public readonly ASM: string = "asm";
+
+    public readonly _ASM: string = ".asm";
+
+    public readonly S: string = "s";
+
+    public readonly _S: string = ".s";
+
+    public readonly NIM: string = "nim";
+
+    public readonly _NIM: string = ".nim";
+
+    public readonly VALA: string = "vala";
+
+    public readonly _VALA: string = ".vala";
+
+    public readonly LISP: string = "lisp";
+
+    public readonly _LISP: string = ".lisp";
+
+    public readonly RKT: string = "rkt";
+
+    public readonly _RKT: string = ".rkt";
+
+    public readonly SCM: string = "scm";
+
+    public readonly _SCM: string = ".scm";
+
+    public readonly AS: string = "as";
+
+    public readonly _AS: string = ".as";
+
+    public readonly OBX: string = "obx";
+
+    public readonly _OBX: string = ".obx";
+
+    public readonly SCALA: string = "scala";
+
+    public readonly _SCALA: string = ".scala";
+
+    public readonly GROOVY: string = "groovy";
+
+    public readonly _GROOVY: string = ".groovy";
+
+    public readonly JL: string = "jl";
+
+    public readonly _JL: string = ".jl";
+
+    public readonly TCL: string = "tcl";
+
+    public readonly _TCL: string = ".tcl";
+
+    public readonly WREN: string = "wren";
+
+    public readonly _WREN: string = ".wren";
+
+    public readonly JANET: string = "janet";
+
+    public readonly _JANET: string = ".janet";
+
+    public readonly GR: string = "gr";
+
+    public readonly _GR: string = ".gr";
+
+    public readonly ELM: string = "elm";
+
+    public readonly _ELM: string = ".elm";
+
     public readonly KOTLIN: string = "kotlin";
 
     public readonly TYPESCRIPT: string = "typescript";
@@ -234,6 +310,20 @@ export class CommonDataFileStrings
 
     public readonly ELIXIR: string = "elixir";
 
+    public readonly OBJECTIVE_C: string = "objective-c";
+
+    public readonly RACKET: string = "racket";
+
+    public readonly SCHEME: string = "scheme";
+
+    public readonly ACTIONSCRIPT: string = "actionscript";
+
+    public readonly OBERON_PLUS: string = "oberon+";
+
+    public readonly JULIA: string = "julia";
+
+    public readonly GRAIN: string = "grain";
+
     public readonly CPLUSPLUS: string = "cplusplus";
 
     public readonly GOLANG: string = "golang";
@@ -245,6 +335,18 @@ export class CommonDataFileStrings
     public readonly PASCAL: string = "pascal";
 
     public readonly OBJECT_PASCAL_ALIAS: string = "object pascal";
+
+    public readonly OBJC: string = "objc";
+
+    public readonly OBJECTIVE_C_ALIAS: string = "objectivec";
+
+    public readonly ASSEMBLY: string = "assembly";
+
+    public readonly COMMON_LISP: string = "common lisp";
+
+    public readonly OBERON: string = "oberon";
+
+    public readonly OBERON_PLUS_ALIAS: string = "oberonplus";
 
     public readonly KT_SHORT_NAME: string = "Kt";
 
@@ -291,6 +393,42 @@ export class CommonDataFileStrings
     public readonly DART_SHORT_NAME: string = "Dart";
 
     public readonly EX_SHORT_NAME: string = "Ex";
+
+    public readonly OBJC_SHORT_NAME: string = "ObjC";
+
+    public readonly SWIFT_SHORT_NAME: string = "Swift";
+
+    public readonly ASM_SHORT_NAME: string = "Asm";
+
+    public readonly NIM_SHORT_NAME: string = "Nim";
+
+    public readonly VALA_SHORT_NAME: string = "Vala";
+
+    public readonly LISP_SHORT_NAME: string = "Lisp";
+
+    public readonly RKT_SHORT_NAME: string = "Rkt";
+
+    public readonly SCM_SHORT_NAME: string = "Scm";
+
+    public readonly AS_SHORT_NAME: string = "As";
+
+    public readonly OBX_SHORT_NAME: string = "Obx";
+
+    public readonly SCALA_SHORT_NAME: string = "Scala";
+
+    public readonly GROOVY_SHORT_NAME: string = "Groovy";
+
+    public readonly JL_SHORT_NAME: string = "Jl";
+
+    public readonly TCL_SHORT_NAME: string = "Tcl";
+
+    public readonly WREN_SHORT_NAME: string = "Wren";
+
+    public readonly JANET_SHORT_NAME: string = "Janet";
+
+    public readonly GR_SHORT_NAME: string = "Gr";
+
+    public readonly ELM_SHORT_NAME: string = "Elm";
 
     public readonly UNCRYPTED_EXTENSION: string = this.XML;
 

@@ -31,6 +31,9 @@ import { Item } from '../../../../../javax/microedition/lcdui/Item.js';
 import { NullImage } from '../../../../../javax/microedition/lcdui/NullImage.js';
 //not GWT import const NullImage
 
+import { MIDPUtil } from '../../../../../org/allbinary/MIDPUtil.js';
+//not GWT import const MIDPUtil
+
 import { GameConfigurationGauge } from '../../../../../org/allbinary/game/configuration/GameConfigurationGauge.js';
 //not GWT import const GameConfigurationGauge
 
@@ -39,9 +42,6 @@ import { GameConfigurationUtil } from '../../../../../org/allbinary/game/configu
 
 import { CommandForm } from '../../../../../org/allbinary/graphics/displayable/screen/CommandForm.js';
 //not GWT import const CommandForm
-
-import { MEUtil } from '../../../../../org/allbinary/logic/MEUtil.js';
-//not GWT import const MEUtil
 
 //not plain js import { LogUtil } 
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
@@ -111,7 +111,7 @@ export class GameFeatureFormUtil
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly meUtil: MEUtil = MEUtil.getInstance()!;
+    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
 
     public getChoiceGroup(hashtable: ABHashtable<any, any>, name: string, option: number): ChoiceGroup{
 

@@ -78,14 +78,14 @@ public constructor (imageArray: Image[], angleInfo: AngleInfo, totalAngle: numbe
 
                             //For kotlin this is before the body of the constructor.
                     
-this.init(imageArray, angleInfo, totalAngle);
+this.initImageArray(imageArray, angleInfo, totalAngle);
     
 }
 
 
                 //@Throws(Exception.constructor)
             
-    init(imageArray: Image[], angleInfo: AngleInfo, totalAngle: number){
+    initImageArray(imageArray: Image[], angleInfo: AngleInfo, totalAngle: number){
 this.expectedTotalFrames= totalAngle /this.angleInfo!.getAngleIncrementInfo()!.getAngleIncrement();
     
 this.angleInfo!.adjustAngle(0);

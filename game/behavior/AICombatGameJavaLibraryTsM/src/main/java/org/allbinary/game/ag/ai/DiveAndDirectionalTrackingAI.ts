@@ -50,6 +50,9 @@ import { DestroyedEventHandler } from '../../../../../org/allbinary/game/combat/
 import { DestroyedEventListenerInterface } from '../../../../../org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.js';
 //not GWT import const DestroyedEventListenerInterface
 
+import { Group } from '../../../../../org/allbinary/game/identification/Group.js';
+//not GWT import const Group
+
 import { GameInput } from '../../../../../org/allbinary/game/input/GameInput.js';
 //not GWT import const GameInput
 
@@ -271,7 +274,13 @@ this.lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
     let ownerLayerInterface: AllBinaryLayer = this.getOwnerLayerInterface()!;;
     
 
-                        if(layerInterface!.getGroupInterface() == ownerLayerInterface!.getGroupInterface())
+    let groupArray: Group[] = layerInterface!.getGroupInterface()!;;
+    
+
+    let ownerGroupArray: Group[] = ownerLayerInterface!.getGroupInterface()!;;
+    
+
+                        if(groupArray == ownerGroupArray)
                         
                                     {
                                     

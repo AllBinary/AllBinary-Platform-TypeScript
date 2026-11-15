@@ -132,8 +132,8 @@ import { AllBinaryGameLayerManager } from '../../../../../org/allbinary/game/lay
 import { AllBinaryTiledLayer } from '../../../../../org/allbinary/game/layer/AllBinaryTiledLayer.js';
 //not GWT import const AllBinaryTiledLayer
 
-import { CaptionResources } from '../../../../../org/allbinary/game/layer/CaptionResources.js';
-//not GWT import const CaptionResources
+import { LayerCaptionResources } from '../../../../../org/allbinary/game/layer/LayerCaptionResources.js';
+//not GWT import const LayerCaptionResources
 
 import { LinePathRelativeAnimation } from '../../../../../org/allbinary/game/layer/LinePathRelativeAnimation.js';
 //not GWT import const LinePathRelativeAnimation
@@ -455,7 +455,7 @@ export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     private pathAnimation: Animation = NullAnimationFactory.getFactoryInstance()!.getInstance(0)!;
 
-    private readonly captionAnimationHelper: CaptionAnimationHelperBase = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(CaptionResources.getInstance()!.RESOURCE)!.getInstance(0),  -23,  -25, 6, 0);
+    private readonly captionAnimationHelper: CaptionAnimationHelperBase = new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(LayerCaptionResources.getInstance()!.RESOURCE)!.getInstance(0),  -23,  -25, 6, 0);
 
     private readonly decalAnimation: RotationAnimation;
 

@@ -240,9 +240,7 @@ lineNumberReader= new LineNumberReader(new FileReader(file.getPath()));
     let nextLine: string = lineNumberReader!.readLine()!;;
     
 
-        while(lineNumberReader != 
-                                    null
-                                 && nextLine != 
+        while(nextLine != 
                                     null
                                 )
         {

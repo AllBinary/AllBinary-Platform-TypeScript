@@ -112,7 +112,7 @@ GameInputProcessorUtil.init(this.inputProcessorArray);
 }
 
 
-    private paintable: PaintableInterface = NullPaintable.getInstance()!;
+    private testInputPaintable: PaintableInterface = NullPaintable.getInstance()!;
 
     public initInputProcessors(){
 }
@@ -122,7 +122,7 @@ GameInputProcessorUtil.init(this.inputProcessorArray);
 
     let testInputInterface: TestInputInterface = aTestInputInterface;;
     
-this.paintable= testInputInterface;
+this.testInputPaintable= testInputInterface;
     
 this.inputProcessorArray[Canvas.UP]= new class extends GameInputProcessor
                                 {
@@ -244,7 +244,7 @@ this.getGameKeyEventList()!.clear();
 
 
     public paint(graphics: Graphics){
-this.paintable.paint(graphics);
+this.testInputPaintable!.paint(graphics);
     
 }
 

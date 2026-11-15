@@ -177,7 +177,7 @@ stringBuffer!.append(file.getPath());
 this.logUtil!.putF(stringBuffer!.toString(), this, "create()");
     
 
- try { fileInputStream= new AbFileInputStream(file);
+ try { fileInputStream= AbFileInputStream.createFromAbFile(file);
     
 outputStream!.putNextEntry(new ZipEntry(file.getPath()));
     
@@ -233,7 +233,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "create", e);
             ;;
     
 
- try { inputStream= new ZipInputStream(new AbFileInputStream(zipFile));
+ try { inputStream= new ZipInputStream(AbFileInputStream.createFromAbFile(zipFile));
     
 
     let zipEntry: ZipEntry;;

@@ -68,12 +68,7 @@ export class KeyValueFactory
 
     public get(key: string): string{
 
-    let value: string = this.MAP.get(key) as string;;
-    
-
-                        if(value == 
-                                    null
-                                )
+                        if(!this.MAP.containsKey(key))
                         
                                     {
                                     
@@ -89,7 +84,7 @@ export class KeyValueFactory
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return value;
+                        return this.MAP.get(key) as string;
     
 }
 

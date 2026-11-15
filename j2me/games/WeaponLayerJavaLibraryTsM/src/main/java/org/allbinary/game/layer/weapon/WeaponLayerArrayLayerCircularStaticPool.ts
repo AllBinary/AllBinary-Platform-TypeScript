@@ -22,6 +22,8 @@
         
             import { Exception } from '../../../../../java/lang/Exception.js';
         
+            import { RuntimeException } from '../../../../../java/lang/RuntimeException.js';
+        
 //not plain js import { CircularIndexUtil } 
 const CircularIndexUtil = globalThis.org.allbinary.util.CircularIndexUtil;
 type CircularIndexUtil<T = any, U = any> = typeof CircularIndexUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CircularIndexUtil;
@@ -68,20 +70,23 @@ export class WeaponLayerArrayLayerCircularStaticPool
 
     private circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(this.MAX)!;
 
-    private ALL_WEAPONLAYER_ARRAY: any[][][] = new Array(4)
-                                                        ;
+    private WEAPONLAYER_ARRAY: WeaponLayer[][];
+
+    private TWO_WEAPONLAYER_ARRAY: WeaponLayer[][];
+
+    private THREE_WEAPONLAYER_ARRAY: WeaponLayer[][];
 
     public init(){
 
-    let WEAPONLAYER_ARRAY: any[][] = new Array(this.MAX *2)
+    let WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX *2)
                                                             ;;
     
 
-    let TWO_WEAPONLAYER_ARRAY: any[][] = new Array(this.MAX)
+    let TWO_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX)
                                                             ;;
     
 
-    let THREE_WEAPONLAYER_ARRAY: any[][] = new Array(this.MAX)
+    let THREE_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX)
                                                             ;;
     
 
@@ -99,21 +104,68 @@ THREE_WEAPONLAYER_ARRAY[index]= new Array(3);
     
 }
 
-this.ALL_WEAPONLAYER_ARRAY[1]= WEAPONLAYER_ARRAY;
+this.WEAPONLAYER_ARRAY= WEAPONLAYER_ARRAY;
     
-this.ALL_WEAPONLAYER_ARRAY[2]= TWO_WEAPONLAYER_ARRAY;
+this.TWO_WEAPONLAYER_ARRAY= TWO_WEAPONLAYER_ARRAY;
     
-this.ALL_WEAPONLAYER_ARRAY[3]= THREE_WEAPONLAYER_ARRAY;
+this.THREE_WEAPONLAYER_ARRAY= THREE_WEAPONLAYER_ARRAY;
     
 }
 
 
-                //@Throws(Exception.constructor)
-            //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+    getWeaponLayerArrays(size: number): WeaponLayer[][]{
 
+                        if(size == 1)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.WEAPONLAYER_ARRAY;
+    
+
+                                    }
+                                
+                             else 
+                        if(size == 2)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.TWO_WEAPONLAYER_ARRAY;
+    
+
+                                    }
+                                
+                             else 
+                        if(size == 3)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.THREE_WEAPONLAYER_ARRAY;
+    
+
+                                    }
+                                
+
+
+
+                            throw new RuntimeException();
+                    
+}
+
+
+                //@Throws(Exception.constructor)
+            
     public getInstanceArray(size: number): WeaponLayer[]{
 
-    let weaponLayerArray: WeaponLayer[] = this.ALL_WEAPONLAYER_ARRAY[size]![this.circularIndexUtil!.getIndex()]! as WeaponLayer[];;
+    let weaponLayerArray: WeaponLayer[] = this.getWeaponLayerArrays(size)[this.circularIndexUtil!.getIndex()]!;;
     
 this.circularIndexUtil!.next();
     

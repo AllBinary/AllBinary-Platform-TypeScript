@@ -40,6 +40,9 @@ import { NullImage } from '../../../../javax/microedition/lcdui/NullImage.js';
 import { StringItem } from '../../../../javax/microedition/lcdui/StringItem.js';
 //not GWT import const StringItem
 
+import { MIDPUtil } from '../../../../org/allbinary/MIDPUtil.js';
+//not GWT import const MIDPUtil
+
 import { GameCommandsFactory } from '../../../../org/allbinary/game/commands/GameCommandsFactory.js';
 //not GWT import const GameCommandsFactory
 
@@ -51,9 +54,6 @@ import { BasicColor } from '../../../../org/allbinary/graphics/color/BasicColor.
 
 import { CommandForm } from '../../../../org/allbinary/graphics/displayable/screen/CommandForm.js';
 //not GWT import const CommandForm
-
-import { MEUtil } from '../../../../org/allbinary/logic/MEUtil.js';
-//not GWT import const MEUtil
 
 //not plain js import { StringMaker } 
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
@@ -89,7 +89,7 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 export class LoadGameForm extends CommandForm {
         
 
-    private readonly meUtil: MEUtil = MEUtil.getInstance()!;
+    private readonly meUtil: MIDPUtil = MIDPUtil.getInstance()!;
 
     private areChoices: boolean= false;
 

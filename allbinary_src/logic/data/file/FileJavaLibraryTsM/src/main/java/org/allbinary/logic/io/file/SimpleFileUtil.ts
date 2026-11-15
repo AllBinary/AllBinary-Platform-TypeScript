@@ -22,13 +22,8 @@
         
             import { Exception } from '../../../../../java/lang/Exception.js';
         
-            import { CharSequence } from '../../../../../java/lang/CharSequence.js';
-        
 import { ByteArrayOutputStream } from '../../../../../java/io/ByteArrayOutputStream.js';
 //not GWT import const ByteArrayOutputStream
-
-import { IOException } from '../../../../../java/io/IOException.js';
-//not GWT import const IOException
 
 import { InputStream } from '../../../../../java/io/InputStream.js';
 //not GWT import const InputStream
@@ -43,9 +38,6 @@ import { Reader } from '../../../../../java/io/Reader.js';
 const Writer = (globalThis.java?.io?.Writer ?? class {}) as typeof globalThis.java.io.Writer;
 type Writer<T = any, U = any> = typeof Writer extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Writer;
 
-import { CharBuffer } from '../../../../../java/nio/CharBuffer.js';
-//not GWT import const CharBuffer
-
 //not plain js import { NullUtil } 
 const NullUtil = globalThis.org.allbinary.logic.NullUtil;
 type NullUtil<T = any, U = any> = typeof NullUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof NullUtil;
@@ -53,6 +45,15 @@ type NullUtil<T = any, U = any> = typeof NullUtil extends abstract new (...args:
 //not plain js import { LogUtil } 
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
+
+import { NullOutputStream } from '../../../../../org/allbinary/logic/io/NullOutputStream.js';
+//not GWT import const NullOutputStream
+
+import { NullReader } from '../../../../../org/allbinary/logic/io/NullReader.js';
+//not GWT import const NullReader
+
+import { NullWriter } from '../../../../../org/allbinary/logic/io/NullWriter.js';
+//not GWT import const NullWriter
 
 import { StreamUtil } from '../../../../../org/allbinary/logic/io/StreamUtil.js';
 //not GWT import const StreamUtil
@@ -114,23 +115,7 @@ export class SimpleFileUtil
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new class extends OutputStream
-                                {
-                                
-                //@Throws(IOException.constructor)
-            
-    public write(b: number){
-}
-
-                //@Throws(IOException.constructor)
-            
-    public write(b: number[], off: number, len: number){
-}
-
-    public close(){
-}
-
-                                }();
+                        return NullOutputStream.NULL_OUTPUT_STREAM;
     
 }
 
@@ -140,72 +125,7 @@ export class SimpleFileUtil
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new class extends Writer
-                                {
-                                
-    private closed: boolean= false;
-                //@Throws(IOException.constructor)
-            
-    public append(c: string): Writer{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this;
-    
-}
-
-                //@Throws(IOException.constructor)
-            
-    public append(csq: CharSequence): Writer{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this;
-    
-}
-
-                //@Throws(IOException.constructor)
-            
-    public append(csq: CharSequence, start: number, end: number): Writer{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this;
-    
-}
-
-                //@Throws(IOException.constructor)
-            
-    public write(c: number){
-}
-
-                //@Throws(IOException.constructor)
-            
-    public write(cbuf: string[], off: number, len: number){
-}
-
-                //@Throws(IOException.constructor)
-            
-    public write(str: string){
-}
-
-                //@Throws(IOException.constructor)
-            
-    public write(str: string, off: number, len: number){
-}
-
-                //@Throws(IOException.constructor)
-            
-    public flush(){
-}
-
-    public close(){
-}
-
-                                }();
+                        return NullWriter.NULL_WRITER;
     
 }
 
@@ -215,68 +135,7 @@ export class SimpleFileUtil
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new class extends Reader
-                                {
-                                
-                //@Throws(IOException.constructor)
-            
-    public read(): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return  -1;
-    
-}
-
-                //@Throws(IOException.constructor)
-            
-    public read(cbuf: string[], off: number, len: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return  -1;
-    
-}
-
-                //@Throws(IOException.constructor)
-            
-    public read(target: CharBuffer): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return  -1;
-    
-}
-
-                //@Throws(IOException.constructor)
-            
-    public ready(): boolean{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return false;
-    
-}
-
-                //@Throws(IOException.constructor)
-            
-    public skip(n: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return 0;
-    
-}
-
-    public close(){
-}
-
-                                }();
+                        return NullReader.NULL_READER;
     
 }
 

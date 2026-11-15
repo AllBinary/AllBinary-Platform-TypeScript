@@ -99,7 +99,7 @@ private constructor (){
             ;;
     
 
- try { inputStream= new AbFileInputStream(file);
+ try { inputStream= AbFileInputStream.createFromAbFile(file);
     
  }
  catch (caught: any) {

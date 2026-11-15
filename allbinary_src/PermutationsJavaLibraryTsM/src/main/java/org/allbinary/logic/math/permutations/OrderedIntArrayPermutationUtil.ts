@@ -25,6 +25,10 @@
 import { Visitor } from '../../../../../org/allbinary/logic/util/visitor/Visitor.js';
 //not GWT import const Visitor
 
+//not plain js import { StringMaker } 
+const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
+type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringMaker;
+
 
 
 
@@ -89,7 +93,7 @@ data[i]= i;
     
 console.log(ORIGINAL_DATA_LABEL);
     
-permutationVisitor!.print(data);
+permutationVisitor!.print(data, new StringMaker());
     
 OrderedIntArrayPermutationUtil.getInstance()!.generate(data, permutationVisitor);
     

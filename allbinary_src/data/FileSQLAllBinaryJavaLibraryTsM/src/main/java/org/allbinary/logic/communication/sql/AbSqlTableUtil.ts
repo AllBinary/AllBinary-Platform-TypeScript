@@ -616,10 +616,10 @@ bufferedLineReader!.readUpToLines(start);
     let line: string = this.stringUtil!.EMPTY_STRING;;
     
 
-        while(bufferedLineReader!.getCurrent() < end && (line= bufferedLineReader!.readLine()) != 
-                                    null
-                                )
+        while(bufferedLineReader!.getCurrent() < end && bufferedLineReader!.ready())
         {
+line= bufferedLineReader!.readLine();
+    
 
                         if(line.length > 1)
                         

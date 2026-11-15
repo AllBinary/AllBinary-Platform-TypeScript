@@ -183,29 +183,10 @@ licenseInitInfo!.clearServers();
     let lineNumberReader: LineNumberReader = new LineNumberReader(reader);;
     
 
-        while(true)
+        while(lineNumberReader!.ready())
         {
-
-    let line: string = lineNumberReader!.readLine()!;;
+licenseInitInfo!.addServer(lineNumberReader!.readLine());
     
-
-                        if(line != 
-                                    null
-                                )
-                        
-                                    {
-                                    licenseInitInfo!.addServer(line);
-    
-
-                                    }
-                                
-                        else {
-                            break;
-
-                    
-
-                        }
-                            
 }
 
 LicenseInitInfoUtil.getInstance()!.write(licenseInitInfo);

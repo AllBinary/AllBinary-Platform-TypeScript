@@ -55,6 +55,10 @@ import { PATH_GLOBALS } from '../../../../../../org/allbinary/globals/PATH_GLOBA
 const BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
 type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract new (...args: any[]) => infer Instance ? Instance : typeof BasicArrayList;
 
+//not plain js import { CommonStrings } 
+const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
+type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
+
 
 
 
@@ -104,7 +108,7 @@ licensingTest!.test();
 
     let logUtil: LogUtil = LogUtil.getInstance()!;;
     
-this.logUtil!.put(this.commonStrings!.EXCEPTION, "main()", "main()", e);
+logUtil!.put(CommonStrings.getInstance()!.EXCEPTION, "main()", "main()", e);
     
 
  }
@@ -147,29 +151,10 @@ this.vector.add(options[index]!);
     let lineNumberReader: LineNumberReader = new LineNumberReader(reader);;
     
 
-        while(true)
+        while(lineNumberReader!.ready())
         {
-
-    let line: string = lineNumberReader!.readLine()!;;
+this.vector.add(lineNumberReader!.readLine());
     
-
-                        if(line != 
-                                    null
-                                )
-                        
-                                    {
-                                    this.vector.add(line);
-    
-
-                                    }
-                                
-                        else {
-                            break;
-
-                    
-
-                        }
-                            
 }
 
 

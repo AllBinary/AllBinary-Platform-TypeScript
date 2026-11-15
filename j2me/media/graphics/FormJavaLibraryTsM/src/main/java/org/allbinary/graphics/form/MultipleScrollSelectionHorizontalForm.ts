@@ -76,14 +76,14 @@ import { FormType } from './FormType.js';
 //sameFolderImports - not GWT import - same folder const FormType
 import { ItemIndexPaintable } from './ItemIndexPaintable.js';
 //sameFolderImports - not GWT import - same folder const ItemIndexPaintable
+import { MultipleScrollSelectionFormRectPaintable } from './MultipleScrollSelectionFormRectPaintable.js';
+//sameFolderImports - not GWT import - same folder const MultipleScrollSelectionFormRectPaintable
 import { FormTypeFactory } from './FormTypeFactory.js';
 //sameFolderImports - not GWT import - same folder const FormTypeFactory
-//import { MultipleScrollSelectionFormVerticalPaintable } from './MultipleScrollSelectionFormVerticalPaintable.js';
+import { MultipleScrollSelectionFormVerticalPaintable } from './MultipleScrollSelectionFormVerticalPaintable.js';
 //sameFolderImports - not GWT import - same folder const MultipleScrollSelectionFormVerticalPaintable
-//import { MultipleScrollSelectionFormHorizontalPaintable } from './MultipleScrollSelectionFormHorizontalPaintable.js';
+import { MultipleScrollSelectionFormHorizontalPaintable } from './MultipleScrollSelectionFormHorizontalPaintable.js';
 //sameFolderImports - not GWT import - same folder const MultipleScrollSelectionFormHorizontalPaintable
-type MultipleScrollSelectionFormHorizontalPaintable = InstanceType<MultipleScrollSelectionHorizontalForm['MultipleScrollSelectionFormHorizontalPaintable']>;
-type MultipleScrollSelectionFormVerticalPaintable = InstanceType<MultipleScrollSelectionHorizontalForm['MultipleScrollSelectionFormVerticalPaintable']>;
 
 export class MultipleScrollSelectionHorizontalForm extends ScrollSelectionForm implements UpdateMyFontInterface {
         
@@ -105,64 +105,6 @@ scrollSelectionForm!.init(rectangle, formType);
 }
 
 
-//inner= member=true isStatic=
-MultipleScrollSelectionFormHorizontalPaintable = (() => { const outer$MultipleScrollSelectionHorizontalForm = this; return class extends ItemIndexPaintable {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    private readonly multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm;
-
- constructor (multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm){
-
-            super();
-        this.multipleScrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public paint(graphics: Graphics, index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.multipleScrollSelectionForm!.paintHorizontal(graphics, index, item, dx, dy);;
-    
-}
-
-
-}; })();
-//inner= member=true isStatic=
-MultipleScrollSelectionFormVerticalPaintable = (() => { const outer$MultipleScrollSelectionHorizontalForm = this; return class extends ItemIndexPaintable {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    private readonly multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm;
-
- constructor (multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm){
-
-            super();
-        this.multipleScrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    public paint(graphics: Graphics, index: number, item: ABCustomItem, dx: number, dy: number): number{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.multipleScrollSelectionForm!.paintVertical(graphics, index, item, dx, dy);;
-    
-}
-
-
-}; })();
     private rectPaintable: Paintable = NullPaintable.getInstance()!;
 
     private multipleScrollSelectionHorizontalFormTypeItemIndexPaintable: ItemIndexPaintable = ItemIndexPaintable.getInstance()!;
@@ -189,22 +131,7 @@ public constructor (title: string, items: ABCustomItem[], formPaintableFactory: 
                                     }
                                 
                         else {
-                            
-//inner=true member= isStatic=
-class MPaintable extends Paintable {
-        
-
-    public paint(graphics: Graphics){
-outer$MultipleScrollSelectionHorizontalForm.fillRect(graphics);
-    
-}
-
-
-}
-
-                    //Otherwise - statement - EmptyStmt
-
-this.rectPaintable= new MPaintable();
+                            this.rectPaintable= new MultipleScrollSelectionFormRectPaintable(this);
     
 
                         }
@@ -232,7 +159,7 @@ super.init(rectangle, formType);
                         if(formType == formTypeFactory!.HORIZONTAL_FORM)
                         
                                     {
-                                    this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable= new this.MultipleScrollSelectionFormHorizontalPaintable(this);
+                                    this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable= new MultipleScrollSelectionFormHorizontalPaintable(this);
     
 
                                     }
@@ -241,7 +168,7 @@ super.init(rectangle, formType);
                         if(formType == formTypeFactory!.VERTICAL_CENTER_FORM)
                         
                                     {
-                                    this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable= new this.MultipleScrollSelectionFormVerticalPaintable(this);
+                                    this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable= new MultipleScrollSelectionFormVerticalPaintable(this);
     
 
                                     }
