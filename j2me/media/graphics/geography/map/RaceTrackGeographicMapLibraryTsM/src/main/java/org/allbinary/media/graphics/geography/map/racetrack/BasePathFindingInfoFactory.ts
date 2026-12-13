@@ -105,10 +105,22 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor
 
     private readonly pathFindingInfoFactory: BasePathFindingInfoFactory;
 
-public constructor (pathFindingInfoFactory: BasePathFindingInfoFactory){
+    private readonly geographicMapInterface: BasicGeographicMap;
+
+    private readonly pathFindingInfo: PathFindingInfo;
+
+    private readonly mapArray: number[][];
+
+public constructor (pathFindingInfoFactory: BasePathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: number[][]){
 
             super();
         this.pathFindingInfoFactory= pathFindingInfoFactory;
+    
+this.geographicMapInterface= geographicMapInterface;
+    
+this.pathFindingInfo= pathFindingInfo;
+    
+this.mapArray= mapArray;
     
 
     let raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = geographicMapInterface!.getGeographicMapCellTypeFactory()!;;
@@ -131,16 +143,16 @@ this.finishLineId= raceTrackGeographicMapCellTypeFactory!.getEndType();
     
 
  try { 
-    let cellTypeId: number = mapArray[row]![column]!;;
+    let cellTypeId: number = this.mapArray[row]![column]!;;
     
 
-    let geographicCellType: number = geographicMapInterface!.getCellTypeFromMapCellTypeInt(cellTypeId)!;;
+    let geographicCellType: number = this.geographicMapInterface!.getCellTypeFromMapCellTypeInt(cellTypeId)!;;
     
 
                         if(geographicCellType == this.startLineId)
                         
                                     {
-                                    this.pathFindingInfoFactory!.addStartPathFindingNode(pathFindingInfo, cellPosition);
+                                    this.pathFindingInfoFactory!.addStartPathFindingNode(this.pathFindingInfo, cellPosition);
     
 
                                     }
@@ -153,13 +165,13 @@ this.finishLineId= raceTrackGeographicMapCellTypeFactory!.getEndType();
                         if(geographicCellType == this.startLineId)
                         
                                     {
-                                    this.pathFindingInfoFactory!.addEndPathFindingNode(pathFindingInfo, geographicMapInterface!.getGeographicMapCellPositionFactoryInterface()!.getInstance(geographicMapInterface, cellPosition!.getColumn(), cellPosition!.getRow(), tiledLayer!.getColumns(), tiledLayer!.getRows(), tiledLayer!.getCellWidth(), tiledLayer!.getCellHeight()));
+                                    this.pathFindingInfoFactory!.addEndPathFindingNode(this.pathFindingInfo, this.geographicMapInterface!.getGeographicMapCellPositionFactoryInterface()!.getInstance(this.geographicMapInterface, cellPosition!.getColumn(), cellPosition!.getRow(), tiledLayer!.getColumns(), tiledLayer!.getRows(), tiledLayer!.getCellWidth(), tiledLayer!.getCellHeight()));
     
 
                                     }
                                 
                         else {
-                            this.pathFindingInfoFactory!.addEndPathFindingNode(pathFindingInfo, cellPosition);
+                            this.pathFindingInfoFactory!.addEndPathFindingNode(this.pathFindingInfo, cellPosition);
     
 
                         }
@@ -168,7 +180,7 @@ this.finishLineId= raceTrackGeographicMapCellTypeFactory!.getEndType();
                                     }
                                 
 
-    let raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = geographicMapInterface!.getGeographicMapCellTypeFactory()!;;
+    let raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory = this.geographicMapInterface!.getGeographicMapCellTypeFactory()!;;
     
 
     let geographicMapCellTypeFactory: GeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()!;;
@@ -194,7 +206,7 @@ this.finishLineId= raceTrackGeographicMapCellTypeFactory!.getEndType();
 
     let commonSeps: CommonSeps = CommonSeps.getInstance()!;;
     
-this.pathFindingInfoFactory!.logUtil!.put(new StringMaker().append(commonSeps!.BRACKET_OPEN)!.appendint(row)!.append(commonSeps!.BRACKET_CLOSE)!.append(commonSeps!.BRACKET_OPEN)!.appendint(column)!.append("] in [")!.appendint(mapArray!.length)!.append(commonSeps!.BRACKET_CLOSE)!.append(commonSeps!.BRACKET_OPEN)!.appendint(mapArray[0]!.length)!.append(commonSeps!.BRACKET_CLOSE)!.toString(), this, "visit", e);
+this.pathFindingInfoFactory!.logUtil!.put(new StringMaker().append(commonSeps!.BRACKET_OPEN)!.appendint(row)!.append(commonSeps!.BRACKET_CLOSE)!.append(commonSeps!.BRACKET_OPEN)!.appendint(column)!.append("] in [")!.appendint(this.mapArray!.length)!.append(commonSeps!.BRACKET_CLOSE)!.append(commonSeps!.BRACKET_OPEN)!.appendint(this.mapArray[0]!.length)!.append(commonSeps!.BRACKET_CLOSE)!.toString(), this, "visit", e);
     
 
 
@@ -209,7 +221,7 @@ this.pathFindingInfoFactory!.logUtil!.put(new StringMaker().append(commonSeps!.B
 
 
 }
-geographicMapInterface!.getGeographicMapCellPositionFactory()!.visit(new RaceTrackGeographicMapCellPositionFactoryInitVisitor(this));
+geographicMapInterface!.getGeographicMapCellPositionFactory()!.visit(new RaceTrackGeographicMapCellPositionFactoryInitVisitor(this, geographicMapInterface, pathFindingInfo, mapArray));
     
 }
 

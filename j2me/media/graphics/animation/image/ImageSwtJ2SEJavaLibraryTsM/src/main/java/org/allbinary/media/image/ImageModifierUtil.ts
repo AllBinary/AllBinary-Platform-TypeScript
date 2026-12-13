@@ -81,6 +81,8 @@ import { SwtMutableImage } from '../../../../org/microemu/device/swt/SwtMutableI
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ImageCopyUtil } from './ImageCopyUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCopyUtil
+import { SwtOpenGLESImageBridge } from './SwtOpenGLESImageBridge.js';
+//sameFolderImports - not GWT import - same folder const SwtOpenGLESImageBridge
 
 export class ImageModifierUtil
             extends Object
@@ -223,7 +225,7 @@ imageData!.data[index3 +2]= ((b) << 24 >> 24);
                         
                                     {
                                     
-    let openGLESImage: OpenGLESImage = (image as OpenGLESImage);;
+    let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)!;;
     
 openGLESImage!.imageProcessor= ModifierOpenGLESImageProcessor.getInstance();
     
@@ -343,7 +345,7 @@ imageData!.data[index +2]= ((bx) << 24 >> 24);
                         
                                     {
                                     
-    let openGLESImage: OpenGLESImage = (image as OpenGLESImage);;
+    let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)!;;
     
 openGLESImage!.imageProcessor= ModifierOpenGLESImageProcessor.getInstance();
     

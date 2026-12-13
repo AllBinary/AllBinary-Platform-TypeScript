@@ -80,12 +80,79 @@ type MathUtil<T = any, U = any> = typeof MathUtil extends abstract new (...args:
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { BuildingLayer } from './BuildingLayer.js';
+        //import { BuildingNumberHud } from './BuildingNumberHud.js';
+//sameFolderImports - not GWT import - same folder const BuildingNumberHud
+import { BuildingLayer } from './BuildingLayer.js';
 //sameFolderImports - not GWT import - same folder const BuildingLayer
 
 export class BuildingInfoHudPaintable extends SelectionHudPaintable {
         
 
+//inner= member=true isStatic=static
+static BuildingNumberHud = class BuildingNumberHud extends NumberStringHud {
+        
+/*Static stuff is not allowed for TypeScript inner classes*//**/
+
+
+    private readonly baseTextX: number;
+
+    private readonly baseY: number;
+
+    private readonly row: number;
+
+    private readonly prefixLength: number;
+
+    private readonly positionBeforeMeasurement: boolean;
+
+ constructor (label: string, maximum: number, basicHudFactory: BasicHudFactory, basicColor: BasicColor, baseTextX: number, baseY: number, row: number, prefixLength: number, positionBeforeMeasurement: boolean){
+            super(label, maximum, basicHudFactory!.ABSOLUTE, basicHudFactory!.HORIZONTAL, 0, basicColor);
+                    
+
+                            //For kotlin this is before the body of the constructor.
+                    
+this.baseTextX= baseTextX;
+    
+this.baseY= baseY;
+    
+this.row= row;
+    
+this.prefixLength= prefixLength;
+    
+this.positionBeforeMeasurement= positionBeforeMeasurement;
+    
+}
+
+
+    public updateMeasurement(graphics: Graphics){
+
+                        if(!this.positionBeforeMeasurement)
+                        
+                                    {
+                                    super.updateMeasurement(graphics);
+    
+
+                                    }
+                                
+
+    let font: Font = graphics.getFont()!;;
+    
+this.updateMaxWidth= this.baseTextX +this.prefixLength *font.getHeight();
+    
+this.updateMaxHeight= this.baseY +this.row *font.getHeight();
+    
+
+                        if(this.positionBeforeMeasurement)
+                        
+                                    {
+                                    super.updateMeasurement(graphics);
+    
+
+                                    }
+                                
+}
+
+
+}
     private static readonly instance: BuildingInfoHudPaintable = new BuildingInfoHudPaintable();
 
     public static getInstance(): BuildingInfoHudPaintable{
@@ -134,9 +201,6 @@ private constructor (){
     
 
  try { 
-    let index: number = 0;;
-    
-
     let basicHudFactory: BasicHudFactory = BasicHudFactory.getInstance()!;;
     
 
@@ -148,159 +212,13 @@ private constructor (){
 
     let y: number = this.y;;
     
-
-    let firstIndex: number = index;;
+productivityHud= new this.BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
     
-
-//inner=true member= isStatic=
-class ProductivityNumberStringHud extends NumberStringHud {
-        
-
- constructor (){
-            super("Productivity:", 999, basicHudFactory!.ABSOLUTE, basicHudFactory!.HORIZONTAL, 0, basicColor);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public updateMeasurement(graphics: Graphics){
-
-    let font: Font = graphics.getFont()!;;
+efficiencyHud= new this.BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
     
-this.updateMaxWidth= textX;
+healthHud= new this.BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
     
-this.updateMaxHeight= y +((firstIndex +1) *font.getHeight());
-    
-super.updateMeasurement(graphics);
-    
-}
-
-
-}
-
-                    //Otherwise - statement - EmptyStmt
-
-productivityHud= new ProductivityNumberStringHud();
-    
-index++;
-    
-
-    let secondIndex: number = index;;
-    
-
-//inner=true member= isStatic=
-class EfficiencyNumberStringHud extends NumberStringHud {
-        
-
- constructor (){
-            super("Efficiency:", 999, basicHudFactory!.ABSOLUTE, basicHudFactory!.HORIZONTAL, 0, basicColor);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public updateMeasurement(graphics: Graphics){
-super.updateMeasurement(graphics);
-    
-
-    let font: Font = graphics.getFont()!;;
-    
-this.updateMaxWidth= textX;
-    
-this.updateMaxHeight= y +((secondIndex +1) *font.getHeight());
-    
-}
-
-
-}
-
-                    //Otherwise - statement - EmptyStmt
-
-efficiencyHud= new EfficiencyNumberStringHud();
-    
-index++;
-    
-
-    let HEALTH: string = this.HEALTH;;
-    
-
-    let thirdIndex: number = index;;
-    
-
-//inner=true member= isStatic=
-class HealthNumberStringHud extends NumberStringHud {
-        
-
- constructor (){
-            super(HEALTH, 99999, basicHudFactory!.ABSOLUTE, basicHudFactory!.HORIZONTAL, 0, basicColor);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public updateMeasurement(graphics: Graphics){
-
-    let font: Font = graphics.getFont()!;;
-    
-this.updateMaxWidth= textX;
-    
-this.updateMaxHeight= y +((thirdIndex +1) *font.getHeight());
-    
-super.updateMeasurement(graphics);
-    
-}
-
-
-}
-
-                    //Otherwise - statement - EmptyStmt
-
-
-    let totalLength: number = HEALTH.length +1;;
-    
-healthHud= new HealthNumberStringHud();
-    
-
-    let fourthIndex: number = index;;
-    
-
-//inner=true member= isStatic=
-class MaxHealthNumberStringHud extends NumberStringHud {
-        
-
- constructor (){
-            super("/ ", 99999, basicHudFactory!.ABSOLUTE, basicHudFactory!.HORIZONTAL, 0, basicColor);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public updateMeasurement(graphics: Graphics){
-super.updateMeasurement(graphics);
-    
-
-    let font: Font = graphics.getFont()!;;
-    
-this.updateMaxWidth= textX +(totalLength *font.getHeight());
-    
-this.updateMaxHeight= y +((fourthIndex +1) *font.getHeight());
-    
-}
-
-
-}
-
-                    //Otherwise - statement - EmptyStmt
-
-maxHealthHud= new MaxHealthNumberStringHud();
+maxHealthHud= new this.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length +1, false);
     
  }
  catch (caught: any) {

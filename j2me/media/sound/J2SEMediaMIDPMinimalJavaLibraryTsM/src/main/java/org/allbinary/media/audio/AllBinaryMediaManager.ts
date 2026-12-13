@@ -169,7 +169,11 @@ TsUtil.getInstance()!.gc();
             
     public static createPlayer(resource: string): Player{
 
-                        if(resource.startsWith(Manager.TONE_DEVICE_LOCATOR))
+                        if(resource != 
+                                    null
+                                 && Manager.TONE_DEVICE_LOCATOR != 
+                                    null
+                                 && resource.startsWith(Manager.TONE_DEVICE_LOCATOR))
                         
                                     {
                                     

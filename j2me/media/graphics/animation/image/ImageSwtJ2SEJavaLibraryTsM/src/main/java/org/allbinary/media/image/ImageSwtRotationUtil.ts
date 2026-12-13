@@ -43,6 +43,9 @@ import { GC } from '../../../../org/eclipse/swt/graphics/GC.js';
 import { ImageData } from '../../../../org/eclipse/swt/graphics/ImageData.js';
 //not GWT import const ImageData
 
+import { Image } from '../../../../org/eclipse/swt/graphics/Image.js';
+//not GWT import const Image
+
 
 
 
@@ -63,8 +66,6 @@ import { ImageData } from '../../../../org/eclipse/swt/graphics/ImageData.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ImageUtil } from './ImageUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageUtil
-import { Image } from './Image.js';
-//sameFolderImports - not GWT import - same folder const Image
 
 export class ImageSwtRotationUtil
             extends Object
@@ -101,7 +102,7 @@ private constructor (){
         }
 
 
-    public getRotatedImage(bufferedImage: org.eclipse.swt.graphics.Image, totalAngle: number): org.eclipse.swt.graphics.Image{
+    public getRotatedImage(bufferedImage: Image, totalAngle: number): Image{
 
                         if(!this.features.isFeature(this.gameFeatureFactory!.POST_IMAGE_LOADING_MODIFICATION))
                         
@@ -126,7 +127,7 @@ private constructor (){
 }
 
 
-    getRotatedImage2(bufferedImage: org.eclipse.swt.graphics.Image, newBufferedImage: org.eclipse.swt.graphics.Image, gc: GC, angle: number): org.eclipse.swt.graphics.Image{
+    getRotatedImage2(bufferedImage: Image, newBufferedImage: Image, gc: GC, angle: number): Image{
 
                         if(!this.features.isFeature(this.gameFeatureFactory!.POST_IMAGE_LOADING_MODIFICATION))
                         
@@ -151,7 +152,7 @@ private constructor (){
 }
 
 
-    public rotateImage(originalSwtImage: org.eclipse.swt.graphics.Image, newSwtImage: org.eclipse.swt.graphics.Image, gc: GC, totalAngle: number): org.eclipse.swt.graphics.Image{
+    public rotateImage(originalSwtImage: Image, newSwtImage: Image, gc: GC, totalAngle: number): Image{
 
 
 
@@ -161,7 +162,7 @@ private constructor (){
 }
 
 
-    public getRotatedImageSWT(bufferedImage: org.eclipse.swt.graphics.Image, newSwtImage: org.eclipse.swt.graphics.Image, gc: GC, totalAngle: number): org.eclipse.swt.graphics.Image{
+    public getRotatedImageSWT(bufferedImage: Image, newSwtImage: Image, gc: GC, totalAngle: number): Image{
 
 
 
@@ -171,9 +172,9 @@ private constructor (){
 }
 
 
-    public getRotatedImages(bufferedImage: org.eclipse.swt.graphics.Image, numberOfFrames: number, totalAngle: number): org.eclipse.swt.graphics.Image[]{
+    public getRotatedImages(bufferedImage: Image, numberOfFrames: number, totalAngle: number): Image[]{
 
-    let bufferedImageArray: org.eclipse.swt.graphics.Image[] = new Array(numberOfFrames);;
+    let bufferedImageArray: Image[] = new Array(numberOfFrames);;
     
 
     let angle: number= 0;;
@@ -204,7 +205,7 @@ bufferedImageArray[index]= this.getRotatedImage(bufferedImage, angle);
 }
 
 
-    public createSpriteImage(bufferedImageArray: org.eclipse.swt.graphics.Image[]): org.eclipse.swt.graphics.Image{
+    public createSpriteImage(bufferedImageArray: Image[]): Image{
 
     let columns: number = 9;;
     
@@ -236,13 +237,13 @@ rows= (globalThis.Math.trunc(size /columns));
                                     }
                                 
 
-    let firstBufferedImage: org.eclipse.swt.graphics.Image = bufferedImageArray[0]!;;
+    let firstBufferedImage: Image = bufferedImageArray[0]!;;
     
 
     let imageData: ImageData = firstBufferedImage!.getImageData()!;;
     
 
-    let bufferedImage: org.eclipse.swt.graphics.Image = this.imageUtil!.create(imageData!.width *columns, imageData!.height *rows)!;;
+    let bufferedImage: Image = this.imageUtil!.create(imageData!.width *columns, imageData!.height *rows)!;;
     
 
     let gc: GC = new GC(bufferedImage);;
@@ -258,7 +259,7 @@ gc.setInterpolation(SWT.HIGH);
     let rowIndex: number = 0;;
     
 
-    let nextBufferedImage: org.eclipse.swt.graphics.Image;;
+    let nextBufferedImage: Image;;
     
 
 

@@ -69,10 +69,73 @@ type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...arg
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { MusicStrings } from './MusicStrings.js';
 //sameFolderImports - not GWT import - same folder const MusicStrings
+//import { MusicRunnable } from './MusicRunnable.js';
+//sameFolderImports - not GWT import - same folder const MusicRunnable
 
 export class BaseMusicService extends Service {
         
+//A member class instead of a local class using the method's player and intent since most of the converted languages do not have local classes.
+//inner= member=true isStatic=static
+static MusicRunnable = class MusicRunnable extends ARunnable {
+        
+/*Static stuff is not allowed for TypeScript inner classes*//**/
 
+
+    private readonly baseMusicService: BaseMusicService;
+
+    private readonly player: MediaPlayer;
+
+    private readonly intent: Intent;
+
+ constructor (baseMusicService: BaseMusicService, player: MediaPlayer, intent: Intent){
+
+            super();
+        this.baseMusicService= baseMusicService;
+    
+this.player= player;
+    
+this.intent= intent;
+    
+}
+
+
+    public run(){
+
+    let logUtil: LogUtil = LogUtil.getInstance()!;;
+    
+
+    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
+    
+
+    let commonStateStrings: CommonStateStrings = CommonStateStrings.getInstance()!;;
+    
+
+ try { 
+        while(this.player.isPlaying())
+        {
+logUtil!.putF(this.baseMusicService!.WAITING_FOR_MUSIC_TO_END, this, commonStateStrings!.ON_START_COMMAND);
+    
+Thread.sleep(1200);
+    
+}
+
+this.baseMusicService!.onStartCommandIntent(this.intent);
+    
+ }
+ catch (caught: any) {
+ {
+  const e = caught;
+  
+logUtil!.put(commonStrings!.EXCEPTION, this, commonStateStrings!.ON_START_COMMAND, e);
+    
+
+ }
+   }
+ 
+}
+
+
+}
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
@@ -277,62 +340,7 @@ this.rightVolume= intent.getIntExtra(musicStrings!.RIGHT_VOLUME,  -1);
 this.logUtil!.putF(this.ALREADY_PLAYING, this, this.commonStateStrings!.ON_START_COMMAND);
     
 
-//inner=true member= isStatic=
-class MusicRunnable extends ARunnable {
-        
-
-    private readonly baseMusicService: BaseMusicService;
-
- constructor (baseMusicService: BaseMusicService){
-
-            super();
-        this.baseMusicService= baseMusicService;
-    
-}
-
-
-    public run(){
-
-    let logUtil: LogUtil = LogUtil.getInstance()!;;
-    
-
-    let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
-    
-
-    let commonStateStrings: CommonStateStrings = CommonStateStrings.getInstance()!;;
-    
-
- try { 
-        while(player.isPlaying())
-        {
-logUtil!.putF(this.baseMusicService!.WAITING_FOR_MUSIC_TO_END, this, commonStateStrings!.ON_START_COMMAND);
-    
-Thread.sleep(1200);
-    
-}
-
-this.baseMusicService!.onStartCommandIntent(intent);
-    
- }
- catch (caught: any) {
- {
-  const e = caught;
-  
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStateStrings!.ON_START_COMMAND, e);
-    
-
- }
-   }
- 
-}
-
-
-}
-
-                    //Otherwise - statement - EmptyStmt
-
-
-    let runnable: Runnable = new MusicRunnable(this);;
+    let runnable: Runnable = new this.MusicRunnable(this, player, intent);;
     
 
     let thread: Thread = new Thread(runnable);;

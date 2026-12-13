@@ -113,9 +113,9 @@ export class AssignWaypointsUtil
     let index: number = list.size() -1;index >= 0; index--)
         {
 
-    let waypointLayer: RTSLayer = list.get(index) as RTSLayer;;
+    let ownedWaypointLayer: RTSLayer = list.get(index) as RTSLayer;;
     
-this.WAYPOINT_EVENT.setRtsLayer(waypointLayer);
+this.WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer);
     
 unitWaypointBehavior!.onWaypointEvent(this.WAYPOINT_EVENT);
     

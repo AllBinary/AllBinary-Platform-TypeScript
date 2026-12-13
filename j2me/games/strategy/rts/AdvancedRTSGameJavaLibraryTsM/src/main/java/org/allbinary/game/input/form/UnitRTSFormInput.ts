@@ -208,20 +208,20 @@ this.getHashtable()!.put(UnitRTSFormInput.DECAL_ID, (rtsPlayerLayerInterface as 
                                 
                         else {
                             
-    let cellPoint: GPoint = geographicMapCellPosition!.getPoint()!;;
+    let selectedCellPoint: GPoint = geographicMapCellPosition!.getPoint()!;;
     
 
-    let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
+    let positionedLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
     
-rtsLayer!.setPosition(cellPoint!.getX(), cellPoint!.getY(), rtsLayer!.getZP());
+positionedLayer!.setPosition(selectedCellPoint!.getX(), selectedCellPoint!.getY(), positionedLayer!.getZP());
     
 
-    let geographicMapCompositeInterface: GeographicMapCompositeInterface = rtsLayer!.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
+    let geographicMapCompositeInterface: GeographicMapCompositeInterface = positionedLayer!.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
     
 
     let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
     
-rtsLayer!.geographicMapCellPositionAreaBase!.update(geographicMapInterface);
+positionedLayer!.geographicMapCellPositionAreaBase!.update(geographicMapInterface);
     
 
                         }

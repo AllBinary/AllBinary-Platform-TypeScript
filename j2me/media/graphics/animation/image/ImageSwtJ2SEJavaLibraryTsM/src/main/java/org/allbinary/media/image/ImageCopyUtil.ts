@@ -96,7 +96,9 @@ import { SwtMutableImage } from '../../../../org/microemu/device/swt/SwtMutableI
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        import { SwtOpenGLESImageBridge } from './SwtOpenGLESImageBridge.js';
+//sameFolderImports - not GWT import - same folder const SwtOpenGLESImageBridge
+
 export class ImageCopyUtil
             extends Object
          {
@@ -148,7 +150,7 @@ private constructor (){
                                     
     let image: Image = originalImage;;
     
-image= this.openGLUtil!.addImage(image);
+image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
     
 
 
@@ -202,9 +204,9 @@ image= this.openGLUtil!.addImage(image);
                         
                                     {
                                     
-    let openGLESImage: OpenGLESImage = (originalImage as OpenGLESImage);;
+    let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)!;;
     
-originalImage2= openGLESImage!.openGLBitmap!.getImage();
+originalImage2= SwtOpenGLESImageBridge.getBitmapImage(openGLESImage);
     
 
                                     }
@@ -238,7 +240,7 @@ image= new SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage
 
                         }
                             
-image= this.openGLUtil!.addImage(image);
+image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
     
 
 
@@ -275,7 +277,7 @@ image= this.openGLUtil!.addImage(image);
                         
                                     {
                                     
-                        if(this.openGLESImageExclusionUtil!.isCustomScaling(originalImage))
+                        if(SwtOpenGLESImageBridge.isCustomScaling(this.openGLESImageExclusionUtil, originalImage))
                         
                                     {
                                     
@@ -292,9 +294,9 @@ image= this.openGLUtil!.addImage(image);
                         
                                     {
                                     
-    let openGLESImage: OpenGLESImage = (originalImage as OpenGLESImage);;
+    let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)!;;
     
-originalImage2= openGLESImage!.openGLBitmap!.getImage();
+originalImage2= SwtOpenGLESImageBridge.getBitmapImage(openGLESImage);
     
 
                                     }
@@ -385,7 +387,7 @@ image= new SwtImmutableImage(originalImmutableImage!.getName(), new PostLoadSwtI
 
                         }
                             
-image= this.openGLUtil!.addImage(image);
+image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
     
 
 
@@ -438,7 +440,7 @@ image= this.openGLUtil!.addImage(image);
                         
                                     {
                                     
-    let openGLESImage: OpenGLESImage = (originalImage as OpenGLESImage);;
+    let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)!;;
     
 
     let openGLESImageProperties: OpenGLESImageProperties = openGLESImage!.openGLESImageProperties;;
@@ -468,7 +470,7 @@ openGLESImageProperties!.scaleY2 += 1.0 /openGLHeight;
 
                                     }
                                 
-image= openGLESImage;
+image= SwtOpenGLESImageBridge.asImage(openGLESImage);
     
 
                                     }
@@ -477,7 +479,7 @@ image= openGLESImage;
                             image= originalImage;
     
 
-    let openGLESImage: OpenGLESImage = this.openGLUtil!.addImage(image) as OpenGLESImage;;
+    let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(this.openGLUtil, image))!;;
     
 
     let openGLESImageProperties: OpenGLESImageProperties = openGLESImage!.openGLESImageProperties;;
@@ -543,7 +545,7 @@ openGLESImageProperties!.scaleY= 1.0;
 
                         }
                             
-image= openGLESImage;
+image= SwtOpenGLESImageBridge.asImage(openGLESImage);
     
 
                         }
@@ -615,7 +617,7 @@ image= new SwtImmutableImage(originalImage!.getName(), SwtDeviceComponent.create
 
                         }
                             
-image= this.openGLUtil!.addImage(image);
+image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
     
 
                         }

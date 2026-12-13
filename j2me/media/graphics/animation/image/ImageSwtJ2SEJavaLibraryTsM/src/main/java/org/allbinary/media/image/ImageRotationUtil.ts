@@ -67,6 +67,8 @@ import { SwtMutableImage } from '../../../../org/microemu/device/swt/SwtMutableI
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ImageSwtRotationUtil } from './ImageSwtRotationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageSwtRotationUtil
+import { SwtOpenGLESImageBridge } from './SwtOpenGLESImageBridge.js';
+//sameFolderImports - not GWT import - same folder const SwtOpenGLESImageBridge
 
 export class ImageRotationUtil
             extends Object
@@ -108,7 +110,7 @@ private constructor (){
                         
                                     {
                                     
-    let openGLESImage: OpenGLESImage = (image as OpenGLESImage);;
+    let openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)!;;
     
 openGLESImage!.openGLESImageProperties!.angle= totalAngle;
     

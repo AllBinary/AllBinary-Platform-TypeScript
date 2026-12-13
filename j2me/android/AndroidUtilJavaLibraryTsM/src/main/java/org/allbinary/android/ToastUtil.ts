@@ -47,40 +47,36 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        //import { MakeToast } from './MakeToast.js';
+//sameFolderImports - not GWT import - same folder const MakeToast
+
 export class ToastUtil
             extends Object
          {
         
-
-    private static readonly instance: ToastUtil = new ToastUtil();
-
-    public static getInstance(): ToastUtil{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return ToastUtil.instance;
-    
-}
-
-
-    readonly logUtil: LogUtil = LogUtil.getInstance()!;
-
-    public makeToast(view: View, context: Context, message: string, time: number){
-
-//inner=true member= isStatic=
-class MakeToast
+//A member class instead of a local class using the method parameters since most of the converted languages do not have local classes.
+//inner= member=true isStatic=static
+static MakeToast = class MakeToast
             extends Object
          implements Runnable {
         
+/*Static stuff is not allowed for TypeScript inner classes*//**/
 
-    readonly string: string;
 
-public constructor (string: string){
+    private readonly context: Context;
+
+    private readonly string: string;
+
+    private readonly time: number;
+
+public constructor (context: Context, string: string, time: number){
 
             super();
-        this.string= string;
+        this.context= context;
+    
+this.string= string;
+    
+this.time= time;
     
 }
 
@@ -90,7 +86,7 @@ public constructor (string: string){
     let logUtil: LogUtil = LogUtil.getInstance()!;;
     
 
- try { Toast.makeText(context, this.string, time)!.show();
+ try { Toast.makeText(this.context, this.string, this.time)!.show();
     
  }
  catch (caught: any) {
@@ -110,7 +106,22 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
 
 
 }
-view.post(new MakeToast(message));
+    private static readonly instance: ToastUtil = new ToastUtil();
+
+    public static getInstance(): ToastUtil{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return ToastUtil.instance;
+    
+}
+
+
+    readonly logUtil: LogUtil = LogUtil.getInstance()!;
+
+    public makeToast(view: View, context: Context, message: string, time: number){
+view.post(new this.MakeToast(context, message, time));
     
 }
 

@@ -58,8 +58,10 @@ export class TouchScreenTypeFactory
 }
 
 
-    public TouchScreenTypeFactory(){
+private constructor (){
 
+            super();
+        
     let touchScreenFactory: TouchScreenFactory = TouchScreenFactory.getInstance()!;;
     
 touchScreenFactory!.setTouch(false);

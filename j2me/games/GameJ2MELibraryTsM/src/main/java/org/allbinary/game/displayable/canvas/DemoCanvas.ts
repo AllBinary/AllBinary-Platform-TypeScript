@@ -1546,14 +1546,7 @@ currentDisplayableFactory!.setMyCanvas(this);
                                     }
                                 
                         else {
-                            
-        while(this.isRunning())
-        {
-this.run3();
-    
-}
-
-this.end();
+                            this.runCanvasLoop();
     
 
                         }
@@ -1570,6 +1563,21 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.RUN, 
    }
  
 this.logUtil!.putF(this.commonStrings!.END_RUNNABLE, this, this.commonStrings!.RUN);
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    runCanvasLoop(){
+
+        while(this.isRunning())
+        {
+this.run3();
+    
+}
+
+this.end();
     
 }
 

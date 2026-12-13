@@ -162,7 +162,7 @@ public constructor (){
                         if(newDisplay != NullCanvas.NULL_CANVAS)
                         
                                     {
-                                    title= newDisplay!.getTitle();
+                                    title= newDisplay!.getTitle() ?? StringUtil.getInstance()!.EMPTY_STRING;
     
 this.logUtil!.putF(new StringMaker().append(this.SETTING_)!.append(title)!.append(this._DISPLAY_)!.append(StringUtil.getInstance()!.toString(newDisplay))!.toString(), this, this.SET_DISPLAY);
     

@@ -58,7 +58,7 @@ export class FakeLayerManager extends AllBinaryGameLayerManager implements Geogr
 
     private geographicMapInterfaceArray: BasicGeographicMap[] = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
 
-    private geographicMapCellTypeArray: GeographicMapCellType[] = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+    private cachedGeographicMapCellTypes: GeographicMapCellType[] = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
 
 public constructor (gameInfo: GameInfo){
             super(BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE, gameInfo);
@@ -82,7 +82,7 @@ public constructor (gameInfo: GameInfo){
     public setGeographicMapInterface(geographicMapInterfaceArray: BasicGeographicMap[]){
 this.geographicMapInterfaceArray= geographicMapInterfaceArray;
     
-this.geographicMapCellTypeArray= new Array(this.geographicMapInterfaceArray!.length);
+this.cachedGeographicMapCellTypes= new Array(this.geographicMapInterfaceArray!.length);
     
 }
 
@@ -92,7 +92,7 @@ this.geographicMapCellTypeArray= new Array(this.geographicMapInterfaceArray!.len
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellTypeArray;
+                        return this.cachedGeographicMapCellTypes;
     
 }
 

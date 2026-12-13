@@ -40,8 +40,8 @@ import { ImageData } from '../../../../org/eclipse/swt/graphics/ImageData.js';
 import { ImageLoader } from '../../../../org/eclipse/swt/graphics/ImageLoader.js';
 //not GWT import const ImageLoader
 
-import { SwtMutableImage } from '../../../../org/microemu/device/swt/SwtMutableImage.js';
-//not GWT import const SwtMutableImage
+import { PaletteData } from '../../../../org/eclipse/swt/graphics/PaletteData.js';
+//not GWT import const PaletteData
 
 import { AvianUtil } from '../../../../org/allbinary/AvianUtil.js';
 //not GWT import const AvianUtil
@@ -596,7 +596,7 @@ this.widthScale= ((this.scale == 2) ? 1.2f : 1f);
     let FONT_ATLAS_1024: string = "/font_1024.png";;
     
 
-    let image: Image = Image.createImage(ResourceUtil.getInstance()!.getResourceAsStream(FONT_ATLAS_1024))!;;
+    let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance()!.getResourceAsStream(FONT_ATLAS_1024))!;;
     
 image.setName(canvasStrings!.FONT_ATLAS);
     
@@ -613,7 +613,7 @@ this.fontImage= this.preResourceImageUtil!.encapsulate(image) as OpenGLESImage;
     let FONT_ATLAS_512: string = "/font_512.png";;
     
 
-    let image: Image = Image.createImage(ResourceUtil.getInstance()!.getResourceAsStream(FONT_ATLAS_512))!;;
+    let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance()!.getResourceAsStream(FONT_ATLAS_512))!;;
     
 image.setName(canvasStrings!.FONT_ATLAS);
     
@@ -627,7 +627,7 @@ this.fontImage= this.preResourceImageUtil!.encapsulate(image) as OpenGLESImage;
     let FONT_ATLAS_512: string = "/font_512.png";;
     
 
-    let image: Image = Image.createImage(ResourceUtil.getInstance()!.getResourceAsStream(FONT_ATLAS_512))!;;
+    let image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance()!.getResourceAsStream(FONT_ATLAS_512))!;;
     
 image.setName(canvasStrings!.FONT_ATLAS);
     
@@ -686,8 +686,41 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.EXCEPTION, e);
     let imageLoader: ImageLoader = new ImageLoader();;
     
 
-    let imageData: ImageData = (image as SwtMutableImage).image.getImageData()!;;
+    let width: number = image.getWidth()!;;
     
+
+    let height: number = image.getHeight()!;;
+    
+
+    let pixels: number[] = new Array(width *height).fill(0);;
+    
+image.getRGB(pixels, 0, width, 0, 0, width, height);
+    
+
+    let imageData: ImageData = new ImageData(width, height, 32, new PaletteData(0xFF0000, 0xFF00, 0xFF));;
+    
+
+
+
+
+                        for (
+    let index: number = 0;index < pixels.length; index++)
+        {
+pixels[index]= 0xFFFFFF;
+    
+}
+
+
+
+
+
+                        for (
+    let row: number = 0;row < height; row++)
+        {
+imageData!.setPixels(0, row, width, pixels, row *width);
+    
+}
+
 imageData!.transparentPixel= imageData!.getPixel(0, 0);
     
 imageLoader!.data= [
@@ -850,7 +883,7 @@ _characterWidth[index]= globalThis.Math.trunc(w);
 
                         }
                             
-_characterWidth[index] *= this.widthScale;
+_characterWidth[index]= globalThis.Math.trunc((_characterWidth[index] *this.widthScale));
     
 }
 

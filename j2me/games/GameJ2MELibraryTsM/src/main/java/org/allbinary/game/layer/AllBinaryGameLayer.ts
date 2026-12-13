@@ -141,7 +141,7 @@ export class AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEv
 
     readonly RED: BasicColor = BasicColorFactory.getInstance()!.RED;
 
-    private readonly paintable: Paintable = createPaintable()!;
+    private readonly paintable: Paintable = AllBinaryGameLayer.createPaintable()!;
 
     private readonly gameKeyEventList: BasicArrayList = new BasicArrayListD();
 

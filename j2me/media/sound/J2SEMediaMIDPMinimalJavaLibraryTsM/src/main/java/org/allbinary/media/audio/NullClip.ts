@@ -41,7 +41,7 @@ import { Control } from '../../../../javax/sound/sampled/Control.js';
 import { Type } from '../../../../javax/sound/sampled/Control/Type.js';
 //not GWT import const Type
 
-import { Info } from '../../../../javax/sound/sampled/Line/Info.js';
+import { Info } from '../../../../javax/sound/sampled/DataLine/Info.js';
 //not GWT import const Info
 
 import { LineListener } from '../../../../javax/sound/sampled/LineListener.js';

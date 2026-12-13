@@ -66,11 +66,23 @@ export class ShapeTypeFactory
 
     public readonly KEY_RECT: string = "rect";
 
-    public readonly LINE: ShapeType = new ShapeType(this.KEY_LINE);
+    public readonly LINE: ShapeType;
 
-    public readonly CIRCLE: ShapeType = new ShapeType(this.KEY_CIRCLE);
+    public readonly CIRCLE: ShapeType;
 
-    public readonly RECTANGLE: ShapeType = new ShapeType(this.KEY_RECTANGLE);
+    public readonly RECTANGLE: ShapeType;
+
+public constructor (){
+
+            super();
+        this.LINE= new ShapeType(this.KEY_LINE);
+    
+this.CIRCLE= new ShapeType(this.KEY_CIRCLE);
+    
+this.RECTANGLE= new ShapeType(this.KEY_RECTANGLE);
+    
+}
+
 
 }
 

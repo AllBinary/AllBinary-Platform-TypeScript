@@ -371,14 +371,14 @@ LockedFeatureNotificationUtil.getInstance()!.fireWithColor(geographicMapInterfac
                                 
                         else {
                             
-    let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
+    let positionedLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
     
 
     let cellPoint: GPoint = geographicMapCellPosition!.getPoint()!;;
     
-rtsLayer!.setPosition(cellPoint!.getX(), cellPoint!.getY(), cellPoint!.getZ());
+positionedLayer!.setPosition(cellPoint!.getX(), cellPoint!.getY(), cellPoint!.getZ());
     
-rtsLayer!.geographicMapCellPositionAreaBase!.update(geographicMapInterface);
+positionedLayer!.geographicMapCellPositionAreaBase!.update(geographicMapInterface);
     
 
                         }

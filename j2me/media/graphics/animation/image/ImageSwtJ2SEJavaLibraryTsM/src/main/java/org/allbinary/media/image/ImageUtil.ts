@@ -72,6 +72,9 @@ import { Display } from '../../../../org/eclipse/swt/widgets/Display.js';
 import { BareMain } from '../../../../org/microemu/app/BareMain.js';
 //not GWT import const BareMain
 
+import { Image } from '../../../../org/eclipse/swt/graphics/Image.js';
+//not GWT import const Image
+
 
 
 
@@ -90,9 +93,7 @@ import { BareMain } from '../../../../org/microemu/app/BareMain.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { Image } from './Image.js';
-//sameFolderImports - not GWT import - same folder const Image
-
+        
 export class ImageUtil
             extends Object
          {
@@ -140,7 +141,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONST
 }
 
 
-    public create(width: number, height: number): org.eclipse.swt.graphics.Image{
+    public create(width: number, height: number): Image{
 
     let display: Display = BareMain.shell.getDisplay()!;;
     
@@ -148,23 +149,23 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONST
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new org.eclipse.swt.graphics.Image(display, width, height);
+                        return new Image(display, width, height);
     
 }
 
 
                 //@Throws(Exception.constructor)
             
-    public createBufferedImage(bufferedImageArray: org.eclipse.swt.graphics.Image[], percent: number, scale: boolean): org.eclipse.swt.graphics.Image[]{
+    public createBufferedImage(bufferedImageArray: Image[], percent: number, scale: boolean): Image[]{
 
     let size: number = bufferedImageArray!.length
                 ;;
     
 
-    let scaledBufferedImageArray: org.eclipse.swt.graphics.Image[] = new Array(size);;
+    let scaledBufferedImageArray: Image[] = new Array(size);;
     
 
-    let bufferedImage: org.eclipse.swt.graphics.Image;;
+    let bufferedImage: Image;;
     
 
     let imageData: ImageData;;
@@ -201,16 +202,16 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWid
 
                 //@Throws(Exception.constructor)
             
-    public createBufferedImage2(bufferedImageArray: org.eclipse.swt.graphics.Image[], percent: number, scale: boolean): org.eclipse.swt.graphics.Image[]{
+    public createBufferedImage2(bufferedImageArray: Image[], percent: number, scale: boolean): Image[]{
 
     let size: number = bufferedImageArray!.length
                 ;;
     
 
-    let scaledBufferedImageArray: org.eclipse.swt.graphics.Image[] = new Array(size);;
+    let scaledBufferedImageArray: Image[] = new Array(size);;
     
 
-    let bufferedImage: org.eclipse.swt.graphics.Image;;
+    let bufferedImage: Image;;
     
 
     let imageData: ImageData;;
@@ -247,13 +248,13 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWid
 
                 //@Throws(Exception.constructor)
             
-    public createBufferedImage3(bufferedImageArray: org.eclipse.swt.graphics.Image[], width: number, height: number, scale: boolean): org.eclipse.swt.graphics.Image[]{
+    public createBufferedImage3(bufferedImageArray: Image[], width: number, height: number, scale: boolean): Image[]{
 
     let size: number = bufferedImageArray!.length
                 ;;
     
 
-    let scaledBufferedImageArray: org.eclipse.swt.graphics.Image[] = new Array(size);;
+    let scaledBufferedImageArray: Image[] = new Array(size);;
     
 
 
@@ -277,7 +278,7 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImageArray[in
 
                 //@Throws(Exception.constructor)
             
-    public createBufferedImage4(bufferedImage: org.eclipse.swt.graphics.Image, newWidth: number, newHeight: number): org.eclipse.swt.graphics.Image{
+    public createBufferedImage4(bufferedImage: Image, newWidth: number, newHeight: number): Image{
 
 
 
@@ -289,7 +290,7 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImageArray[in
 
                 //@Throws(Exception.constructor)
             
-    public createBufferedImage5(bufferedImage: org.eclipse.swt.graphics.Image, newWidth: number, newHeight: number, scale: boolean): org.eclipse.swt.graphics.Image{
+    public createBufferedImage5(bufferedImage: Image, newWidth: number, newHeight: number, scale: boolean): Image{
 
 
 
@@ -301,7 +302,7 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImageArray[in
 
                 //@Throws(Exception.constructor)
             
-    public createBufferedImage6(bufferedImage: org.eclipse.swt.graphics.Image, newWidth: number, newHeight: number, scale: boolean, allowTranslate: boolean): org.eclipse.swt.graphics.Image{
+    public createBufferedImage6(bufferedImage: Image, newWidth: number, newHeight: number, scale: boolean, allowTranslate: boolean): Image{
 
     let imageData: ImageData = bufferedImage!.getImageData()!;;
     
@@ -362,7 +363,7 @@ this.logUtil!.putF(new StringMaker().append("Translate dx: ")!.appendfloat(dx)!.
                                     }
                                 
 
-    let newBufferedImage: org.eclipse.swt.graphics.Image = new org.eclipse.swt.graphics.Image(BareMain.shell.getDisplay(), newWidth, newHeight);;
+    let newBufferedImage: Image = new Image(BareMain.shell.getDisplay(), newWidth, newHeight);;
     
 
     let gc: GC = new GC(newBufferedImage);;
@@ -393,7 +394,7 @@ gc.dispose();
 }
 
 
-    public drawTransformedImage(image: org.eclipse.swt.graphics.Image, parent: Composite, dx: number, dy: number, width: number, height: number): Canvas{
+    public drawTransformedImage(image: Image, parent: Composite, dx: number, dy: number, width: number, height: number): Canvas{
 
     let imageCanvas: Canvas = new Canvas(parent, SWT.NONE);;
     
@@ -428,7 +429,7 @@ gc.drawImage(image, 0, 0, image.getBounds()!.width, image.getBounds()!.height, 0
 }
 
 
-    public toString(bufferedImage: org.eclipse.swt.graphics.Image): string{
+    public toString(bufferedImage: Image): string{
 
     let commonLabels: CommonLabels = CommonLabels.getInstance()!;;
     

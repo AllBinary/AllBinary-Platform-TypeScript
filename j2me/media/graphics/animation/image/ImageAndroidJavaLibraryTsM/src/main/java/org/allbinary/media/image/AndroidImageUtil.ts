@@ -18,8 +18,6 @@
         
 
 
-            import hilog from '@ohos.hilog';
-        
             import { Object } from '../../../../java/lang/Object.js';
         
 import { Bitmap } from '../../../../android/graphics/Bitmap.js';
@@ -83,7 +81,7 @@ export class AndroidImageUtil
 bitmap.eraseColor(Color.TRANSPARENT);
     
 
-    let canvas: Canvas = new android.graphics.Canvas();;
+    let canvas: Canvas = new Canvas();;
     
 canvas.setBitmap(bitmap);
     
