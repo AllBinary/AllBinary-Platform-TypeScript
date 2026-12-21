@@ -52,6 +52,9 @@ import { AngleInfo } from '../../../../org/allbinary/math/AngleInfo.js';
 import { ImageArrayRotationAnimationInfo } from './ImageArrayRotationAnimationInfo.js';
 //sameFolderImports - not GWT import - same folder const ImageArrayRotationAnimationInfo
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class ImageArrayRotationAnimation extends ImageArrayBaseRotationAnimation {
         
 
@@ -86,7 +89,7 @@ this.initImageArray(imageArray, angleInfo, totalAngle);
                 //@Throws(Exception.constructor)
             
     initImageArray(imageArray: Image[], angleInfo: AngleInfo, totalAngle: number){
-this.expectedTotalFrames= totalAngle /this.angleInfo!.getAngleIncrementInfo()!.getAngleIncrement();
+this.expectedTotalFrames= jr$div(totalAngle, this.angleInfo!.getAngleIncrementInfo()!.getAngleIncrement());
     
 this.angleInfo!.adjustAngle(0);
     

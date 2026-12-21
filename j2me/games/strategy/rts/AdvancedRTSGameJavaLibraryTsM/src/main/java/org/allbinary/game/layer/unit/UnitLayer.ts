@@ -388,6 +388,12 @@ import { UnitWaypointBehavior2 } from './UnitWaypointBehavior2.js';
 import { UnitWaypointBehavior } from './UnitWaypointBehavior.js';
 //sameFolderImports - not GWT import - same folder const UnitWaypointBehavior
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventListenerInterface, TrackingEventListenerInterface {
         
 
@@ -483,7 +489,7 @@ this.setCollidableInferface(new CollidableUnitBehavior(true));
     
 this.waypointLayerInterfaceFactoryInterface= waypointLayerInterfaceFactoryInterface;
     
-this.maxResourceLoad= maxResourceLoad!.toShort();
+this.maxResourceLoad= (jr$int(maxResourceLoad) << 16 >> 16);
     
 this.moveSoundInterface= moveSoundInterface;
     
@@ -620,7 +626,7 @@ this.sensorGeographicMapCellPositionList!.clear();
 this.sensorGeographicMapCellPositionList!.add(currentGeographicMapCellPosition);
     
 
-    let sensorRange: number = this.weaponRange *UnitLayer.SENSOR_RANGE_MULTIPLIER;;
+    let sensorRange: number = this.weaponRange *UnitLayer.SENSOR_RANGE_MULTIPLIER | 0;;
     
 
     let geographicMapCompositeInterface: GeographicMapCompositeInterface = this.allBinaryGameLayerManagerP as GeographicMapCompositeInterface;;
@@ -632,7 +638,7 @@ this.sensorGeographicMapCellPositionList!.add(currentGeographicMapCellPosition);
     let tiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
     
 
-    let totalCells: number = (sensorRange /tiledLayer!.getCellHeight()) /2;;
+    let totalCells: number = ((jr$div(sensorRange, tiledLayer!.getCellHeight())) /2 | 0);;
     
 
     let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface!.getGeographicMapCellPositionFactory()!;;
@@ -644,10 +650,10 @@ this.sensorGeographicMapCellPositionList!.add(currentGeographicMapCellPosition);
     let row: number = currentGeographicMapCellPosition!.getRow()!;;
     
 
-    let lastColumn: number = column +totalCells;;
+    let lastColumn: number = column +totalCells | 0;;
     
 
-    let lastRow: number = row +totalCells;;
+    let lastRow: number = row +totalCells | 0;;
     
 
                         if(lastColumn > tiledLayer!.getColumns())
@@ -668,10 +674,10 @@ this.sensorGeographicMapCellPositionList!.add(currentGeographicMapCellPosition);
                                     }
                                 
 
-    let firstColumn: number = column -totalCells;;
+    let firstColumn: number = column -totalCells | 0;;
     
 
-    let firstRow: number = row -totalCells;;
+    let firstRow: number = row -totalCells | 0;;
     
 
                         if(firstColumn < 0)
@@ -696,14 +702,14 @@ this.sensorGeographicMapCellPositionList!.add(currentGeographicMapCellPosition);
 
 
                         for (
-    let index: number = lastColumn -1;index >= firstColumn; index--)
+    let index: number = lastColumn -1 | 0;index >= firstColumn; index--)
         {
 
 
 
 
                         for (
-    let index2: number = lastRow -1;index2 >= firstRow; index2--)
+    let index2: number = lastRow -1 | 0;index2 >= firstRow; index2--)
         {
 
     let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory!.getAt(index, index2)!;;
@@ -811,13 +817,13 @@ this.rtsLogHelper!.setClosestGeographicMapCellHistory(this, pathsList);
 
 
                         for (
-    let index: number = pathsList!.size() -1;index >= 0; index--)
+    let index: number = pathsList!.size() -1 | 0;index >= 0; index--)
         {
 
     let geographicMapCellPositionBasicArrayList: BasicArrayList = pathsList!.get(index) as BasicArrayList;;
     
 
-    let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionBasicArrayList!.get(geographicMapCellPositionBasicArrayList!.size() -1) as GeographicMapCellPosition;;
+    let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionBasicArrayList!.get((geographicMapCellPositionBasicArrayList!.size() -1 | 0)) as GeographicMapCellPosition;;
     
 currentDistance= this.layerDistanceUtil!.getDistanceAt(this, geographicMapCellPosition!.getMidPoint());
     
@@ -920,13 +926,13 @@ this.weaponRange= weaponProperties!.getRange();
 this.initRangeAnimation= AdjustedCircleAnimation.createW(this.weaponRange, this.weaponRange, this.getWidth(), this.basicColorFactory!.GREEN);
     
 
-    let sensorRange: number = this.weaponRange *UnitLayer.SENSOR_RANGE_MULTIPLIER;;
+    let sensorRange: number = this.weaponRange *UnitLayer.SENSOR_RANGE_MULTIPLIER | 0;;
     
 this.initSensorRangeAnimation= AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory!.RED);
     
 this.getUnitWaypointBehavior()!.initRange(this.weaponRange);
     
-this.fireTimeHelper!.delay= (globalThis.Math.trunc(weaponProperties!.getReloadTime()));
+this.fireTimeHelper!.delay= (jr$l2i(weaponProperties!.getReloadTime()));
     
 }
 
@@ -946,7 +952,7 @@ this.fireTimeHelper!.delay= (globalThis.Math.trunc(weaponProperties!.getReloadTi
     let currentFrame: number = this.destroyAnimationInterface!.getFrame()!;;
     
 
-    let size: number = this.destroyAnimationInterface!.getSize() -1;;
+    let size: number = this.destroyAnimationInterface!.getSize() -1 | 0;;
     
 
                         if(currentFrame == size)
@@ -1007,7 +1013,7 @@ this.getUnitWaypointBehavior()!.processTick(allBinaryLayerManager);
 
     let point: GPoint = geographicMapCellPosition!.getMidPoint()!;;
     
-this.setPosition(point.getX() -this.getHalfWidth(), point.getY() -this.getHalfHeight(), this.z);
+this.setPosition((point.getX() -this.getHalfWidth() | 0), (point.getY() -this.getHalfHeight() | 0), this.z);
     
 }
 
@@ -1022,7 +1028,7 @@ this.setPosition(point.getX() -this.getHalfWidth(), point.getY() -this.getHalfHe
     let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
     
 
-    let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXY(this.x +this.getHalfWidth(), this.y +this.getHalfHeight())!;;
+    let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXY((this.x +this.getHalfWidth() | 0), (this.y +this.getHalfHeight() | 0))!;;
     
 
     let raceTrackGeographicMap: RaceTrackGeographicMap = geographicMapInterface as RaceTrackGeographicMap;;
@@ -1179,7 +1185,7 @@ this.move();
 
 
     public accelerate(accelerate: BasicDecimal){
-this.getVehicleProperties()!.getVelocityProperties()!.addVelocityi(accelerate.getUnscaled(), globalThis.Math.trunc(this.rotationAnimationInterfaceP!.getAngleInfoP()!.getAngle()), 90);
+this.getVehicleProperties()!.getVelocityProperties()!.addVelocityi(accelerate.getUnscaled(), this.rotationAnimationInterfaceP!.getAngleInfoP()!.getAngle(), 90);
     
 }
 
@@ -1191,14 +1197,14 @@ this.getVehicleProperties()!.getVelocityProperties()!.addVelocityi(accelerate.ge
     let angleInfo: AngleInfo = this.rotationAnimationInterfaceP!.getAngleInfoP()!;;
     
 
-    let angle: number = globalThis.Math.trunc((angleInfo!.getAngle() +this.slightAngle));;
+    let angle: number = (angleInfo!.getAngle() +this.slightAngle | 0);;
     
-this.hashtable.put(SmallIntegerSingletonFactory.getInstance()!.getAt(1), SmallIntegerSingletonFactory.getInstance()!.getAt(globalThis.Math.trunc(AngleFactory.getInstance()!.getAt(angle)!.getValue())));
+this.hashtable.put(SmallIntegerSingletonFactory.getInstance()!.getAt(1), SmallIntegerSingletonFactory.getInstance()!.getAt(AngleFactory.getInstance()!.getAt(angle)!.getValue()));
     
 
     let salvoInterface: SalvoInterface = this.getPartInterfaceArray()[0]! as SalvoInterface;;
     
-salvoInterface!.process(layerManager, angle, 90);
+salvoInterface!.process(layerManager, (angle << 16 >> 16), 90);
     
 }
 
@@ -1246,10 +1252,10 @@ this.getVehicleProperties()!.getVehicleFrictionProperties()!.friction(this.getVe
     let point: GPoint = nextUnvisitedPathGeographicMapCellPosition!.getMidPoint()!;;
     
 
-    let dx: number = (this.getXP() +this.getHalfWidth()) -point.getX();;
+    let dx: number = (this.getXP() +this.getHalfWidth()) -point.getX() | 0;;
     
 
-    let dy: number = (this.getYP() +this.getHalfHeight()) -point.getY();;
+    let dy: number = (this.getYP() +this.getHalfHeight()) -point.getY() | 0;;
     
 this.rtsLogHelper!.trackTo(this, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason);
     
@@ -1289,7 +1295,7 @@ this.trackToDXYTargetAngle(dx, dy, angleOfTarget);
     
 evading= true;
     
-targetAngle += 180;
+targetAngle= targetAngle +180 | 0;
     
 
                                     }
@@ -1321,7 +1327,7 @@ this.rtsLogHelper!.turnTo(this, dx, dy, angleInfo, angle, this.movementAngle, ev
                                     }
                                 
                              else 
-                        if((globalThis.Math.trunc(this.movementAngle!.getValue())) == angle)
+                        if((this.movementAngle!.getValue()) == angle)
                         
                                     {
                                     
@@ -1423,7 +1429,7 @@ this.rtsLogHelper!.currentMoveEnded(this);
                         
                                     {
                                     
-                        if(Math.abs(dx) > Math.abs(dy) && dy != 0)
+                        if((Math.abs(dx) | 0) > (Math.abs(dy) | 0) && dy != 0)
                         
                                     {
                                     this.handleDeltalY(dx, dy);
@@ -1450,7 +1456,7 @@ this.rtsLogHelper!.currentMoveEnded(this);
                                     }
                                 
 
-    let deltaAngle2: number = this.movementAngle!.getValue() -angle;;
+    let deltaAngle2: number = this.movementAngle!.getValue() -angle | 0;;
     
 
                         if(deltaAngle2 > 0)
@@ -1575,7 +1581,7 @@ this.rtsLogHelper!.handle(this, this.movementAngle);
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 
     let steeringVisitor: SteeringVisitor = list.get(index) as SteeringVisitor;;
@@ -1626,7 +1632,7 @@ this.fireOrMove();
                                     this.rtsLayer2LogHelper!.steeringUp(this);
     
 
-                        if(this.showMoreCaptionStates && !this.captionAnimationHelper!.isShowing())
+                        if(this.showMoreCaptionStates &&  !this.captionAnimationHelper!.isShowing())
                         
                                     {
                                     this.captionAnimationHelper!.update(UnitLayer.MOVE, this.basicColorFactory!.GREEN);
@@ -1662,10 +1668,10 @@ TrackingEventHandler.getInstance()!.fireEvent(this.getTrackingEvent());
     let velocityProperties: VelocityProperties = this.getVehicleProperties()!.getVelocityProperties()!;;
     
 
-    let velocityXScaled: number = velocityProperties!.getVelocityXBasicDecimalP()!.getScaled();;
+    let velocityXScaled: number = velocityProperties!.getVelocityXBasicDecimalP()!.getScaled()!;;
     
 
-    let velocityYScaled: number = velocityProperties!.getVelocityYBasicDecimalP()!.getScaled();;
+    let velocityYScaled: number = velocityProperties!.getVelocityYBasicDecimalP()!.getScaled()!;;
     
 this.getUnitWaypointBehavior()!.move();
     
@@ -1681,7 +1687,7 @@ this.getUnitWaypointBehavior()!.move();
 
     let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
     
-this.layerPartialCellPositionsUtil!.getAllDXY(geographicMapInterface, this, globalThis.Math.trunc(velocityXScaled), globalThis.Math.trunc(velocityYScaled), UnitLayer.getPartialpositionlist());
+this.layerPartialCellPositionsUtil!.getAllDXY(geographicMapInterface, this, jr$l2i(velocityXScaled), jr$l2i(velocityYScaled), UnitLayer.getPartialpositionlist());
     
 
     let cellPosition: GeographicMapCellPosition = DropCellPositionHistory.getInstance()!.getCellPositionWithDrop(UnitLayer.getPartialpositionlist()) as GeographicMapCellPosition;;
@@ -1697,10 +1703,10 @@ this.layerPartialCellPositionsUtil!.getAllDXY(geographicMapInterface, this, glob
     let tiledLayerUtil: TiledLayerUtil = TiledLayerUtil.getInstance()!;;
     
 
-    let x: number = this.x +globalThis.Math.trunc(velocityXScaled);;
+    let x: number = this.x +jr$l2i(velocityXScaled) | 0;;
     
 
-    let y: number = this.y +globalThis.Math.trunc(velocityYScaled);;
+    let y: number = this.y +jr$l2i(velocityYScaled) | 0;;
     
 x= tiledLayerUtil!.keepOnMapX(tiledLayer, x, this.getWidth());
     
@@ -1911,7 +1917,7 @@ this.vibration.vibrate(this.duration, 0, 0);
                                     {
                                     this.shakeListener!.onMediumShakeEvent();
     
-this.vibration.vibrate(this.duration *2, 0, 0);
+this.vibration.vibrate((this.duration *2 | 0), 0, 0);
     
 
                                     }
@@ -1922,7 +1928,7 @@ this.vibration.vibrate(this.duration *2, 0, 0);
                                     {
                                     this.shakeListener!.onLargeShakeEvent();
     
-this.vibration.vibrate(this.duration *4, 0, 0);
+this.vibration.vibrate((this.duration *4 | 0), 0, 0);
     
 
                                     }
@@ -1981,7 +1987,7 @@ this.resourceLoad= resource;
 
 
     public addLoad(resource: number){
-this.resourceLoad += resource;
+this.resourceLoad= this.resourceLoad +resource | 0;
     
 }
 

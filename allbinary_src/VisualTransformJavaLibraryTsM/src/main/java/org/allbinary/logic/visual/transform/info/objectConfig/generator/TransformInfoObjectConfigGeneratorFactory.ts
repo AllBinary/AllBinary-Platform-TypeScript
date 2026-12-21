@@ -36,6 +36,12 @@ import { TransformInfoInterface } from '../../../../../../../../org/allbinary/lo
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -107,7 +113,7 @@ getInstance(...args: any[]): any {
     let type: string = transformInfoInterface!.getObjectConfigInterface()!.getOutputTypeName() as string;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     

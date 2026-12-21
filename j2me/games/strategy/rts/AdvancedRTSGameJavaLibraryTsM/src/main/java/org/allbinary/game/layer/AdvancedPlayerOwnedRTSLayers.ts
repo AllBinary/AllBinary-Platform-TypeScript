@@ -231,7 +231,7 @@ this.rtsLayerList!.remove(gameLayer);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.baseList!.size() +this.garrisonList!.size() +this.houseList!.size() +this.labList!.size() +this.factoryList!.size();
+                        return this.baseList!.size() +this.garrisonList!.size() +this.houseList!.size() +this.labList!.size() +this.factoryList!.size() | 0;
     
 }
 

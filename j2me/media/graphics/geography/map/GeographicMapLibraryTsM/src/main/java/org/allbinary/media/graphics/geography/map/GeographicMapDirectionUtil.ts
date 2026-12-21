@@ -100,7 +100,7 @@ private constructor (){
     let directionFactory: DirectionFactory = DirectionFactory.getInstance()!;;
     
 
-                        if(fromColumn -1 == goColumn)
+                        if((fromColumn -1 | 0) == goColumn)
                         
                                     {
                                     
@@ -113,7 +113,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(fromColumn +1 == goColumn)
+                        if((fromColumn +1 | 0) == goColumn)
                         
                                     {
                                     
@@ -126,7 +126,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(fromRow -1 == goRow)
+                        if((fromRow -1 | 0) == goRow)
                         
                                     {
                                     
@@ -139,7 +139,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(fromRow +1 == goRow)
+                        if((fromRow +1 | 0) == goRow)
                         
                                     {
                                     
@@ -208,7 +208,7 @@ private constructor (){
                         
                                     {
                                     
-                        if(fromColumn -1 == goColumn)
+                        if((fromColumn -1 | 0) == goColumn)
                         
                                     {
                                     
@@ -221,7 +221,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(fromColumn +1 == goColumn)
+                        if((fromColumn +1 | 0) == goColumn)
                         
                                     {
                                     
@@ -237,7 +237,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(fromRow -1 == goRow)
+                        if((fromRow -1 | 0) == goRow)
                         
                                     {
                                     
@@ -254,7 +254,7 @@ private constructor (){
                                     }
                                 
 
-                        if(fromColumn -1 == goColumn)
+                        if((fromColumn -1 | 0) == goColumn)
                         
                                     {
                                     
@@ -267,7 +267,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(fromColumn +1 == goColumn)
+                        if((fromColumn +1 | 0) == goColumn)
                         
                                     {
                                     
@@ -283,7 +283,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(fromRow +1 == goRow)
+                        if((fromRow +1 | 0) == goRow)
                         
                                     {
                                     
@@ -300,7 +300,7 @@ private constructor (){
                                     }
                                 
 
-                        if(fromColumn -1 == goColumn)
+                        if((fromColumn -1 | 0) == goColumn)
                         
                                     {
                                     
@@ -313,7 +313,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(fromColumn +1 == goColumn)
+                        if((fromColumn +1 | 0) == goColumn)
                         
                                     {
                                     

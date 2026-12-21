@@ -42,6 +42,12 @@ import { AllBinaryLayer } from '../../../org/allbinary/layer/AllBinaryLayer.js';
         import { ViewPositionBase } from './ViewPositionBase.js';
 //sameFolderImports - not GWT import - same folder const ViewPositionBase
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class ViewPosition extends ViewPositionBase {
         
 
@@ -101,7 +107,7 @@ protected constructor (x: number, y: number, z: number){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getX() +this.allbinaryLayer!.getWidth();
+                        return this.getX() +this.allbinaryLayer!.getWidth() | 0;
     
 }
 
@@ -111,7 +117,7 @@ protected constructor (x: number, y: number, z: number){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getY() +this.allbinaryLayer!.getHeight();
+                        return this.getY() +this.allbinaryLayer!.getHeight() | 0;
     
 }
 
@@ -121,7 +127,7 @@ protected constructor (x: number, y: number, z: number){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc((this.getZ() +this.allbinaryLayer!.getDepth()));
+                        return jr$l2i(jr$ladd(this.getZ(), this.allbinaryLayer!.getDepth()));
     
 }
 

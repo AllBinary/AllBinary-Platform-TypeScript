@@ -84,6 +84,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class AnimationFactorySpriteScaleUtil
             extends Object
          {
@@ -128,10 +131,10 @@ export class AnimationFactorySpriteScaleUtil
                         
                                     {
                                     
-    let scaleX: number = (scaleWidth) /(width);;
+    let scaleX: number = jr$fround((jr$fround(scaleWidth)) /(jr$fround(width)));;
     
 
-    let scaleY: number = (scaleHeight) /(height);;
+    let scaleY: number = jr$fround((jr$fround(scaleHeight)) /(jr$fround(height)));;
     
 
                         if((scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0))
@@ -150,32 +153,32 @@ sprite= spriteFactory!.createSprite(scaledImage, width, height);
                         
                                     {
                                     
-    let width2: number = this.j2seMath!.round((scaleWidth) -0.5)!;;
+    let width2: number = this.j2seMath!.round(jr$fround((scaleWidth) -0.5))!;;
     
 
-    let height2: number = this.j2seMath!.round((scaleHeight) -0.5)!;;
+    let height2: number = this.j2seMath!.round(jr$fround((scaleHeight) -0.5))!;;
     
 
-    let multiplesOf16Width: number = globalThis.Math.trunc(width2 /16);;
+    let multiplesOf16Width: number = (width2 /16 | 0);;
     
 
-    let by16Width: number = multiplesOf16Width *16;;
+    let by16Width: number = multiplesOf16Width *16 | 0;;
     
-scaleX= (by16Width) /width;
-    
-
-    let multiplesOf16Height: number = globalThis.Math.trunc(height2 /16);;
+scaleX= jr$fround((jr$fround(by16Width)) /width);
     
 
-    let by16Height: number = multiplesOf16Height *16;;
+    let multiplesOf16Height: number = (height2 /16 | 0);;
     
-scaleY= (by16Height) /height;
+
+    let by16Height: number = multiplesOf16Height *16 | 0;;
+    
+scaleY= jr$fround((jr$fround(by16Height)) /height);
     
 
                         if(scaleWidth < width)
                         
                                     {
-                                    scaleX= scaleX *2.35;
+                                    scaleX= jr$fround(scaleX *2.3499999046325684);
     
 
                                     }
@@ -184,7 +187,7 @@ scaleY= (by16Height) /height;
                         if(scaleHeight < height)
                         
                                     {
-                                    scaleY= scaleY *2.35;
+                                    scaleY= jr$fround(scaleY *2.3499999046325684);
     
 
                                     }
@@ -194,7 +197,7 @@ scaleY= (by16Height) /height;
                                 
 scaledImage= this.imageScaleUtil!.createImage2(this.imageCache, image, scaleX, 1.0, scaleY, 1.0, true);
     
-sprite= spriteFactory!.createSprite(scaledImage, globalThis.Math.trunc((width *scaleX)), globalThis.Math.trunc((height *scaleY)));
+sprite= spriteFactory!.createSprite(scaledImage, jr$d2i(jr$fround(width *scaleX)), jr$d2i(jr$fround(height *scaleY)));
     
 
                         }

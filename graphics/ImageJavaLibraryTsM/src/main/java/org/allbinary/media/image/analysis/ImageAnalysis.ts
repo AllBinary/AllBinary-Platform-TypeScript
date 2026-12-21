@@ -77,6 +77,12 @@ import { ColorAverage } from './ColorAverage.js';
 import { ImageColorResults } from './ImageColorResults.js';
 //sameFolderImports - not GWT import - same folder const ImageColorResults
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+const jr$fround = globalThis.Math.fround;
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class ImageAnalysis
             extends Object
          {
@@ -142,11 +148,11 @@ ImageAnalysis.processColorRangeResults(imageAnalysisResults, colorRangeInterface
     
 ImageAnalysis.processImageColorResults(imageAnalysisResults!.getImageColorResults(), colorRangeInterface, color);
     
-redTotal += color.getRed();
+redTotal= jr$ladd(redTotal, color.getRed());
     
-greenTotal += color.getGreen();
+greenTotal= jr$ladd(greenTotal, color.getGreen());
     
-blueTotal += color.getBlue();
+blueTotal= jr$ladd(blueTotal, color.getBlue());
     
 }
 
@@ -158,11 +164,11 @@ blueTotal += color.getBlue();
 
     let colorAverage: ColorAverage = imageAnalysisResults!.getImageColorResults()!.getColorAverage()!;;
     
-colorAverage!.setAvgRed(redTotal /totalPixels);
+colorAverage!.setAvgRed(jr$fround(jr$fround(Number(redTotal)) /Number(totalPixels)));
     
-colorAverage!.setAvgGreen(greenTotal /totalPixels);
+colorAverage!.setAvgGreen(jr$fround(jr$fround(Number(greenTotal)) /Number(totalPixels)));
     
-colorAverage!.setAvgBlue(blueTotal /totalPixels);
+colorAverage!.setAvgBlue(jr$fround(jr$fround(Number(blueTotal)) /Number(totalPixels)));
     
 
 

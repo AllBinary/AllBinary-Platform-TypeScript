@@ -49,6 +49,9 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 const BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
 type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract new (...args: any[]) => infer Instance ? Instance : typeof BasicArrayListD;
 
+import { URLGLOBALS } from '../../../../../../org/allbinary/globals/URLGLOBALS.js';
+//not GWT import const URLGLOBALS
+
 
 
 
@@ -217,7 +220,7 @@ this.lastModified= storeHashMap!.get(EntryData.getInstance()!.LASTMODIFIED) as s
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return org.allbinary.globals.URLGLOBALS.getTestHtmlPath() +this.getCurrentHostNamePath();
+                        return URLGLOBALS.getTestHtmlPath() +this.getCurrentHostNamePath();
     
 }
 
@@ -229,7 +232,7 @@ this.lastModified= storeHashMap!.get(EntryData.getInstance()!.LASTMODIFIED) as s
             ;;
     
 
-                        if(org.allbinary.globals.URLGLOBALS.isTestingMode())
+                        if(URLGLOBALS.isTestingMode())
                         
                                     {
                                     location= this.getTestHostName();
@@ -259,7 +262,7 @@ this.lastModified= storeHashMap!.get(EntryData.getInstance()!.LASTMODIFIED) as s
             ;;
     
 
-                        if(org.allbinary.globals.URLGLOBALS.isTestingMode())
+                        if(URLGLOBALS.isTestingMode())
                         
                                     {
                                     location= this.getTestHostNamePath();
@@ -289,7 +292,7 @@ this.lastModified= storeHashMap!.get(EntryData.getInstance()!.LASTMODIFIED) as s
             ;;
     
 
-                        if(org.allbinary.globals.URLGLOBALS.isTestingMode())
+                        if(URLGLOBALS.isTestingMode())
                         
                                     {
                                     location= this.getTestHomeHostName();
@@ -319,7 +322,7 @@ this.lastModified= storeHashMap!.get(EntryData.getInstance()!.LASTMODIFIED) as s
             ;;
     
 
-                        if(org.allbinary.globals.URLGLOBALS.isTestingMode())
+                        if(URLGLOBALS.isTestingMode())
                         
                                     {
                                     location= this.getTestHomeHostNamePath();

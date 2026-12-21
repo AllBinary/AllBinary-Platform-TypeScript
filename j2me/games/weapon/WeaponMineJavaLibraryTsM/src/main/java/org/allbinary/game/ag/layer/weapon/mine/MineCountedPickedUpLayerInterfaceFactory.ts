@@ -79,6 +79,9 @@ type ABHashtable<T = any, U = any> = typeof ABHashtable extends abstract new (..
 import { MineWeaponResources } from './MineWeaponResources.js';
 //sameFolderImports - not GWT import - same folder const MineWeaponResources
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInterfaceFactory {
         
 
@@ -143,7 +146,7 @@ private constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.weaponLayerCircularStaticPool!.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, globalThis.Math.trunc(angle.intValue()), 0, this.weaponProperties, scoreableInterface);;
+                        return this.weaponLayerCircularStaticPool!.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, jr$int(angle), 0, this.weaponProperties, scoreableInterface);;
     
 }
 

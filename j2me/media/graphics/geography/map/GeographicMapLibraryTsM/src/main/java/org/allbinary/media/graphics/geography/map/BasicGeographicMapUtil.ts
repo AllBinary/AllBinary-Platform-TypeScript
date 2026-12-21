@@ -99,14 +99,14 @@ case 2: {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return oldGeographicMapCellPosition!.getRow() +LOCATION_CHANGE;
+                        return oldGeographicMapCellPosition!.getRow() +LOCATION_CHANGE | 0;
     
 }
 case 3: {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return oldGeographicMapCellPosition!.getRow() -LOCATION_CHANGE;
+                        return oldGeographicMapCellPosition!.getRow() -LOCATION_CHANGE | 0;
     
 }
 default: {
@@ -136,14 +136,14 @@ default: {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return oldGeographicMapCellPosition!.getColumn() -LOCATION_CHANGE;
+                        return oldGeographicMapCellPosition!.getColumn() -LOCATION_CHANGE | 0;
     
 }
 case 1: {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return oldGeographicMapCellPosition!.getColumn() +LOCATION_CHANGE;
+                        return oldGeographicMapCellPosition!.getColumn() +LOCATION_CHANGE | 0;
     
 }
 case 2: {
@@ -243,7 +243,7 @@ default: {
 
 
                         for (
-    let index: number = size +startIndex;--index >= startIndex; )
+    let index: number = size +startIndex | 0;(index= index -1 | 0) >= startIndex; )
         {
 geographicMapInterface= geographicMapInterfaceArray[index]!;
     

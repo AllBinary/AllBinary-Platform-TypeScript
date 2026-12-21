@@ -45,6 +45,12 @@ import { TransformInfoInterface } from '../../../../../../../org/allbinary/logic
 import { Document } from '../../../../../../../org/w3c/dom/Document.js';
 //not GWT import const Document
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -136,10 +142,10 @@ getInstance(...args: any[]): any {
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
-                                    this.logUtil!.put("Could Not Load Object Config", getInstance(), this.commonStrings!.GET_INSTANCE, e);
+                                    this.logUtil!.put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings!.GET_INSTANCE, e);
     
 
                                     }
@@ -166,7 +172,7 @@ getInstance(...args: any[]): any {
 
                         if(transformInfoInterface != 
                                     null
-                                 && !stringValidationUtil!.isEmpty(transformInfoInterface!.getStoreName()))
+                                 &&  !stringValidationUtil!.isEmpty(transformInfoInterface!.getStoreName()))
                         
                                     {
                                     
@@ -208,10 +214,10 @@ getInstance(...args: any[]): any {
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR))
                         
                                     {
-                                    this.logUtil!.put(commonStrings!.EXCEPTION, getInstance(), commonStrings!.GET_INSTANCE, e);
+                                    this.logUtil!.put(this.commonStrings!.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings!.GET_INSTANCE, e);
     
 
                                     }
@@ -238,7 +244,7 @@ getInstance(...args: any[]): any {
 
                         if(transformInfoInterface != 
                                     null
-                                 && !stringValidationUtil!.isEmpty(transformInfoInterface!.getStoreName()))
+                                 &&  !stringValidationUtil!.isEmpty(transformInfoInterface!.getStoreName()))
                         
                                     {
                                     
@@ -280,10 +286,10 @@ getInstance(...args: any[]): any {
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR))
                         
                                     {
-                                    this.logUtil!.put(commonStrings!.EXCEPTION, getInstance(), "getInstance(document)", e);
+                                    this.logUtil!.put(this.commonStrings!.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e);
     
 
                                     }

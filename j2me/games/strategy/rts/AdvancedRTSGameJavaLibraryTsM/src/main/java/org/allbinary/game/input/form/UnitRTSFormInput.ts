@@ -232,7 +232,7 @@ positionedLayer!.geographicMapCellPositionAreaBase!.update(geographicMapInterfac
 
     let rtsLayer: RTSLayer = this.newUnconstructedRTSLayerInterfaceArray[itemIndex]! as RTSLayer;;
     
-rtsLayer!.setPosition(cellPoint!.getX() -rtsLayer!.getHalfWidth(), cellPoint!.getY() -rtsLayer!.getHalfHeight(), rtsLayer!.getZP());
+rtsLayer!.setPosition((cellPoint!.getX() -rtsLayer!.getHalfWidth() | 0), (cellPoint!.getY() -rtsLayer!.getHalfHeight() | 0), rtsLayer!.getZP());
     
 this.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, rtsLayer as RTSLayer, itemIndex);
     

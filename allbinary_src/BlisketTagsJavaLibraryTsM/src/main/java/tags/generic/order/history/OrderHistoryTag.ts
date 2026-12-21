@@ -49,6 +49,15 @@ import { OrderHistoryHelperFactory } from '../../../../taghelpers/OrderHistoryHe
 import { StoreValidationTransformTag } from '../../../../tags/StoreValidationTransformTag.js';
 //not GWT import const StoreValidationTransformTag
 
+import { GLOBALS2 } from '../../../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -130,7 +139,7 @@ this.status= value;
     let error: string = "Failed to view order table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "setOrderStatus()", e);
@@ -177,7 +186,7 @@ pageContext!.getOut()!.print(this.setOrderStatus());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
                         
                                     {
                                     

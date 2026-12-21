@@ -115,7 +115,7 @@ this.put(specialMessage, anyType, functionName, exception);
                                 )
                         
                                     {
-                                    className= new StringMaker().append(anyType!.constructor.name.toString()!)!.append(CommonSeps.getInstance()!.COLON)!.append(Integer.toHexString(TsUtil.getInstance()!.hashCode(anyType)))!.toString();
+                                    className= (new StringMaker().append(anyType!.constructor.name.toString()!)!.append(CommonSeps.getInstance()!.COLON)!.append(Integer.toHexString(TsUtil.getInstance()!.hashCode(anyType)))!.toString());
     
 
                                     }
@@ -155,7 +155,7 @@ console.log(this.LOG_SUCCESS + message);
 
     let hexString: string = Integer.toHexString(hashCodeValue)!;;
     
-className= new StringMaker().append(anyType!.constructor.name.toString()!)!.append(CommonSeps.getInstance()!.COLON)!.append(hexString)!.toString();
+className= (new StringMaker().append(anyType!.constructor.name.toString()!)!.append(CommonSeps.getInstance()!.COLON)!.append(hexString)!.toString());
     
 
                                     }

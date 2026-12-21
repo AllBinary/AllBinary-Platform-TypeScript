@@ -87,7 +87,7 @@ MotionEventFactory.index= TouchMotionGestureFactory.getInstance()!.LAST_MOTION.g
     let inputFactory: InputFactory = InputFactory.getInstance()!;;
     
 
-    let input: Input = inputFactory!.getInstanceById(MotionEventFactory.index++)!;;
+    let input: Input = inputFactory!.getInstanceById(((MotionEventFactory.index= MotionEventFactory.index +1 | 0) - 1 | 0))!;;
     
 
                         if(input == inputFactory!.NO_INPUT)

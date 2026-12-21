@@ -75,6 +75,10 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 import { GameInputStrings } from './GameInputStrings.js';
 //sameFolderImports - not GWT import - same folder const GameInputStrings
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class PlayerGameInput extends GameInput implements GameKeyEventListenerInterface {
         
 
@@ -120,7 +124,7 @@ this.addForRemoval(gameKeyEvent);
 //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public onDownKey(gameKeyEvent: Integer){
-PreLogUtil.put(new StringMaker().append(CommonLabels.getInstance()!.START_LABEL)!.append(gameKeyEvent!.toString())!.toString(), this, this.gameInputStrings!.ON_DOWN_GAME_KEY);
+PreLogUtil.put(new StringMaker().append(CommonLabels.getInstance()!.START_LABEL)!.append(jr$btext(jr$int(gameKeyEvent), jr$int, null))!.toString(), this, this.gameInputStrings!.ON_DOWN_GAME_KEY);
     
 }
 

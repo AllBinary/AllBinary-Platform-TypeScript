@@ -59,6 +59,12 @@ import { WeblisketSession } from '../../org/allbinary/logic/communication/http/r
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -149,7 +155,7 @@ QuoteRequestEntityFactory.getInstance()!.getQuoteRequestEntityInstance()!.insert
     let success: string = "New QuoteRequest Successfully added to the QuoteRequest Table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF(success, this, "add()");
@@ -172,7 +178,7 @@ QuoteRequestEntityFactory.getInstance()!.getQuoteRequestEntityInstance()!.insert
     let error: string = "Failed to add QuoteRequest";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "add()", e);
@@ -204,7 +210,7 @@ QuoteRequestEntityFactory.getInstance()!.getQuoteRequestEntityInstance()!.update
     let success: string = "New QuoteRequest Successfully updated";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF(success, this, "update()");
@@ -227,7 +233,7 @@ QuoteRequestEntityFactory.getInstance()!.getQuoteRequestEntityInstance()!.update
     let error: string = "Failed to update QuoteRequest";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "update()", e);
@@ -253,7 +259,7 @@ QuoteRequestEntityFactory.getInstance()!.getQuoteRequestEntityInstance()!.update
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return commonStrings!.NOT_IMPLEMENTED;
+                        return this.commonStrings!.NOT_IMPLEMENTED;
     
 }
 

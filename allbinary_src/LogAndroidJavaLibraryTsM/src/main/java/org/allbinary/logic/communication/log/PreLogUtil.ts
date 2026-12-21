@@ -18,8 +18,6 @@
         
 
 
-            import hilog from '@ohos.hilog';
-        
             import { Object } from '../../../../../java/lang/Object.js';
         
 //not plain js import { NullUtil } 
@@ -29,6 +27,9 @@ type NullUtil<T = any, U = any> = typeof NullUtil extends abstract new (...args:
 //not plain js import { LogFormatUtil } 
 const LogFormatUtil = globalThis.org.allbinary.logic.communication.log.LogFormatUtil;
 type LogFormatUtil<T = any, U = any> = typeof LogFormatUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogFormatUtil;
+
+import { Log } from '../../../../../android/util/Log.js';
+//not GWT import const Log
 
 
 
@@ -48,16 +49,11 @@ type LogFormatUtil<T = any, U = any> = typeof LogFormatUtil extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //not plain js - same folder import { Log } 
-const Log = globalThis.org.allbinary.logic.communication.log.Log;
-//ActualPlatform
+        //ActualPlatform
 /*actual*/ export class PreLogUtil
             extends Object
          {
         
-
-            static readonly PUBLIC: string = '%{public}s';
-            
 
     /*actual*/ public static put(specialMessage: string, anyType: any, functionName: string){
 PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance()!.NULL_OBJECT);
@@ -88,7 +84,7 @@ PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance()!.
 
     let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
     
-hilog.info(0x0000, className, PreLogUtil.PUBLIC, message);
+Log.i(PreLogUtil.LABEL, message);
     
 }
 
@@ -103,7 +99,7 @@ PreLogUtil.putSE(specialMessage, className, functionName, NullUtil.getInstance()
 
     let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
     
-hilog.info(0x0000, className, PreLogUtil.PUBLIC, message);
+Log.i(className, message);
     
 }
 

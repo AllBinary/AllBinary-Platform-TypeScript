@@ -42,6 +42,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 import { AbSqlTableUtil } from '../../../org/allbinary/logic/communication/sql/AbSqlTableUtil.js';
 //not GWT import const AbSqlTableUtil
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -93,7 +99,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
     let error: string = "Failed to drop view info table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.DROP, e);
@@ -131,7 +137,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
     let error: string = "Failed to create view info table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "create()", e);
@@ -161,7 +167,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
     let result: string = AbSqlTableUtil.getInstance()!.restoreTable(TransformInfoEntityBuilder.getInstance(), this.portion)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF(success, this, "restore()");
@@ -184,7 +190,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
     let error: string = "Failed to restore backup";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "restore()", e);
@@ -214,7 +220,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
     let result: string = AbSqlTableUtil.getInstance()!.backupTable(TransformInfoEntityBuilder.getInstance())!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF(success, this, "backup()");
@@ -237,7 +243,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
     let error: string = "Failed to make backup";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "backup()", e);

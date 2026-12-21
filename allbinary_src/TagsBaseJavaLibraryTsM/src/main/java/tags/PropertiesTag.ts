@@ -29,6 +29,12 @@ type StdUtil<T = any, U = any> = typeof StdUtil extends abstract new (...args: a
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
 
+import { LogConfigTypeFactory } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -61,7 +67,7 @@ public constructor (){
 
             super();
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
@@ -86,7 +92,7 @@ this.propertiesHashMap= StdUtil.getInstance()!.createHashMap();
 
     public doEndTag(): number{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Tag Ended", this, "doEndTag");

@@ -213,7 +213,7 @@ TsUtil.getInstance()!.gc();
 
     let commonString: CommonStrings = CommonStrings.getInstance()!;;
     
-logUtil!.put(commonString!.EXCEPTION, AllBinaryMediaManager.THIS, CREATE_PLAYER, e);
+logUtil!.put(commonString!.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e);
     
 
 

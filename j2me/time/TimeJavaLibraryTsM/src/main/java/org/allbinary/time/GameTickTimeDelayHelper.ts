@@ -22,8 +22,6 @@
         
             import { System } from '../../../java/lang/System.js';
         
-            import { Long } from '../../../java/lang/Long.js';
-        
 
 
 
@@ -43,6 +41,12 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$lit(a: string): any { return (globalThis as any).BigInt(a); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class GameTickTimeDelayHelper
             extends Object
          {
@@ -78,7 +82,7 @@ this.startTime= Date.now();
 
     public loop(){
 
-                        if(this.lastStartTime == Long.MIN_VALUE)
+                        if(this.lastStartTime == jr$lit('-9223372036854775808'))
                         
                                     {
                                     this.timeDelta= 0;
@@ -87,7 +91,7 @@ this.startTime= Date.now();
                                     }
                                 
                         else {
-                            this.timeDelta= Date.now() -this.lastStartTime;
+                            this.timeDelta= jr$lsub(Date.now(), this.lastStartTime);
     
 
                         }
@@ -100,7 +104,7 @@ this.startTime= Date.now();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.startTime -this.lastStartTime;
+                        return jr$lsub(this.startTime, this.lastStartTime);
     
 }
 

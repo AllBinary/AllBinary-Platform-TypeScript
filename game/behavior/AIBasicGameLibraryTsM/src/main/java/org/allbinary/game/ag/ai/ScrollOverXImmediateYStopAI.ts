@@ -106,7 +106,7 @@ public constructor (ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
                         if(y2 > displayInfo!.getLastHeight())
                         
                                     {
-                                    ownerLayerInterface!.setPosition(x, displayInfo!.getLastHeight() -height, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition(x, (displayInfo!.getLastHeight() -height | 0), ownerLayerInterface!.getZP());
     
 
                                     }
@@ -115,7 +115,7 @@ public constructor (ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
                         if(x < 0)
                         
                                     {
-                                    ownerLayerInterface!.setPosition(displayInfo!.getLastWidth() -width, y, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition((displayInfo!.getLastWidth() -width | 0), y, ownerLayerInterface!.getZP());
     
 
                                     }

@@ -80,7 +80,7 @@ urlGlobals!.setWebappPath(request.getServletContext()!.getRealPath(AbPathData.ge
     
 URLGLOBALS.init(urlGlobals);
     
-WebappClassLoaderInfo.setLoader(constructor.namegetClassLoader());
+WebappClassLoaderInfo.setLoader(this.constructor.namegetClassLoader());
     
 }
 

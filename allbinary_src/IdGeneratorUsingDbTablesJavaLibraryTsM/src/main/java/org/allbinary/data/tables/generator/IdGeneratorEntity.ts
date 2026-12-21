@@ -72,6 +72,13 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
         import { IdGeneratorEntityInterface } from './IdGeneratorEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const IdGeneratorEntityInterface
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInterface {
         
 
@@ -128,7 +135,7 @@ keysAndValues!.put(this.NAME, name);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Number(value);;
+                        return jr$lparse(value);
     
 }
 
@@ -137,14 +144,14 @@ keysAndValues!.put(this.NAME, name);
 
  try { super.insert(values);
     
-this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
     
  }
  catch (caught: any) {
  {
   const e = caught;
   
-this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
     
 
  }
@@ -187,7 +194,7 @@ update(...args: any[]): any {
     
 map.put(this.NAME, name);
     
-map.put(this.VALUE, value.toString());
+map.put(this.VALUE, jr$btext(jr$num(value), jr$num, null));
     
 this.update(map);
     

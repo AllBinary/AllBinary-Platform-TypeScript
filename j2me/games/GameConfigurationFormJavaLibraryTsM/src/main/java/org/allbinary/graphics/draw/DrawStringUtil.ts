@@ -75,6 +75,10 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class DrawStringUtil
             extends Object
          {
@@ -101,7 +105,7 @@ export class DrawStringUtil
     let width: number = (graphics.getFont()!.substringWidth(string, offset, length)>>1);;
     
 
- try { graphics.drawSubstring(string, offset, length, x -width, y, this.anchor);
+ try { graphics.drawSubstring(string, offset, length, (x -width | 0), y, this.anchor);
     
  }
  catch (caught: any) {
@@ -145,13 +149,13 @@ PreLogUtil.put(new StringMaker().append("Exception: stringLength: ")!.appendint(
                         if(width > maxWidth)
                         
                                     {
-                                    minTotalLines= (globalThis.Math.trunc(width /maxWidth)) +1;
+                                    minTotalLines= (jr$div(width, maxWidth)) +1 | 0;
     
 
                                     }
                                 
 
-    let linePortion: number = string.length /minTotalLines;;
+    let linePortion: number = jr$div(string.length, minTotalLines);;
     
 
     let offset: number = 0;;
@@ -166,22 +170,22 @@ PreLogUtil.put(new StringMaker().append("Exception: stringLength: ")!.appendint(
         while(offset < size)
         {
 
-                        if(offset +currentLength > size)
+                        if((offset +currentLength | 0) > size)
                         
                                     {
-                                    currentLength= size -offset;
+                                    currentLength= size -offset | 0;
     
 
                                     }
                                 
 
-                        if(offset +currentLength != size)
+                        if((offset +currentLength | 0) != size)
                         
                                     {
                                     
-        while(currentLength > 0 && stringArray[index]![offset +currentLength] != ' ')
+        while(currentLength > 0 && stringArray[index]![(offset +currentLength | 0)] != ' ')
         {
-currentLength--;
+currentLength= currentLength -1 | 0;
     
 }
 
@@ -197,15 +201,15 @@ currentLength--;
 
                                     }
                                 
-this.drawCenterString(graphics, string, offset, currentLength, x, y +((index +extraLines++) *charHeight));
+this.drawCenterString(graphics, string, offset, currentLength, x, (y +(jr$imul((index +((extraLines= extraLines +1 | 0) - 1 | 0)), charHeight)) | 0));
     
-offset= offset +currentLength;
+offset= offset +currentLength | 0;
     
 currentLength= linePortion;
     
 }
 
-extraLines--;
+extraLines= extraLines -1 | 0;
     
 
                                     }

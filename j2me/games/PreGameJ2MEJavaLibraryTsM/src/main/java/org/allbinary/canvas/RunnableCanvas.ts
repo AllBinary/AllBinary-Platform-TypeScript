@@ -101,6 +101,12 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 import { RunnableCanvasRefreshHelper } from './RunnableCanvasRefreshHelper.js';
 //sameFolderImports - not GWT import - same folder const RunnableCanvasRefreshHelper
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; } return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class RunnableCanvas extends MyCanvas implements RunnableInterface {
         
 
@@ -318,7 +324,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.IS_RUNNING);
     setWait(wait: number){
 this.loopTimeHelper!.delay= wait;
     
-this.pauseWait= wait *3;
+this.pauseWait= jr$lmul(wait, 3);
     
 this.logUtil!.putF(new StringMaker().append("setWait - delay: ")!.appendint(this.loopTimeHelper!.delay)!.toString(), this, this.commonStrings!.CONSTRUCTOR);
     
@@ -420,7 +426,7 @@ this.repaint();
                 //@Throws(Exception.constructor)
             
     public processSleep(){
-Thread.sleep(this.pauseWait);
+Thread.sleep(Number(this.pauseWait));
     
 }
 
@@ -438,7 +444,7 @@ Thread.sleep(this.pauseWait);
                 //@Throws(Exception.constructor)
             
     public processGameSleep(sleep: number){
-Thread.sleep(sleep);
+Thread.sleep(Number(sleep));
     
 }
 
@@ -456,7 +462,7 @@ this.runnableCanvasRefreshHelper!.process();
     let stringMaker: StringMaker = new StringMaker();;
     
 
-                        if(this.isRunning() && !this.isSingleThread())
+                        if(this.isRunning() &&  !this.isSingleThread())
                         
                                     {
                                     stringMaker!.delete(0, stringMaker!.length());
@@ -467,7 +473,7 @@ this.runnableCanvasRefreshHelper!.process();
 this.logUtil!.putF(stringMaker!.append(this.START_PAUSE)!.appendlong(currentTimeMillis)!.append(this.PAUSE_SLEEP)!.appendlong(this.pauseWait)!.toString(), this, this.PROCESS_LOOP_SLEEP);
     
 
-        while(this.isPaused() && this.isRunning() && !this.isSingleThread())
+        while(this.isPaused() && this.isRunning() &&  !this.isSingleThread())
         {
 this.processSleep();
     
@@ -512,7 +518,7 @@ this.logUtil!.putF(stringMaker!.append(this.END_PAUSE)!.appendlong(currentTimeMi
                                     }
                                 
                         else {
-                            this.processGameSleep(wait -elapsedTime);
+                            this.processGameSleep(jr$lsub(wait, elapsedTime));
     
 
                         }

@@ -20,8 +20,6 @@
 
             import { Exception } from '../../../java/lang/Exception.js';
         
-            import { Long } from '../../../java/lang/Long.js';
-        
 import { Calendar } from '../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -90,6 +88,12 @@ import { Node } from '../../../org/w3c/dom/Node.js';
 import { HttpStoreComponentView } from '../../../views/business/context/modules/storefront/HttpStoreComponentView.js';
 //not GWT import const HttpStoreComponentView
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -109,6 +113,16 @@ import { HttpStoreComponentView } from '../../../views/business/context/modules/
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; } return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class DateRangeOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface, DomNodeInterface {
         
 
@@ -235,7 +249,7 @@ this.addDomNodeInterface(this as DomNodeInterface);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);
@@ -258,7 +272,7 @@ this.addDomNodeInterface(this as DomNodeInterface);
     public toXmlNode(document: Document): Node{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -289,7 +303,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "view");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Adding Preprocessing Orders", this, "toXmlNode");
@@ -327,7 +341,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Adding Shipped Orders", this, "toXmlNode");
@@ -365,7 +379,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Adding Partially Shipped Orders", this, "toDomNode");
@@ -403,7 +417,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Adding Processing Orders", this, "toXmlNode");
@@ -441,7 +455,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Adding Cancelled Orders", this, "view");
@@ -496,7 +510,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, 
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.XSLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.XSLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "toXmlNode", e);
@@ -557,9 +571,9 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, 
                         
                                     {
                                     
-    let oneHour: number = 60 *60 *1000;;
+    let oneHour: number = jr$lmul(jr$lmul(60, 60), 1000);;
     
-rangeDate= new Long(oneHour).toString();
+rangeDate= jr$btext(jr$num((oneHour)), jr$num, null);
     
 
                                     }
@@ -569,9 +583,9 @@ rangeDate= new Long(oneHour).toString();
                         
                                     {
                                     
-    let oneDay: number = 24 *60 *60 *1000;;
+    let oneDay: number = jr$lmul(jr$lmul(jr$lmul(24, 60), 60), 1000);;
     
-rangeDate= new Long(oneDay).toString();
+rangeDate= jr$btext(jr$num((oneDay)), jr$num, null);
     
 
                                     }
@@ -581,9 +595,9 @@ rangeDate= new Long(oneDay).toString();
                         
                                     {
                                     
-    let oneWeek: number = 7 *24 *60 *60 *1000;;
+    let oneWeek: number = jr$lmul(jr$lmul(jr$lmul(jr$lmul(7, 24), 60), 60), 1000);;
     
-rangeDate= new Long(oneWeek).toString();
+rangeDate= jr$btext(jr$num((oneWeek)), jr$num, null);
     
 
                                     }
@@ -593,9 +607,9 @@ rangeDate= new Long(oneWeek).toString();
                         
                                     {
                                     
-    let thirtyDays: number = 30 *24 *60 *60 *1000;;
+    let thirtyDays: number = jr$lmul(jr$lmul(jr$lmul(jr$lmul(30, 24), 60), 60), 1000);;
     
-rangeDate= new Long(thirtyDays).toString();
+rangeDate= jr$btext(jr$num((thirtyDays)), jr$num, null);
     
 
                                     }
@@ -604,18 +618,18 @@ rangeDate= new Long(thirtyDays).toString();
                         if(this.command.compareTo(this.VIEWALLORDERS) == 0)
                         
                                     {
-                                    rangeDate= new Long(currentTime).toString();
+                                    rangeDate= jr$btext(jr$num((currentTime)), jr$num, null);
     
 
                                     }
                                 
 
-    let rangeDateLong: number = new Long(rangeDate).longValue()!;;
+    let rangeDateLong: number = jr$num(jr$lparse(rangeDate));;
     
-this.fromDate= new Long(currentTime -rangeDateLong).toString();
+this.fromDate= jr$btext(jr$num((jr$lsub(currentTime, rangeDateLong))), jr$num, null);
     
 
-    let time: string = new Long(currentTime).toString();;
+    let time: string = (jr$btext(jr$num((currentTime)), jr$num, null));;
     
 this.toDate= time;
     
@@ -631,11 +645,11 @@ this.toDate= time;
     
 TimeUtil.getInstance()!.setCalendar(calendar, this.fromYear, this.fromMonth, this.fromDay, this.fromHour);
     
-this.fromDate= new Long(calendar.getTimeInMillis()).toString();
+this.fromDate= jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null);
     
 TimeUtil.getInstance()!.setCalendar(calendar, this.toYear, this.toMonth, this.toDay, this.toHour);
     
-this.toDate= new Long(calendar.getTimeInMillis()).toString();
+this.toDate= jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null);
     
 
                                     }
@@ -662,7 +676,7 @@ this.toDate= new Long(calendar.getTimeInMillis()).toString();
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -695,7 +709,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.put("Exception in validation", this, this.commonStrings!.IS_VALID, e);
@@ -784,7 +798,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

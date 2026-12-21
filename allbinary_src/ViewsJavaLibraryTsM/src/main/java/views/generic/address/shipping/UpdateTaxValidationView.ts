@@ -153,7 +153,7 @@ this.streetAddress= new StreetAddress(this.getRequest());
                         if(aStreetAddress!.getName()!.compareTo(ShippingAddressData.TAX) == 0)
                         
                                     {
-                                    count++;
+                                    count= count +1 | 0;
     
 
                                     }

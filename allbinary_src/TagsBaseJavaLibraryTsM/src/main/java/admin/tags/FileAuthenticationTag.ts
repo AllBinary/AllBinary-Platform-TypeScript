@@ -84,6 +84,15 @@ import { LicensingException } from '../../org/allbinary/logic/system/security/li
 import { CustomTagSupport } from '../../tags/CustomTagSupport.js';
 //not GWT import const CustomTagSupport
 
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -103,6 +112,15 @@ import { CustomTagSupport } from '../../tags/CustomTagSupport.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class FileAuthenticationTag extends CustomTagSupport {
         
 
@@ -200,10 +218,10 @@ this.timeout= this.weblisketSession!.getTimeout();
 
                         if(this.attemptsInteger != 
                                     null
-                                 && this.attemptsInteger!.intValue() > 0)
+                                 && jr$int(this.attemptsInteger) > 0)
                         
                                     {
-                                    this.weblisketSession!.setAttempts(new Integer(this.attemptsInteger!.intValue() +1));
+                                    this.weblisketSession!.setAttempts(new Integer((jr$int(this.attemptsInteger) +1 | 0)));
     
 
                                     }
@@ -292,7 +310,7 @@ this.weblisketSession!.setPassword(newPassword);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "invalidateSession()", e);
@@ -321,7 +339,7 @@ this.weblisketSession!.setPassword(newPassword);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new Integer(TagSupport.EVAL_BODY_INCLUDE).intValue();;
+                        return jr$int(new Integer(TagSupport.EVAL_BODY_INCLUDE));
     
  }
  catch (caught: any) {
@@ -329,7 +347,7 @@ this.weblisketSession!.setPassword(newPassword);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "invalidateSession()", e);
@@ -370,14 +388,14 @@ this.weblisketSession!.setPassword(newPassword);
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let timeFirst: number = calendar.getTimeInMillis() -sessionTimout;;
+    let timeFirst: number = jr$lsub(calendar.getTimeInMillis(), sessionTimout);;
     
 
                         if(timeFirst > timeCreated)
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     
@@ -404,7 +422,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isSessionOld()");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.TRUE.valueOf();;
+                        return jr$bool(true);
     
 
                                     }
@@ -414,7 +432,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isSessionOld()");
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     this.logUtil!.putF("Role Is Not In Session", this, "isSessionOld()");
@@ -429,7 +447,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isSessionOld()");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.isRarelyUsedSession().valueOf();;
+                        return jr$bool(this.isRarelyUsedSession());
     
  }
  catch (caught: any) {
@@ -437,7 +455,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isSessionOld()");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "isSessionOld()", e);
@@ -478,10 +496,10 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isSessionOld()");
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let timeFirst: number = calendar.getTimeInMillis() -lastAccess;;
+    let timeFirst: number = jr$lsub(calendar.getTimeInMillis(), lastAccess);;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     
@@ -509,7 +527,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isRarelyUsedSession()");
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     this.logUtil!.putF("Role Is Not In Session", this, "isRarelyUsedSession()");
@@ -539,7 +557,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isRarelyUsedSession()");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.TRUE.valueOf();;
+                        return jr$bool(true);
     
  }
  catch (caught: any) {
@@ -547,7 +565,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isRarelyUsedSession()");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "isRoleValid()", e);
@@ -592,7 +610,7 @@ stringBuffer!.append("Trying New login<p>");
     let error: string = "Failed to set valid role";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "validRole()", e);
@@ -641,7 +659,7 @@ stringBuffer!.append("Trying New login<p>");
     let error: string = "Failed to set role invalid";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "invalidRole()", e);
@@ -693,7 +711,7 @@ stringBuffer!.append("Trying New login<p>");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.TRUE.valueOf();;
+                        return jr$bool(true);
     
 
                                     }
@@ -704,7 +722,7 @@ stringBuffer!.append("Trying New login<p>");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.FALSE.valueOf();;
+                        return jr$bool(false);
     
 
                                     }
@@ -713,7 +731,7 @@ stringBuffer!.append("Trying New login<p>");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.FALSE.valueOf();;
+                        return jr$bool(false);
     
  }
  catch (caught: any) {
@@ -721,7 +739,7 @@ stringBuffer!.append("Trying New login<p>");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "isAuthenticationSessionValid()", e);
@@ -747,10 +765,10 @@ stringBuffer!.append("Trying New login<p>");
     processIfNewLogin(): boolean{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
                         
                                     {
-                                    this.logUtil!.putF("Starting for User: " +this.userName +" Attempt: " +this.weblisketSession!.getAttempts(), this, "processIfNewLogin()");
+                                    this.logUtil!.putF("Starting for User: " +this.userName +" Attempt: " +jr$btext(this.weblisketSession!.getAttempts(), jr$int, null), this, "processIfNewLogin()");
     
 
                                     }
@@ -773,19 +791,19 @@ stringBuffer!.append("Trying New login<p>");
                         if(installerInfo!.isValid(this.userName, this.password))
                         
                                     {
-                                    login= org.allbinary.globals.GLOBALS2.LOGINSUCCESS;
+                                    login= GLOBALS2.LOGINSUCCESS;
     
 
                                     }
                                 
                         else {
-                            login= org.allbinary.globals.GLOBALS2.LOGINFAILED;
+                            login= GLOBALS2.LOGINFAILED;
     
 
                         }
                             
 
-                        if(login.compareTo(org.allbinary.globals.GLOBALS2.LOGINSUCCESS) == 0)
+                        if(login.compareTo(GLOBALS2.LOGINSUCCESS) == 0)
                         
                                     {
                                     this.weblisketSession!.setAttempts(new Integer(0));
@@ -794,7 +812,7 @@ stringBuffer!.append("Trying New login<p>");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.TRUE.valueOf();;
+                        return jr$bool(true);
     
 
                                     }
@@ -805,7 +823,7 @@ this.nextAttempt();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.FALSE.valueOf();;
+                        return jr$bool(false);
     
 
                                     }
@@ -816,7 +834,7 @@ this.nextAttempt();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.FALSE.valueOf();;
+                        return jr$bool(false);
     
  }
  catch (caught: any) {
@@ -824,7 +842,7 @@ this.nextAttempt();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "processIfNewLogin()", e);
@@ -859,7 +877,7 @@ this.nextAttempt();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.TRUE.valueOf();;
+                        return jr$bool(true);
     
 
                                     }
@@ -873,7 +891,7 @@ this.nextAttempt();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Boolean.FALSE.valueOf();;
+                        return jr$bool(false);
     
 
                             }
@@ -884,7 +902,7 @@ this.nextAttempt();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "isSetToInvalidate()", e);
@@ -919,7 +937,7 @@ this.weblisketSession= new BasicWeblisketSession(pageContext);
 this.getFormData();
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Started", this, this.tagStrings!.DO_START_TAG);
@@ -934,11 +952,11 @@ this.getFormData();
                         
                                     {
                                     
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.CHANGEPASSWORD) == 0)
+                        if(this.command.compareTo(GLOBALS2.CHANGEPASSWORD) == 0)
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Change Password", this, this.tagStrings!.DO_START_TAG);
@@ -981,7 +999,7 @@ this.getFormData();
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("INVALIDATESESSION", this, this.tagStrings!.DO_START_TAG);
@@ -1008,7 +1026,7 @@ this.getFormData();
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Processing Invalidation", this, this.tagStrings!.DO_START_TAG);
@@ -1019,7 +1037,7 @@ this.getFormData();
 pageContext!.getOut()!.print("Please login again.<p>");
     
 
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1046,7 +1064,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Preparing session for invalidation", this, this.tagStrings!.DO_START_TAG);
@@ -1055,7 +1073,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                                     }
                                 
 
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1094,7 +1112,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Authenticated session is valid", this, this.tagStrings!.DO_START_TAG);
@@ -1103,7 +1121,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                                     }
                                 
 
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1137,7 +1155,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Processing new login.", this, this.tagStrings!.DO_START_TAG);
@@ -1150,7 +1168,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Role is valid - Processing new login", this, this.tagStrings!.DO_START_TAG);
@@ -1158,10 +1176,10 @@ pageContext!.getOut()!.print("Please login again.<p>");
 
                                     }
                                 
-pageContext!.getOut()!.print(validRole());
+pageContext!.getOut()!.print(this.validRole());
     
 
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1188,7 +1206,7 @@ pageContext!.getOut()!.print(validRole());
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Role is not valid - Processing new login", this, this.tagStrings!.DO_START_TAG);
@@ -1196,10 +1214,10 @@ pageContext!.getOut()!.print(validRole());
 
                                     }
                                 
-pageContext!.getOut()!.print(invalidRole());
+pageContext!.getOut()!.print(this.invalidRole());
     
 
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1229,7 +1247,7 @@ pageContext!.getOut()!.print(invalidRole());
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Invalid Login", this, this.tagStrings!.DO_START_TAG);
@@ -1254,7 +1272,7 @@ pageContext!.getOut()!.print(invalidRole());
                         }
                             
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     
@@ -1278,7 +1296,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
 
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     

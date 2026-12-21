@@ -50,6 +50,12 @@ import { LicensingException } from '../org/allbinary/logic/system/security/licen
 import { ValidatedViewHelperFactory } from '../taghelpers/ValidatedViewHelperFactory.js';
 //not GWT import const ValidatedViewHelperFactory
 
+import { LogConfigTypeFactory } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -70,6 +76,9 @@ import { ValidatedViewHelperFactory } from '../taghelpers/ValidatedViewHelperFac
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { TransformTag } from './TransformTag.js';
 //sameFolderImports - not GWT import - same folder const TransformTag
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class ValidationTransformTag extends TransformTag {
         
@@ -113,7 +122,7 @@ this.logic= logic;
     let helperClass: Function = this.getHelper()!.constructor!;;
     
 
-    let method: Method = helperClass!.getMethod(commonStrings!.IS_VALID, 
+    let method: Method = helperClass!.getMethod(this.commonStrings!.IS_VALID, 
                             null)!;;
     
 
@@ -124,7 +133,7 @@ this.logic= logic;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return result.valueOf();;
+                        return jr$bool(result);
     
  }
  catch (caught: any) {
@@ -132,7 +141,7 @@ this.logic= logic;
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.IS_VALID, e);
@@ -179,7 +188,7 @@ this.logic= logic;
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "validationInfo()", e);
@@ -204,7 +213,7 @@ this.logic= logic;
     public doStartTag(): number{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     
@@ -225,7 +234,7 @@ stringBuffer!.append("\nRequest URI: ");
     
 stringBuffer!.append(request.getRequestURI());
     
-this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
     
 
                                     }
@@ -239,7 +248,7 @@ this.setHelper();
                                     super.doStartTag();
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     
@@ -253,7 +262,7 @@ stringBuffer!.append("\nLogic includes body if true=");
     
 stringBuffer!.appendboolean(this.logic);
     
-this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
     
 
                                     }
@@ -288,7 +297,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
                             pageContext!.getOut()!.print(this.validationInfo());
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     
@@ -304,7 +313,7 @@ stringBuffer!.append("\nLogic skips body if true=");
     
 stringBuffer!.appendboolean(this.logic);
     
-this.logUtil!.putF(stringBuffer!.toString(), this, tagStrings!.DO_START_TAG);
+this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG);
     
 
                                     }
@@ -370,7 +379,7 @@ AbResponseHandler.sendJspTagRedirect(this.pageContext, e);
 
     public doEndTag(): number{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("Tag Ended", this, "doEndTag");

@@ -43,6 +43,15 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 import { LicensingException } from '../../org/allbinary/logic/system/security/licensing/LicensingException.js';
 //not GWT import const LicensingException
 
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -90,7 +99,7 @@ this.setTagRequestHelperFactory(new PaymentGatewayHelperFactory());
     let helperClass: Function = anyType!.constructor!;;
     
 
-    let method: Method = helperClass!.getMethod(commonStrings!.PROCESS, 
+    let method: Method = helperClass!.getMethod(this.commonStrings!.PROCESS, 
                             null)!;;
     
 
@@ -121,7 +130,7 @@ this.logUtil!.put("LicensingException", this, this.commonStrings!.PROCESS, e);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e);
@@ -150,7 +159,7 @@ this.logUtil!.put("LicensingException", this, this.commonStrings!.PROCESS, e);
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)
                         
                                     {
                                     
@@ -165,7 +174,7 @@ this.logUtil!.put("LicensingException", this, this.commonStrings!.PROCESS, e);
                             }
                     
 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0)
                         
                                     {
                                     

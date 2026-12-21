@@ -81,6 +81,12 @@ import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 import { CustomizerUtil } from '../../../../../../../../views/business/context/modules/storefront/customizer/CustomizerUtil.js';
 //not GWT import const CustomizerUtil
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -114,7 +120,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("View Name: " +transformInfoInterface!.getName(), this, "PageViewValidation()");
@@ -131,7 +137,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let isValid: Boolean = Boolean.TRUE;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.IS_VALID);
@@ -149,7 +155,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let allViewsToBeModifiedVector: BasicArrayList = pageObjectConfigInterface!.getGroupTransforms()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Views To Be Modified: " +allViewsToBeModifiedVector!.size(), this, "get(transformInfoInterface)");
@@ -174,7 +180,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let viewNameOfViewToBeModified: string = transformInfoInterface!.getName()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -198,7 +204,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "insert()");
     let specifiedTransformInfoInterface: TransformInfoInterface = transformInfoEntityInterface!.get(viewNameOfViewToBeModified, httpTransformInfoInterface!.getPropertiesHashMap(), httpTransformInfoInterface!.getPageContext())!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -219,7 +225,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "insert()");
     let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
     
 
-    let title: string = specifiedTransformInfoInterface!.getName()!.substring(this.getTransformInfoInterface()!.getStoreName()!.length())!;;
+    let title: string = specifiedTransformInfoInterface!.getName()!.substring(this.getTransformInfoInterface()!.getStoreName()!.length)!;;
     
 
                         if(title.compareTo("index") == 0)
@@ -261,7 +267,7 @@ document.appendChild(pageValidation!.toXmlNode(document));
     let documentString: string = XmlDocumentHelper.toString(document)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -301,7 +307,7 @@ CustomizerUtil.getInstance()!.write(specifiedTransformInfoInterface, documentStr
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate", this, this.commonStrings!.IS_VALID, e);
@@ -362,7 +368,7 @@ CustomizerUtil.getInstance()!.write(specifiedTransformInfoInterface, documentStr
     let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
     
 
-    let title: string = specifiedTransformInfoInterface!.getName()!.substring(this.getTransformInfoInterface()!.getStoreName()!.length())!;;
+    let title: string = specifiedTransformInfoInterface!.getName()!.substring(this.getTransformInfoInterface()!.getStoreName()!.length)!;;
     
 
                         if(title.compareTo("index") == 0)
@@ -409,7 +415,7 @@ stringBuffer!.append("PageValidation Info:" +pageValidation!.validationInfo());
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

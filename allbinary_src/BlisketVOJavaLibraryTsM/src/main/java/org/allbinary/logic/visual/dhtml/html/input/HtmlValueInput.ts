@@ -61,7 +61,7 @@ public constructor (before: string, type: string, name: string, value: string, a
     
 this.value= stringUtil!.EMPTY_STRING;
     
-addAttribute(this.VALUE, value);
+this.addAttribute(this.VALUE, value);
     
 }
 

@@ -74,6 +74,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$fround = globalThis.Math.fround;
+const jr$imul = globalThis.Math.imul;
+
 export class ImageComparisonResult
             extends Object
          {
@@ -185,7 +188,7 @@ this.imageWidth= imageWidth;
 this.imageHeight= imageHeight;
     
 
-                        if(!this.isSameWidth || !this.isSameHeight)
+                        if(!this.isSameWidth ||  !this.isSameHeight)
                         
                                     {
                                     
@@ -205,10 +208,10 @@ this.logUtil!.putF("2: " +imageUtil!.toString(bufferedImage2), this, this.common
 
     public getMatchingPercent(): number{
 
-                        if(this.matchingPercent ==  -1)
+                        if(this.matchingPercent ==   -1)
                         
                                     {
-                                    this.matchingPercent= this.pixelsThatMatch /(this.imageWidth *this.imageHeight);
+                                    this.matchingPercent= jr$fround(jr$fround(this.pixelsThatMatch) /(jr$imul(this.imageWidth, this.imageHeight)));
     
 
                                     }

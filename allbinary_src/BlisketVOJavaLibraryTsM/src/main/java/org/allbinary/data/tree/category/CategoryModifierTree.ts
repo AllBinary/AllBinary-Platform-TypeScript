@@ -44,6 +44,12 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -67,6 +73,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { CategoryModifierTreeInterface } from './CategoryModifierTreeInterface.js';
 //sameFolderImports - not GWT import - same folder const CategoryModifierTreeInterface
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class CategoryModifierTree extends CategoryPrivateTree implements CategoryModifierTreeInterface {
         
 
@@ -83,7 +92,7 @@ public constructor (categoryFactoryInterface: CategoryFactoryInterface){
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)");
@@ -98,7 +107,7 @@ public constructor (categoryFactoryInterface: CategoryFactoryInterface){
     public insert(parentCategoryInterface: CategoryInterface, newChildCategoryInterface: CategoryInterface){
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF("Inserting", this, "insert()");
@@ -107,7 +116,7 @@ public constructor (categoryFactoryInterface: CategoryFactoryInterface){
                                     }
                                 
 
-                        if(parentCategoryInterface!.isValid().valueOf())
+                        if(jr$bool(parentCategoryInterface!.isValid()))
                         
                                     {
                                     parentCategoryInterface!.addChild(newChildCategoryInterface);
@@ -118,7 +127,7 @@ public constructor (categoryFactoryInterface: CategoryFactoryInterface){
 this.directory.create(directoryToBeCreatedAbPath);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF("Saving", this, "insert()");
@@ -148,7 +157,7 @@ this.save(newChildCategoryInterface);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "insert", e);
@@ -167,7 +176,7 @@ this.save(newChildCategoryInterface);
     public delete(parentCategoryInterface: CategoryInterface, existingChildCategoryInterface: CategoryInterface){
 
  try { 
-                        if(parentCategoryInterface!.isValid().valueOf())
+                        if(jr$bool(parentCategoryInterface!.isValid()))
                         
                                     {
                                     parentCategoryInterface!.addChild(existingChildCategoryInterface);
@@ -201,7 +210,7 @@ this.directory.remove(directoryToBeDeletedAbPath);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.delete, e);

@@ -147,13 +147,13 @@ console.log(list.toString());
 
     public reverse(list: BasicArrayList){
 
-    let lastMinusOneIndex: number = list.size() -2;;
+    let lastMinusOneIndex: number = list.size() -2 | 0;;
     
 
     let temp: any;;
     
 
-    let size: number = globalThis.Math.trunc(lastMinusOneIndex /2);;
+    let size: number = (lastMinusOneIndex /2 | 0);;
     
 
     let secondSwapIndex: number= 0;;
@@ -163,15 +163,15 @@ console.log(list.toString());
 
 
                         for (
-    let index: number = 0;index <= size; index++)
+    let index: number = 0;index <= size; index= index +1 | 0)
         {
-secondSwapIndex= lastMinusOneIndex -index;
+secondSwapIndex= lastMinusOneIndex -index | 0;
     
 temp= list.removeAt(index);
     
 list.addAt(index, list.removeAt(secondSwapIndex));
     
-list.addAt(secondSwapIndex +1, temp);
+list.addAt((secondSwapIndex +1 | 0), temp);
     
 }
 
@@ -197,7 +197,7 @@ stringBuffer!.appendint(size);
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 
     let usedList: BasicArrayList = list.objectArray[index]! as BasicArrayList;;

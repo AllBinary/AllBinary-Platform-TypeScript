@@ -92,7 +92,7 @@ private constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new GameState(name, this.index++);
+                        return new GameState(name, ((this.index= this.index +1 | 0) - 1 | 0));
     
 }
 

@@ -34,6 +34,12 @@ import { Document } from '../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -68,7 +74,7 @@ public constructor (server: string, from: string, to: string, subject: string, t
 
             super();
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
                         
                                     {
                                     this.email= new Email(from, to, subject, server, textBody, htmlAttachment, contentBase, true);

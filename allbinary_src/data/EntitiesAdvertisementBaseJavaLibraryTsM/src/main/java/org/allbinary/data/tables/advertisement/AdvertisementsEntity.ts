@@ -64,6 +64,12 @@ import { AbSqlBean } from '../../../../../org/allbinary/logic/communication/sql/
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
 type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringMaker;
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -110,7 +116,7 @@ this.setTableName(this.tableName);
  try { super.deleteWhere(EntryData.getInstance()!.ID, value);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.commonStrings!.delete);
@@ -124,7 +130,7 @@ this.setTableName(this.tableName);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.delete, e);
@@ -141,9 +147,9 @@ this.setTableName(this.tableName);
 get(...args: any[]): any {
    
    
-    if (args.length === 1 && typeof args[0] === 'string') return this.get$overload1(args[0]);
-   
     if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.get$overload2(args[0], args[1]);
+   
+    if (args.length === 1 && typeof args[0] === 'string') return this.get$overload1(args[0]);
    
    throw new TypeError('No matching overload: get'); }
   

@@ -18,8 +18,6 @@
         
 
 
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
 import { awt } from '../../../../java/awt.js';
 //not GWT import const awt
 
@@ -36,6 +34,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 //not plain js import { CommonStrings } 
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
+
+import { GroupLayout } from '../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
 
 
 
@@ -55,14 +59,10 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { Graphics } from './Graphics.js';
+        import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
 
-export class ImageJPanel extends javax.swing.JPanel {
+export class ImageJPanel extends JPanel {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -111,13 +111,13 @@ this.isDrawn= true;
 
     initComponents(){
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 400, Short.MAX_VALUE));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 400, 32767));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 300, Short.MAX_VALUE));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 300, 32767));
     
 }
 

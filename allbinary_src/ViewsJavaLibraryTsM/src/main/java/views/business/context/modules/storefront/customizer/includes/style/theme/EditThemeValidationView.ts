@@ -70,6 +70,12 @@ import { Document } from '../../../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -138,7 +144,7 @@ document.appendChild(domNodeInterface!.toXmlNode(document));
     let documentString: string = XmlDocumentHelper.toString(document)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.putF("Setting Data: " +documentString, this, this.commonStrings!.CONSTRUCTOR);
@@ -160,7 +166,7 @@ this.getTransformInfoInterface()!.setData(documentString);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate", this, this.commonStrings!.IS_VALID, e);
@@ -200,7 +206,7 @@ stringBuffer!.append(this.validationInterface!.validationInfo());
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

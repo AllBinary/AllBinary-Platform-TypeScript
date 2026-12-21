@@ -73,6 +73,12 @@ import { Node } from '../../../org/w3c/dom/Node.js';
 import { HttpStoreComponentView } from '../../../views/business/context/modules/storefront/HttpStoreComponentView.js';
 //not GWT import const HttpStoreComponentView
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -92,6 +98,10 @@ import { HttpStoreComponentView } from '../../../views/business/context/modules/
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InventoryView extends HttpStoreComponentView implements DomNodeInterface {
         
 
@@ -111,7 +121,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public toXmlNode(document: Document): Node{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Starting", this, "toXmlNode");
@@ -128,7 +138,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
     let itemVector: BasicArrayList = inventoryEntityInterface!.getItems(StoreFrontFactory.getInstance(this.getTransformInfoInterface()!.getStoreName()))!;;
     
-inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, new Integer(itemVector!.size()).toString()));
+inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(new Integer(itemVector!.size())), jr$int, null)));
     
 
     let size: number = itemVector!.size()!;;
@@ -177,7 +187,7 @@ inventoryNode!.appendChild(node);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "toXmlNode", e);
@@ -222,7 +232,7 @@ this.addDomNodeInterface(this as DomNodeInterface);
     let error: string = "Failed to view Inventory";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);

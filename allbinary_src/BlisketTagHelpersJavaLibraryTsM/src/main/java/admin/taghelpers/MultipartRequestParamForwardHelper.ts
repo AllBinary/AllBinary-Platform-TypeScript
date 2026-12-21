@@ -64,6 +64,12 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { HelperTag } from '../../tags/HelperTag.js';
 //not GWT import const HelperTag
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -150,7 +156,7 @@ this.pageContext!.forward(stringBuffer!.toString());
     let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(commonStrings!.EXCEPTION, this, "forward()", e);

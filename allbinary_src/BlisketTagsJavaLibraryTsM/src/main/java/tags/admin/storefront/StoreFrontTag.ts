@@ -32,6 +32,9 @@ import { LicensingException } from '../../../org/allbinary/logic/system/security
 import { StoreValidationTransformTag } from '../../../tags/StoreValidationTransformTag.js';
 //not GWT import const StoreValidationTransformTag
 
+import { GLOBALS2 } from '../../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
 
 
 
@@ -82,7 +85,7 @@ this.setObjectFile("views.admin.storefront.AddValidationStoreFrontView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
                         
                                     {
                                     
@@ -94,7 +97,7 @@ this.setObjectFile("views.admin.storefront.AddValidationStoreFrontView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.EDIT) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.EDIT) == 0)
                         
                                     {
                                     this.setName("Edit Validation StoreFront View");
@@ -127,7 +130,7 @@ this.setObjectFile("views.admin.storefront.DeleteValidationStoreFrontView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.BACKUP) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.BACKUP) == 0)
                         
                                     {
                                     
@@ -139,7 +142,7 @@ this.setObjectFile("views.admin.storefront.DeleteValidationStoreFrontView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.RESTORE) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.RESTORE) == 0)
                         
                                     {
                                     

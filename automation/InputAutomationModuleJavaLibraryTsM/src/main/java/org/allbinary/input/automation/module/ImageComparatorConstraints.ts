@@ -73,6 +73,9 @@ import { ImageComparatorConstraintsInterface } from '../../../../../org/allbinar
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class ImageComparatorConstraints
             extends Object
          implements ImageComparatorConstraintsInterface {
@@ -234,7 +237,7 @@ this.maxNonMatchingPixelDeltas= maxNonMatchingPixelDeltas;
 
     public isFrameAllowed(frame: number): boolean{
 
-    let remainder: number = ((frame +1) % this.doImageComparisonEveryNthFrame);;
+    let remainder: number = (jr$rem((frame +1) | 0, this.doImageComparisonEveryNthFrame));;
     
 this.logUtil!.putF(" Frame: " +frame +" remainder: " +remainder +" this.doImageComparisonEveryNthFrame: " +this.doImageComparisonEveryNthFrame, this, "isCollisionWithAvoidRectangles");
     

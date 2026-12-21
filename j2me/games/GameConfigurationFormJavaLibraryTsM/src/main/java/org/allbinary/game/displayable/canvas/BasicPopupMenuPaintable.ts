@@ -105,6 +105,8 @@ import { SWTJOGLProcessor } from '../../../../../org/allbinary/graphics/threed/S
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$imul = globalThis.Math.imul;
+
 export class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontInterface {
         
 
@@ -178,7 +180,7 @@ this.drawStringUtil!.updateMeasurement(graphics, this.label);
                         if(J2MEUtil.isHTML() || isOpenGL)
                         
                                     {
-                                    BORDER= MyFontProcessor.defaultCharWidth(font) /2;
+                                    BORDER= (MyFontProcessor.defaultCharWidth(font) /2 | 0);
     
 
                                     }
@@ -193,20 +195,20 @@ this.drawStringUtil!.updateMeasurement(graphics, this.label);
                                     }
                                 
                         else {
-                            BORDER= MyFontProcessor.defaultCharWidth(font) *2;
+                            BORDER= MyFontProcessor.defaultCharWidth(font) *2 | 0;
     
 
                         }
                             
 this.BORDER= BORDER;
     
-this.heightOffset= this.rectangle.getHeight() -(font.getHeight() *BasicPopupMenuPaintable.NAME.length);
+this.heightOffset= this.rectangle.getHeight() -(jr$imul(font.getHeight(), BasicPopupMenuPaintable.NAME.length)) | 0;
     
 
                         if(OpenGLFeatureUtil.getInstance()!.isAnyThreed())
                         
                                     {
-                                    this.heightOffset -= font.getHeight() +2;
+                                    this.heightOffset= this.heightOffset -(font.getHeight() +2) | 0;
     
 
                         if(AndroidUtil.isAndroid())
@@ -218,7 +220,7 @@ this.heightOffset= this.rectangle.getHeight() -(font.getHeight() *BasicPopupMenu
                                     }
                                 
                         else {
-                            this.heightOffset -= font.getHeight() +2;
+                            this.heightOffset= this.heightOffset -(font.getHeight() +2) | 0;
     
 
                         }
@@ -226,7 +228,7 @@ this.heightOffset= this.rectangle.getHeight() -(font.getHeight() *BasicPopupMenu
 
                                     }
                                 
-this.offset= (this.heightOffset>>1) +((SWTJOGLProcessor.getInstance()!.isJOGL() ? 4 : 0));
+this.offset= (this.heightOffset>>1) +((SWTJOGLProcessor.getInstance()!.isJOGL() ? 4 : 0)) | 0;
     
 this.myFontProcessor= MyFontProcessor.getInstance();
     
@@ -287,7 +289,7 @@ this.animationInterface!.paintXY(graphics, x, y);
     
 this.basicSetColorUtil!.setBasicColorP(graphics, this.foregroundBasicColor);
     
-this.drawStringUtil!.paintVerticle(graphics, this.label, x +this.BORDER, y +this.offset, 0);
+this.drawStringUtil!.paintVerticle(graphics, this.label, (x +this.BORDER | 0), (y +this.offset | 0), 0);
     
 graphics.drawRect(x, y, width, height);
     

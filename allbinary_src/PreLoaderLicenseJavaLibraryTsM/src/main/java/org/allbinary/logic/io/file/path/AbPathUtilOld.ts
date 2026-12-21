@@ -47,6 +47,12 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
 import { StringValidationUtil } from '../../../../../../org/allbinary/logic/string/StringValidationUtil.js';
 //not GWT import const StringValidationUtil
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -103,11 +109,11 @@ getExtension(...args: any[]): any {
     
     if (args.length === 1 && args[0] instanceof AbPath) return this.getExtension$overload2(args[0]);
     
+    if (args.length === 1 && typeof args[0] === 'string') return this.getExtension$overload3(args[0]);
+   
     if (args.length === 1 && args[0] == null) return this.getExtension$overload1(args[0]);
    
     if (args.length === 1 && args[0] == null) return this.getExtension$overload2(args[0]);
-   
-    if (args.length === 1 && typeof args[0] === 'string') return this.getExtension$overload3(args[0]);
    
     if (args.length === 1) return this.getExtension$overload1(args[0]);
     
@@ -155,13 +161,13 @@ getExtension(...args: any[]): any {
                                     }
                                 
 
-    let beginIndex: number = filePath!.length -AbPathUtilOld.MIN;;
+    let beginIndex: number = filePath!.length -AbPathUtilOld.MIN | 0;;
     
 
-    let extension: string = filePath!.substring(beginIndex +1)!;;
+    let extension: string = filePath!.substring((beginIndex +1 | 0))!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("FileExtension: " +extension, this, "getExtension()");
@@ -184,11 +190,11 @@ getWithoutExtension(...args: any[]): any {
     
     if (args.length === 1 && args[0] instanceof AbPath) return this.getWithoutExtension$overload2(args[0]);
     
+    if (args.length === 1 && typeof args[0] === 'string') return this.getWithoutExtension$overload3(args[0]);
+   
     if (args.length === 1 && args[0] == null) return this.getWithoutExtension$overload1(args[0]);
    
     if (args.length === 1 && args[0] == null) return this.getWithoutExtension$overload2(args[0]);
-   
-    if (args.length === 1 && typeof args[0] === 'string') return this.getWithoutExtension$overload3(args[0]);
    
     if (args.length === 1) return this.getWithoutExtension$overload1(args[0]);
     
@@ -236,13 +242,13 @@ getWithoutExtension(...args: any[]): any {
                                     }
                                 
 
-    let endIndex: number = filePath!.length -AbPathUtilOld.MIN;;
+    let endIndex: number = filePath!.length -AbPathUtilOld.MIN | 0;;
     
 
     let pathWithoutExtension: string = filePath!.substring(0, endIndex)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("FileWithoutExtension: " +pathWithoutExtension, this, "getWithoutExtension()");
@@ -331,7 +337,7 @@ getWithoutExtension(...args: any[]): any {
                                     }
                                 
 
-                        if(path[path.length -1] == this.abPathData!.SEPARATORCHAR)
+                        if(path[(path.length -1 | 0)] == this.abPathData!.SEPARATORCHAR)
                         
                                     {
                                     
@@ -449,7 +455,7 @@ getWithoutExtension(...args: any[]): any {
                         return categoryPath;
     
 
-                        if(categoryPath!.length == endIndex +1)
+                        if(categoryPath!.length == (endIndex +1 | 0))
                         
                                     {
                                     
@@ -466,7 +472,7 @@ getWithoutExtension(...args: any[]): any {
                                 
                         else {
                             
-    let categoryName: string = categoryPath!.substring(endIndex +1)!;;
+    let categoryName: string = categoryPath!.substring((endIndex +1 | 0))!;;
     
 
 
@@ -510,14 +516,14 @@ getWithoutExtension(...args: any[]): any {
                                     }
                                 
 
-                        if(categoryPath!.length == endIndex +1)
+                        if(categoryPath!.length == (endIndex +1 | 0))
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.removeNameFromPath(categoryPath!.substring(0, endIndex -1));;
+                        return this.removeNameFromPath(categoryPath!.substring(0, (endIndex -1 | 0)));;
     
 
                                     }

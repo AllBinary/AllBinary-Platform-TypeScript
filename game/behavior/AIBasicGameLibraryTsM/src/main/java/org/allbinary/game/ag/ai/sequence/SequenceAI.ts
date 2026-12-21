@@ -93,7 +93,7 @@ this.getArtificialIntelligenceInterface()[this.index]!.processAI(allBinaryLayerM
 
 
     public next(){
-this.index++;
+this.index= this.index +1 | 0;
     
 
     let artificialIntelligenceInterface: ArtificialIntelligenceInterface = this.getSelectedArtificialIntelligenceInterface()!;;

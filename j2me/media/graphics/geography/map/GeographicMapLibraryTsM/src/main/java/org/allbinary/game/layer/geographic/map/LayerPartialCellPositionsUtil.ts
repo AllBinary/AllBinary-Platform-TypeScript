@@ -83,13 +83,13 @@ reusableList!.clear();
     let topLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP(), layerInterface!.getYP())!;;
     
 
-    let topRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() +layerInterface!.getWidth(), layerInterface!.getYP())!;;
+    let topRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow((layerInterface!.getXP() +layerInterface!.getWidth() | 0), layerInterface!.getYP())!;;
     
 
-    let bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP(), layerInterface!.getYP() +layerInterface!.getHeight())!;;
+    let bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP(), (layerInterface!.getYP() +layerInterface!.getHeight() | 0))!;;
     
 
-    let bottomRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() +layerInterface!.getWidth(), layerInterface!.getYP() +layerInterface!.getHeight())!;;
+    let bottomRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow((layerInterface!.getXP() +layerInterface!.getWidth() | 0), (layerInterface!.getYP() +layerInterface!.getHeight() | 0))!;;
     
 
                         if(topLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
@@ -110,7 +110,7 @@ reusableList!.clear();
                                     }
                                 
 
-                        if(bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomLeftGeographicMapCellPosition))
+                        if(bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION &&  !reusableList!.contains(bottomLeftGeographicMapCellPosition))
                         
                                     {
                                     reusableList!.add(bottomLeftGeographicMapCellPosition);
@@ -119,7 +119,7 @@ reusableList!.clear();
                                     }
                                 
 
-                        if(bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomRightGeographicMapCellPosition))
+                        if(bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION &&  !reusableList!.contains(bottomRightGeographicMapCellPosition))
                         
                                     {
                                     reusableList!.add(bottomRightGeographicMapCellPosition);
@@ -142,16 +142,16 @@ reusableList!.clear();
 reusableList!.clear();
     
 
-    let topLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() +dx, layerInterface!.getYP() +dy)!;;
+    let topLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow((layerInterface!.getXP() +dx | 0), (layerInterface!.getYP() +dy | 0))!;;
     
 
-    let topRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() +layerInterface!.getWidth() +dx, layerInterface!.getYP() +dy)!;;
+    let topRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow((layerInterface!.getXP() +layerInterface!.getWidth() +dx | 0), (layerInterface!.getYP() +dy | 0))!;;
     
 
-    let bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() +dx, layerInterface!.getYP() +layerInterface!.getHeight() +dy)!;;
+    let bottomLeftGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow((layerInterface!.getXP() +dx | 0), (layerInterface!.getYP() +layerInterface!.getHeight() +dy | 0))!;;
     
 
-    let bottomRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() +layerInterface!.getWidth() +dx, layerInterface!.getYP() +layerInterface!.getHeight() +dy)!;;
+    let bottomRightGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow((layerInterface!.getXP() +layerInterface!.getWidth() +dx | 0), (layerInterface!.getYP() +layerInterface!.getHeight() +dy | 0))!;;
     
 
                         if(topLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
@@ -172,7 +172,7 @@ reusableList!.clear();
                                     }
                                 
 
-                        if(bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomLeftGeographicMapCellPosition))
+                        if(bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION &&  !reusableList!.contains(bottomLeftGeographicMapCellPosition))
                         
                                     {
                                     reusableList!.add(bottomLeftGeographicMapCellPosition);
@@ -181,7 +181,7 @@ reusableList!.clear();
                                     }
                                 
 
-                        if(bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomRightGeographicMapCellPosition))
+                        if(bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION &&  !reusableList!.contains(bottomRightGeographicMapCellPosition))
                         
                                     {
                                     reusableList!.add(bottomRightGeographicMapCellPosition);

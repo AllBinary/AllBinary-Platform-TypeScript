@@ -88,7 +88,7 @@ this.logUtil!.putF(MESSAGE, this, METHOD_NAME);
     
 Thread.sleep(100);
     
-index++;
+index= index +1 | 0;
     
 }
 

@@ -73,6 +73,14 @@ const PositionStrings = globalThis.org.allbinary.math.PositionStrings;
 import { Angle } from './Angle.js';
 //sameFolderImports - not GWT import - same folder const Angle
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; } return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class NoDecimalTrigTable
             extends Object
          {
@@ -102,7 +110,7 @@ private constructor (){
 
             super();
         
-    let TOTAL_ANGLE: number = globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE);;
+    let TOTAL_ANGLE: number = AngleFactory.getInstance()!.TOTAL_ANGLE;;
     
 
     let MAX_VALUE: number = (Integer.MAX_VALUE);;
@@ -111,7 +119,7 @@ this.noDecimalSin= new Array(TOTAL_ANGLE).fill(0);
     
 this.noDecimalCos= new Array(TOTAL_ANGLE).fill(0);
     
-this.noDecimalTan= new Array(TOTAL_ANGLE +1).fill(0);
+this.noDecimalTan= new Array((TOTAL_ANGLE +1 | 0)).fill(0);
     
 this.noDecimalSin[0]= 0;
     
@@ -2320,7 +2328,7 @@ this.noDecimalTan[0]=  -174;
     let MIN_VALUE: number = (Integer.MIN_VALUE);;
     
 
-    let ratio: number = (MAX_VALUE -1);;
+    let ratio: number = (jr$lsub(MAX_VALUE, 1));;
     
 
                         if(dy != 0)
@@ -2329,7 +2337,7 @@ this.noDecimalTan[0]=  -174;
                                     
     let dxl: number = (dx);;
     
-ratio= globalThis.Math.trunc(this.SCALE *dxl /dy);
+ratio= jr$ldiv(jr$lmul(this.SCALE, dxl), dy);
     
 
                         if(dx <= 0 && dy < 0)
@@ -2366,7 +2374,7 @@ ratio= globalThis.Math.trunc(this.SCALE *dxl /dy);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (index);
+                        return ((index << 16 >> 16));
     
 
                                     }
@@ -2379,7 +2387,7 @@ ratio= globalThis.Math.trunc(this.SCALE *dxl /dy);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (index);
+                        return ((index << 16 >> 16));
     
 
                                     }
@@ -2411,7 +2419,7 @@ ratio= globalThis.Math.trunc(this.SCALE *dxl /dy);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (index);
+                        return ((index << 16 >> 16));
     
 
                                     }
@@ -2444,7 +2452,7 @@ ratio= globalThis.Math.trunc(this.SCALE *dxl /dy);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (index);
+                        return ((index << 16 >> 16));
     
 
                                     }
@@ -2457,7 +2465,7 @@ ratio= globalThis.Math.trunc(this.SCALE *dxl /dy);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (index);
+                        return ((index << 16 >> 16));
     
 
                                     }
@@ -2489,7 +2497,7 @@ ratio= globalThis.Math.trunc(this.SCALE *dxl /dy);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (index);
+                        return ((index << 16 >> 16));
     
 
                                     }
@@ -2541,38 +2549,38 @@ stringBuffer!.appendint(dy);
 PreLogUtil.put(stringMaker!.append("screenX: ")!.appendint(screenX)!.append(" screenY: ")!.appendint(screenY)!.append(" targetX: ")!.appendint(targetX)!.append(" targetY: ")!.appendint(targetY)!.toString(), this, METHOD_NAME);
     
 
-    let targetX2: number = globalThis.Math.trunc( -targetX);;
+    let targetX2: number = ( -targetX | 0);;
     
 
-    let targetY2: number = globalThis.Math.trunc( -targetY);;
+    let targetY2: number = ( -targetY | 0);;
     
 
-    let screenX2: number = globalThis.Math.trunc( -screenX);;
+    let screenX2: number = ( -screenX | 0);;
     
 
-    let screenY2: number = globalThis.Math.trunc( -screenY);;
+    let screenY2: number = ( -screenY | 0);;
     
 
     let dx: number[] = new Array(4).fill(0);;
     
-dx[0]= (screenX -targetX);
+dx[0]= (screenX -targetX) | 0;
     
-dx[1]= (screenX -targetX2);
+dx[1]= (screenX -targetX2) | 0;
     
-dx[2]= (screenX2 -targetX);
+dx[2]= (screenX2 -targetX) | 0;
     
-dx[3]= (screenX2 -targetX2);
+dx[3]= (screenX2 -targetX2) | 0;
     
 
     let dy: number[] = new Array(4).fill(0);;
     
-dy[0]= (screenY -targetY);
+dy[0]= (screenY -targetY) | 0;
     
-dy[1]= (screenY -targetY2);
+dy[1]= (screenY -targetY2) | 0;
     
-dy[2]= (screenY2 -targetY);
+dy[2]= (screenY2 -targetY) | 0;
     
-dy[3]= (screenY2 -targetY2);
+dy[3]= (screenY2 -targetY2) | 0;
     
 
     let angleOfTarget: number= 0;;
@@ -2599,7 +2607,7 @@ dy[3]= (screenY2 -targetY2);
         {
 angleOfTarget= this.antiTan(dx[index]!, dy[index2]!);
     
-angle= angleFactory!.getAt(globalThis.Math.trunc(angleOfTarget));
+angle= angleFactory!.getAt(angleOfTarget);
     
 stringMaker!.delete(0, stringMaker!.length());
     

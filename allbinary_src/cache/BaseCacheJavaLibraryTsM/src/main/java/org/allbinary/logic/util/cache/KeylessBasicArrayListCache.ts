@@ -82,7 +82,7 @@ public constructor (){
                                     }
                                 
 
-    let list: BasicArrayList = this.getAt(this.index++) as BasicArrayList;;
+    let list: BasicArrayList = this.getAt(((this.index= this.index +1 | 0) - 1 | 0)) as BasicArrayList;;
     
 
 
@@ -121,7 +121,7 @@ super.clear();
 
 
                         for (
-    let index: number = this.list.size() -1;index >= 0; index--)
+    let index: number = this.list.size() -1 | 0;index >= 0; index--)
         {
 basicArrayList= (this.list.objectArray[index]! as BasicArrayList);
     
@@ -151,7 +151,7 @@ stringBuffer!.appendint(this.list.size());
 
 
                         for (
-    let index: number = this.list.size() -1;index >= 0; index--)
+    let index: number = this.list.size() -1 | 0;index >= 0; index--)
         {
 stringBuffer!.append(S_LABEL);
     

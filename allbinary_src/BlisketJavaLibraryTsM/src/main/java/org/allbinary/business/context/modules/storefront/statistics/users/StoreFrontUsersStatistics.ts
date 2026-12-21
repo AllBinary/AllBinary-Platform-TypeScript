@@ -80,6 +80,14 @@ type StdUtil<T = any, U = any> = typeof StdUtil extends abstract new (...args: a
 import { StoreFrontUsersStatisticsData } from './StoreFrontUsersStatisticsData.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontUsersStatisticsData
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class StoreFrontUsersStatistics
             extends Object
          implements StoreFrontUsersStatisticsInterface {
@@ -100,7 +108,7 @@ public constructor (storeFrontInterface: StoreFrontInterface){
 
     let userVector: BasicArrayList = userEntityInterface!.getCustomers()!;;
     
-this.totalNumberOfUsers= new Long(userVector!.size());
+this.totalNumberOfUsers= (userVector!.size());
     
 
     let size: number = userVector!.size()!;;
@@ -138,7 +146,7 @@ this.totalUsersByRoleHashMap!.put(nextUserRole, currentNumberOfUsersForRole);
                                 )
                         
                                     {
-                                    numberOfUsersForRoleLong= new Long(0);
+                                    numberOfUsersForRoleLong= (0);
     
 
                                     }
@@ -147,7 +155,7 @@ this.totalUsersByRoleHashMap!.put(nextUserRole, currentNumberOfUsersForRole);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new Long(numberOfUsersForRoleLong!.longValue() +1);
+                        return (jr$ladd(jr$num(numberOfUsersForRoleLong), 1));
     
 }
 
@@ -179,7 +187,7 @@ this.totalUsersByRoleHashMap!.put(nextUserRole, currentNumberOfUsersForRole);
 
     let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
     
-hashMap!.put(StoreFrontUsersStatisticsData.getInstance()!.NUMBEROFUSERS, this.getNumberOfUsers()!.toString());
+hashMap!.put(StoreFrontUsersStatisticsData.getInstance()!.NUMBEROFUSERS, jr$btext(jr$num(this.getNumberOfUsers()), jr$num, null));
     
 
     let setOfUserRoles: Set = this.totalUsersByRoleHashMap!.keys()!;;
@@ -206,7 +214,7 @@ nextUserRole= userRoleArray[index]! as UserRole;
 
     let totalForRole: Long = this.totalUsersByRoleHashMap!.get(nextUserRole) as Long;;
     
-hashMap!.put(nextUserRole!.toString(), totalForRole!.toString());
+hashMap!.put(nextUserRole!.toString(), jr$btext(jr$num(totalForRole), jr$num, null));
     
 }
 

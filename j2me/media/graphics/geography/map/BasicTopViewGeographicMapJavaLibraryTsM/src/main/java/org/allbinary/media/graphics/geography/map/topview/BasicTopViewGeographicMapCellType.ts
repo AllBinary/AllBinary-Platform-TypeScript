@@ -70,6 +70,9 @@ type BasicArrayListS<T = any, U = any> = typeof BasicArrayListS extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicTopViewGeographicMapCellType
             extends Object
          {
@@ -122,7 +125,7 @@ public constructor (name: string, types: BasicArrayList, cost: number){
         {
 typeAsInteger= (types.get(index) as Integer);
     
-type= typeAsInteger!.intValue();
+type= jr$int(typeAsInteger);
     
 
                         if(GeographicMapCellTypeFactory.getInstance()!.getGeographicMapCellTypeArray()[type] == 

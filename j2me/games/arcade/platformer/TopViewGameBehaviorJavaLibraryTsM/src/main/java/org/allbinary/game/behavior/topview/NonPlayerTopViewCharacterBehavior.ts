@@ -110,7 +110,7 @@ export class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior 
                         if(direction == DirectionFactory.getInstance()!.LEFT)
                         
                                     {
-                                    nextTerrainGeographicMapCellPosition= geographicMapCellPositionFactory!.getAt(geographicMapCellPosition!.getColumn() -1, geographicMapCellPosition!.getRow());
+                                    nextTerrainGeographicMapCellPosition= geographicMapCellPositionFactory!.getAt((geographicMapCellPosition!.getColumn() -1 | 0), geographicMapCellPosition!.getRow());
     
 
                                     }
@@ -119,7 +119,7 @@ export class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior 
                         if(direction == DirectionFactory.getInstance()!.RIGHT)
                         
                                     {
-                                    nextTerrainGeographicMapCellPosition= geographicMapCellPositionFactory!.getAt(geographicMapCellPosition!.getColumn() +1, geographicMapCellPosition!.getRow());
+                                    nextTerrainGeographicMapCellPosition= geographicMapCellPositionFactory!.getAt((geographicMapCellPosition!.getColumn() +1 | 0), geographicMapCellPosition!.getRow());
     
 
                                     }

@@ -105,12 +105,12 @@ public constructor (clientInfo: AbeClientInformationInterface){
     let param: BasicArrayList = new BasicArrayListD();;
     
 
-    let serverUrl: string = getClientInfo()!.getLicenseServer(this.getServer())!;;
+    let serverUrl: string = this.getClientInfo()!.getLicenseServer(this.getServer())!;;
     
 
     let index: number = serverUrl!.lastIndexOf("/")!;;
     
-serverUrl= serverUrl!.substring(0, index +1) +"logservssl.php";
+serverUrl= serverUrl!.substring(0, (index +1 | 0)) +"logservssl.php";
     
 
     let xmlRpcClient: XmlRpcClient = new XmlRpcClient(serverUrl);;
@@ -143,7 +143,7 @@ console.log(CommonLabels.getInstance()!.RESULT_ +CommonSeps.getInstance()!.NEW_L
 console.log("IOException Trying Other Servers");
     
 
-                        if(!e.getMessage()!.startsWith(HOST_NOT_RESOLVED))
+                        if(!e.getMessage()!.startsWith(this.HOST_NOT_RESOLVED))
                         
                                     {
                                     
@@ -159,7 +159,7 @@ console.log("IOException Trying Other Servers");
                             
 
 
-                            throw new Exception(HOST_NOT_RESOLVED_MSG);
+                            throw new Exception(this.HOST_NOT_RESOLVED_MSG);
                     
 
                         }

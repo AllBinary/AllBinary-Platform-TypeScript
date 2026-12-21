@@ -174,7 +174,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance(
  }
    }
  
-index++;
+index= index +1 | 0;
     
 }
 

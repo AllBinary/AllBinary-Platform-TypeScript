@@ -54,9 +54,9 @@ import { PlaynImage } from '../../../../org/microemu/device/playn/PlaynImage.js'
 import { ResourceCallbackStrings } from '../../../../org/microemu/device/ResourceCallbackStrings.js';
 //not GWT import const ResourceCallbackStrings
 
-//not plain js import { Canvas } 
-const Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = typeof Canvas extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = typeof CoreCanvas extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreCanvas;
 
 //not plain js import { CanvasImage } 
 const CanvasImage = globalThis.playn.core.CanvasImage;
@@ -65,6 +65,10 @@ type CanvasImage<T = any, U = any> = typeof CanvasImage extends abstract new (..
 //not plain js import { Callback } 
 const Callback = globalThis.playn.core.util.Callback;
 type Callback<T = any, U = any> = typeof Callback extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Callback;
+
+//not plain js import { CoreImage } 
+const CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = typeof CoreImage extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreImage;
 
 
 
@@ -85,6 +89,8 @@ type Callback<T = any, U = any> = typeof Callback extends abstract new (...args:
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$fround = globalThis.Math.fround;
+
 export class ImageModifierUtil
             extends Object
          {
@@ -121,7 +127,7 @@ export class ImageModifierUtil
     let alphaF: number = alpha;;
     
 
-    let alphaFloat: number = alphaF /255;;
+    let alphaFloat: number = jr$fround(alphaF /255);;
     
 this.setAlphaF(originalImage, image, imageIndex, alphaFloat);
     
@@ -151,10 +157,10 @@ this.setAlpha2(originalImage, image, imageIndex, alpha);
     let canvasImage: CanvasImage = htmlImage!.getImage() as CanvasImage;;
     
 
-    let originalPlaynImage: playn.core.Image = (originalImage as PlaynImage).getImage() as playn.core.Image;;
+    let originalPlaynImage: CoreImage = (originalImage as PlaynImage).getImage() as CoreImage;;
     
 
-    let canvas: Canvas = canvasImage!.canvas()!;;
+    let canvas: CoreCanvas = canvasImage!.canvas()!;;
     
 canvas.clear();
     
@@ -170,7 +176,7 @@ canvas.drawImage(originalPlaynImage, 0, 0);
     let alphaF: number = alpha;;
     
 
-    let alphaFloat: number = alphaF /255;;
+    let alphaFloat: number = jr$fround(alphaF /255);;
     
 
     let htmlImage: PlaynImage = image as PlaynImage;;
@@ -179,7 +185,7 @@ canvas.drawImage(originalPlaynImage, 0, 0);
     let canvasImage: CanvasImage = htmlImage!.getImage() as CanvasImage;;
     
 
-    let canvas: Canvas = canvasImage!.canvas()!;;
+    let canvas: CoreCanvas = canvasImage!.canvas()!;;
     
 canvas.setAlpha(alphaFloat);
     
@@ -220,7 +226,7 @@ this.handleImage(imageArray, index, originalImageArray[index]!);
 
     public handleImage(imageArray: Image[], index: number, image: Image){
 
-    let image3: playn.core.Image = (image as PlaynImage).getImage() as playn.core.Image;;
+    let image3: CoreImage = (image as PlaynImage).getImage() as CoreImage;;
     
 
                         if(image3 != 
@@ -229,7 +235,7 @@ this.handleImage(imageArray, index, originalImageArray[index]!);
                         
                                     {
                                     
-                        if(image3.isReady() || image3.width() +image3.height() <= 0 || image.getName() == this.resourceCallbackStrings!.FROM_DATA)
+                        if(image3.isReady() || jr$fround(image3.width() +image3.height()) <= 0 || image.getName() == this.resourceCallbackStrings!.FROM_DATA)
                         
                                     {
                                     this.copy(imageArray, index, image, image3);
@@ -279,7 +285,7 @@ image3.addCallback(callback);
 }
 
 
-    public copy(imageArray: Image[], index: number, image: Image, image3: playn.core.Image){
+    public copy(imageArray: Image[], index: number, image: Image, image3: CoreImage){
 
  try { 
     let image2: Image = Image.createImage(image3.width(), image3.height())!;;

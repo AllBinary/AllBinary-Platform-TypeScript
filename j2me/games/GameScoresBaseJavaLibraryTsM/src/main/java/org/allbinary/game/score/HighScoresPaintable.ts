@@ -86,6 +86,8 @@ import { HighScores } from './HighScores.js';
 import { HighScore } from './HighScore.js';
 //sameFolderImports - not GWT import - same folder const HighScore
 
+const jr$imul = globalThis.Math.imul;
+
 export class HighScoresPaintable extends Paintable implements ColorChangeListener, UpdateMyFontInterface {
         
 
@@ -147,9 +149,9 @@ graphics.setColor(this.getBasicColorP()!.intValue());
 
     let charHeight: number = this.charHeight;;
     
-graphics.drawString(heading, (width>>1) -topScoresWidth, charHeight, this.anchor);
+graphics.drawString(heading, ((width>>1) -topScoresWidth | 0), charHeight, this.anchor);
     
-graphics.drawString(this.highScores!.getColumnOneHeading(), 10, charHeight *3, this.anchor);
+graphics.drawString(this.highScores!.getColumnOneHeading(), 10, (charHeight *3 | 0), this.anchor);
     
 
     let columnTwoHeading: string = this.highScores!.getColumnTwoHeading()!;;
@@ -157,7 +159,7 @@ graphics.drawString(this.highScores!.getColumnOneHeading(), 10, charHeight *3, t
 
     let columnTwoHeadingWidth: number = graphics.getFont()!.stringWidth(columnTwoHeading)!;;
     
-graphics.drawString(columnTwoHeading, width -10 -columnTwoHeadingWidth, charHeight *3, this.anchor);
+graphics.drawString(columnTwoHeading, (width -10 -columnTwoHeadingWidth | 0), (charHeight *3 | 0), this.anchor);
     
 
     let index: number = 4;;
@@ -178,7 +180,7 @@ graphics.drawString(columnTwoHeading, width -10 -columnTwoHeadingWidth, charHeig
     let highScore: HighScore;;
     
 
-        while(vectorIndex < size && charHeight *index < height -(charHeight *2))
+        while(vectorIndex < size && jr$imul(charHeight, index) < (height -(charHeight *2) | 0))
         {
 highScore= list.objectArray[vectorIndex]! as HighScore;
     
@@ -194,24 +196,24 @@ highScore= list.objectArray[vectorIndex]! as HighScore;
 
                                     }
                                 
-vectorIndex++;
+vectorIndex= vectorIndex +1 | 0;
     
 }
 
 vectorIndex= 0;
     
 
-        while(vectorIndex < size && charHeight *index < height -(charHeight *2))
+        while(vectorIndex < size && jr$imul(charHeight, index) < (height -(charHeight *2) | 0))
         {
 highScore= list.objectArray[vectorIndex]! as HighScore;
     
-graphics.drawString(highScore!.getName(), 10, charHeight *index, this.anchor);
+graphics.drawString(highScore!.getName(), 10, jr$imul(charHeight, index), this.anchor);
     
-graphics.drawString(highScore!.getScoreString(), width -10 -largestSecondColumnWidth, charHeight *index, this.anchor);
+graphics.drawString(highScore!.getScoreString(), (width -10 -largestSecondColumnWidth | 0), jr$imul(charHeight, index), this.anchor);
     
-index++;
+index= index +1 | 0;
     
-vectorIndex++;
+vectorIndex= vectorIndex +1 | 0;
     
 }
 

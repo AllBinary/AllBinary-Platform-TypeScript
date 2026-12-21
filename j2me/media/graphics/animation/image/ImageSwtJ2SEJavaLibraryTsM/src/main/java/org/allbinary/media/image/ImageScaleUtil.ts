@@ -63,6 +63,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { ImageCopyUtil } from './ImageCopyUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCopyUtil
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class ImageScaleUtil
             extends Object
          {
@@ -135,13 +138,13 @@ private constructor (){
     let height: number = originalImage!.getHeight()!;;
     
 
-    let scaleX: number = scaleNominatorX /scaleDenominatorX;;
+    let scaleX: number = jr$fround(scaleNominatorX /scaleDenominatorX);;
     
 
-    let scaleY: number = scaleNominatorY /scaleDenominatorY;;
+    let scaleY: number = jr$fround(scaleNominatorY /scaleDenominatorY);;
     
 
-    let scaledImage: Image = this.imageCopyUtil!.createImageWH(originalImage, globalThis.Math.trunc((scaleX *width)), globalThis.Math.trunc((scaleY *height)), mutable)!;;
+    let scaledImage: Image = this.imageCopyUtil!.createImageWH(originalImage, jr$d2i(jr$fround(scaleX *width)), jr$d2i(jr$fround(scaleY *height)), mutable)!;;
     
 
 
@@ -170,7 +173,7 @@ this.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX,
     let height: number = originalImage!.getHeight()!;;
     
 
-    let scaledImage: Image = this.imageCopyUtil!.createImageWH(originalImage, globalThis.Math.trunc((scaleX *width)), globalThis.Math.trunc((scaleY *height)), mutable)!;;
+    let scaledImage: Image = this.imageCopyUtil!.createImageWH(originalImage, jr$d2i(jr$fround(scaleX *width)), jr$d2i(jr$fround(scaleY *height)), mutable)!;;
     
 originalImageArray[0]= scaledImage;
     

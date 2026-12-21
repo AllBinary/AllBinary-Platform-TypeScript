@@ -179,7 +179,7 @@ writer.setOutput(ios);
     
 iwp.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
     
-iwp.setCompressionQuality(0.95);
+iwp.setCompressionQuality(0.949999988079071);
     
 writer.write(
                             null, new IIOImage(bufferedImage, 

@@ -26,6 +26,13 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class MathUtil
             extends Object
          {
@@ -50,9 +57,9 @@ export class MathUtil
 
         while(digits > 0)
         {
-digits= globalThis.Math.trunc(digits /10);
+digits= (digits /10 | 0);
     
-total++;
+total= total +1 | 0;
     
 }
 
@@ -83,14 +90,14 @@ total++;
     let accumulated: number = value>>1;;
     
 
-    let result: number = (accumulated +(globalThis.Math.trunc(value /accumulated)))>>1;;
+    let result: number = (accumulated +(jr$div(value, accumulated)))>>1;;
     
 
         do
         {
 accumulated= result;
     
-result= (accumulated +(globalThis.Math.trunc(value /accumulated)))>>1;
+result= (accumulated +(jr$div(value, accumulated)))>>1;
     
 }
 
@@ -162,7 +169,7 @@ result= (result +(x /result)) /2;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ((value < 0) ?  -value : value);
+                        return ((value < 0) ? ( -value | 0) : value);
     
 }
 
@@ -172,7 +179,7 @@ result= (result +(x /result)) /2;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ((value < 0) ?  -value : value);
+                        return ((value < 0) ? jr$lsub(0, value) : value);
     
 }
 

@@ -128,7 +128,7 @@ this.logUtil!.putF(CommonStrings.getInstance()!.NOT_IMPLEMENTED, this, "setLoadi
     let index: number = resource.lastIndexOf('/')!;;
     
 
-    let resourcePath: string = resource.substring(index +1)!;;
+    let resourcePath: string = resource.substring((index +1 | 0))!;;
     
 inputStream= resource..javaClass.getResourceAsStream(resourcePath);
     
@@ -190,7 +190,7 @@ inputStream= resource..javaClass.getResourceAsStream(resourcePath);
                                     {
                                     stringMaker!.delete(0, stringMaker!.length());
     
-resourcePath= stringMaker!.append(RES)!.append(COLON)!.append(resource.substring(index +1))!.toString();
+resourcePath= stringMaker!.append(RES)!.append(COLON)!.append(resource.substring((index +1 | 0)))!.toString();
     
 inputStream= resource..javaClass.getResourceAsStream(resourcePath);
     
@@ -217,7 +217,7 @@ inputStream= resource..javaClass.getResourceAsStream(resourcePath);
                                     {
                                     stringMaker!.delete(0, stringMaker!.length());
     
-resourcePath= stringMaker!.append(RESOURCE_STRING)!.append(COLON)!.append(resource.substring(index +1))!.toString();
+resourcePath= stringMaker!.append(RESOURCE_STRING)!.append(COLON)!.append(resource.substring((index +1 | 0)))!.toString();
     
 inputStream= resource..javaClass.getResourceAsStream(resourcePath);
     
@@ -286,7 +286,7 @@ inputStream= resource..javaClass.getResourceAsStream(resourcePath);
     let index: number = resource.indexOf(CommonSeps.getInstance()!.COLON)!;;
     
 
-    let resourcePath: string = resource.substring(index +startIndex)!;;
+    let resourcePath: string = resource.substring((index +startIndex | 0))!;;
     
 
     let inputStream: InputStream = resource..javaClass.getResourceAsStream(resourcePath)!;;

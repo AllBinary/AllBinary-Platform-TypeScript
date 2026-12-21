@@ -97,7 +97,7 @@ this.PREPEND_STRING= prependString!.split('');
     
 this.valueString= PrimitiveLongSingleton.getInstance()!.NUMBER_CHAR_ARRAYS[0]!;
     
-this.primitiveLongUtil= PrimitiveLongUtil.createPowerOfTen(max +1);
+this.primitiveLongUtil= PrimitiveLongUtil.createPowerOfTen((max +1 | 0));
     
 this.max= max;
     
@@ -122,7 +122,7 @@ this.value= 0;
 
     let font: Font = graphics.getFont()!;;
     
-this.offset= font.stringWidth(this.prependString) +MyFontProcessor.defaultCharWidth(font);
+this.offset= font.stringWidth(this.prependString) +MyFontProcessor.defaultCharWidth(font) | 0;
     
 super.updateMeasurement(graphics);
     
@@ -140,7 +140,7 @@ super.updateMeasurement(graphics);
 
 
     public add(value: number){
-this.set(this.value +value);
+this.set((this.value +value | 0));
     
 }
 
@@ -165,7 +165,7 @@ this.valueTotalDigits= this.primitiveLongUtil!.getCurrentTotalDigits();
 
 
     public reduce(value: number){
-this.set(this.value -value);
+this.set((this.value -value | 0));
     
 }
 
@@ -196,7 +196,7 @@ this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
     
 graphics.drawChars(charArray, 0, len, x, y, 0);
     
-graphics.drawChars(charArray2, 0, len2, x -this.offset, y, 0);
+graphics.drawChars(charArray2, 0, len2, (x -this.offset | 0), y, 0);
     
 }
 

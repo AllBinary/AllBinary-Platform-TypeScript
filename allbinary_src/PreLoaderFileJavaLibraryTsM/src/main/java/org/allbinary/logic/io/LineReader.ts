@@ -118,7 +118,7 @@ this.logUtil!.put("File: " +fileName, this, "LineReader", e);
     let nextIndex: number = this.string.indexOf(CommonSeps.getInstance()!.NEW_LINE, this.index)!;;
     
 
-                        if(nextIndex ==  -1)
+                        if(nextIndex ==   -1)
                         
                                     {
                                     
@@ -170,7 +170,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "hasNext", e);
     let nextIndex: number = this.string.indexOf(CommonSeps.getInstance()!.NEW_LINE, this.index)!;;
     
 
-                        if(nextIndex ==  -1)
+                        if(nextIndex ==   -1)
                         
                                     {
                                     
@@ -184,7 +184,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "hasNext", e);
 
     let temp: string = this.string.substring(this.index, nextIndex)!;;
     
-this.index= nextIndex +1;
+this.index= nextIndex +1 | 0;
     
 
 

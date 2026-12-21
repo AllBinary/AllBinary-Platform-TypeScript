@@ -250,7 +250,7 @@ this.downgradeGameNotificationEvent!.setBasicColorP(geographicMapInterface!.getF
 
 
                         for (
-    let index: number = this.selectedRTSLayersList!.size() -1;index >= 0; index--)
+    let index: number = this.selectedRTSLayersList!.size() -1 | 0;index >= 0; index--)
         {
 
     let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as RTSLayer;;
@@ -577,7 +577,7 @@ this.paintSelectedRTSLayersList= this.selectedRTSLayersList;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.selectedRTSLayersList!.get(this.selectedRTSLayersList!.size() -1) as CollidableDestroyableDamageableLayer;
+                        return this.selectedRTSLayersList!.get((this.selectedRTSLayersList!.size() -1 | 0)) as CollidableDestroyableDamageableLayer;
     
 
                                     }
@@ -610,7 +610,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "selectAllPreselected");
 
 
                         for (
-    let index: number = this.preSelectedRTSLayersList!.size() -1;index >= 0; index--)
+    let index: number = this.preSelectedRTSLayersList!.size() -1 | 0;index >= 0; index--)
         {
 
     let rtsLayer: RTSLayer = this.preSelectedRTSLayersList!.get(index) as RTSLayer;;
@@ -637,7 +637,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "deselectAllPreselected");
 
 
                         for (
-    let index: number = this.preSelectedRTSLayersList!.size() -1;index >= 0; index--)
+    let index: number = this.preSelectedRTSLayersList!.size() -1 | 0;index >= 0; index--)
         {
 
     let rtsLayer: RTSLayer = this.preSelectedRTSLayersList!.get(index) as RTSLayer;;
@@ -657,7 +657,7 @@ this.preSelectedRTSLayersList!.clear();
 
 
                         for (
-    let index: number = this.selectedRTSLayersList!.size() -1;index >= 0; index--)
+    let index: number = this.selectedRTSLayersList!.size() -1 | 0;index >= 0; index--)
         {
 
     let rtsLayer: RTSLayer = this.selectedRTSLayersList!.get(index) as RTSLayer;;

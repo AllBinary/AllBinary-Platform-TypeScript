@@ -144,7 +144,7 @@ this.animationFactoryInitializationVisitor!.dy=  -(this.animationFactoryInitiali
                         if(AndroidUtil.isAndroid())
                         
                                     {
-                                    this.animationFactoryInitializationVisitor!.dx += 3;
+                                    this.animationFactoryInitializationVisitor!.dx= this.animationFactoryInitializationVisitor!.dx +3 | 0;
     
 
                                     }

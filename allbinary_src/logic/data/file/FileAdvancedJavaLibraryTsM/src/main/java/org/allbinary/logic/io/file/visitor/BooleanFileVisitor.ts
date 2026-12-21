@@ -57,6 +57,9 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BooleanFileVisitor
             extends Object
          implements VisitorInterface {
@@ -80,11 +83,11 @@ visit(...args: any[]): any {
    
     if (args.length === 1 && args[0] instanceof AbFile) return this.visit$overload2(args[0]);
     
+    if (args.length === 2 && typeof args[1] === 'string') return this.visit$overload3(args[0], args[1]);
+   
     if (args.length === 1) return this.visit$overload1(args[0]);
    
     if (args.length === 1 && args[0] == null) return this.visit$overload2(args[0]);
-   
-    if (args.length === 2 && typeof args[1] === 'string') return this.visit$overload3(args[0], args[1]);
    
     if (args.length === 1) return this.visit$overload2(args[0]);
     
@@ -120,7 +123,7 @@ visit(...args: any[]): any {
 nextFileFilterString= list.get(index) as string;
     
 
-                        if(this.visit(file, nextFileFilterString).valueOf())
+                        if(jr$bool(this.visit(file, nextFileFilterString)))
                         
                                     {
                                     

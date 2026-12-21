@@ -61,6 +61,9 @@ import { J2SEImmutableImage } from '../../../../org/microemu/device/j2se/J2SEImm
 import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class ImageCopyUtil
             extends Object
          {
@@ -141,10 +144,10 @@ private constructor (){
             
     public createImageScale(originalImage: Image, canvasScale: number, resize: boolean): Image{
 
-    let newWidth: number = globalThis.Math.trunc((originalImage!.getWidth() *canvasScale));;
+    let newWidth: number = jr$d2i(jr$fround(originalImage!.getWidth() *canvasScale));;
     
 
-    let newHeight: number = globalThis.Math.trunc((originalImage!.getHeight() *canvasScale));;
+    let newHeight: number = jr$d2i(jr$fround(originalImage!.getHeight() *canvasScale));;
     
 
                         if(resize)

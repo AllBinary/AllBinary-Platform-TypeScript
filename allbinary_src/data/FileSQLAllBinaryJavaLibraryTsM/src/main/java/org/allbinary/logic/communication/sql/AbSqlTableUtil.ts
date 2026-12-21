@@ -87,6 +87,15 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
 type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringUtil;
 
+import { URLGLOBALS } from '../../../../../org/allbinary/globals/URLGLOBALS.js';
+//not GWT import const URLGLOBALS
+
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -111,6 +120,18 @@ import { StringBuilder } from './StringBuilder.js';
 //sameFolderImports - not GWT import - same folder const StringBuilder
 import { AbSqlTable } from './AbSqlTable.js';
 //sameFolderImports - not GWT import - same folder const AbSqlTable
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; } return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 
 export class AbSqlTableUtil
             extends Object
@@ -188,7 +209,7 @@ export class AbSqlTableUtil
     let fileName: string = tableName +this.EXTENSION;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.SAVING +tableName, this, this.METHOD_GET_OUTPUT_STREAM);
@@ -230,7 +251,7 @@ backupFile!.createNewFile();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put("Create File", this, this.METHOD_GET_OUTPUT_STREAM, e);
@@ -258,10 +279,10 @@ backupFile!.createNewFile();
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let timeLong: Long = new Long(calendar.getTimeInMillis());;
+    let timeLong: Long = (calendar.getTimeInMillis());;
     
 
-    let time: string = timeLong!.toString()!;;
+    let time: string = jr$btext(jr$num(timeLong), jr$num, null);;
     
 
     let stringBuffer: StringMaker = new StringMaker();;
@@ -279,7 +300,7 @@ stringBuffer!.append(time);
     let backupAbPath: AbPath = new AbPath(stringBuffer!.toString());;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -318,7 +339,7 @@ FileUtil.getInstance()!.copy(path, backupAbPath);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.METHOD_BACKUP_FILE, e);
@@ -355,17 +376,17 @@ FileUtil.getInstance()!.copy(path, backupAbPath);
 index= value.indexOf(this.specialCharArray[0]!, lastIndex);
     
 
-                        if(index !=  -1)
+                        if(index !=   -1)
                         
                                     {
                                     
-    let nextLine: string = value.substring(lastIndex, index -1)!;;
+    let nextLine: string = value.substring(lastIndex, (index -1 | 0))!;;
     
 stringBuffer!.append(nextLine);
     
 stringBuffer!.append(this.NEW_LINE);
     
-lastIndex= index +1;
+lastIndex= index +1 | 0;
     
 
                                     }
@@ -410,14 +431,14 @@ lastIndex= index +1;
     let sqlStatement: string = this.sqlStrings!.SELECT_ALL_FROM +tableName;;
     
 
-    let path: string = org.allbinary.globals.URLGLOBALS.getMainPath() +PATH_GLOBALS.getInstance()!.BACKUP_PATH;;
+    let path: string = URLGLOBALS.getMainPath() +PATH_GLOBALS.getInstance()!.BACKUP_PATH;;
     
 
                         if(!Directory.create(new AbPath(path)))
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.ERROR_CREATING +path, this, this.METHOD_BACKUP_TABLE);
@@ -477,7 +498,7 @@ stringBuffer!.append(this.END);
     let sqlStatementLine: string = stringBuffer!.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.APPENDING +sqlStatementLine, this, this.METHOD_BACKUP_TABLE);
@@ -503,7 +524,7 @@ StreamUtil.getInstance()!.close(outputStream);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put("Backup Table Failed\nSQL Statement", this, this.METHOD_BACKUP_TABLE, e);
@@ -531,10 +552,10 @@ StreamUtil.getInstance()!.close(outputStream);
     
 
  try { 
-    let path: string = org.allbinary.globals.URLGLOBALS.getMainPath() +PATH_GLOBALS.getInstance()!.BACKUP_PATH;;
+    let path: string = URLGLOBALS.getMainPath() +PATH_GLOBALS.getInstance()!.BACKUP_PATH;;
     
 
-    let current: number = portion.getCurrent()!.intValue()!;;
+    let current: number = jr$int(portion.getCurrent());;
     
 
                         if(current == 0)
@@ -545,7 +566,7 @@ StreamUtil.getInstance()!.close(outputStream);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.ERROR_CREATING +path, this, this.METHOD_RESTORE_TABLE);
@@ -569,13 +590,13 @@ StreamUtil.getInstance()!.close(outputStream);
     let size: number = bufferedLineReader!.getSize()!;;
     
 
-    let section: number = size /portion.getTotal()!.intValue() +1;;
+    let section: number = jr$ladd(jr$ldiv(size, jr$int(portion.getTotal())), 1);;
     
 
-    let start: number = section *current;;
+    let start: number = jr$lmul(section, current);;
     
 
-    let end: number = start +section;;
+    let end: number = jr$ladd(start, section);;
     
 
                         if(end > size)
@@ -602,7 +623,7 @@ stringBuffer!.append(this.DASH);
 stringBuffer!.append(end);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_RESTORE_TABLE);
@@ -651,7 +672,7 @@ stringBuffer!.append(this.PORTION_RESTORED);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put("Restore Table Failed\nSQL Statement", this, this.METHOD_RESTORE_TABLE, e);

@@ -71,6 +71,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class ImageModifierUtil
             extends Object
          {
@@ -184,13 +187,13 @@ bx= colorModel!.getBlue(dataElements);
     let MAX: number = 255;;
     
 
-    let r: number = (basicColor!.red) /MAX;;
+    let r: number = jr$fround((basicColor!.red) /MAX);;
     
 
-    let g: number = (basicColor!.green) /MAX;;
+    let g: number = jr$fround((basicColor!.green) /MAX);;
     
 
-    let b: number = (basicColor!.blue) /MAX;;
+    let b: number = jr$fround((basicColor!.blue) /MAX);;
     
 
     let width: number = image.getWidth()!;;
@@ -243,11 +246,11 @@ gx= colorModel!.getGreen(dataElements);
     
 bx= colorModel!.getBlue(dataElements);
     
-rx *= r;
+rx= jr$d2i(jr$fround(rx *r));
     
-gx *= g;
+gx= jr$d2i(jr$fround(gx *g));
     
-bx *= b;
+bx= jr$d2i(jr$fround(bx *b));
     
 newBufferedImage!.setRGB(index, index2, (ax<<24) | (rx<<16) | (gx<<8) | (bx));
     
@@ -260,7 +263,7 @@ newBufferedImage!.setRGB(index, index2, (ax<<24) | (rx<<16) | (gx<<8) | (bx));
 
     public setAlpha(unusedOriginalImage: Image, image: Image, imageIndex: number, alphaInt: number){
 
-    let alpha: number = ((alphaInt) << 24 >> 24);;
+    let alpha: number = (alphaInt << 24 >> 24);;
     
 
     let newBufferedImage: BufferedImage = this.imageUtil!.getBufferedImage(image)!;;

@@ -150,7 +150,7 @@ this.animationFactoryInitializationVisitor!.dy= dy;
     public initW(dx: number){
 this.init(dx, 0);
     
-this.animationFactoryInitializationVisitor!.dx +=  -(this.animationFactoryInitializationVisitor!.width>>2);
+this.animationFactoryInitializationVisitor!.dx= this.animationFactoryInitializationVisitor!.dx +  -(this.animationFactoryInitializationVisitor!.width>>2) | 0;
     
 }
 

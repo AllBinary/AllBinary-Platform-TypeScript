@@ -71,6 +71,9 @@ import { GameConfigurationGauge } from './GameConfigurationGauge.js';
 import { GameConfigurationCentral } from './GameConfigurationCentral.js';
 //sameFolderImports - not GWT import - same folder const GameConfigurationCentral
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GameConfigurationUtil
             extends Object
          {
@@ -127,7 +130,7 @@ this.updateChallange(gameOptionsForm, gameConfiguration);
     let smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()!;;
     
 
-    let value: Integer = smallIntegerSingletonFactory!.getAt(gauge.getValue() +gameConfiguration!.getMinValue()!.intValue())!;;
+    let value: Integer = smallIntegerSingletonFactory!.getAt((gauge.getValue() +jr$int(gameConfiguration!.getMinValue()) | 0))!;;
     
 
     let stringBuffer: StringMaker = new StringMaker();;
@@ -138,11 +141,11 @@ stringBuffer!.append(gameConfiguration!.getName());
     
 stringBuffer!.append(this.FROM);
     
-stringBuffer!.appendint(gameConfiguration!.getValue()!.intValue());
+stringBuffer!.appendint(jr$int(gameConfiguration!.getValue()));
     
 stringBuffer!.append(this.TO);
     
-stringBuffer!.appendint(value.intValue());
+stringBuffer!.appendint(jr$int(value));
     
 this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.UPDATE);
     
@@ -169,11 +172,11 @@ stringBuffer!.append(gameConfiguration!.getName());
     
 stringBuffer!.append(this.TO);
     
-stringBuffer!.appendint(gameConfiguration!.getDefaultValue()!.intValue());
+stringBuffer!.appendint(jr$int(gameConfiguration!.getDefaultValue()));
     
 this.logUtil!.putF(stringBuffer!.toString(), this, "setDefault");
     
-gauge.setValue(gameConfiguration!.getDefaultValue()!.intValue() -gameConfiguration!.getMinValue()!.intValue());
+gauge.setValue((jr$int(gameConfiguration!.getDefaultValue()) -jr$int(gameConfiguration!.getMinValue()) | 0));
     
 gameConfiguration!.setValue(gameConfiguration!.getDefaultValue());
     
@@ -233,7 +236,7 @@ gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration!.getV
                         if(nextGameConfiguration == gameConfigurationCentral!.COLLIDE_DAMAGE)
                         
                                     {
-                                    gauge.setValue(gameConfigurationCentral!.COLLIDE_DAMAGE.getValue()!.intValue() -gameConfiguration!.getMinValue()!.intValue());
+                                    gauge.setValue((jr$int(gameConfigurationCentral!.COLLIDE_DAMAGE.getValue()) -jr$int(gameConfiguration!.getMinValue()) | 0));
     
 
                                     }
@@ -242,7 +245,7 @@ gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration!.getV
                         if(nextGameConfiguration == gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL)
                         
                                     {
-                                    gauge.setValue(gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL.getValue()!.intValue() -gameConfiguration!.getMinValue()!.intValue());
+                                    gauge.setValue((jr$int(gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL.getValue()) -jr$int(gameConfiguration!.getMinValue()) | 0));
     
 
                                     }
@@ -251,7 +254,7 @@ gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration!.getV
                         if(nextGameConfiguration == gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL)
                         
                                     {
-                                    gauge.setValue(gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL.getValue()!.intValue() -gameConfiguration!.getMinValue()!.intValue());
+                                    gauge.setValue((jr$int(gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL.getValue()) -jr$int(gameConfiguration!.getMinValue()) | 0));
     
 
                                     }
@@ -260,7 +263,7 @@ gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration!.getV
                         if(nextGameConfiguration == gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL)
                         
                                     {
-                                    gauge.setValue(gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL.getValue()!.intValue() -gameConfiguration!.getMinValue()!.intValue());
+                                    gauge.setValue((jr$int(gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL.getValue()) -jr$int(gameConfiguration!.getMinValue()) | 0));
     
 
                                     }
@@ -284,7 +287,7 @@ this.logUtil!.putF(this.commonStrings!.START, this, "updateCompetitionValue");
 
     let gameConfigurationCentral: GameConfigurationCentral = GameConfigurationCentral.getInstance()!;;
     
-this.COMPETITION_VALUE= gameConfigurationCentral!.COLLIDE_DAMAGE.getValue()!.intValue() +gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL.getValue()!.intValue() +gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL.getValue()!.intValue() +gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL.getValue()!.intValue();
+this.COMPETITION_VALUE= jr$int(gameConfigurationCentral!.COLLIDE_DAMAGE.getValue()) +jr$int(gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL.getValue()) +jr$int(gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL.getValue()) +jr$int(gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL.getValue()) | 0;
     
 this.COMPETITION_VALUE= (this.COMPETITION_VALUE>>2);
     

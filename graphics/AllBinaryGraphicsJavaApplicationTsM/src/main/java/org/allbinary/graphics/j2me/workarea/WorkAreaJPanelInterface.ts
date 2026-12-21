@@ -23,6 +23,9 @@
 import { Document } from '../../../../../org/w3c/dom/Document.js';
 //not GWT import const Document
 
+import { KeyListener } from '../../../../../java/awt/event/KeyListener.js';
+//not GWT import const KeyListener
+
 
 
 
@@ -41,10 +44,8 @@ import { Document } from '../../../../../org/w3c/dom/Document.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { KeyListener } from './KeyListener.js';
-//sameFolderImports - not GWT import - same folder const KeyListener
-
-export interface WorkAreaJPanelInterface extends java.awt.event.KeyListener {
+        
+export interface WorkAreaJPanelInterface extends KeyListener {
         
 
     getName(): string;

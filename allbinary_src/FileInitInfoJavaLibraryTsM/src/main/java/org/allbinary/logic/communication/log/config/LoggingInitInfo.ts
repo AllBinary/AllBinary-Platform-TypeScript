@@ -111,7 +111,7 @@ export class LoggingInitInfo
     let path: string = URLGLOBALS.getWebappPath() +LoggingInitInfo.PACKAGE;;
     
 
-    let FILEABPATH: AbPath = new AbPath(path, INITFILENAME);;
+    let FILEABPATH: AbPath = new AbPath(path, LoggingInitInfo.INITFILENAME);;
     
 
     let file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)!;;

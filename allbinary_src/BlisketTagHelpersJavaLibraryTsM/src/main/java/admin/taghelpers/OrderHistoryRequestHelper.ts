@@ -64,6 +64,12 @@ import { ServiceClientInformationInterfaceFactory } from '../../org/allbinary/lo
 const CommonPhoneStrings = globalThis.org.allbinary.string.CommonPhoneStrings;
 type CommonPhoneStrings<T = any, U = any> = typeof CommonPhoneStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonPhoneStrings;
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -122,9 +128,9 @@ this.status= this.request.getParameter(OrderHistoryData.STATUS);
 setOrderStatus(...args: any[]): any {
    
    
-    if (args.length === 0) return this.setOrderStatus$overload1();
-   
     if (args.length === 1 && typeof args[0] === 'string') return this.setOrderStatus$overload2(args[0]);
+   
+    if (args.length === 0) return this.setOrderStatus$overload1();
    
    throw new TypeError('No matching overload: setOrderStatus'); }
   
@@ -158,7 +164,7 @@ setOrderStatus(...args: any[]): any {
 OrderHistoryEntityFactory.getInstance()!.setStatus(this.id, this.status);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF("Success", this, "setOrderStatus()");
@@ -181,7 +187,7 @@ OrderHistoryEntityFactory.getInstance()!.setStatus(this.id, this.status);
     let error: string = "Failed to set order status";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "setOrderStatus()", e);
@@ -220,7 +226,7 @@ OrderHistoryEntityFactory.getInstance()!.setStatus(this.id, newStatus);
 new OrderStatusEmail(this.abeClientInformation, orderHistory).process();
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF("Success", this, "setOrderStatus()");
@@ -243,7 +249,7 @@ new OrderStatusEmail(this.abeClientInformation, orderHistory).process();
     let error: string = "Failed to view order table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "setOrderStatus(newStatus)", e);

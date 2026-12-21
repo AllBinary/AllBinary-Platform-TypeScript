@@ -69,7 +69,7 @@ export class PathParser
     let c: string = d[i]!;;
     
 
-                        if(c == ' '.charCodeAt(0) || c == ','.charCodeAt(0) || c == '\t'.charCodeAt(0) || c == '\n'.charCodeAt(0) || c == '\r'.charCodeAt(0))
+                        if(c == ' ' || c == ',' || c == '\t' || c == '\n' || c == '\r')
                         
                                     {
                                     
@@ -87,7 +87,7 @@ sb.setLength(0);
                                     }
                                 
                              else 
-                        if(c == 'M'.charCodeAt(0) || c == 'm'.charCodeAt(0) || c == 'L'.charCodeAt(0) || c == 'l'.charCodeAt(0) || c == 'V'.charCodeAt(0) || c == 'v'.charCodeAt(0) || c == 'C'.charCodeAt(0) || c == 'c'.charCodeAt(0) || c == 'Z'.charCodeAt(0) || c == 'z'.charCodeAt(0))
+                        if(c == 'M' || c == 'm' || c == 'L' || c == 'l' || c == 'V' || c == 'v' || c == 'C' || c == 'c' || c == 'Z' || c == 'z')
                         
                                     {
                                     
@@ -116,7 +116,7 @@ tokens.add(c.slice(, ).join(''));
 
 
                         if(sb.length() > 0)
-                        tokens.add(sb.toString())
+                        tokens.add(sb.toString());
 
     let res: string[] = new Array(tokens.size());;
     
@@ -133,7 +133,7 @@ tokens.toArrayType(res);
 
     public static parsePath(d: string, outX: number[], outY: number[], maxPoints: number): number{
 
-    let tokens: string[] = tokenize(d)!;;
+    let tokens: string[] = PathParser.tokenize(d)!;;
     
 
     let count: number[] = [0];;
@@ -160,7 +160,7 @@ tokens.toArrayType(res);
     let cmd: string = tok[0]!;;
     
 
-                        if(cmd == 'M'.charCodeAt(0) || cmd == 'm'.charCodeAt(0))
+                        if(cmd == 'M' || cmd == 'm')
                         
                                     {
                                     
@@ -170,12 +170,12 @@ tokens.toArrayType(res);
     let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
     
 
-                        if(cmd == 'm'.charCodeAt(0))
+                        if(cmd == 'm')
                         
                                     {
-                                    x += curX;
+                                    x= x +curX | 0;
     
-y += curY;
+y= y +curY | 0;
     
 
                                     }
@@ -192,13 +192,13 @@ outX[count[0]]= curX;
     
 outY[count[0]]= curY;
     
-count[0]++;
+count[0]= count[0] +1 | 0;
     
 
                                     }
                                 
                              else 
-                        if(cmd == 'L'.charCodeAt(0) || cmd == 'l'.charCodeAt(0))
+                        if(cmd == 'L' || cmd == 'l')
                         
                                     {
                                     
@@ -208,12 +208,12 @@ count[0]++;
     let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
     
 
-                        if(cmd == 'l'.charCodeAt(0))
+                        if(cmd == 'l')
                         
                                     {
-                                    x += curX;
+                                    x= x +curX | 0;
     
-y += curY;
+y= y +curY | 0;
     
 
                                     }
@@ -226,23 +226,23 @@ outX[count[0]]= curX;
     
 outY[count[0]]= curY;
     
-count[0]++;
+count[0]= count[0] +1 | 0;
     
 
                                     }
                                 
                              else 
-                        if(cmd == 'V'.charCodeAt(0) || cmd == 'v'.charCodeAt(0))
+                        if(cmd == 'V' || cmd == 'v')
                         
                                     {
                                     
     let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
     
 
-                        if(cmd == 'v'.charCodeAt(0))
+                        if(cmd == 'v')
                         
                                     {
-                                    y += curY;
+                                    y= y +curY | 0;
     
 
                                     }
@@ -253,13 +253,13 @@ outX[count[0]]= curX;
     
 outY[count[0]]= curY;
     
-count[0]++;
+count[0]= count[0] +1 | 0;
     
 
                                     }
                                 
                              else 
-                        if(cmd == 'C'.charCodeAt(0) || cmd == 'c'.charCodeAt(0))
+                        if(cmd == 'C' || cmd == 'c')
                         
                                     {
                                     
@@ -281,20 +281,20 @@ count[0]++;
     let y3: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
     
 
-                        if(cmd == 'c'.charCodeAt(0))
+                        if(cmd == 'c')
                         
                                     {
-                                    x1 += curX;
+                                    x1= x1 +curX | 0;
     
-y1 += curY;
+y1= y1 +curY | 0;
     
-x2 += curX;
+x2= x2 +curX | 0;
     
-y2 += curY;
+y2= y2 +curY | 0;
     
-x3 += curX;
+x3= x3 +curX | 0;
     
-y3 += curY;
+y3= y3 +curY | 0;
     
 
                                     }
@@ -309,7 +309,7 @@ curY= y3;
                                     }
                                 
                              else 
-                        if(cmd == 'Z'.charCodeAt(0) || cmd == 'z'.charCodeAt(0))
+                        if(cmd == 'Z' || cmd == 'z')
                         
                                     {
                                     curX= startX;
@@ -320,16 +320,16 @@ outX[count[0]]= curX;
     
 outY[count[0]]= curY;
     
-count[0]++;
+count[0]= count[0] +1 | 0;
     
 
                                     }
                                 
 
-        while(idx < tokens.length && !isCommand(tokens[idx]!))
+        while(idx < tokens.length &&  !PathParser.isCommand(tokens[idx]!))
         {
 
-                        if(cmd == 'M'.charCodeAt(0) || cmd == 'm'.charCodeAt(0) || cmd == 'L'.charCodeAt(0) || cmd == 'l'.charCodeAt(0))
+                        if(cmd == 'M' || cmd == 'm' || cmd == 'L' || cmd == 'l')
                         
                                     {
                                     
@@ -339,12 +339,12 @@ count[0]++;
     let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
     
 
-                        if(cmd == 'm'.charCodeAt(0) || cmd == 'l'.charCodeAt(0))
+                        if(cmd == 'm' || cmd == 'l')
                         
                                     {
-                                    x += curX;
+                                    x= x +curX | 0;
     
-y += curY;
+y= y +curY | 0;
     
 
                                     }
@@ -357,23 +357,23 @@ outX[count[0]]= curX;
     
 outY[count[0]]= curY;
     
-count[0]++;
+count[0]= count[0] +1 | 0;
     
 
                                     }
                                 
                              else 
-                        if(cmd == 'V'.charCodeAt(0) || cmd == 'v'.charCodeAt(0))
+                        if(cmd == 'V' || cmd == 'v')
                         
                                     {
                                     
     let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
     
 
-                        if(cmd == 'v'.charCodeAt(0))
+                        if(cmd == 'v')
                         
                                     {
-                                    y += curY;
+                                    y= y +curY | 0;
     
 
                                     }
@@ -384,7 +384,7 @@ outX[count[0]]= curX;
     
 outY[count[0]]= curY;
     
-count[0]++;
+count[0]= count[0] +1 | 0;
     
 
                                     }

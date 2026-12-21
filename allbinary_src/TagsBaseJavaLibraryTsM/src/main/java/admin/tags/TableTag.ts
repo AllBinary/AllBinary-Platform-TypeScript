@@ -64,6 +64,15 @@ import { LicensingException } from '../../org/allbinary/logic/system/security/li
 import { PropertiesTag } from '../../tags/PropertiesTag.js';
 //not GWT import const PropertiesTag
 
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -104,7 +113,7 @@ public constructor (){
 
             super();
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
@@ -250,7 +259,7 @@ this.total= total;
     let error: string = "Failed to drop table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.DROP, e);
@@ -304,7 +313,7 @@ this.total= total;
     let error: string = "Failed to create table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "create()", e);
@@ -358,7 +367,7 @@ this.total= total;
     let error: string = "Failed to restore backup";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "restore()", e);
@@ -412,7 +421,7 @@ this.total= total;
     let error: string = "Failed to make backup";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "backup()", e);
@@ -463,7 +472,7 @@ this.total= total;
     let error: string = "Failed to insert";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "insert()", e);
@@ -492,7 +501,7 @@ this.total= total;
     let helperClass: Function = this.requestObject!.constructor!;;
     
 
-    let method: Method = helperClass!.getMethod(commonStrings!.delete, 
+    let method: Method = helperClass!.getMethod(this.commonStrings!.delete, 
                             null)!;;
     
 
@@ -514,7 +523,7 @@ this.total= total;
     let error: string = "Failed to delete";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "delete()", e);
@@ -565,7 +574,7 @@ this.total= total;
     let error: string = "Failed to update";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "update()", e);
@@ -591,7 +600,7 @@ this.total= total;
     public doStartTag(): number{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     
@@ -620,7 +629,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("TableTag RequestHelper: " +this.getTagRequestHelperFactoryInterface()!.constructor.name.toString()!, this, this.tagStrings!.DO_START_TAG);
@@ -633,7 +642,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("TableTag RequestHelper: null", this, this.tagStrings!.DO_START_TAG);
@@ -645,10 +654,10 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                         }
                             
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
-                                    this.logUtil!.putF("TableTag this.getCommand(): " +this.getCommand(), this, tagStrings!.DO_START_TAG);
+                                    this.logUtil!.putF("TableTag this.getCommand(): " +this.getCommand(), this, this.tagStrings!.DO_START_TAG);
     
 
                                     }
@@ -664,7 +673,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.INSERT_INTO) == 0 || this.getCommand()!.compareTo(commonStrings!.DELETE) == 0 || this.getCommand()!.compareTo(commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0)
+                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.INSERT_INTO) == 0 || this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0 || this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0)
                         
                                     {
                                     this.requestObject= this.getTagRequestHelperFactoryInterface()!.getInstance(this.getPropertiesHashMap(), pageContext);
@@ -682,7 +691,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(commonStrings!.DELETE) == 0)
+                        if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0)
                         
                                     {
                                     this.delete();
@@ -691,7 +700,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0)
+                        if(this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0)
                         
                                     {
                                     this.update();
@@ -700,14 +709,14 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.BACKUP) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.BACKUP) == 0)
                         
                                     {
                                     
     let output: string = this.backup()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
                         
                                     {
                                     this.pageContext!.getOut()!.print(output +"<br />");
@@ -725,7 +734,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.RESTORE) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.RESTORE) == 0)
                         
                                     {
                                     this.getPropertiesHashMap()!.put("current", this.getCurrent());
@@ -736,7 +745,7 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
     let output: string = this.restore()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
                         
                                     {
                                     this.pageContext!.getOut()!.print(output +"<br />");
@@ -754,14 +763,14 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(commonStrings!.DROP) == 0)
+                        if(this.getCommand()!.compareTo(this.commonStrings!.DROP) == 0)
                         
                                     {
                                     
     let output: string = this.drop()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
                         
                                     {
                                     this.pageContext!.getOut()!.print(output +"<br />");
@@ -779,14 +788,14 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(commonStrings!.CREATE) == 0)
+                        if(this.getCommand()!.compareTo(this.commonStrings!.CREATE) == 0)
                         
                                     {
                                     
     let output: string = this.create()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
                         
                                     {
                                     this.pageContext!.getOut()!.print(output +"<br />");
@@ -804,14 +813,14 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(commonStrings!.INSERT) == 0)
+                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0)
                         
                                     {
                                     
     let output: string = this.insert()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
                         
                                     {
                                     this.pageContext!.getOut()!.print(output +"<br />");
@@ -823,14 +832,14 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(commonStrings!.DELETE) == 0)
+                        if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0)
                         
                                     {
                                     
     let output: string = this.delete()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
                         
                                     {
                                     this.pageContext!.getOut()!.print(output +"<br />");
@@ -842,14 +851,14 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(commonStrings!.UPDATE) == 0)
+                        if(this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0)
                         
                                     {
                                     
     let output: string = this.update()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGEXTRAOUTPUT))
                         
                                     {
                                     this.pageContext!.getOut()!.print(output +"<br />");

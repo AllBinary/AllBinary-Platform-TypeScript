@@ -88,7 +88,7 @@ this.layerList!.add(layerInterface);
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 this.add(list.get(index) as CellPosition, layerInterface);
     
@@ -120,7 +120,7 @@ this.layerList!.removeAt(index);
     let index: number = 0;;
     
 
-        while(index !=  -1)
+        while(index !=   -1)
         {
 index= this.layerList!.indexOf(layerInterface);
     
@@ -164,7 +164,7 @@ this.layerList!.clear();
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 
                         if(this.isCellPositionWithDrop(list.get(index) as CellPosition))

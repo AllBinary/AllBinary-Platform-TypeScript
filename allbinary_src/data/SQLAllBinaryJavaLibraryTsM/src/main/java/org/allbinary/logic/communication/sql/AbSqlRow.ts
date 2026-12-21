@@ -61,6 +61,12 @@ import { StringValidationUtil } from '../../../../../org/allbinary/logic/string/
 import { Replace } from '../../../../../org/allbinary/logic/string/regex/replace/Replace.js';
 //not GWT import const Replace
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -220,7 +226,7 @@ stringBuffer!.append(this.getValue(columnValue));
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(i < size -1)
+                        if(i < (size -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.commonSeps!.COMMA);
@@ -246,7 +252,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 this.executeSQLStatement(sqlStatement);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.SUCCESS_SQL_STATEMENT +sqlStatement, this, this.METHOD_UPDATE_WHERE);
@@ -260,7 +266,7 @@ this.executeSQLStatement(sqlStatement);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer, this, this.METHOD_UPDATE_WHERE, e);
@@ -313,7 +319,7 @@ stringBuffer!.append(columnName);
 stringBuffer!.append(this.EQUAL_QUOTE);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.COLUMN_NAME_LABEL +columnName, this, this.METHOD_UPDATE_WHERE);
@@ -346,7 +352,7 @@ stringBuffer!.append(this.getValue(columnValue));
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(i < size -1)
+                        if(i < (size -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.commonSeps!.COMMA);
@@ -393,7 +399,7 @@ stringBuffer!.append(this.getValue(value));
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(i < size2 -1)
+                        if(i < (size2 -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.sqlStrings!.AND);
@@ -412,7 +418,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 this.executeSQLStatement(sqlStatement);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.SUCCESS_SQL_STATEMENT +sqlStatement, this, this.METHOD_UPDATE_WHERE);
@@ -426,7 +432,7 @@ this.executeSQLStatement(sqlStatement);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer, this, this.METHOD_UPDATE_WHERE, e);
@@ -482,7 +488,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 this.executeSQLStatement(sqlStatement);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.SUCCESS_SQL_STATEMENT +sqlStatement, this, this.METHOD_DELETE_WHERE);
@@ -496,7 +502,7 @@ this.executeSQLStatement(sqlStatement);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer!.toString(), this, this.METHOD_DELETE_WHERE, e);
@@ -546,7 +552,7 @@ stringBuffer!.append(this.sqlStrings!.WHERE);
     let key: string = keyArray[i]! as string;;
     
 
-    let value: string = .toCharArray();;
+    let value: string = (keysAndValues!.get(key) as string);;
     
 stringBuffer!.append(key);
     
@@ -557,7 +563,7 @@ stringBuffer!.append(this.getValue(value));
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(i < size -1)
+                        if(i < (size -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.sqlStrings!.AND);
@@ -573,7 +579,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 this.executeSQLStatement(sqlStatement);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.SUCCESS_SQL_STATEMENT +sqlStatement, this, this.METHOD_DELETE_WHERE);
@@ -587,7 +593,7 @@ this.executeSQLStatement(sqlStatement);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer!.toString(), this, this.METHOD_DELETE_WHERE, e);
@@ -618,7 +624,7 @@ stringBuffer!.append(this.sqlStrings!.VALUES);
 
 
                         for (
-    let i: number = 0;i < values.size() -1; i++)
+    let i: number = 0;i < (values.size() -1 | 0); i++)
         {
 
     let value: string = this.getValue(values.get(i) as string)!;;
@@ -632,7 +638,7 @@ stringBuffer!.append(this.sqlStrings!.SINGLE_QUOTE_COMMA_SEP);
 }
 
 
-    let value: string = this.getValue(values.get(values.size() -1) as string)!;;
+    let value: string = this.getValue(values.get((values.size() -1 | 0)) as string)!;;
     
 value= new Replace(this.sqlStrings!.ESCAPE, this.sqlStrings!.DOUBLE_ESCAPE).all(value);
     
@@ -646,7 +652,7 @@ stringBuffer!.append(this.INSERT_END);
 this.executeSQLStatement(sqlStatement);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.SUCCESS_SQL_STATEMENT +sqlStatement, this, this.INSERT);
@@ -660,10 +666,10 @@ this.executeSQLStatement(sqlStatement);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
-                                    this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer!.toString(), this, INSERT, e);
+                                    this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer!.toString(), this, this.INSERT, e);
     
 
                                     }
@@ -712,7 +718,7 @@ stringBuffer!.append(this.sqlStrings!.WHERE);
     let key: string = keyArray[index]! as string;;
     
 
-    let value: string = .toCharArray();;
+    let value: string = (keysAndValues!.get(key) as string);;
     
 stringBuffer!.append(key);
     
@@ -723,7 +729,7 @@ stringBuffer!.append(this.getValue(value));
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(index < size -1)
+                        if(index < (size -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.sqlStrings!.AND);
@@ -737,7 +743,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let sqlStatement: string = stringBuffer!.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.sqlStrings!.SQL_STATEMENT_LABEL +sqlStatement, this, this.METHOD_GET_ROW);
@@ -764,7 +770,7 @@ result= this.stdUtil!.createHashMap();
 
 
                         for (
-    let index: number = 1;index <= columnCount; index++)
+    let index: number = 1;index <= columnCount; index= index +1 | 0)
         {
 
     let columnName: string = resultSetMetaData!.getColumnName(index)!;;
@@ -777,7 +783,7 @@ result.put(columnName, field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.ROW_VALUE_LABEL +result.toString(), this, this.METHOD_GET_ROW);
@@ -794,7 +800,7 @@ result.put(columnName, field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.putF(this.NO_RESULTS_IN_RESULT_SET, this, this.METHOD_GET_ROW);
@@ -814,7 +820,7 @@ result.put(columnName, field);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer, this, this.METHOD_GET_ROW, e);
@@ -837,9 +843,9 @@ result.put(columnName, field);
 getRows(...args: any[]): any {
    
    
-    if (args.length === 1) return this.getRows$overload1(args[0]);
-   
     if (args.length === 2 && typeof args[1] === 'string') return this.getRows$overload2(args[0], args[1]);
+   
+    if (args.length === 1) return this.getRows$overload1(args[0]);
    
    throw new TypeError('No matching overload: getRows'); }
   
@@ -888,7 +894,7 @@ stringBuffer!.append(this.sqlStrings!.WHERE);
     let key: string = keyArray[index]! as string;;
     
 
-    let value: string = .toCharArray();;
+    let value: string = (keysAndValues!.get(key) as string);;
     
 stringBuffer!.append(key);
     
@@ -899,7 +905,7 @@ stringBuffer!.append(this.getValue(value));
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(index < size -1)
+                        if(index < (size -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.sqlStrings!.AND);
@@ -910,7 +916,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.sqlStrings!.SQL_STATEMENT_LABEL +stringBuffer, this, this.METHOD_GET_ROWS);
@@ -943,7 +949,7 @@ stringBuffer!.append(more);
 
 
                         for (
-    let index: number = 1;index <= columnCount; index++)
+    let index: number = 1;index <= columnCount; index= index +1 | 0)
         {
 
     let columnName: string = resultSetMetaData!.getColumnName(index)!;;
@@ -959,7 +965,7 @@ result.put(columnName, field);
     let resultAsString: string = result.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.GET_ROW +resultAsString, this, this.METHOD_GET_ROWS);
@@ -983,7 +989,7 @@ rows.add(result);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer, this, this.METHOD_GET_ROWS, e);
@@ -1014,7 +1020,7 @@ stringBuffer!.append(this.getTableName());
     
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.sqlStrings!.SQL_STATEMENT_LABEL +stringBuffer, this, this.METHOD_GET_ALL_ROWS);
@@ -1048,7 +1054,7 @@ stringBuffer!.append(this.getTableName());
 
 
                         for (
-    let index: number = 1;index <= columnCount; index++)
+    let index: number = 1;index <= columnCount; index= index +1 | 0)
         {
 
     let columnName: string = resultSetMetaData!.getColumnName(index)!;;
@@ -1061,7 +1067,7 @@ result.put(columnName, field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.ROW_VALUES_LABEL +result.toString(), this, this.METHOD_GET_ALL_ROWS);
@@ -1085,7 +1091,7 @@ rows.add(result);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer, this, this.METHOD_GET_ALL_ROWS, e);
@@ -1189,7 +1195,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let sqlStatement: string = stringBuffer!.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.sqlStrings!.SQL_STATEMENT_LABEL +sqlStatement, this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
@@ -1232,7 +1238,7 @@ columnCount= resultSetMetaData!.getColumnCount();
 
 
                         for (
-    let index: number = 1;index <= columnCount; index++)
+    let index: number = 1;index <= columnCount; index= index +1 | 0)
         {
 columnName= resultSetMetaData!.getColumnName(index);
     
@@ -1243,7 +1249,7 @@ result.put(columnName, field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.ROW_VALUE_LABEL +result.toString(), this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
@@ -1267,7 +1273,7 @@ rows.add(result);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer, this, this.METHOD_GET_ROWS_WHERE_BETWEEN, e);
@@ -1324,7 +1330,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let sqlStatement: string = stringBuffer!.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.sqlStrings!.SQL_STATEMENT_LABEL +sqlStatement, this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
@@ -1367,7 +1373,7 @@ columnCount= resultSetMetaData!.getColumnCount();
 
 
                         for (
-    let index: number = 1;index <= columnCount; index++)
+    let index: number = 1;index <= columnCount; index= index +1 | 0)
         {
 columnName= resultSetMetaData!.getColumnName(index);
     
@@ -1378,7 +1384,7 @@ result.put(columnName, field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.ROW_VALUE_LABEL +result.toString(), this, this.METHOD_GET_ROWS_WHERE_BETWEEN);
@@ -1402,7 +1408,7 @@ rows.add(result);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +stringBuffer, this, this.METHOD_GET_ROWS_WHERE_BETWEEN, e);

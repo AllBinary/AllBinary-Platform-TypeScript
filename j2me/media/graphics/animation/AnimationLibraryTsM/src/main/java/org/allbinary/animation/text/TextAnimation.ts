@@ -84,6 +84,9 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
         import { TextChangeListener } from './TextChangeListener.js';
 //sameFolderImports - not GWT import - same folder const TextChangeListener
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$imul = globalThis.Math.imul;
+
 export class TextAnimation extends IndexedAnimation implements UpdateMyFontInterface {
         
 
@@ -119,7 +122,7 @@ this.setText(text);
 this.fontHeight= font.getHeight();
     
 
-    let adjustedFontHeight: number = globalThis.Math.trunc( -(this.fontHeight *2.00));;
+    let adjustedFontHeight: number = jr$d2i( -(this.fontHeight *2.00));;
     
 this.offsetY= (SWTJOGLProcessor.getInstance()!.isJOGL() ? adjustedFontHeight : 0);
     
@@ -160,7 +163,7 @@ this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.ge
                         for (
     let index: number = 0;index < size; index++)
         {
-graphics.drawString(this.textArrayP[index]!, x, y +this.offsetY +(index *this.fontHeight), this.anchor);
+graphics.drawString(this.textArrayP[index]!, x, (y +this.offsetY +(jr$imul(index, this.fontHeight)) | 0), this.anchor);
     
 }
 
@@ -222,7 +225,7 @@ list.add(text.substring(startIndex, endIndex));
 
                                     }
                                 
-index++;
+index= index +1 | 0;
     
 }
 

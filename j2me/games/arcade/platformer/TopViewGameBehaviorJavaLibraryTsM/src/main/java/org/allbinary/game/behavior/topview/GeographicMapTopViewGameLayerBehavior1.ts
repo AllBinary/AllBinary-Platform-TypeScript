@@ -141,10 +141,10 @@ this.gravity();
             
     public getPosition(geographicMapInterfaceArray: BasicGeographicMap[], layer: AllBinaryLayer, x: number, y: number): GeographicMapCellPosition{
 
-    let xCellPosition: number = layer.getXP() + -x +layer.getWidth();;
+    let xCellPosition: number = layer.getXP() +  -x +layer.getWidth() | 0;;
     
 
-    let yCellPosition: number = layer.getYP() + -y +layer.getHeight();;
+    let yCellPosition: number = layer.getYP() +  -y +layer.getHeight() | 0;;
     
 
 
@@ -162,7 +162,7 @@ this.gravity();
     let xCellPosition: number = layer.getXP()!;;
     
 
-    let yCellPosition: number = layer.getYP() +layer.getHeight();;
+    let yCellPosition: number = layer.getYP() +layer.getHeight() | 0;;
     
 
 
@@ -177,10 +177,10 @@ this.gravity();
             
     getRightPosition(geographicMapInterfaceArray: BasicGeographicMap[], layer: AllBinaryLayer): GeographicMapCellPosition{
 
-    let xCellPosition: number = layer.getXP() +layer.getWidth();;
+    let xCellPosition: number = layer.getXP() +layer.getWidth() | 0;;
     
 
-    let yCellPosition: number = layer.getYP() +layer.getHeight();;
+    let yCellPosition: number = layer.getYP() +layer.getHeight() | 0;;
     
 
 
@@ -329,7 +329,7 @@ this.moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geogra
                         
                                     {
                                     
-    let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow() -1)!;;
+    let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), (geographicMapCellPosition!.getRow() -1 | 0))!;;
     
 this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
     
@@ -387,7 +387,7 @@ topViewCharacterInterface!.leftp();
                         
                                     {
                                     
-    let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow() -1)!;;
+    let possibleStepGeographicMapCellPosition: GeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), (geographicMapCellPosition!.getRow() -1 | 0))!;;
     
 this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
     

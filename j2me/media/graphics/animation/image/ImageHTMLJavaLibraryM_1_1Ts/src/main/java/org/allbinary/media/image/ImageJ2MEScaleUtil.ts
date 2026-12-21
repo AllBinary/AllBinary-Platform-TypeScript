@@ -43,6 +43,10 @@ type CanvasImage<T = any, U = any> = typeof CanvasImage extends abstract new (..
 const CanvasSurface = globalThis.playn.core.CanvasSurface;
 type CanvasSurface<T = any, U = any> = typeof CanvasSurface extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CanvasSurface;
 
+//not plain js import { CoreImage } 
+const CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = typeof CoreImage extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreImage;
+
 
 
 
@@ -118,7 +122,7 @@ scaledImages[index]= this.scale(images[index]!, width, height);
             
     public scale(image: Image, width: number, height: number): Image{
 
-    let originalPlayNImage: playn.core.Image = 
+    let originalPlayNImage: CoreImage = 
                 null
             ;;
     
@@ -129,7 +133,7 @@ scaledImages[index]= this.scale(images[index]!, width, height);
                                     
     let originalHTMLImage: PlaynMutableImage = image as PlaynMutableImage;;
     
-originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
     
 
                                     }
@@ -138,7 +142,7 @@ originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
                             
     let originalHTMLImage: PlaynImmutableImage = image as PlaynImmutableImage;;
     
-originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
     
 
                         }

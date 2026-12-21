@@ -120,7 +120,7 @@ this.x2= newX2;
     let quarter: number = (this.allbinaryLayer!.getWidth()>>2);;
     
 
-                        if(this.x2 > quarter *3)
+                        if(this.x2 > (quarter *3 | 0))
                         
                                     {
                                     this.basicColor= this.basicColorFactory!.GREEN;
@@ -131,7 +131,7 @@ this.colorP= this.basicColor!.intValue();
                                     }
                                 
                              else 
-                        if(this.x2 > quarter *2)
+                        if(this.x2 > (quarter *2 | 0))
                         
                                     {
                                     this.basicColor= this.basicColorFactory!.YELLOW;
@@ -175,7 +175,7 @@ this.colorP= this.basicColor!.intValue();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.allbinaryLayer!.getViewPosition()!.getY() -4;
+                        return this.allbinaryLayer!.getViewPosition()!.getY() -4 | 0;
     
 
                                     }
@@ -188,7 +188,7 @@ this.colorP= this.basicColor!.intValue();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.allbinaryLayer!.getViewPosition()!.getY2() +4;
+                        return this.allbinaryLayer!.getViewPosition()!.getY2() +4 | 0;
     
 
                                     }

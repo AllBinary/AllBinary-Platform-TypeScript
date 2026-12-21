@@ -61,6 +61,9 @@ type ABHashtable<T = any, U = any> = typeof ABHashtable extends abstract new (..
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class KeyPressesAI extends BasicAI {
         
 
@@ -111,7 +114,7 @@ this.keys[index]= hashtable.get(objectArray[index]!) as Integer;
                         for (
     let index: number = 0;index < this.keys.length; index++)
         {
-super.processKeyAI(this.keys[index]!.intValue());
+super.processKeyAI(jr$int(this.keys[index]));
     
 }
 

@@ -107,6 +107,10 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
 import { ScalableListener } from './ScalableListener.js';
 //sameFolderImports - not GWT import - same folder const ScalableListener
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+const jr$imul = globalThis.Math.imul;
+
 export class DisplayInfoSingleton
             extends Object
          {
@@ -249,7 +253,7 @@ this.full[index]= 0;
 
 
     public setScaleLargestTo(scaleLargestTo: number){
-this.scaleLargestTo= scaleLargestTo;
+this.scaleLargestTo= jr$fround(scaleLargestTo);
     
 }
 
@@ -304,9 +308,9 @@ this.logUtil!.putF(stringMaker!.append(this.FULL_WIDTH)!.appendint(aFullWidth)!.
                         if(operatingSystemInterface!.isOverScan())
                         
                                     {
-                                    aLastWidth= aLastWidth *operatingSystemInterface!.getOverScanXPercent() /100;
+                                    aLastWidth= (jr$imul(aLastWidth, operatingSystemInterface!.getOverScanXPercent()) /100 | 0);
     
-aLastHeight= aLastHeight *operatingSystemInterface!.getOverScanYPercent() /100;
+aLastHeight= (jr$imul(aLastHeight, operatingSystemInterface!.getOverScanYPercent()) /100 | 0);
     
 
                                     }
@@ -323,17 +327,17 @@ aLastHeight= aLastHeight *operatingSystemInterface!.getOverScanYPercent() /100;
                         if(aLastHeight > this.scaleLargestTo)
                         
                                     {
-                                    this.displayRatio= this.scaleLargestTo /aLastHeight;
+                                    this.displayRatio= jr$fround(this.scaleLargestTo /aLastHeight);
     
-this.ratio= aLastHeight /this.scaleLargestTo;
+this.ratio= jr$fround(aLastHeight /this.scaleLargestTo);
     
 stringMaker!.delete(0, stringMaker!.length());
     
 this.logUtil!.putF(stringMaker!.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT)!.appendfloat(this.displayRatio)!.toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
     
-aLastWidth= globalThis.Math.trunc((aLastWidth *this.displayRatio));
+aLastWidth= jr$d2i(jr$fround(aLastWidth *this.displayRatio));
     
-aLastHeight= globalThis.Math.trunc((aLastHeight *this.displayRatio));
+aLastHeight= jr$d2i(jr$fround(aLastHeight *this.displayRatio));
     
 this.scalableListener!.scale(this.ratio);
     
@@ -356,17 +360,17 @@ this.scalableListener!.scale(this.ratio);
                         if(aLastWidth > this.scaleLargestTo)
                         
                                     {
-                                    this.displayRatio= this.scaleLargestTo /aLastWidth;
+                                    this.displayRatio= jr$fround(this.scaleLargestTo /aLastWidth);
     
-this.ratio= aLastWidth /this.scaleLargestTo;
+this.ratio= jr$fround(aLastWidth /this.scaleLargestTo);
     
 stringMaker!.delete(0, stringMaker!.length());
     
 this.logUtil!.putF(stringMaker!.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE)!.appendfloat(this.displayRatio)!.toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
     
-aLastWidth= globalThis.Math.trunc((aLastWidth *this.displayRatio));
+aLastWidth= jr$d2i(jr$fround(aLastWidth *this.displayRatio));
     
-aLastHeight= globalThis.Math.trunc((aLastHeight *this.displayRatio));
+aLastHeight= jr$d2i(jr$fround(aLastHeight *this.displayRatio));
     
 this.scalableListener!.scale(this.ratio);
     
@@ -391,9 +395,9 @@ stringMaker!.delete(0, stringMaker!.length());
     
 this.logUtil!.putF(stringMaker!.append(this.LAST_WIDTH)!.appendint(aLastWidth)!.append(this.LAST_HEIGHT)!.appendint(aLastHeight)!.toString(), this, this.SET_LAST_SIZE_METHOD_NAME);
     
-this.xOffset= aFullWidth -aLastWidth;
+this.xOffset= aFullWidth -aLastWidth | 0;
     
-this.yOffset= aFullHeight -aLastHeight;
+this.yOffset= aFullHeight -aLastHeight | 0;
     
 this.left= this.scalableListener!.getLeft(this.xOffset);
     
@@ -577,9 +581,9 @@ this.logUtil!.putF(stringMaker!.append(this.UPDATE_FROM_ORIENTATION_CHANGE)!.toS
                         if(operatingSystemInterface!.isOverScan())
                         
                                     {
-                                    aLastWidth= aLastWidth *operatingSystemInterface!.getOverScanXPercent() /100;
+                                    aLastWidth= (jr$imul(aLastWidth, operatingSystemInterface!.getOverScanXPercent()) /100 | 0);
     
-aLastHeight= aLastHeight *operatingSystemInterface!.getOverScanYPercent() /100;
+aLastHeight= (jr$imul(aLastHeight, operatingSystemInterface!.getOverScanYPercent()) /100 | 0);
     
 
                                     }
@@ -596,17 +600,17 @@ aLastHeight= aLastHeight *operatingSystemInterface!.getOverScanYPercent() /100;
                         if(aLastHeight > this.scaleLargestTo)
                         
                                     {
-                                    this.displayRatio= this.scaleLargestTo /aLastHeight;
+                                    this.displayRatio= jr$fround(this.scaleLargestTo /aLastHeight);
     
-this.ratio= aLastHeight /this.scaleLargestTo;
+this.ratio= jr$fround(aLastHeight /this.scaleLargestTo);
     
 stringMaker!.delete(0, stringMaker!.length());
     
 this.logUtil!.putF(stringMaker!.append(this.ADJUSTING_FOR_SCALING_IN_PORTRAIT)!.appendfloat(this.displayRatio)!.toString(), this, this.commonStrings!.UPDATE);
     
-aLastWidth= globalThis.Math.trunc((aLastWidth *this.displayRatio));
+aLastWidth= jr$d2i(jr$fround(aLastWidth *this.displayRatio));
     
-aLastHeight= globalThis.Math.trunc((aLastHeight *this.displayRatio));
+aLastHeight= jr$d2i(jr$fround(aLastHeight *this.displayRatio));
     
 this.scalableListener!.scale(this.ratio);
     
@@ -629,17 +633,17 @@ this.scalableListener!.scale(this.ratio);
                         if(aLastWidth > this.scaleLargestTo)
                         
                                     {
-                                    this.displayRatio= this.scaleLargestTo /aLastWidth;
+                                    this.displayRatio= jr$fround(this.scaleLargestTo /aLastWidth);
     
-this.ratio= aLastWidth /this.scaleLargestTo;
+this.ratio= jr$fround(aLastWidth /this.scaleLargestTo);
     
 stringMaker!.delete(0, stringMaker!.length());
     
 this.logUtil!.putF(stringMaker!.append(this.ADJUSTING_FOR_SCALING_IN_LANDSCAPE)!.appendfloat(this.displayRatio)!.toString(), this, this.commonStrings!.UPDATE);
     
-aLastWidth= globalThis.Math.trunc((aLastWidth *this.displayRatio));
+aLastWidth= jr$d2i(jr$fround(aLastWidth *this.displayRatio));
     
-aLastHeight= globalThis.Math.trunc((aLastHeight *this.displayRatio));
+aLastHeight= jr$d2i(jr$fround(aLastHeight *this.displayRatio));
     
 this.scalableListener!.scale(this.ratio);
     
@@ -664,9 +668,9 @@ stringMaker!.delete(0, stringMaker!.length());
     
 this.logUtil!.putF(stringMaker!.append(this.UPDATE_FROM_ORIENTATION_CHANGE)!.append(this.LAST_WIDTH)!.appendint(aLastWidth)!.append(this.LAST_HEIGHT)!.appendint(aLastHeight)!.toString(), this, this.commonStrings!.UPDATE);
     
-this.xOffset= aFullWidth -aLastWidth;
+this.xOffset= aFullWidth -aLastWidth | 0;
     
-this.yOffset= aFullHeight -aLastHeight;
+this.yOffset= aFullHeight -aLastHeight | 0;
     
 this.left= this.scalableListener!.getLeft(this.xOffset);
     

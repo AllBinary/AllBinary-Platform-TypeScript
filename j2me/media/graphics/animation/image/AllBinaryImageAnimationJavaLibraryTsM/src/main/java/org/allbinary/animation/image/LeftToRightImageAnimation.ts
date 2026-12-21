@@ -56,6 +56,10 @@ import { Anchor } from '../../../../org/allbinary/graphics/Anchor.js';
         import { ImageSegmentAnimation } from './ImageSegmentAnimation.js';
 //sameFolderImports - not GWT import - same folder const ImageSegmentAnimation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class LeftToRightImageAnimation extends ImageSegmentAnimation {
         
 
@@ -70,10 +74,10 @@ public constructor (image: Image, sequenceArray: number[], animationBehavior: An
 this.currentWidth= 0;
     
 
-                        if(this.getSequence()[0] ==  -1)
+                        if(this.getSequence()[0] ==   -1)
                         
                                     {
-                                    this.setFrame(this.getSize() -1);
+                                    this.setFrame((this.getSize() -1 | 0));
     
 
                                     }
@@ -83,7 +87,7 @@ this.currentWidth= 0;
 
     public nextFrame(){
 
-                        if(this.getSequence()[0] ==  -1)
+                        if(this.getSequence()[0] ==   -1)
                         
                                     {
                                     super.previousFrame();
@@ -104,7 +108,7 @@ this.update();
 
     public previousFrame(){
 
-                        if(this.getSequence()[0] ==  -1)
+                        if(this.getSequence()[0] ==   -1)
                         
                                     {
                                     super.nextFrame();
@@ -132,7 +136,7 @@ this.update();
 
 
     update(){
-this.currentWidth= this.getDrawWidth() *this.getFrame() /this.getSize();
+this.currentWidth= jr$div(jr$imul(this.getDrawWidth(), this.getFrame()), this.getSize());
     
 }
 

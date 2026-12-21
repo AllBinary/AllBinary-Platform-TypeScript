@@ -85,7 +85,7 @@ this.currentSpeed= 5;
     let x: number = ownerLayerInterface!.getXP()!;;
     
 
-                        if(ownerLayerInterface!.getXP() -this.currentSpeed <= 0)
+                        if((ownerLayerInterface!.getXP() -this.currentSpeed | 0) <= 0)
                         
                                     {
                                     this.reverse();
@@ -96,7 +96,7 @@ this.drop();
                                     }
                                 
 
-                        if(ownerLayerInterface!.getX2() +this.currentSpeed > DisplayInfoSingleton.getInstance()!.getLastWidth())
+                        if((ownerLayerInterface!.getX2() +this.currentSpeed | 0) > DisplayInfoSingleton.getInstance()!.getLastWidth())
                         
                                     {
                                     this.reverse();
@@ -112,7 +112,7 @@ this.drop();
                         if(this.currentRelativeAngle == 0)
                         
                                     {
-                                    x += this.currentSpeed;
+                                    x= x +this.currentSpeed | 0;
     
 
                                     }
@@ -121,7 +121,7 @@ this.drop();
                         if(this.currentRelativeAngle == 180)
                         
                                     {
-                                    x -= this.currentSpeed;
+                                    x= x -this.currentSpeed | 0;
     
 
                                     }
@@ -176,7 +176,7 @@ ownerLayerInterface!.setPosition(x, ownerLayerInterface!.getYP(), ownerLayerInte
                         if(this.currentSpeed < 20)
                         
                                     {
-                                    this.currentSpeed++;
+                                    this.currentSpeed= this.currentSpeed +1 | 0;
     
 
                                     }
@@ -192,7 +192,7 @@ ownerLayerInterface!.setPosition(x, ownerLayerInterface!.getYP(), ownerLayerInte
     let y: number = ownerLayerInterface!.getYP()!;;
     
 
-                        if(ownerLayerInterface!.getY2() +ownerLayerInterface!.getHeight() > DisplayInfoSingleton.getInstance()!.getLastHeight())
+                        if((ownerLayerInterface!.getY2() +ownerLayerInterface!.getHeight() | 0) > DisplayInfoSingleton.getInstance()!.getLastHeight())
                         
                                     {
                                     y= 0;
@@ -201,7 +201,7 @@ ownerLayerInterface!.setPosition(x, ownerLayerInterface!.getYP(), ownerLayerInte
                                     }
                                 
                         else {
-                            y += ownerLayerInterface!.getHeight() +1;
+                            y= y +(ownerLayerInterface!.getHeight() +1) | 0;
     
 
                         }

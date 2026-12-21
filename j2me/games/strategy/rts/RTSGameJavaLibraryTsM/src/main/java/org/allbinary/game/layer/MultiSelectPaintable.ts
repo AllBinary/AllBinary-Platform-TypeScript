@@ -105,7 +105,7 @@ super.updateMeasurement(graphics);
     
 this.totalWidth= font.stringWidth(this.TOTAL);
     
-this.textLine2Y= (this.y +font.getHeight());
+this.textLine2Y= (this.y +font.getHeight()) | 0;
     
 }
 
@@ -123,7 +123,7 @@ this.totalCharArray= this.getPrimitiveLongUtil()!.getCharArray(size);
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 
     let rtsLayer: RTSLayer = list.get(index) as RTSLayer;;
@@ -150,7 +150,7 @@ this.totalCharArray= this.getPrimitiveLongUtil()!.getCharArray(size);
 
 
                         for (
-    let index: number = this.rootNameList!.size() -1;index >= 0; index--)
+    let index: number = this.rootNameList!.size() -1 | 0;index >= 0; index--)
         {
 
     let rootName: string = this.rootNameList!.get(index) as string;;
@@ -188,7 +188,7 @@ graphics.setColor(this.getColor());
     
 graphics.drawString(this.TOTAL, this.textX, this.y, 0);
     
-graphics.drawChars(this.totalCharArray, 0, this.getPrimitiveLongUtil()!.getCurrentTotalDigits(), this.textX +this.totalWidth, this.y, 0);
+graphics.drawChars(this.totalCharArray, 0, this.getPrimitiveLongUtil()!.getCurrentTotalDigits(), (this.textX +this.totalWidth | 0), this.y, 0);
     
 graphics.drawString(this.rootNamesString, this.textX, this.textLine2Y, 0);
     

@@ -132,7 +132,7 @@ this.setFrame(0);
 
     public isLastFrame(): boolean{
 
-                        if(this.getFrame() == this.getSize() -1)
+                        if(this.getFrame() == (this.getSize() -1 | 0))
                         
                                     {
                                     

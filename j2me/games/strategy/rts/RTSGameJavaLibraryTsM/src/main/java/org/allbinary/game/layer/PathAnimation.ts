@@ -174,14 +174,14 @@ this.allBinaryGameLayerManagerP= allBinaryGameLayerManager;
     let point: GPoint;;
     
 
-    let start: number = size -2;;
+    let start: number = size -2 | 0;;
     
 
 
 
 
                         for (
-    let index: number = 0;index < size -1; index++)
+    let index: number = 0;index < (size -1 | 0); index++)
         {
 
                         if(index == start)
@@ -217,7 +217,7 @@ geographicMapCellPosition= list.get(index) as GeographicMapCellPosition;
     
 point= geographicMapCellPosition!.getMidPoint();
     
-geographicMapCellPosition= list.get(index +1) as GeographicMapCellPosition;
+geographicMapCellPosition= list.get((index +1 | 0)) as GeographicMapCellPosition;
     
 nextPoint= geographicMapCellPosition!.getMidPoint();
     

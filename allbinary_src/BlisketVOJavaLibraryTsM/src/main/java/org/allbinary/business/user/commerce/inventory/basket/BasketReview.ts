@@ -24,8 +24,6 @@
         
             import { Integer } from '../../../../../../../java/lang/Integer.js';
         
-            import { Float } from '../../../../../../../java/lang/Float.js';
-        
 import { HashSet } from '../../../../../../../java/util/HashSet.js';
 //not GWT import const HashSet
 
@@ -76,6 +74,13 @@ import { Node } from '../../../../../../../org/w3c/dom/Node.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { BasketData } from './BasketData.js';
 //sameFolderImports - not GWT import - same folder const BasketData
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
+const jr$fround = globalThis.Math.fround;
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class BasketReview
             extends Object
@@ -201,7 +206,7 @@ this.items.add(item);
 
     let item: Item = itemArray[index]! as Item;;
     
-weightFloat += new number(item.getWeight());
+weightFloat= jr$fround(weightFloat +jr$num(Number(item.getWeight())));
     
 }
 
@@ -209,7 +214,7 @@ weightFloat += new number(item.getWeight());
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new number(weightFloat).toString();;
+                        return jr$btext(jr$num((weightFloat)), jr$num, jr$f2s);
     
 }
 

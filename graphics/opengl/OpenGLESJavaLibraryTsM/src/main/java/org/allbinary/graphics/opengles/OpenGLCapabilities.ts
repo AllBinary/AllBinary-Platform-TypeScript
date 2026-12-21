@@ -222,7 +222,12 @@ this.glVersionString= gl.glGetString(GL10.GL_VERSION);
 
     let GL_SHADING_LANGUAGE_VERSION: number = 0x8b8c;;
     
-this.glShaderVersionString= gl.glGetString(GL_SHADING_LANGUAGE_VERSION);
+
+    let fixedES: boolean = this.glVersionString != 
+                                    null
+                                 && (this.glVersionString!.startsWith("OpenGL ES-CM 1.") || this.glVersionString!.startsWith("OpenGL ES-CL 1.") || this.glVersionString!.startsWith("OpenGL ES 1."));;
+    
+this.glShaderVersionString= (fixedES ? null : gl.glGetString(GL_SHADING_LANGUAGE_VERSION));
     
 
                         if(this.glShaderVersionString == 
@@ -249,7 +254,7 @@ this.glShaderVersionString= gl.glGetString(GL_SHADING_LANGUAGE_VERSION);
                         if(startIndex >= 0)
                         
                                     {
-                                    this.glShaderVersionString= this.glShaderVersionString!.substring(startIndex +1);
+                                    this.glShaderVersionString= this.glShaderVersionString!.substring((startIndex +1 | 0));
     
 
                                     }
@@ -334,9 +339,7 @@ this.possiblyAccelerated= false;
                         else {
                             this.acceleratedString= "Probably for " +this.glRenderer;
     
-
-                    //Otherwise - statement - EmptyStmt
-
+;
 this.possiblyAccelerated= true;
     
 
@@ -371,6 +374,42 @@ this.glVersion= this.VERSION_UNK;
                         
                                     {
                                     this.glVersion= this.VERSION_1_1;
+    
+
+                                    }
+                                
+                             else 
+                        if(this.glVersionString!.startsWith("OpenGL ES 2.0"))
+                        
+                                    {
+                                    this.glVersion= this.VERSION_2_0;
+    
+
+                                    }
+                                
+                             else 
+                        if(this.glVersionString!.startsWith("OpenGL ES 3.0"))
+                        
+                                    {
+                                    this.glVersion= this.VERSION_3_0;
+    
+
+                                    }
+                                
+                             else 
+                        if(this.glVersionString!.startsWith("OpenGL ES 3.1"))
+                        
+                                    {
+                                    this.glVersion= this.VERSION_3_1;
+    
+
+                                    }
+                                
+                             else 
+                        if(this.glVersionString!.startsWith("OpenGL ES 3.2"))
+                        
+                                    {
+                                    this.glVersion= this.VERSION_3_2;
     
 
                                     }

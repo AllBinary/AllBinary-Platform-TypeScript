@@ -113,6 +113,10 @@ type CircularIndexUtil<T = any, U = any> = typeof CircularIndexUtil extends abst
 import { NextUnremoveableProcessor } from './NextUnremoveableProcessor.js';
 //sameFolderImports - not GWT import - same folder const NextUnremoveableProcessor
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class PlayerGameNotificationHud extends GameNotificationHud implements UpdateMyFontInterface {
         
 
@@ -215,7 +219,7 @@ this.point.setY(y);
 
     add(string: string, seconds: Integer, basicColor: BasicColor, permanent: Boolean){
 
-                        if(permanent.valueOf())
+                        if(jr$bool(permanent))
                         
                                     {
                                     
@@ -307,6 +311,8 @@ this.string= this.gameNotification!.stringList!.removeAt(0) as string;
     
 this.processor= this.setAndRemoveProcessor;
     
+this.myFontProcessor= this.updateMyFontProcessor;
+    
 }
 
 
@@ -323,7 +329,7 @@ this.point.setY(this.getY());
     let time: Integer = this.gameNotification!.timeList!.removeAt(0) as Integer;;
     
 
-    let iTime: number = time.intValue() *1000;;
+    let iTime: number = jr$int(time) *1000 | 0;;
     
 
                         if(iTime == 0)
@@ -351,6 +357,8 @@ this.string= this.permanentGameNotification!.stringList!.objectArray[index]! as 
     
 this.processor= this.nextUnremoveableProcessor;
     
+this.myFontProcessor= this.updateMyFontProcessor;
+    
 }
 
 
@@ -369,7 +377,7 @@ this.point.setY(this.getY());
 
     let time: Integer = this.permanentGameNotification!.timeList!.objectArray[index]! as Integer;;
     
-this.timeDelayHelper!.delay= time.intValue() *1000;
+this.timeDelayHelper!.delay= jr$int(time) *1000 | 0;
     
 this.setBasicColorP(this.permanentGameNotification!.colorList!.objectArray[index]! as BasicColor);
     

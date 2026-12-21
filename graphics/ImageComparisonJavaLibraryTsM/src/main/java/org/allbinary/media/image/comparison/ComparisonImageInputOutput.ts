@@ -87,6 +87,10 @@ import { ImageComparisonResult } from './ImageComparisonResult.js';
 import { ChangedPixelsUtil } from './ChangedPixelsUtil.js';
 //sameFolderImports - not GWT import - same folder const ChangedPixelsUtil
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class ComparisonImageInputOutput
             extends Object
          implements ImageIOInterface {
@@ -117,7 +121,7 @@ save(...args: any[]): any {
     let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
     
 
-                        if(frame > 0)
+                        if(jr$num(frame) > 0)
                         
                                     {
                                     
@@ -138,7 +142,7 @@ this.save(imageComparisonResult, imageComparisonResultFrameCacheable!.getFrame()
                                     }
                                 
                         else {
-                            this.logUtil!.putF("Comparison Results Not Available for Output: " +frame, this, commonStrings!.SAVE);
+                            this.logUtil!.putF("Comparison Results Not Available for Output: " +jr$btext(frame, jr$num, null), this, commonStrings!.SAVE);
     
 
                         }
@@ -147,7 +151,7 @@ this.save(imageComparisonResult, imageComparisonResultFrameCacheable!.getFrame()
                                     }
                                 
                         else {
-                            this.logUtil!.putF("No Comparison Results: for first frame: " +frame, this, commonStrings!.SAVE);
+                            this.logUtil!.putF("No Comparison Results: for first frame: " +jr$btext(frame, jr$num, null), this, commonStrings!.SAVE);
     
 
                         }
@@ -166,7 +170,7 @@ this.save(imageComparisonResult, imageComparisonResultFrameCacheable!.getFrame()
     
 filePathStringBuffer!.append(ImageOutputData.SAVE_PATH);
     
-filePathStringBuffer!.append(LongUtil.fillIn(frame.toString()));
+filePathStringBuffer!.append(LongUtil.fillIn(jr$btext(jr$num(frame), jr$num, null)));
     
 filePathStringBuffer!.append(ComparisonImageInputOutput.ROOT_NAME);
     

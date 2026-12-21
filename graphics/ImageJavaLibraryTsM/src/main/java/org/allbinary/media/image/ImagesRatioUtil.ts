@@ -61,6 +61,9 @@ import { Point } from './Point.js';
 import { Graphics2D } from './Graphics2D.js';
 //sameFolderImports - not GWT import - same folder const Graphics2D
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+
 export class ImagesRatioUtil
             extends Object
          {
@@ -161,9 +164,9 @@ ratio += (bufferedImageArray[index]!.getWidth() /bufferedImageArray[index]!.getH
 fudge(...args: any[]): any {
    
    
-    if (args.length === 2 && typeof args[1] === 'number') return this.fudge$overload1(args[0], args[1]);
-   
     if (args.length === 3 && typeof args[1] === 'number' && typeof args[2] === 'number') return this.fudge$overload2(args[0], args[1], args[2]);
+   
+    if (args.length === 2 && typeof args[1] === 'number') return this.fudge$overload1(args[0], args[1]);
    
    throw new TypeError('No matching overload: fudge'); }
   
@@ -186,17 +189,17 @@ fudge(...args: any[]): any {
                         if(ratio > imageRatio)
                         
                                     {
-                                    newWidth= globalThis.Math.trunc((bufferedImage!.getHeight() *ratio));
+                                    newWidth= jr$d2i(bufferedImage!.getHeight() *ratio);
     
-point.x= (newWidth -bufferedImage!.getWidth()) /2;
+point.x= ((newWidth -bufferedImage!.getWidth() | 0) /2 | 0);
     
 
                                     }
                                 
                         else {
-                            newHeight= globalThis.Math.trunc((bufferedImage!.getWidth() /ratio));
+                            newHeight= jr$d2i(bufferedImage!.getWidth() /ratio);
     
-point.y= (newHeight -bufferedImage!.getHeight()) /2;
+point.y= ((newHeight -bufferedImage!.getHeight() | 0) /2 | 0);
     
 
                         }
@@ -204,7 +207,7 @@ point.y= (newHeight -bufferedImage!.getHeight()) /2;
 
     let commonLabels: CommonLabels = CommonLabels.getInstance()!;;
     
-this.logUtil!.putF(commonLabels!.WIDTH_LABEL +bufferedImage!.getWidth() +" newWidth: " +newWidth +commonLabels!.HEIGHT_LABEL +bufferedImage!.getHeight() +" newHeight: " +newHeight +" needed ratio: " +(newWidth /newHeight), this, "fudge");
+this.logUtil!.putF(commonLabels!.WIDTH_LABEL +bufferedImage!.getWidth() +" newWidth: " +newWidth +commonLabels!.HEIGHT_LABEL +bufferedImage!.getHeight() +" newHeight: " +newHeight +" needed ratio: " +jr$d2s(newWidth /newHeight), this, "fudge");
     
 
     let newBufferedImage: BufferedImage = this.imageUtil!.create(newWidth, newHeight)!;;
@@ -220,7 +223,7 @@ this.logUtil!.putF(commonLabels!.WIDTH_LABEL +bufferedImage!.getWidth() +" newWi
     let firstColumnBufferedImage: BufferedImage = bufferedImage!.getSubimage(0, 0, 1, bufferedImage!.getHeight())!;;
     
 
-    let lastColumnBufferedImage: BufferedImage = bufferedImage!.getSubimage(bufferedImage!.getWidth() -1, 0, 1, bufferedImage!.getHeight())!;;
+    let lastColumnBufferedImage: BufferedImage = bufferedImage!.getSubimage((bufferedImage!.getWidth() -1 | 0), 0, 1, bufferedImage!.getHeight())!;;
     
 this.logUtil!.putF("Draw some columns to fill in gap", this, "fudge");
     
@@ -234,7 +237,7 @@ this.logUtil!.putF("Draw some columns to fill in gap", this, "fudge");
 g.drawImage(firstColumnBufferedImage, index, 0, 
                             null);
     
-g.drawImage(lastColumnBufferedImage, newWidth -index, 0, 
+g.drawImage(lastColumnBufferedImage, (newWidth -index | 0), 0, 
                             null);
     
 }
@@ -250,7 +253,7 @@ g.drawImage(lastColumnBufferedImage, newWidth -index, 0,
     let firstRowBufferedImage: BufferedImage = bufferedImage!.getSubimage(0, 0, bufferedImage!.getWidth(), 1)!;;
     
 
-    let lastRowBufferedImage: BufferedImage = bufferedImage!.getSubimage(0, bufferedImage!.getHeight() -1, bufferedImage!.getWidth(), 1)!;;
+    let lastRowBufferedImage: BufferedImage = bufferedImage!.getSubimage(0, (bufferedImage!.getHeight() -1 | 0), bufferedImage!.getWidth(), 1)!;;
     
 this.logUtil!.putF("Draw some rows to fill in gap", this, "fudge");
     
@@ -264,7 +267,7 @@ this.logUtil!.putF("Draw some rows to fill in gap", this, "fudge");
 g.drawImage(firstRowBufferedImage, 0, index, 
                             null);
     
-g.drawImage(lastRowBufferedImage, 0, newHeight -index, 
+g.drawImage(lastRowBufferedImage, 0, (newHeight -index | 0), 
                             null);
     
 }
@@ -303,7 +306,7 @@ g.drawImage(bufferedImage, point.x, point.y, bufferedImage!.getWidth(), buffered
                         for (
     let index: number = 0;index < end; index++)
         {
-fudgedBufferedImageArray[index]= fudge(bufferedImageArray[index]!, ratio);
+fudgedBufferedImageArray[index]= this.fudge(bufferedImageArray[index]!, ratio);
     
 }
 

@@ -179,10 +179,10 @@ this.limitMaxYVelocity(maxVelocity);
 
     public limitMaxNegativeYVelocity(maxVelocity: number){
 
-                        if(this.velocityYBasicDecimal!.getUnscaled() <  -maxVelocity)
+                        if(this.velocityYBasicDecimal!.getUnscaled() < ( -maxVelocity | 0))
                         
                                     {
-                                    this.velocityYBasicDecimal!.setint( -maxVelocity);
+                                    this.velocityYBasicDecimal!.setint(( -maxVelocity | 0));
     
 
                                     }
@@ -209,10 +209,10 @@ this.limitMaxNegativeYVelocity(maxVelocity);
                                     }
                                 
 
-                        if(this.velocityXBasicDecimal!.getUnscaled() <  -maxVelocity)
+                        if(this.velocityXBasicDecimal!.getUnscaled() < ( -maxVelocity | 0))
                         
                                     {
-                                    this.velocityXBasicDecimal!.setint( -maxVelocity);
+                                    this.velocityXBasicDecimal!.setint(( -maxVelocity | 0));
     
 
                                     }
@@ -235,7 +235,7 @@ this.limitMaxNegativeYVelocity(maxVelocity);
                                     }
                                 
 
-                        if(this.velocityXBasicDecimal!.getUnscaled() <  -maxVelocity)
+                        if(this.velocityXBasicDecimal!.getUnscaled() < ( -maxVelocity | 0))
                         
                                     {
                                     
@@ -261,7 +261,7 @@ this.limitMaxNegativeYVelocity(maxVelocity);
                                     }
                                 
 
-                        if(this.velocityYBasicDecimal!.getUnscaled() <  -maxVelocity)
+                        if(this.velocityYBasicDecimal!.getUnscaled() < ( -maxVelocity | 0))
                         
                                     {
                                     

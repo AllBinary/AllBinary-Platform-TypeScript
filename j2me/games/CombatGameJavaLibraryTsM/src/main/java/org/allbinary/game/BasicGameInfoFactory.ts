@@ -96,7 +96,7 @@ this.total= total;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.total -this.currentDestroyIndex;
+                        return this.total -this.currentDestroyIndex | 0;
     
 }
 

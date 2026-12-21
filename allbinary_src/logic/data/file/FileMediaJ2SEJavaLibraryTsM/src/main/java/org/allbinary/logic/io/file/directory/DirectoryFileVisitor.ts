@@ -48,6 +48,9 @@ import { VisitorInterface } from '../../../../../../org/allbinary/logic/util/vis
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class DirectoryFileVisitor
             extends Object
          implements VisitorInterface, FileFilter {
@@ -59,12 +62,12 @@ public constructor (){
         }
 
 
-    public accept(arg0: java.io.File): boolean{
+    public accept(arg0: File): boolean{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (this.visit(arg0) as Boolean)..valueOf();;
+                        return jr$bool(this.visit(arg0) as Boolean);
     
 }
 
@@ -84,7 +87,7 @@ public constructor (){
                                     null
                                 )
         {
-index++;
+index= index +1 | 0;
     
 }
 

@@ -164,15 +164,15 @@ public constructor (){
 
 this.logUtil!.putF("minX: " +this.minX +" minY: " +this.minY +" maxX: " +this.maxX +" maxY: " +this.maxY, this, this.commonStrings!.GET_INSTANCE);
     
-this.setWidth(this.maxX -this.minX);
+this.setWidth((this.maxX -this.minX | 0));
     
-this.setHeight(this.maxY -this.minY);
+this.setHeight((this.maxY -this.minY | 0));
     
 
     let max: number = this.getWidth()!;;
     
 
-                        if(getHeight() > max)
+                        if(this.getHeight() > max)
                         
                                     {
                                     max= this.getHeight();
@@ -181,25 +181,25 @@ this.setHeight(this.maxY -this.minY);
                                     }
                                 
 
-    let middle: number = globalThis.Math.trunc(max /2);;
+    let middle: number = (max /2 | 0);;
     
 
     let commonLabels: CommonLabels = CommonLabels.getInstance()!;;
     
 
-    let s: string = new StringMaker().append(commonLabels!.WIDTH_LABEL)!.appendint(getWidth())!.append(commonLabels!.HEIGHT_LABEL)!.appendint(getHeight())!.append(" max: ")!.appendint(max)!.append(" middle: ")!.appendint(middle)!.toString()!;;
+    let s: string = new StringMaker().append(commonLabels!.WIDTH_LABEL)!.appendint(this.getWidth())!.append(commonLabels!.HEIGHT_LABEL)!.appendint(this.getHeight())!.append(" max: ")!.appendint(max)!.append(" middle: ")!.appendint(middle)!.toString()!;;
     
 this.logUtil!.putF(s, this, this.commonStrings!.GET_INSTANCE);
     
 
-    let currentMiddleX: number = this.minX +this.getWidth() /2;;
+    let currentMiddleX: number = this.minX +(this.getWidth() /2 | 0) | 0;;
     
 
-    let currentMiddleY: number = this.minY +this.getHeight() /2;;
+    let currentMiddleY: number = this.minY +(this.getHeight() /2 | 0) | 0;;
     
-this.dx= middle -currentMiddleX;
+this.dx= middle -currentMiddleX | 0;
     
-this.dy= middle -currentMiddleY;
+this.dy= middle -currentMiddleY | 0;
     
 }
 

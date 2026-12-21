@@ -101,6 +101,14 @@ import { TimeDelayHelper } from '../../../../../../org/allbinary/time/TimeDelayH
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface {
         
 
@@ -167,14 +175,14 @@ this.setRunning(true);
 timeHelper!.setStartTimeTNT();
     
 
-    let frame: Long = new Long(index);;
+    let frame: Long = (SavedCaptureImagesWorker.index);;
     
 
     let filePathStringBuffer: StringMaker = new StringMaker();;
     
 filePathStringBuffer!.append(this.savedCaptureGenericProfileDataWorkerType!.getPath());
     
-filePathStringBuffer!.append(LongUtil.fillIn(frame.toString()));
+filePathStringBuffer!.append(LongUtil.fillIn(jr$btext(jr$num(frame), jr$num, null)));
     
 filePathStringBuffer!.append(MediaDataFactory.getInstance()!.JPG.getExtension());
     
@@ -193,7 +201,7 @@ this.logUtil!.putF("Loading Image File Path: " +filePath, this, this.commonStrin
                                     
     let bufferedImage: BufferedImage = ImageIO.read(file)!;;
     
-SavedCaptureImagesWorker.index++;
+SavedCaptureImagesWorker.index= jr$ladd(SavedCaptureImagesWorker.index, 1);
     
 CapturedBufferedImagesCacheSingleton.getInstance()!.add(new BufferedImageFrameCacheable(bufferedImage, frame));
     

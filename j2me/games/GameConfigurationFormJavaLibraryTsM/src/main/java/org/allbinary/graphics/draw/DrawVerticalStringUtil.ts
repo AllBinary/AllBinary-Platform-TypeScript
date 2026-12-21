@@ -75,6 +75,10 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class DrawVerticalStringUtil
             extends Object
          {
@@ -117,7 +121,7 @@ this.offsetY= 0;
                         if(J2MEUtil.isHTML())
                         
                                     {
-                                    this.charHeight += 1;
+                                    this.charHeight= this.charHeight +1 | 0;
     
 
                                     }
@@ -126,7 +130,7 @@ this.offsetY= 0;
                         if(openGLFeatureUtil!.isAnyThreed())
                         
                                     {
-                                    this.charHeight += 2;
+                                    this.charHeight= this.charHeight +2 | 0;
     
 
                         if(AndroidUtil.isAndroid())
@@ -136,7 +140,7 @@ this.offsetY= 0;
                                     }
                                 
                         else {
-                            this.offsetY= 2 +(globalThis.Math.trunc(this.charHeight *2 /3));
+                            this.offsetY= 2 +(((this.charHeight *2 | 0) /3 | 0));
     
 
                         }
@@ -158,7 +162,7 @@ this.offsetY= 0;
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 aChar= string[index];
     
@@ -166,7 +170,7 @@ aChar= string[index];
                         if(openGLFeatureUtil!.isAnyThreed())
                         
                                     {
-                                    offsetXArray[index]= font.charWidth(aChar) /2;
+                                    offsetXArray[index]= (font.charWidth(aChar) /2 | 0);
     
 
                                     }
@@ -190,11 +194,11 @@ this.offsetXArray= offsetXArray;
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 aChar= string[index];
     
-graphics.drawChar(aChar, x +this.offsetXArray[index], y +(this.charHeight *index) +this.offsetY, anchor);
+graphics.drawChar(aChar, (x +this.offsetXArray[index] | 0), (y +(jr$imul(this.charHeight, index)) +this.offsetY | 0), anchor);
     
 }
 
@@ -206,7 +210,7 @@ graphics.drawChar(aChar, x +this.offsetXArray[index], y +(this.charHeight *index
     let width: number = (graphics.getFont()!.substringWidth(string, offset, length)>>1);;
     
 
- try { graphics.drawSubstring(string, offset, length, x -width, y, this.anchor);
+ try { graphics.drawSubstring(string, offset, length, (x -width | 0), y, this.anchor);
     
  }
  catch (caught: any) {
@@ -250,13 +254,13 @@ PreLogUtil.put(new StringMaker().append("Exception: stringLength: ")!.appendint(
                         if(width > maxWidth)
                         
                                     {
-                                    minTotalLines= (globalThis.Math.trunc(width /maxWidth)) +1;
+                                    minTotalLines= (jr$div(width, maxWidth)) +1 | 0;
     
 
                                     }
                                 
 
-    let linePortion: number = string.length /minTotalLines;;
+    let linePortion: number = jr$div(string.length, minTotalLines);;
     
 
     let offset: number = 0;;
@@ -271,22 +275,22 @@ PreLogUtil.put(new StringMaker().append("Exception: stringLength: ")!.appendint(
         while(offset < size)
         {
 
-                        if(offset +currentLength > size)
+                        if((offset +currentLength | 0) > size)
                         
                                     {
-                                    currentLength= size -offset;
+                                    currentLength= size -offset | 0;
     
 
                                     }
                                 
 
-                        if(offset +currentLength != size)
+                        if((offset +currentLength | 0) != size)
                         
                                     {
                                     
-        while(currentLength > 0 && stringArray[index]![offset +currentLength] != ' ')
+        while(currentLength > 0 && stringArray[index]![(offset +currentLength | 0)] != ' ')
         {
-currentLength--;
+currentLength= currentLength -1 | 0;
     
 }
 
@@ -302,15 +306,15 @@ currentLength--;
 
                                     }
                                 
-this.drawCenterString(graphics, string, offset, currentLength, x, y +((index +extraLines++) *this.charHeight));
+this.drawCenterString(graphics, string, offset, currentLength, x, (y +(jr$imul((index +((extraLines= extraLines +1 | 0) - 1 | 0)), this.charHeight)) | 0));
     
-offset= offset +currentLength;
+offset= offset +currentLength | 0;
     
 currentLength= linePortion;
     
 }
 
-extraLines--;
+extraLines= extraLines -1 | 0;
     
 
                                     }

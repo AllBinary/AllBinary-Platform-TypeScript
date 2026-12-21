@@ -63,6 +63,12 @@ import { Node } from '../../../../../org/w3c/dom/Node.js';
 import { NodeList } from '../../../../../org/w3c/dom/NodeList.js';
 //not GWT import const NodeList
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -98,7 +104,7 @@ public constructor (categoryFactoryInterface: CategoryFactoryInterface){
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)");
@@ -184,7 +190,7 @@ this.save(categoryInterface);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     
@@ -248,7 +254,7 @@ get(...args: any[]): any {
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.GET, e);
@@ -290,7 +296,7 @@ get(...args: any[]): any {
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.GET, e);
@@ -339,7 +345,7 @@ getAll(...args: any[]): any {
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.GET, e);
@@ -381,7 +387,7 @@ getAll(...args: any[]): any {
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.GET, e);
@@ -452,7 +458,7 @@ parentCategoryInterface!.addChild(categoryInterface);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.GET, e);
@@ -523,7 +529,7 @@ loadedCategoryInterface!.addChildProperty(categoryPropertiesInterface);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.GET, e);

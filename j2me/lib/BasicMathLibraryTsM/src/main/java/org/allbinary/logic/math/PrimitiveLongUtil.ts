@@ -57,6 +57,10 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 //not plain js - same folder import { MathUtil } 
 const MathUtil = globalThis.org.allbinary.logic.math.MathUtil;
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class PrimitiveLongUtil
             extends Object
          {
@@ -111,9 +115,9 @@ public constructor (powerOfTen: number, unused: any){
     
 this.powerOfTen= powerOfTen;
     
-this.maxValue= (powerOfTen *10) -1;
+this.maxValue= (powerOfTen *10) -1 | 0;
     
-this.charArray= new Array(this.maxDigits);
+this.charArray= new Array(this.maxDigits).fill('\0');
     
 }
 
@@ -162,7 +166,7 @@ this.charArray= new Array(this.maxDigits);
         while(div >= 1)
         {
 
-    let digit: number = globalThis.Math.trunc((value -lastValue) /div);;
+    let digit: number = jr$div((value -lastValue) | 0, div);;
     
 
                         if(digit >= 0 && digit < 10)
@@ -181,12 +185,12 @@ this.charArray= new Array(this.maxDigits);
 
                         }
                             
-lastValue += digit *div;
+lastValue= lastValue +jr$imul(digit, div) | 0;
     
 
                                     }
                                 
-div= globalThis.Math.trunc(div /10);
+div= (div /10 | 0);
     
 }
 

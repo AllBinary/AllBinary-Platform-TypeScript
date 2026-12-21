@@ -60,11 +60,14 @@ import { AngleInfo } from '../../../../../org/allbinary/math/AngleInfo.js';
         import { HackRotationSpriteIndexedAnimation } from './HackRotationSpriteIndexedAnimation.js';
 //sameFolderImports - not GWT import - same folder const HackRotationSpriteIndexedAnimation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class AllBinarySpriteRotationAnimation extends HackRotationSpriteIndexedAnimation {
         
 
 public constructor (sprite: Sprite, image: Image, animationBehavior: AnimationBehavior){
-            super(sprite, image, AngleInfo.getInstance((AngleFactory.getInstance()!.TOTAL_ANGLE /sprite.getRawFrameCount())), animationBehavior);
+            super(sprite, image, AngleInfo.getInstance(((jr$div(AngleFactory.getInstance()!.TOTAL_ANGLE, sprite.getRawFrameCount())) << 16 >> 16)), animationBehavior);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -120,7 +123,7 @@ this.adjustFrame(angle.getValue());
 
 
     public adjustFrame(angle: number){
-this.setFrame(this.frameUtil!.getFrameForAngle(angle, globalThis.Math.trunc(this.angleInfo!.getAngleIncrementInfo()!.getAngleIncrement())));
+this.setFrame(this.frameUtil!.getFrameForAngle(angle, this.angleInfo!.getAngleIncrementInfo()!.getAngleIncrement()));
     
 }
 

@@ -138,7 +138,7 @@ this.lives= this.startLives;
                         if(this.lives +lives <= this.getMaxlives())
                         
                                     {
-                                    this.lives= (this.lives +lives);
+                                    this.lives= ((this.lives +lives) << 16 >> 16);
     
 
                                     }
@@ -228,7 +228,7 @@ this.lives= this.startLives;
                         if(this.lives -lives >= 0)
                         
                                     {
-                                    this.lives= (this.lives -lives);
+                                    this.lives= ((this.lives -lives) << 16 >> 16);
     
 
                                     }

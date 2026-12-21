@@ -44,6 +44,12 @@ import { UserEmailEventListenerInterface } from '../../../../../../../../../org/
 import { EmailQueueFactory } from '../../../../../../../../../org/allbinary/logic/communication/smtp/queue/EmailQueueFactory.js';
 //not GWT import const EmailQueueFactory
 
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -98,7 +104,7 @@ EmailQueueFactory.getInstance()!.offer(email.getEmail() as EmailInterface);
             
     public onEmailSendRequest(emailEvent: EmailEvent){
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Add Email To Que For Sending: " +emailEvent!.toString(), this, "onEmailSendRequest");

@@ -72,6 +72,9 @@ import { TimeDelayHelper } from '../../../../../../../../org/allbinary/time/Time
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class HealthHudWidget extends BasicHud implements PaintableInterface, HealthListenerInterface {
         
 
@@ -99,11 +102,11 @@ this.healthInterface= healthInterface;
     
 this.healthInterface!.addListener(this);
     
-this.healthScale= (this.healthInterface!.getMaxHealth() /6) +1;
+this.healthScale= ((this.healthInterface!.getMaxHealth() /6 | 0)) +1;
     
 this.onHealthChange();
     
-this.updateMaxWidth= healthInterface!.getMaxHealth() *16;
+this.updateMaxWidth= healthInterface!.getMaxHealth() *16 | 0;
     
 this.updateMaxHeight= 16;
     
@@ -128,7 +131,7 @@ this.update();
                         for (
     let index: number = 0;index < this.xArray!.length; index++)
         {
-this.xArray[index]= this.getX() +(index *16);
+this.xArray[index]= this.getX() +(index *16) | 0;
     
 }
 
@@ -155,7 +158,7 @@ this.update();
     private readonly fastBeatTimeDelayHelper: TimeDelayHelper = new TimeDelayHelper(320);
 
     public onHealthChange(){
-this.max= (this.healthInterface!.getHealth() /this.healthScale);
+this.max= (jr$div(this.healthInterface!.getHealth(), this.healthScale));
     
 this.timeDelayHelper= NoTimeDelayHelper.SINGLETON;
     
@@ -166,7 +169,7 @@ this.timeDelayHelper= NoTimeDelayHelper.SINGLETON;
                                     this.max= 1;
     
 
-                        if(this.healthScale -this.healthInterface!.getHealth() > globalThis.Math.trunc((this.healthScale *2) /3))
+                        if((this.healthScale -this.healthInterface!.getHealth() | 0) > ((this.healthScale *2 | 0) /3 | 0))
                         
                                     {
                                     this.timeDelayHelper= this.slowBeatTimeDelayHelper;
@@ -175,7 +178,7 @@ this.timeDelayHelper= NoTimeDelayHelper.SINGLETON;
                                     }
                                 
                              else 
-                        if(this.healthScale -this.healthInterface!.getHealth() > globalThis.Math.trunc(this.healthScale /3))
+                        if((this.healthScale -this.healthInterface!.getHealth() | 0) > (this.healthScale /3 | 0))
                         
                                     {
                                     this.timeDelayHelper= this.mediumBeatTimeDelayHelper;

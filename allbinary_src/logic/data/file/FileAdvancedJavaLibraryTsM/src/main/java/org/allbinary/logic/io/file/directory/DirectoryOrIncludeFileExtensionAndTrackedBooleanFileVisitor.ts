@@ -61,6 +61,9 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
         import { TrackedStrings } from './TrackedStrings.js';
 //sameFolderImports - not GWT import - same folder const TrackedStrings
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor extends IncludeFileExtensionsBooleanFileVisitor {
         
 
@@ -77,7 +80,7 @@ list.add(commonFileStrings!.JAVA);
     let filePath: string = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java";;
     
 
-    let result: boolean = new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(list).visit(AbFile.createAbFileFromRawPath(filePath))!;;
+    let result: boolean = jr$bool(new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(list).visit(AbFile.createAbFileFromRawPath(filePath)));;
     
 console.log(filePath +" is Tracked: " +result);
     
@@ -116,9 +119,9 @@ this.includesString= includesString;
 visit(...args: any[]): any {
    
    
-    if (args.length === 1) return this.visit$overload1(args[0]);
-   
     if (args.length === 2 && typeof args[1] === 'string') return this.visit$overload2(args[0], args[1]);
+   
+    if (args.length === 1) return this.visit$overload1(args[0]);
    
    throw new TypeError('No matching overload: visit'); }
   
@@ -169,7 +172,7 @@ visit(...args: any[]): any {
     let filePath: string = file.getPath()!;;
     
 
-                        if(super.visit(file, fileNameString))
+                        if(jr$bool(super.visit(file, fileNameString)))
                         
                                     {
                                     

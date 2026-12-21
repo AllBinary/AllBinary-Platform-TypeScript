@@ -4,6 +4,15 @@
         
 
 
+import { Buffer } from '../../../../java/nio/Buffer.js';
+//not GWT import const Buffer
+
+import { FloatBuffer } from '../../../../java/nio/FloatBuffer.js';
+//not GWT import const FloatBuffer
+
+import { IntBuffer } from '../../../../java/nio/IntBuffer.js';
+//not GWT import const IntBuffer
+
 
 
 
@@ -24,12 +33,6 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { GL } from './GL.js';
 //sameFolderImports - not GWT import - same folder const GL
-import { Buffer } from './Buffer.js';
-//sameFolderImports - not GWT import - same folder const Buffer
-import { IntBuffer } from './IntBuffer.js';
-//sameFolderImports - not GWT import - same folder const IntBuffer
-import { FloatBuffer } from './FloatBuffer.js';
-//sameFolderImports - not GWT import - same folder const FloatBuffer
 
             //Interfaces do not have static fields for typescript so create a class with the static fields
             export class GL10I {
@@ -367,7 +370,7 @@ import { FloatBuffer } from './FloatBuffer.js';
     
             }
         
-export interface GL10 extends javax.microedition.khronos.opengles.GL {
+export interface GL10 extends GL {
         
 
     //Interfaces do not have static fields - public static readonly GL_ADD: number = 260;
@@ -866,11 +869,11 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glColorMask(red: boolean, green: boolean, blue: boolean, alpha: boolean): void;
 
-    glColorPointer(size: number, type: number, stride: number, pointer: java.nio.Buffer): void;
+    glColorPointer(size: number, type: number, stride: number, pointer: Buffer): void;
 
-    glCompressedTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, imageSize: number, data: java.nio.Buffer): void;
+    glCompressedTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, imageSize: number, data: Buffer): void;
 
-    glCompressedTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, imageSize: number, data: java.nio.Buffer): void;
+    glCompressedTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, imageSize: number, data: Buffer): void;
 
     glCopyTexImage2D(target: number, level: number, internalformat: number, x: number, y: number, width: number, height: number, border: number): void;
 
@@ -880,7 +883,7 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glDeleteTextures(n: number, textures: number[], offset: number): void;
 
-    glDeleteTextures(n: number, textures: java.nio.IntBuffer): void;
+    glDeleteTextures(n: number, textures: IntBuffer): void;
 
     glDepthFunc(func: number): void;
 
@@ -894,7 +897,7 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glDrawArrays(mode: number, first: number, count: number): void;
 
-    glDrawElements(mode: number, count: number, type: number, indices: java.nio.Buffer): void;
+    glDrawElements(mode: number, count: number, type: number, indices: Buffer): void;
 
     glEnable(cap: number): void;
 
@@ -908,7 +911,7 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glFogfv(pname: number, params: number[], offset: number): void;
 
-    glFogfv(pname: number, params: java.nio.FloatBuffer): void;
+    glFogfv(pname: number, params: FloatBuffer): void;
 
     glFrontFace(mode: number): void;
 
@@ -916,13 +919,13 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glGenTextures(n: number, textures: number[], offset: number): void;
 
-    glGenTextures(n: number, textures: java.nio.IntBuffer): void;
+    glGenTextures(n: number, textures: IntBuffer): void;
 
     glGetError(): number;
 
     glGetIntegerv(pname: number, params: number[], offset: number): void;
 
-    glGetIntegerv(pname: number, params: java.nio.IntBuffer): void;
+    glGetIntegerv(pname: number, params: IntBuffer): void;
 
     glGetString(name: number): string;
 
@@ -932,13 +935,13 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glLightModelfv(pname: number, params: number[], offset: number): void;
 
-    glLightModelfv(pname: number, params: java.nio.FloatBuffer): void;
+    glLightModelfv(pname: number, params: FloatBuffer): void;
 
     glLightf(light: number, pname: number, param: number): void;
 
     glLightfv(light: number, pname: number, params: number[], offset: number): void;
 
-    glLightfv(light: number, pname: number, params: java.nio.FloatBuffer): void;
+    glLightfv(light: number, pname: number, params: FloatBuffer): void;
 
     glLineWidth(width: number): void;
 
@@ -946,7 +949,7 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glLoadMatrixf(m: number[], offset: number): void;
 
-    glLoadMatrixf(m: java.nio.FloatBuffer): void;
+    glLoadMatrixf(m: FloatBuffer): void;
 
     glLogicOp(opcode: number): void;
 
@@ -954,19 +957,19 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glMaterialfv(face: number, pname: number, params: number[], offset: number): void;
 
-    glMaterialfv(face: number, pname: number, params: java.nio.FloatBuffer): void;
+    glMaterialfv(face: number, pname: number, params: FloatBuffer): void;
 
     glMatrixMode(mode: number): void;
 
     glMultMatrixf(m: number[], offset: number): void;
 
-    glMultMatrixf(m: java.nio.FloatBuffer): void;
+    glMultMatrixf(m: FloatBuffer): void;
 
     glMultiTexCoord4f(target: number, s: number, t: number, r: number, q: number): void;
 
     glNormal3f(nx: number, ny: number, nz: number): void;
 
-    glNormalPointer(type: number, stride: number, pointer: java.nio.Buffer): void;
+    glNormalPointer(type: number, stride: number, pointer: Buffer): void;
 
     glOrthof(left: number, right: number, bottom: number, top: number, zNear: number, zFar: number): void;
 
@@ -980,7 +983,7 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glPushMatrix(): void;
 
-    glReadPixels(x: number, y: number, width: number, height: number, format: number, type: number, pixels: java.nio.Buffer): void;
+    glReadPixels(x: number, y: number, width: number, height: number, format: number, type: number, pixels: Buffer): void;
 
     glRotatef(angle: number, x: number, y: number, z: number): void;
 
@@ -1002,25 +1005,25 @@ export interface GL10 extends javax.microedition.khronos.opengles.GL {
 
     glStencilOp(fail: number, zfail: number, zpass: number): void;
 
-    glTexCoordPointer(size: number, type: number, stride: number, pointer: java.nio.Buffer): void;
+    glTexCoordPointer(size: number, type: number, stride: number, pointer: Buffer): void;
 
     glTexEnvf(target: number, pname: number, param: number): void;
 
     glTexEnvfv(target: number, pname: number, params: number[], offset: number): void;
 
-    glTexEnvfv(target: number, pname: number, params: java.nio.FloatBuffer): void;
+    glTexEnvfv(target: number, pname: number, params: FloatBuffer): void;
 
-    glTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, format: number, type: number, pixels: java.nio.Buffer): void;
+    glTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, format: number, type: number, pixels: Buffer): void;
 
     glTexParameterf(target: number, pname: number, param: number): void;
 
     glTexParameteri(target: number, pname: number, param: number): void;
 
-    glTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, type: number, pixels: java.nio.Buffer): void;
+    glTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, type: number, pixels: Buffer): void;
 
     glTranslatef(x: number, y: number, z: number): void;
 
-    glVertexPointer(size: number, type: number, stride: number, pointer: java.nio.Buffer): void;
+    glVertexPointer(size: number, type: number, stride: number, pointer: Buffer): void;
 
     glViewport(x: number, y: number, width: number, height: number): void;
 

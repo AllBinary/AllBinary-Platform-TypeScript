@@ -35,9 +35,9 @@ import { PlaynImmutableImage } from '../../../../org/microemu/device/playn/Playn
 import { PlaynMutableImage } from '../../../../org/microemu/device/playn/PlaynMutableImage.js';
 //not GWT import const PlaynMutableImage
 
-//not plain js import { Canvas } 
-const Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = typeof Canvas extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = typeof CoreCanvas extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreCanvas;
 
 //not plain js import { CoreImage } 
 const CoreImage = globalThis.playn.core.CoreImage;
@@ -169,7 +169,7 @@ originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
     let scaledPlayNImage: ImageImpl = htmlImage!.getImage() as ImageImpl;;
     
 
-    let canvas: Canvas = (PlayN.getInstance()!.graphics() as HtmlGraphics).get(scaledPlayNImage as HtmlImage)!;;
+    let canvas: CoreCanvas = (PlayN.getInstance()!.graphics() as HtmlGraphics).get(scaledPlayNImage as HtmlImage)!;;
     
 canvas.drawScale(originalPlayNImage, 0, 0, scaledImage!.getWidth(), scaledImage!.getHeight(), 0, 0, image.getWidth(), image.getHeight());
     

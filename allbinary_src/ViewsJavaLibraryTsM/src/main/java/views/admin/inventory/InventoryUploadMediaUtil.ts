@@ -71,6 +71,12 @@ import { MediaUtil } from '../../../org/allbinary/logic/visual/media/MediaUtil.j
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -135,7 +141,7 @@ this.itemInterface= itemInterface;
             
     public saveFiles(byteArray: number[], fileName: string, mediaData: MediaData): ItemInterface{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF("Start FileName: " +fileName, this, "saveFiles()");
@@ -199,7 +205,7 @@ stringBuffer!.append(mediaData!.getName());
     let originalImageFile: AbFile = AbFile.createAbFile(stringBuffer!.toString())!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF("Saving Original Image: " +originalImageFile, this, "saveFiles()");
@@ -218,7 +224,7 @@ fileUtil!.write(new ByteArrayInputStream(byteArray), originalImageFile);
     let isMediaSupported: boolean = uploadMedia!.isWriterSupported(mediaData!.getName()) || uploadMedia!.isReaderSupported(mediaData!.getName());;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -249,7 +255,7 @@ this.setFileNames(fileName);
     let isMediaResizable: boolean = uploadMedia!.isWriterMedia(mediaData!.getName(), MediaTypeData.getInstance()!.RESIZABLE_MEDIA)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -276,7 +282,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "saveFiles()");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF("Saving Small Image: " +this.itemInterface!.getSmallImage(), this, "saveFiles()");
@@ -298,7 +304,7 @@ this.mediaUtil!.saveImageFile(originalImageFile, this.itemInterface!.getLargeIma
     let isConvertable: boolean = mediaData!.isConvertableTo(defaultMediaData)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -325,7 +331,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "saveFiles()");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF("Saving Small Image: " +this.itemInterface!.getSmallImage(), this, "saveFiles()");
@@ -374,7 +380,7 @@ fileUtil!.write(new ByteArrayInputStream(byteArray), largeImageFile);
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     

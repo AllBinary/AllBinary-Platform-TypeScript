@@ -33,6 +33,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -65,7 +71,7 @@ export class OrderHistoryFactory
     
 
  try { 
-    let orderHistoryEntityInterface: OrderHistoryEntity = new org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity();;
+    let orderHistoryEntityInterface: OrderHistoryEntity = new OrderHistoryEntity();;
     
 
 
@@ -82,7 +88,7 @@ export class OrderHistoryFactory
     let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.FACTORYERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR))
                         
                                     {
                                     logUtil!.put(commonStrings!.EXCEPTION, "OrderHistoryFactory", commonStrings!.GET_INSTANCE, e);

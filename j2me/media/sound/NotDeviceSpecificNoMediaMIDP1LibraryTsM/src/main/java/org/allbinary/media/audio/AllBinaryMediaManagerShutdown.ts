@@ -69,7 +69,7 @@ export class AllBinaryMediaManagerShutdown
 
     let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
     
-logUtil!.putF(commonStrings!.START, instance, "shutdown");
+logUtil!.putF(commonStrings!.START, AllBinaryMediaManagerShutdown.instance, "shutdown");
     
 AllBinaryMediaManager.shutdown(soundsFactoryInterface);
     

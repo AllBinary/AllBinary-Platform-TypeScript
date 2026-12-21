@@ -59,6 +59,10 @@ import { PrimitiveIntUtil } from '../../../../org/allbinary/logic/math/Primitive
         import { ImageSegmentAnimation } from './ImageSegmentAnimation.js';
 //sameFolderImports - not GWT import - same folder const ImageSegmentAnimation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class BottomToTopImageAnimation extends ImageSegmentAnimation {
         
 
@@ -72,7 +76,7 @@ public constructor (image: Image, animationBehavior: AnimationBehavior){
 
                             //For kotlin this is before the body of the constructor.
                     
-this.setFrame(this.getSize() -1);
+this.setFrame((this.getSize() -1 | 0));
     
 }
 
@@ -102,9 +106,9 @@ this.update();
 
 
     update(){
-this.startHeight= this.getDrawHeight() *this.getFrame() /this.getSize();
+this.startHeight= jr$div(jr$imul(this.getDrawHeight(), this.getFrame()), this.getSize());
     
-this.currentHeight= this.getDrawHeight() -this.startHeight;
+this.currentHeight= this.getDrawHeight() -this.startHeight | 0;
     
 }
 
@@ -112,7 +116,7 @@ this.currentHeight= this.getDrawHeight() -this.startHeight;
     private anchor: number = Anchor.TOP_LEFT;
 
     public paintXY(graphics: Graphics, x: number, y: number){
-graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y +this.startHeight, this.anchor);
+graphics.drawRegion(this.getImage(), this.getStartX(), this.startHeight, this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, (y +this.startHeight | 0), this.anchor);
     
 }
 

@@ -91,6 +91,12 @@ import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 import { NodeList } from '../../../../../../../../org/w3c/dom/NodeList.js';
 //not GWT import const NodeList
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -111,6 +117,10 @@ import { NodeList } from '../../../../../../../../org/w3c/dom/NodeList.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { TaxModuleInterface } from './TaxModuleInterface.js';
 //sameFolderImports - not GWT import - same folder const TaxModuleInterface
+
+const jr$fround = globalThis.Math.fround;
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class SimpleStateTaxModule
             extends Object
@@ -155,7 +165,7 @@ this.storeFrontInterface= storeFrontInterface;
 this.document= DomDocumentHelper.create(data);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAX))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAX))
                         
                                     {
                                     this.logUtil!.putF("Tax Doc: " +XmlDocumentHelper.toString(this.document), this, "getTaxRate");
@@ -197,7 +207,7 @@ state= state.toUpperCase();
     let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
     
 
-                        if(!stringValidationUtil!.isEmpty(country) && !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && country.compareTo(taxableStreetAddress!.getCountry()) == 0)
+                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && country.compareTo(taxableStreetAddress!.getCountry()) == 0)
                         
                                     {
                                     
@@ -215,7 +225,7 @@ state= state.toUpperCase();
     let taxRate: string = DomNodeHelper.getTextNodeValue(rateNode)!;;
     
 
-    let taxRateFloat: number = new number(new number(taxRate) *.01);;
+    let taxRateFloat: number = (jr$fround(jr$num(Number(taxRate)) *.01));;
     
 
 
@@ -235,7 +245,7 @@ state= state.toUpperCase();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new number(0);
+                        return (0);
     
 }
 
@@ -255,7 +265,7 @@ this.storeFrontInterface= storeFrontInterface;
 this.document= DomDocumentHelper.create(data);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAX))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAX))
                         
                                     {
                                     this.logUtil!.putF("Tax Doc: " +XmlDocumentHelper.toString(this.document), this, this.commonStrings!.IS_VALID);
@@ -289,7 +299,7 @@ this.document= DomDocumentHelper.create(data);
     let streetAddressNode: Node = DomSearchHelper.getNode(StreetAddressData.NAME, taxNodeChildren)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAX))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAX))
                         
                                     {
                                     
@@ -319,7 +329,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
     let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
     
 
-                        if(!stringValidationUtil!.isEmpty(country) && !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && taxableStreetAddress!.getCountry()!.compareTo(this.ALL) == 0)
+                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && taxableStreetAddress!.getCountry()!.compareTo(this.ALL) == 0)
                         
                                     {
                                     
@@ -332,7 +342,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
                                     }
                                 
 
-                        if(!stringValidationUtil!.isEmpty(country) && !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && country.compareTo(taxableStreetAddress!.getCountry()) == 0)
+                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && country.compareTo(taxableStreetAddress!.getCountry()) == 0)
                         
                                     {
                                     
@@ -370,7 +380,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate", this, this.commonStrings!.IS_VALID, e);

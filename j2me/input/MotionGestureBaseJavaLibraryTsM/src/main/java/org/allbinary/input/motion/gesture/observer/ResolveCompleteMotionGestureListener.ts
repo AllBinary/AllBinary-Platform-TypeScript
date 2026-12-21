@@ -110,7 +110,7 @@ CompleteMotionGestureInputEventHandler.getInstance()!.addListener(new GameKeyFro
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 
     let association: MotionGestureToMotionGestureActionAssociation = commandActionsList!.objectArray[index]! as MotionGestureToMotionGestureActionAssociation;;

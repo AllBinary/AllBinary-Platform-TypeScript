@@ -57,10 +57,10 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
         
 export class ServiceReferenceMap
             extends Object
-         implements Map {
+         implements Map<any, any> {
         
 
-    public static toString(map: Map): string{
+    public static toString(map: Map<any, any>): string{
 
     let stringBuffer: StringMaker = new StringMaker();;
     
@@ -153,7 +153,7 @@ public constructor (serviceReference: ServiceReference){
 }
 
 
-    public putAll(m: Map){
+    public putAll(m: Map<any, any>){
 }
 
 
@@ -161,7 +161,7 @@ public constructor (serviceReference: ServiceReference){
 }
 
 
-    public keySet(): Set{
+    public keySet(): Set<any>{
 
     let keyStringArray: string[] = this.serviceReference!.getPropertyKeys()!;;
     
@@ -184,7 +184,7 @@ public constructor (serviceReference: ServiceReference){
 }
 
 
-    public entrySet(): Set{
+    public entrySet(): Set<Entry>{
 
 
 

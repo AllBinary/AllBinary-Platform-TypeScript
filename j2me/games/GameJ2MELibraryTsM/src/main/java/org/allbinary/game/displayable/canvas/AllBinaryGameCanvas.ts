@@ -499,6 +499,9 @@ import { FormInputProcessor } from './FormInputProcessor.js';
 import { SaveHighScoreRunnable } from './SaveHighScoreRunnable.js';
 //sameFolderImports - not GWT import - same folder const SaveHighScoreRunnable
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface, MenuListener, IntermissionCompositeInterface, IntermissionEnableListenerInterface, PopupMenuInterface, DisplayChangeEventListener, UpdateMyFontInterface {
         
 
@@ -849,7 +852,7 @@ super.processSleep();
                                     }
                                 
 
-                        if(this.menuInputProcessor!.processInputList() !=  -1)
+                        if(this.menuInputProcessor!.processInputList() !=   -1)
                         
                                     {
                                     this.runnableCanvasRefreshHelper!.process();
@@ -1459,7 +1462,7 @@ this.gameBehavior!.updateTouch(this);
                         
                                     {
                                     
-                        if(this.gameLayerManager!.getGameInfo()!.getCurrentLevel() -this.getStartLevel() == 1)
+                        if((this.gameLayerManager!.getGameInfo()!.getCurrentLevel() -this.getStartLevel() | 0) == 1)
                         
                                     {
                                     this.setTouchPaintableP(NullPaintable.getInstance());
@@ -1821,7 +1824,7 @@ this.logUtil!.putF("Remove PlayerInput Listeners", this, "removeAllGameKeyInputL
 
 
                         for (
-    let index: number = this.localPlayerGameInputList!.size() -1;index >= 0; index--)
+    let index: number = this.localPlayerGameInputList!.size() -1 | 0;index >= 0; index--)
         {
 
     let playerGameInput: PlayerGameInput = this.localPlayerGameInputList!.get(index) as PlayerGameInput;;
@@ -1982,7 +1985,7 @@ this.getStartIntermissionPaintable()!.update();
 progressCanvas!.addNormalPortion(portion, "Finishing...");
     
 
-                        if(this.isMainCanvas() || !this.isInitialized())
+                        if(this.isMainCanvas() ||  !this.isInitialized())
                         
                                     {
                                     
@@ -2049,7 +2052,7 @@ PreLogUtil.put(new StringMaker().append(this.gameInputStrings!.ENABLE_PLAYER_GAM
 
 
                         for (
-    let index: number = this.localPlayerGameInputList!.size() -1;index >= 0; index--)
+    let index: number = this.localPlayerGameInputList!.size() -1 | 0;index >= 0; index--)
         {
 playerGameInput= this.localPlayerGameInputList!.get(index) as PlayerGameInput;
     
@@ -2096,7 +2099,7 @@ this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.LOAD);
     let levelAsString: string = hashtable.get(GameInfo.LEVEL_NAME) as string;;
     
 
-    let level: number = Integer.valueOf(levelAsString)!.intValue()!;;
+    let level: number = jr$int(Integer.valueOf(levelAsString));;
     
 
     let gameInfo: GameInfo = this.gameLayerManager!.getGameInfo()!;;
@@ -2863,7 +2866,7 @@ this.highScoresPaintable= highScoresPaintable;
 
 
                         for (
-    let index: number = this.localPlayerGameInputList!.size() -1;index >= 0; index--)
+    let index: number = this.localPlayerGameInputList!.size() -1 | 0;index >= 0; index--)
         {
 playerGameInput= this.localPlayerGameInputList!.get(index) as PlayerGameInput;
     

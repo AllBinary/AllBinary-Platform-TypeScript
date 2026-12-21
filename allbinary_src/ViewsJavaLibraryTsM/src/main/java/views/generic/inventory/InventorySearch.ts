@@ -86,6 +86,12 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { InventoryViewSearchInterface } from '../../../views/admin/inventory/listings/InventoryViewSearchInterface.js';
 //not GWT import const InventoryViewSearchInterface
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -108,6 +114,9 @@ import { InventoryViewSearchInterface } from '../../../views/admin/inventory/lis
 //sameFolderImports - not GWT import - same folder const InventorySearchUtil
 import { InventorySearchProductUtil } from './InventorySearchProductUtil.js';
 //sameFolderImports - not GWT import - same folder const InventorySearchProductUtil
+
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class InventorySearch
             extends Object
@@ -198,7 +207,7 @@ stringBuffer!.append(InputOutputTypeData.getInstance()!.DEFAULT);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "searchSingleStaticPage", e);
@@ -229,7 +238,7 @@ stringBuffer!.append(InputOutputTypeData.getInstance()!.DEFAULT);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return str[this.searchRequest!.getParams()!.getStartPageInt()!.intValue()]!;
+                        return str[jr$int(this.searchRequest!.getParams()!.getStartPageInt())]!;
     
  }
  catch (caught: any) {
@@ -237,7 +246,7 @@ stringBuffer!.append(InputOutputTypeData.getInstance()!.DEFAULT);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "searchSingleDynamicPage", e);

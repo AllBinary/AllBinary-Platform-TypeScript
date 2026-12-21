@@ -341,7 +341,7 @@ this.logUtil!.put(commonStrings!.EXCEPTION, this, "getPathsList", e);
 
 
                         for (
-    let index: number = endList!.size() -1;index >= 0; index--)
+    let index: number = endList!.size() -1 | 0;index >= 0; index--)
         {
 endGeographicMapCellPosition= endList!.get(index) as GeographicMapCellPosition;
     

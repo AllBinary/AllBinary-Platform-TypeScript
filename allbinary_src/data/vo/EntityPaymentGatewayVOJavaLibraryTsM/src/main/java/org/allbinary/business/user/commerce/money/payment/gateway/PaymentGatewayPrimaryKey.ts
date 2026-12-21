@@ -31,6 +31,9 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 const CommonSeps = globalThis.org.allbinary.string.CommonSeps;
 type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonSeps;
 
+import { Serializable } from '../../../../../../../../java/io/Serializable.js';
+//not GWT import const Serializable
+
 
 
 
@@ -49,14 +52,12 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { Serializable } from './Serializable.js';
-//sameFolderImports - not GWT import - same folder const Serializable
-import { PaymentGateway } from './PaymentGateway.js';
+        import { PaymentGateway } from './PaymentGateway.js';
 //sameFolderImports - not GWT import - same folder const PaymentGateway
 
 export class PaymentGatewayPrimaryKey
             extends Object
-         implements java.io.Serializable {
+         implements Serializable {
         
 
     private storeName: string;

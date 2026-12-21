@@ -79,6 +79,12 @@ import { InventoryViewFactory } from '../views/admin/inventory/listings/Inventor
 import { InventoryViewSearchInterface } from '../views/admin/inventory/listings/InventoryViewSearchInterface.js';
 //not GWT import const InventoryViewSearchInterface
 
+import { LogConfigTypeFactory } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -170,7 +176,7 @@ this.id= this.request.getParameter(this.basicItemData!.ID);
     let result: string = inventoryViewSearchInterface!.getProduct(this.id)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF("Successfull Inventory View Summary", this, "viewSummary()");
@@ -193,7 +199,7 @@ this.id= this.request.getParameter(this.basicItemData!.ID);
     let error: string = "Failed to View Summary";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "viewSummary()", e);
@@ -244,7 +250,7 @@ this.id= this.request.getParameter(this.basicItemData!.ID);
     let result: string = inventoryViewSearchInterface!.searchSingleDynamicPage()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF("Successful Inventory Dynamic Search", this, "searchSingleDynamicPage()");
@@ -267,7 +273,7 @@ this.id= this.request.getParameter(this.basicItemData!.ID);
     let error: string = "Failed to search Inventory by keyword";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "searchSingleDynamicPage()", e);

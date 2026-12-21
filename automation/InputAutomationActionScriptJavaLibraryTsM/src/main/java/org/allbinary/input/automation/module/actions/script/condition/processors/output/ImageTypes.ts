@@ -233,8 +233,8 @@ stringBuffer!.append("ImageTypes: ");
 stringBuffer!.append(imageType!.getName());
     
 
-                        if(index < size -1)
-                        stringBuffer!.append(", ")
+                        if(index < (size -1 | 0))
+                        stringBuffer!.append(", ");
 }
 
 

@@ -138,10 +138,10 @@ public constructor (imageComparatorConstraintsInterface: ImageComparatorConstrai
                         
                                     {
                                     
-                        if(Math.abs(rgb1 -rgb2) <= imageComparisonInfo!.getTolerance())
+                        if((Math.abs((rgb1 -rgb2 | 0)) | 0) <= imageComparisonInfo!.getTolerance())
                         
                                     {
-                                    imageComparisonInfo!.pixelsThatMatch++;
+                                    imageComparisonInfo!.pixelsThatMatch= imageComparisonInfo!.pixelsThatMatch +1 | 0;
     
 
                                     }
@@ -159,7 +159,7 @@ public constructor (imageComparatorConstraintsInterface: ImageComparatorConstrai
                                     }
                                 
                         else {
-                            imageComparisonInfo!.pixelsIgnored++;
+                            imageComparisonInfo!.pixelsIgnored= imageComparisonInfo!.pixelsIgnored +1 | 0;
     
 
                         }
@@ -169,9 +169,9 @@ public constructor (imageComparatorConstraintsInterface: ImageComparatorConstrai
 compare(...args: any[]): any {
    
    
-    if (args.length === 5 && typeof args[4] === 'number') return this.compare$overload1(args[0], args[1], args[2], args[3], args[4]);
-   
     if (args.length === 6 && typeof args[4] === 'number' && typeof args[5] === 'string') return this.compare$overload2(args[0], args[1], args[2], args[3], args[4], args[5]);
+   
+    if (args.length === 5 && typeof args[4] === 'number') return this.compare$overload1(args[0], args[1], args[2], args[3], args[4]);
    
    throw new TypeError('No matching overload: compare'); }
   

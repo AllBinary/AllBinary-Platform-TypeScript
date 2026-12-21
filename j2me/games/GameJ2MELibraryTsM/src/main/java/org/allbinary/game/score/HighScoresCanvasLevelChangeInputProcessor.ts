@@ -178,7 +178,7 @@ this.myFontProcessor!.process(graphics);
 
     let topScoresWidth: number = (graphics.getFont()!.stringWidth(this.INSTRUCTIONS)>>1);;
     
-graphics.drawString(this.INSTRUCTIONS, (width>>1) -topScoresWidth, this.fontHeight *2, this.anchor);
+graphics.drawString(this.INSTRUCTIONS, ((width>>1) -topScoresWidth | 0), (this.fontHeight *2 | 0), this.anchor);
     
 }
 

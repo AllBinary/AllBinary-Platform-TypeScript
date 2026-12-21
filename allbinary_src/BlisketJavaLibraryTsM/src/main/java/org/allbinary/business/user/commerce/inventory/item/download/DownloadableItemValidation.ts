@@ -43,6 +43,12 @@ import { Document } from '../../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -64,6 +70,10 @@ import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
         import { DownloadableItem } from './DownloadableItem.js';
 //sameFolderImports - not GWT import - same folder const DownloadableItem
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class DownloadableItemValidation extends Validation {
         
 
@@ -84,7 +94,7 @@ public constructor (downloadableItem: DownloadableItem){
  try { 
                         if(this.downloadableItem!.getId() == 
                                     null
-                                 || this.downloadableItem!.getId()!.length() < 1 || this.downloadableItem!.getId()!.length() > AbSqlData.MAXNUM)
+                                 || this.downloadableItem!.getId()!.length < 1 || this.downloadableItem!.getId()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -99,7 +109,7 @@ public constructor (downloadableItem: DownloadableItem){
 
                         if(this.downloadableItem!.getId() != 
                                     null
-                                 && !StringValidationUtil.getInstance()!.isNumber(this.downloadableItem!.getId()))
+                                 &&  !StringValidationUtil.getInstance()!.isNumber(this.downloadableItem!.getId()))
                         
                                     {
                                     
@@ -114,7 +124,7 @@ public constructor (downloadableItem: DownloadableItem){
 
                         if(this.downloadableItem!.getSystem() == 
                                     null
-                                 || this.downloadableItem!.getSystem()!.length() < 1 || this.downloadableItem!.getSystem()!.length() > AbSqlData.MAXSTRING)
+                                 || this.downloadableItem!.getSystem()!.length < 1 || this.downloadableItem!.getSystem()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -129,7 +139,7 @@ public constructor (downloadableItem: DownloadableItem){
 
                         if(this.downloadableItem!.getPlatform() == 
                                     null
-                                 || this.downloadableItem!.getPlatform()!.length() < 1 || this.downloadableItem!.getPlatform()!.length() > AbSqlData.MAXSTRING)
+                                 || this.downloadableItem!.getPlatform()!.length < 1 || this.downloadableItem!.getPlatform()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -144,7 +154,7 @@ public constructor (downloadableItem: DownloadableItem){
 
                         if(this.downloadableItem!.getSpecialName() == 
                                     null
-                                 || this.downloadableItem!.getSpecialName()!.length() < 0 || this.downloadableItem!.getSpecialName()!.length() > AbSqlData.MAXSTRING)
+                                 || this.downloadableItem!.getSpecialName()!.length < 0 || this.downloadableItem!.getSpecialName()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -159,7 +169,7 @@ public constructor (downloadableItem: DownloadableItem){
 
                         if(this.downloadableItem!.getVersion() == 
                                     null
-                                 || this.downloadableItem!.getVersion()!.length() < 1 || this.downloadableItem!.getVersion()!.length() > AbSqlData.MAXSTRING)
+                                 || this.downloadableItem!.getVersion()!.length < 1 || this.downloadableItem!.getVersion()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -174,7 +184,7 @@ public constructor (downloadableItem: DownloadableItem){
 
                         if(this.downloadableItem!.getChanges() == 
                                     null
-                                 || this.downloadableItem!.getChanges()!.length() < 1 || this.downloadableItem!.getChanges()!.length() > AbSqlData.MAXBLOB)
+                                 || this.downloadableItem!.getChanges()!.length < 1 || this.downloadableItem!.getChanges()!.length > AbSqlData.MAXBLOB)
                         
                                     {
                                     
@@ -203,7 +213,7 @@ public constructor (downloadableItem: DownloadableItem){
                                 
                         else {
                             
-    let size: string = this.downloadableItem!.getSize()!.toString()!;;
+    let size: string = jr$btext(jr$num(this.downloadableItem!.getSize()), jr$num, null);;
     
 
                         if(size.length < 1 || size.length > AbSqlData.MAXNUM)
@@ -238,7 +248,7 @@ public constructor (downloadableItem: DownloadableItem){
                                 
                         else {
                             
-    let size: string = this.downloadableItem!.getValidTime()!.toString()!;;
+    let size: string = jr$btext(jr$num(this.downloadableItem!.getValidTime()), jr$num, null);;
     
 
                         if(size.length < 1 || size.length > AbSqlData.MAXNUM)
@@ -303,7 +313,7 @@ public constructor (downloadableItem: DownloadableItem){
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
@@ -332,7 +342,7 @@ public constructor (downloadableItem: DownloadableItem){
 
                         if(this.downloadableItem!.getId() == 
                                     null
-                                 || this.downloadableItem!.getId()!.length() < 1 || this.downloadableItem!.getId()!.length() > AbSqlData.MAXNUM)
+                                 || this.downloadableItem!.getId()!.length < 1 || this.downloadableItem!.getId()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Id is invalid. Must be number < ");
@@ -347,7 +357,7 @@ stringBuffer!.append(" and > 0 digits.<br/>");
 
                         if(this.downloadableItem!.getId() != 
                                     null
-                                 && !StringValidationUtil.getInstance()!.isNumber(this.downloadableItem!.getId()))
+                                 &&  !StringValidationUtil.getInstance()!.isNumber(this.downloadableItem!.getId()))
                         
                                     {
                                     stringBuffer!.append("Id is invalid. Must be > 0.<br/>");
@@ -358,7 +368,7 @@ stringBuffer!.append(" and > 0 digits.<br/>");
 
                         if(this.downloadableItem!.getSystem() == 
                                     null
-                                 || this.downloadableItem!.getSystem()!.length() < 1 || this.downloadableItem!.getSystem()!.length() > AbSqlData.MAXSTRING)
+                                 || this.downloadableItem!.getSystem()!.length < 1 || this.downloadableItem!.getSystem()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("System value is invalid. Must be < ");
@@ -373,7 +383,7 @@ stringBuffer!.append(" and > 0 characters long.<br/>");
 
                         if(this.downloadableItem!.getPlatform() == 
                                     null
-                                 || this.downloadableItem!.getPlatform()!.length() < 1 || this.downloadableItem!.getPlatform()!.length() > AbSqlData.MAXSTRING)
+                                 || this.downloadableItem!.getPlatform()!.length < 1 || this.downloadableItem!.getPlatform()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("Platform value is invalid. Must be < ");
@@ -388,7 +398,7 @@ stringBuffer!.append(" and > 0 characters long.<br/>");
 
                         if(this.downloadableItem!.getSpecialName() == 
                                     null
-                                 || this.downloadableItem!.getSpecialName()!.length() < 0 || this.downloadableItem!.getSpecialName()!.length() > AbSqlData.MAXSTRING)
+                                 || this.downloadableItem!.getSpecialName()!.length < 0 || this.downloadableItem!.getSpecialName()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("Special Name value is invalid. Must be < ");
@@ -403,7 +413,7 @@ stringBuffer!.append(" and > 0 characters long.<br/>");
 
                         if(this.downloadableItem!.getVersion() == 
                                     null
-                                 || this.downloadableItem!.getVersion()!.length() < 1 || this.downloadableItem!.getVersion()!.length() > AbSqlData.MAXSTRING)
+                                 || this.downloadableItem!.getVersion()!.length < 1 || this.downloadableItem!.getVersion()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("Version value is invalid. Must be < ");
@@ -418,7 +428,7 @@ stringBuffer!.append(" and > 0 characters long.<br/>");
 
                         if(this.downloadableItem!.getChanges() == 
                                     null
-                                 || this.downloadableItem!.getChanges()!.length() < 0 || this.downloadableItem!.getChanges()!.length() > AbSqlData.MAXBLOB)
+                                 || this.downloadableItem!.getChanges()!.length < 0 || this.downloadableItem!.getChanges()!.length > AbSqlData.MAXBLOB)
                         
                                     {
                                     stringBuffer!.append("Changes value is invalid. Must be < ");
@@ -443,7 +453,7 @@ stringBuffer!.append(" and >= 0 characters long.<br/>");
                                 
                         else {
                             
-    let size: string = this.downloadableItem!.getSize()!.toString()!;;
+    let size: string = jr$btext(jr$num(this.downloadableItem!.getSize()), jr$num, null);;
     
 
                         if(size.length < 1 || size.length > AbSqlData.MAXNUM)
@@ -474,7 +484,7 @@ stringBuffer!.append(" and > 0 digits.<br/>");
                                 
                         else {
                             
-    let size: string = this.downloadableItem!.getValidTime()!.toString()!;;
+    let size: string = jr$btext(jr$num(this.downloadableItem!.getValidTime()), jr$num, null);;
     
 
                         if(size.length < 1 || size.length > AbSqlData.MAXNUM)
@@ -535,7 +545,7 @@ stringBuffer!.append(" and > 0 digits.<br/>");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

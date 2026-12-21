@@ -55,6 +55,12 @@ import { Document } from '../../../org/w3c/dom/Document.js';
 import { Node } from '../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -98,7 +104,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 this.userName= new UserName(hashMap).get();
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("User Name: " +this.userName, this, this.commonStrings!.CONSTRUCTOR);
@@ -152,7 +158,7 @@ this.userName= new UserName(hashMap).get();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
@@ -188,7 +194,7 @@ this.userName= new UserName(hashMap).get();
                         if(this.user == 
                                     null
                                 )
-                        stringBuffer!.append("User does not exist.<br />")
+                        stringBuffer!.append("User does not exist.<br />");
 
                                     }
                                 
@@ -210,7 +216,7 @@ this.userName= new UserName(hashMap).get();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

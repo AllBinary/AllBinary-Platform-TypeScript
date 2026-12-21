@@ -67,6 +67,15 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
 import { AbCryptUtil } from '../../../../../org/allbinary/logic/system/security/AbCryptUtil.js';
 //not GWT import const AbCryptUtil
 
+import { URLGLOBALS } from '../../../../../org/allbinary/globals/URLGLOBALS.js';
+//not GWT import const URLGLOBALS
+
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -113,7 +122,7 @@ public constructor (parent: ClassLoader, key: string){
                     
 this.key= key;
     
-AbeClassLoader.PATH= org.allbinary.globals.URLGLOBALS.getWebappPath() +"WEB-INF/classes/";
+AbeClassLoader.PATH= URLGLOBALS.getWebappPath() +"WEB-INF/classes/";
     
 }
 
@@ -130,9 +139,9 @@ AbeClassLoader.PATH= org.allbinary.globals.URLGLOBALS.getWebappPath() +"WEB-INF/
 loadClass(...args: any[]): any {
    
    
-    if (args.length === 1 && typeof args[0] === 'string') return this.loadClass$overload1(args[0]);
-   
     if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'boolean') return this.loadClass$overload2(args[0], args[1]);
+   
+    if (args.length === 1 && typeof args[0] === 'string') return this.loadClass$overload1(args[0]);
    
    throw new TypeError('No matching overload: loadClass'); }
   
@@ -232,7 +241,7 @@ logBuffer!.add(LogFactory.getInstanceF("NoClassDefFoundError Failed Loaded Class
 
                                     }
                                 
-myClass= defineClass(name, classBytes, 0, classBytes!.length);
+myClass= this.defineClass(name, classBytes, 0, classBytes!.length);
     
 
                         if(myClass == 
@@ -259,7 +268,7 @@ AbeClassLoader.classes.put(name, myClass.prototype.constructor);
 
                         }
                             
-resolveClass(myClass.prototype.constructor);
+this.resolveClass(myClass.prototype.constructor);
     
 
 
@@ -273,7 +282,7 @@ resolveClass(myClass.prototype.constructor);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     logBuffer!.logAll();
@@ -325,7 +334,7 @@ in= new FileInputStream(cname);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     this.logUtil!.put("(Before LogBuffer Output) Failure loading Encrypted: " +name +" File: " +cname, "AbeClassLoader", "loadClassBytes", e);
@@ -344,7 +353,7 @@ StreamUtil.getInstance()!.close(in);
     let loadedWith: string = "loadClassBytes";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     this.logUtil!.put("(Before LogBuffer Output) Failed to Loaded Class: " +name +" File: " +cname +"\nwith: " +loadedWith, this, "loadClassBytes", e);
@@ -361,7 +370,7 @@ StreamUtil.getInstance()!.close(in);
     let loadedWith: string = "loadClassBytes";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     this.logUtil!.putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " +name +" File: " +cname +"\nwith: " +loadedWith, this, "loadClassBytes");
@@ -426,7 +435,7 @@ StreamUtil.getInstance()!.close(in);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADER))
                         
                                     {
                                     this.logUtil!.putF("Failed Loaded Class: " +name +" with: " +loadedWith, this, this.LOAD_CLASS);
@@ -440,7 +449,7 @@ StreamUtil.getInstance()!.close(in);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADER))
                         
                                     {
                                     this.logUtil!.putF("Failed Loaded Class: " +name +" with: " +loadedWith, this, this.LOAD_CLASS);
@@ -454,7 +463,7 @@ StreamUtil.getInstance()!.close(in);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADER))
                         
                                     {
                                     this.logUtil!.putF("Failed Loaded Class: " +name +" with: " +loadedWith, this, this.LOAD_CLASS);
@@ -485,7 +494,7 @@ loadedWith= "loadClassBytes";
 
                                     }
                                 
-myClass= defineClass(name, classBytes, 0, classBytes!.length);
+myClass= this.defineClass(name, classBytes, 0, classBytes!.length);
     
 
                         if(myClass == 
@@ -508,7 +517,7 @@ AbeClassLoader.classes.put(name, myClass.prototype.constructor);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADER))
                         
                                     {
                                     this.logUtil!.putF("Already Loaded: " +name +" with: " +loadedWith, this, this.LOAD_CLASS);
@@ -519,7 +528,7 @@ AbeClassLoader.classes.put(name, myClass.prototype.constructor);
 
                         }
                             
-resolveClass(myClass.prototype.constructor);
+this.resolveClass(myClass.prototype.constructor);
     
 
 
@@ -533,7 +542,7 @@ resolveClass(myClass.prototype.constructor);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     this.logUtil!.put("Failure loading: " +name, "AbeClassLoader", this.LOAD_CLASS, e);

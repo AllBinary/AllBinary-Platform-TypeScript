@@ -83,6 +83,9 @@ import { TimeIntervalActionScriptConditionJPanel } from './TimeIntervalActionScr
 import { TimeIntervalActionScriptConditionData } from './TimeIntervalActionScriptConditionData.js';
 //sameFolderImports - not GWT import - same folder const TimeIntervalActionScriptConditionData
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class TimeIntervalActionScriptCondition extends BasicProfileActionScriptCondition implements TimeIntervalActionScriptConditionInterface {
         
 
@@ -129,7 +132,7 @@ public constructor (node: Node){
                                     
     let interval: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.setTimeDelayHelper(new TimeDelayHelper(Integer.valueOf(interval)));
+this.setTimeDelayHelper(new TimeDelayHelper(jr$int(Integer.valueOf(interval))));
     
 
                                     }

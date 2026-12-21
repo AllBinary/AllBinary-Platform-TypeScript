@@ -69,6 +69,13 @@ import { VehicleProperties } from './VehicleProperties.js';
 import { VehicleFrictionProperties } from './VehicleFrictionProperties.js';
 //sameFolderImports - not GWT import - same folder const VehicleFrictionProperties
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lshr(a: any, b: any): any { const shift = Number(b) & 63; return typeof a === 'number' ? globalThis.Math.floor(a / globalThis.Math.pow(2, shift)) : jr$long(a >> jr$big(shift)); }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior {
         
 
@@ -143,16 +150,16 @@ ForcedLogUtil.log("Don't Use Interface Version It Is Slower", this);
     let vehicleProperties: VehicleProperties = vehiclePropertiesCompositeInterface!.getVehicleProperties()!;;
     
 
-    let impactVelocityX: number = ownerVehicleProperties!.getVelocityProperties()!.getVelocityXBasicDecimalP()!.getUnscaled() -vehicleProperties!.getVelocityProperties()!.getVelocityXBasicDecimalP()!.getUnscaled();;
+    let impactVelocityX: number = jr$lsub(ownerVehicleProperties!.getVelocityProperties()!.getVelocityXBasicDecimalP()!.getUnscaled(), vehicleProperties!.getVelocityProperties()!.getVelocityXBasicDecimalP()!.getUnscaled());;
     
 
-    let impactVelocityY: number = ownerVehicleProperties!.getVelocityProperties()!.getVelocityYBasicDecimalP()!.getUnscaled() -vehicleProperties!.getVelocityProperties()!.getVelocityYBasicDecimalP()!.getUnscaled();;
+    let impactVelocityY: number = jr$lsub(ownerVehicleProperties!.getVelocityProperties()!.getVelocityYBasicDecimalP()!.getUnscaled(), vehicleProperties!.getVelocityProperties()!.getVelocityYBasicDecimalP()!.getUnscaled());;
     
 
                         if(impactVelocityX != 0)
                         
                                     {
-                                    this.halfImpactVelocityX= (impactVelocityX>>1);
+                                    this.halfImpactVelocityX= (jr$lshr(impactVelocityX, 1));
     
 ownerVehicleProperties!.getVelocityProperties()!.getVelocityXBasicDecimalP()!.addlong(this.halfImpactVelocityX);
     
@@ -169,7 +176,7 @@ vehicleProperties!.getVelocityProperties()!.getVelocityXBasicDecimalP()!.addlong
                         if(impactVelocityY != 0)
                         
                                     {
-                                    this.halfImpactVelocityY= (impactVelocityY>>1);
+                                    this.halfImpactVelocityY= (jr$lshr(impactVelocityY, 1));
     
 ownerVehicleProperties!.getVelocityProperties()!.getVelocityYBasicDecimalP()!.addlong(this.halfImpactVelocityY);
     
@@ -186,7 +193,7 @@ this.collideFriction(ownerVehicleLayerInterface);
     
 this.collideFriction(vehiclePropertiesCompositeInterface);
     
-this.totalImpactVelocity= impactVelocityX +impactVelocityY;
+this.totalImpactVelocity= jr$ladd(impactVelocityX, impactVelocityY);
     
 }
 

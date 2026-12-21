@@ -30,6 +30,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -65,7 +71,7 @@ export class OrderItemsEntityFactory
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity();
+                        return new OrderItemsEntity();
     
  }
  catch (caught: any) {
@@ -76,7 +82,7 @@ export class OrderItemsEntityFactory
     let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.ENTITYFACTORYERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.ENTITYFACTORYERROR))
                         
                                     {
                                     logUtil!.put(commonStrings!.EXCEPTION, "OrderItemsEntityFactory", commonStrings!.GET_INSTANCE, e);

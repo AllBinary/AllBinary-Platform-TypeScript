@@ -130,7 +130,7 @@ private constructor (){
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 groupList= this.list.objectArray[index]! as BasicArrayList;
     
@@ -156,7 +156,7 @@ groupList!.clear();
 
     public getGroupSize(groupInterface: Group): number{
 
-    let id: number = globalThis.Math.trunc(groupInterface!.getGroupId());;
+    let id: number = groupInterface!.getGroupId()!;;
     
 
 
@@ -169,7 +169,7 @@ groupList!.clear();
 
     public getList(groupInterface: Group): BasicArrayList{
 
-    let id: number = globalThis.Math.trunc(groupInterface!.getGroupId());;
+    let id: number = groupInterface!.getGroupId()!;;
     
 
 
@@ -211,7 +211,7 @@ groupList!.clear();
 
     public areAllOtherGroupsEmpty(groupInterface: Group): boolean{
 
-    let id: number = globalThis.Math.trunc(groupInterface!.getGroupId());;
+    let id: number = groupInterface!.getGroupId()!;;
     
 
     let size: number = this.list.size()!;;
@@ -221,7 +221,7 @@ groupList!.clear();
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 
                         if(id != index)
@@ -277,7 +277,7 @@ groupList!.clear();
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 groupInterfaceArray= excludeGroupList!.objectArray[index]! as Group[];
     
@@ -294,7 +294,7 @@ groupInterfaceArray= excludeGroupList!.objectArray[index]! as Group[];
         {
 groupInterface= groupInterfaceArray[index2]!;
     
-groupId= globalThis.Math.trunc(groupInterface!.getGroupId());
+groupId= groupInterface!.getGroupId();
     
 
                         if(groupId == id)
@@ -331,7 +331,7 @@ groupId= globalThis.Math.trunc(groupInterface!.getGroupId());
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 
                         if(!this.isIdInList(index, excludeGroupList))
@@ -369,7 +369,7 @@ groupId= globalThis.Math.trunc(groupInterface!.getGroupId());
 
     public init(total: number){
 
-        while(this.list.size() <= total +1)
+        while(this.list.size() <= (total +1 | 0))
         {
 this.list.add(new BasicArrayListD());
     
@@ -410,7 +410,7 @@ ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this);
                         for (
     let index: number = 0;index < size; index++)
         {
-id= globalThis.Math.trunc(groupInterfaceArray[index]!.getGroupId());
+id= groupInterfaceArray[index]!.getGroupId();
     
 groupList= this.list.objectArray[id]! as BasicArrayList;
     
@@ -469,7 +469,7 @@ groupList= this.list.objectArray[id]! as BasicArrayList;
                         for (
     let index: number = 0;index < size; index++)
         {
-id= globalThis.Math.trunc(groupInterfaceArray[index]!.getGroupId());
+id= groupInterfaceArray[index]!.getGroupId();
     
 groupList= this.list.objectArray[id]! as BasicArrayList;
     
@@ -501,7 +501,7 @@ groupList!.remove(layerInterface);
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 
     let groupList: BasicArrayList = this.list.objectArray[index]! as BasicArrayList;;

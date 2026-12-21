@@ -155,13 +155,13 @@ private constructor (){
 
     let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = this.raceTrackGeographicMap!.getGeographicMapCellPositionFactory()!;;
     
-this.surroundingCellPositions[0]= geographicMapCellPositionFactory!.getAt(column, row -1);
+this.surroundingCellPositions[0]= geographicMapCellPositionFactory!.getAt(column, (row -1 | 0));
     
-this.surroundingCellPositions[1]= geographicMapCellPositionFactory!.getAt(column, row +1);
+this.surroundingCellPositions[1]= geographicMapCellPositionFactory!.getAt(column, (row +1 | 0));
     
-this.surroundingCellPositions[2]= geographicMapCellPositionFactory!.getAt(column -1, row);
+this.surroundingCellPositions[2]= geographicMapCellPositionFactory!.getAt((column -1 | 0), row);
     
-this.surroundingCellPositions[3]= geographicMapCellPositionFactory!.getAt(column +1, row);
+this.surroundingCellPositions[3]= geographicMapCellPositionFactory!.getAt((column +1 | 0), row);
     
 
     let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap = this.raceTrackGeographicMap as BaseRaceTrackGeographicMap;;

@@ -88,37 +88,37 @@ public constructor (ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
     let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
     
 
-                        if(x > displayInfo!.getLastWidth() -halfWidth)
+                        if(x > (displayInfo!.getLastWidth() -halfWidth | 0))
                         
                                     {
-                                    ownerLayerInterface!.setPosition(halfWidth +1, y, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition((halfWidth +1 | 0), y, ownerLayerInterface!.getZP());
     
 
                                     }
                                 
 
-                        if(y > displayInfo!.getLastHeight() -halfHeight)
+                        if(y > (displayInfo!.getLastHeight() -halfHeight | 0))
                         
                                     {
-                                    ownerLayerInterface!.setPosition(x, halfHeight +1, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition(x, (halfHeight +1 | 0), ownerLayerInterface!.getZP());
     
 
                                     }
                                 
 
-                        if(x <  -halfWidth)
+                        if(x < ( -halfWidth | 0))
                         
                                     {
-                                    ownerLayerInterface!.setPosition(displayInfo!.getLastWidth() -halfWidth, y, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition((displayInfo!.getLastWidth() -halfWidth | 0), y, ownerLayerInterface!.getZP());
     
 
                                     }
                                 
 
-                        if(y <  -halfHeight)
+                        if(y < ( -halfHeight | 0))
                         
                                     {
-                                    ownerLayerInterface!.setPosition(x, displayInfo!.getLastHeight() -halfHeight, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition(x, (displayInfo!.getLastHeight() -halfHeight | 0), ownerLayerInterface!.getZP());
     
 
                                     }

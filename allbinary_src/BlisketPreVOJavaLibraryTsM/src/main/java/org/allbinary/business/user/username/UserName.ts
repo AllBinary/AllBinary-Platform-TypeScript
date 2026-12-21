@@ -46,6 +46,12 @@ import { StringValidationUtil } from '../../../../../org/allbinary/logic/string/
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -135,9 +141,9 @@ export class UserName
     isValid(...args: any[]): any {
    
    
-    if (args.length === 0) return this.isValid$overload1();
-   
     if (args.length === 1 && typeof args[0] === 'string') return this.isValid$overload2(args[0]);
+   
+    if (args.length === 0) return this.isValid$overload1();
    
    throw new TypeError('No matching overload: isValid'); }
   
@@ -155,7 +161,7 @@ export class UserName
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, "isUserNameValid()", e);
@@ -198,7 +204,7 @@ export class UserName
     let valid: Boolean = booleanFactory!.TRUE;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VALIDATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VALIDATION))
                         
                                     {
                                     this.logUtil!.putF("UserName: " +aUserName, this, commonStrings!.IS_VALID);
@@ -211,7 +217,7 @@ export class UserName
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VALIDATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VALIDATION))
                         
                                     {
                                     this.logUtil!.putF("UserName is invalid", this, commonStrings!.IS_VALID);
@@ -236,7 +242,7 @@ valid= booleanFactory!.FALSE;
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, commonStrings!.IS_VALID, e);

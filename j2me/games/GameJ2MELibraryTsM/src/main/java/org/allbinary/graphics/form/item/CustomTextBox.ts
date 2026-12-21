@@ -203,7 +203,7 @@ graphics.setColor(this.foregroundColor);
 
                                     }
                                 
-this.paintXY(graphics, 8, graphics.getFont()!.getHeight() +2);
+this.paintXY(graphics, 8, (graphics.getFont()!.getHeight() +2 | 0));
     
 super.paint(graphics);
     

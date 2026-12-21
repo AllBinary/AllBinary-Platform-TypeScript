@@ -91,6 +91,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { MotionGestureInput } from './MotionGestureInput.js';
 //sameFolderImports - not GWT import - same folder const MotionGestureInput
 
+const jr$fround = globalThis.Math.fround;
+
 export class MotionGestureRecognizer
             extends Object
          {
@@ -234,7 +236,7 @@ this.line.setP2(current);
     let minimumMotionGesture: number = MotionGestureConfigurationFactory.getInstance()!.getMinimumMotionGesture()!;;
     
 
-                        if(this.j2seMath!.abs(this.line.getDeltaX()) < minimumMotionGesture && this.j2seMath!.abs(this.line.getDeltaY()) < minimumMotionGesture)
+                        if(this.j2seMath!.abs(jr$fround(this.line.getDeltaX())) < minimumMotionGesture && this.j2seMath!.abs(jr$fround(this.line.getDeltaY())) < minimumMotionGesture)
                         
                                     {
                                     this.intermediate= current;
@@ -252,7 +254,7 @@ this.line.setP2(current);
     let gradient: number = this.line.getGradient()!;;
     
 
-    let absGradient: number = this.j2seMath!.abs(gradient);;
+    let absGradient: number = this.j2seMath!.abs(jr$fround(gradient))!;;
     
 
     let conf: MotionGestureConfiguration = MotionGestureConfigurationFactory.getInstance()!;;
@@ -273,7 +275,7 @@ this.line.setP2(current);
                         if(conf.isDiagonalMotionGestureAllowed())
                         
                                     {
-                                    diagonalToleranceHigher= (90 -conf.getDiagonalTolerance());
+                                    diagonalToleranceHigher= (90 -conf.getDiagonalTolerance() | 0);
     
 diagonalToleranceLower= conf.getDiagonalTolerance();
     

@@ -61,6 +61,9 @@ type ABHashtable<T = any, U = any> = typeof ABHashtable extends abstract new (..
         import { BasePatrolAI } from './BasePatrolAI.js';
 //sameFolderImports - not GWT import - same folder const BasePatrolAI
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class RandomPatrolAI extends BasePatrolAI {
         
 
@@ -78,7 +81,7 @@ this.updateRandomDistance();
 
 
     updateRandomDistance(){
-this.currentDistance= MyRandomFactory.getInstance()!.getAbsoluteNextInt(this.maxDistance!.intValue());
+this.currentDistance= MyRandomFactory.getInstance()!.getAbsoluteNextInt(jr$int(this.maxDistance));
     
 }
 

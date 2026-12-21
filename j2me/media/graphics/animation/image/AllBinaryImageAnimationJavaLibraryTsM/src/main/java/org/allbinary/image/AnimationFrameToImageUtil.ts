@@ -88,7 +88,7 @@ graphics.translate(tranlateX, tranlateY);
     
 animationInterface!.paintXY(graphics, 0, 0);
     
-graphics.translate( -tranlateX,  -tranlateY);
+graphics.translate(( -tranlateX | 0), ( -tranlateY | 0));
     
 
 

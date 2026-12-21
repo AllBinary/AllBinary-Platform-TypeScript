@@ -67,6 +67,8 @@ import { PrimitiveLongUtil } from '../../../../../../org/allbinary/logic/math/Pr
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$imul = globalThis.Math.imul;
+
 export class VelocityWidget extends BasicHud {
         
 
@@ -114,13 +116,13 @@ this.updateMaxHeight= 14;
 
     let font: Font = graphics.getFont()!;;
     
-this.updateMaxWidth= font.getSize() *(5 +MathUtil.getInstance()!.getTotalDigits(this.powerOfTenVelocity) +1);
+this.updateMaxWidth= jr$imul(font.getSize(), (5 +MathUtil.getInstance()!.getTotalDigits(this.powerOfTenVelocity) +1));
     
 super.updateMeasurement(graphics);
     
-this.offset= MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil!.getMaxDigits()) +MyFontProcessor.defaultStringWidth(font, 2);
+this.offset= MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil!.getMaxDigits()) +MyFontProcessor.defaultStringWidth(font, 2) | 0;
     
-this.offset2= this.offset -MyFontProcessor.defaultStringWidth(font, this.totalDigits) -MyFontProcessor.defaultStringWidth(font, 2);
+this.offset2= this.offset -MyFontProcessor.defaultStringWidth(font, this.totalDigits) -MyFontProcessor.defaultStringWidth(font, 2) | 0;
     
 }
 
@@ -136,7 +138,7 @@ this.offset2= this.offset -MyFontProcessor.defaultStringWidth(font, this.totalDi
 
 
     public add(value: number){
-this.set(this.velocity +value);
+this.set((this.velocity +value | 0));
     
 }
 
@@ -160,13 +162,13 @@ this.velocity= value;
                         if(lastVelocity != this.velocity)
                         
                                     {
-                                    this.string= this.primitiveLongUtil!.getCharArray(this.velocity *18);
+                                    this.string= this.primitiveLongUtil!.getCharArray((this.velocity *18 | 0));
     
 
                         if(OpenGLFeatureUtil.getInstance()!.isAnyThreed())
                         
                                     {
-                                    this.totalDigits= this.primitiveLongUtil!.getCurrentTotalDigits() +1;
+                                    this.totalDigits= this.primitiveLongUtil!.getCurrentTotalDigits() +1 | 0;
     
 
                                     }
@@ -186,7 +188,7 @@ this.myFontProcessor= this.updateMyFontProcessor;
 
 
     public reduce(value: number){
-this.set(this.velocity -value);
+this.set((this.velocity -value | 0));
     
 }
 

@@ -50,6 +50,10 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
         import { CommonButtons } from './CommonButtons.js';
 //sameFolderImports - not GWT import - same folder const CommonButtons
 
+const jr$fround = globalThis.Math.fround;
+function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class TouchButtonLocationHelper
             extends Object
          {
@@ -76,15 +80,15 @@ public constructor (){
 
     let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
     
-this.totalColumns= Math.round(displayInfo!.getLastWidth() /buttonSize);
+this.totalColumns= Math.round(jr$fround(jr$fround(displayInfo!.getLastWidth()) /buttonSize));
     
-this.totalRows= Math.round(displayInfo!.getLastHeight() /buttonSize);
+this.totalRows= Math.round(jr$fround(jr$fround(displayInfo!.getLastHeight()) /buttonSize));
     
-this.columnsRemainder= displayInfo!.getLastWidth() % buttonSize;
+this.columnsRemainder= jr$rem(displayInfo!.getLastWidth(), buttonSize);
     
 this.columnsRemainderHalf= (this.columnsRemainder>>1);
     
-this.rowsRemainder= displayInfo!.getLastHeight() % buttonSize;
+this.rowsRemainder= jr$rem(displayInfo!.getLastHeight(), buttonSize);
     
 this.rowsRemainderHalf= (this.rowsRemainder>>1);
     

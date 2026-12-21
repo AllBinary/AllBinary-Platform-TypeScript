@@ -95,7 +95,7 @@ waypointBehavior!.setWaypointPathsList(this.targetPathFindingLayer!.getWaypointB
     
 this.pathFindingLayer!.getWaypointRunnableLogHelper()!.end(this.pathFindingLayer);
     
-Thread.sleep(15 +(this.priorityP *2));
+Thread.sleep(Number(15 +(this.priorityP *2 | 0)));
     
  }
  catch (caught: any) {

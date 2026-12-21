@@ -66,6 +66,9 @@ import { TiledLayerFactory } from '../../../../org/allbinary/media/graphics/geog
 import { AllBinaryJ2METiledLayer } from './AllBinaryJ2METiledLayer.js';
 //sameFolderImports - not GWT import - same folder const AllBinaryJ2METiledLayer
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class AllBinaryTiledLayerFactory
             extends Object
          implements AllBinaryTiledLayerFactoryInterface {
@@ -103,7 +106,7 @@ allbinaryTiledLayer!.setCells(raceTrackData!.getMapArray());
     let tiledLayer: TiledLayer = new TiledLayerFactory().getMiniInstance(raceTrackData)!;;
     
 
-    let allbinaryTiledLayer: AllBinaryTiledLayer = new AllBinaryJ2METiledLayer(smallIntegerSingletonFactory!.getAt(raceTrackData!.getId()!.intValue() +100 +1), tiledLayer, raceTrackData!.getMapArray(), BasicColorFactory.getInstance()!.RED.intValue());;
+    let allbinaryTiledLayer: AllBinaryTiledLayer = new AllBinaryJ2METiledLayer(smallIntegerSingletonFactory!.getAt((jr$int(raceTrackData!.getId()) +100 +1 | 0)), tiledLayer, raceTrackData!.getMapArray(), BasicColorFactory.getInstance()!.RED.intValue());;
     
 allbinaryTiledLayer!.setCells(raceTrackData!.getMapArray());
     

@@ -83,7 +83,7 @@ this.setBasicColorP(basicColor);
     public paintXY(graphics: Graphics, x: number, y: number){
 this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
     
-graphics.drawRect(x +this.offsetX, y +this.offsetY, this.width, this.height);
+graphics.drawRect((x +this.offsetX | 0), (y +this.offsetY | 0), this.width, this.height);
     
 }
 

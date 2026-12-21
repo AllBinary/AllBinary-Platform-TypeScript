@@ -32,6 +32,9 @@ import { LicensingException } from '../../../org/allbinary/logic/system/security
 import { StoreValidationTransformTag } from '../../../tags/StoreValidationTransformTag.js';
 //not GWT import const StoreValidationTransformTag
 
+import { GLOBALS2 } from '../../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
 
 
 
@@ -75,7 +78,7 @@ this.setObjectFile("views.generic.basket.mini.ValidationView");
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
                         
                                     {
                                     

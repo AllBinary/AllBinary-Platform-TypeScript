@@ -232,9 +232,9 @@ this.myFontProcessor= MyFontProcessor.getInstance();
                         if(basicHudFactory!.BOTTOMLEFT == this.getLocation())
                         
                                     {
-                                    x= this.bufferZone +2;
+                                    x= this.bufferZone +2 | 0;
     
-y= height -maxHeight -this.bufferZone;
+y= height -maxHeight -this.bufferZone | 0;
     
 anchor= Graphics.BOTTOM&Graphics.LEFT;
     
@@ -245,9 +245,9 @@ anchor= Graphics.BOTTOM&Graphics.LEFT;
                         if(basicHudFactory!.BOTTOMRIGHT == this.getLocation())
                         
                                     {
-                                    x= width -maxWidth;
+                                    x= width -maxWidth | 0;
     
-y= height -maxHeight -this.bufferZone;
+y= height -maxHeight -this.bufferZone | 0;
     
 anchor= Graphics.BOTTOM&Graphics.RIGHT;
     
@@ -258,7 +258,7 @@ anchor= Graphics.BOTTOM&Graphics.RIGHT;
                         if(basicHudFactory!.TOPLEFT == this.getLocation())
                         
                                     {
-                                    x= this.bufferZone +2;
+                                    x= this.bufferZone +2 | 0;
     
 y= this.bufferZoneY;
     
@@ -271,7 +271,7 @@ anchor= Anchor.TOP_LEFT;
                         if(basicHudFactory!.TOPRIGHT == this.getLocation())
                         
                                     {
-                                    x= width -maxWidth;
+                                    x= width -maxWidth | 0;
     
 y= this.bufferZoneY;
     
@@ -284,7 +284,7 @@ anchor= Graphics.TOP&Graphics.RIGHT;
                         if(basicHudFactory!.TOPCENTER == this.getLocation())
                         
                                     {
-                                    x= (globalThis.Math.trunc((width -maxWidth) /2));
+                                    x= (((width -maxWidth | 0) /2 | 0));
     
 y= this.bufferZoneY;
     
@@ -297,9 +297,9 @@ anchor= Graphics.TOP&Graphics.HCENTER;
                         if(basicHudFactory!.BOTTOMCENTER == this.getLocation())
                         
                                     {
-                                    x= (globalThis.Math.trunc((width -maxWidth) /2));
+                                    x= (((width -maxWidth | 0) /2 | 0));
     
-y= height -maxHeight -this.bufferZone;
+y= height -maxHeight -this.bufferZone | 0;
     
 anchor= Graphics.BOTTOM&Graphics.HCENTER;
     
@@ -373,7 +373,7 @@ this.bufferZone= bufferZone;
                                     }
                                 
                         else {
-                            this.bufferZoneY= this.bufferZone +5;
+                            this.bufferZoneY= this.bufferZone +5 | 0;
     
 
                         }
@@ -468,7 +468,7 @@ this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
     
 graphics.drawString(string, this.x, this.getY(), this.hudGraphicsPosition!.getAnchor());
     
-graphics.drawString(string2, this.x +offset, this.getY(), this.hudGraphicsPosition!.getAnchor());
+graphics.drawString(string2, (this.x +offset | 0), this.getY(), this.hudGraphicsPosition!.getAnchor());
     
 }
 
@@ -478,9 +478,9 @@ this.myFontProcessor!.process(graphics);
     
 graphics.setColor(this.getColor());
     
-graphics.drawString(string, this.x +offset, this.getY(), this.hudGraphicsPosition!.getAnchor());
+graphics.drawString(string, (this.x +offset | 0), this.getY(), this.hudGraphicsPosition!.getAnchor());
     
-graphics.drawString(string2, this.x +offset2, this.getY(), this.hudGraphicsPosition!.getAnchor());
+graphics.drawString(string2, (this.x +offset2 | 0), this.getY(), this.hudGraphicsPosition!.getAnchor());
     
 }
 
@@ -493,9 +493,9 @@ this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
 
     let y: number = this.getY()!;;
     
-graphics.drawChars(charArray, offset, len, this.x +xOffset, y, this.hudGraphicsPosition!.getAnchor());
+graphics.drawChars(charArray, offset, len, (this.x +xOffset | 0), y, this.hudGraphicsPosition!.getAnchor());
     
-graphics.drawChars(charArray2, offset2, len2, this.x +xOffset2, y, this.hudGraphicsPosition!.getAnchor());
+graphics.drawChars(charArray2, offset2, len2, (this.x +xOffset2 | 0), y, this.hudGraphicsPosition!.getAnchor());
     
 }
 
@@ -510,7 +510,7 @@ this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
     
 graphics.drawChars(charArray, offset, len, this.x, y, this.hudGraphicsPosition!.getAnchor());
     
-graphics.drawChars(charArray2, offset2, len2, this.x +xOffset, y, this.hudGraphicsPosition!.getAnchor());
+graphics.drawChars(charArray2, offset2, len2, (this.x +xOffset | 0), y, this.hudGraphicsPosition!.getAnchor());
     
 }
 
@@ -534,7 +534,7 @@ this.myFontProcessor!.process(graphics);
 this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP());
     
 
-    let y: number = this.getY() +this.offsetY;;
+    let y: number = this.getY() +this.offsetY | 0;;
     
 graphics.drawString(string, this.x, y, this.hudGraphicsPosition!.getAnchor());
     

@@ -29,6 +29,9 @@ import { Tag } from '../../javax/servlet/jsp/tagext/Tag.js';
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
 type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringMaker;
 
+import { HelperTag } from '../../tags/HelperTag.js';
+//not GWT import const HelperTag
+
 
 
 
@@ -47,9 +50,7 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { HelperTag } from './HelperTag.js';
-//sameFolderImports - not GWT import - same folder const HelperTag
-
+        
 export class ParentInventoryTagHelper
             extends Object
          {

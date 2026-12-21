@@ -130,6 +130,9 @@ import { GameConfigurationUtil } from './GameConfigurationUtil.js';
 import { GameConfigurationCentral } from './GameConfigurationCentral.js';
 //sameFolderImports - not GWT import - same folder const GameConfigurationCentral
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GameOptionsForm extends CommandForm {
         
 
@@ -360,7 +363,7 @@ GameConfigurationUtil.getInstance()!.updateCompetitionValue();
 
     let SCALE: GameConfiguration = GameConfigurationCentral.getInstance()!.SCALE;;
     
-hashtable.put(SCALE.getName(), Integer.toString(SCALE.getValue()!.intValue()));
+hashtable.put(SCALE.getName(), Integer.toString(jr$int(SCALE.getValue())));
     
 
     let keyValuePersistance: KeyValuePersistance = GameConfigurationPersistanceSingleton.getInstance()!;;
@@ -389,7 +392,7 @@ keyValuePersistance!.save(abeClientInformation, hashtable);
         {
 integer= list.objectArray[index]! as Integer;
     
-keyValuePersistance!.delete(abeClientInformation, integer.intValue());
+keyValuePersistance!.delete(abeClientInformation, jr$int(integer));
     
 }
 

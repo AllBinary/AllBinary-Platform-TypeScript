@@ -91,7 +91,7 @@ public constructor (viewPosition: ViewPositionBase){
     private readonly viewPositionEventHandler: ViewPositionEventHandler = ViewPositionEventHandler.getInstance()!;
 
     public initXYZ(x: number, y: number, z: number){
-this.setPosition(x +5, y +5, z);
+this.setPosition((x +5 | 0), (y +5 | 0), z);
     
 this.viewPositionEventHandler!.addListener(this as AllBinaryLayer);
     
@@ -101,7 +101,7 @@ SecondaryPlayerQueueFactory.getInstance()!.add(DropWeaponSound.getInstance());
 
 
     public damage(damage: number, damageType: number){
-this.totalDamage= this.getInitDamage() +1;
+this.totalDamage= this.getInitDamage() +1 | 0;
     
 }
 

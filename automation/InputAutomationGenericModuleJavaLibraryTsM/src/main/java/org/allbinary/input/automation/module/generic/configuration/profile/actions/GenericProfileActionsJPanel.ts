@@ -20,8 +20,6 @@
 
             import { Exception } from '../../../../../../../../../java/lang/Exception.js';
         
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
 import { DefaultListModelHelper } from '../../../../../../../../../org/allbinary/input/automation/module/DefaultListModelHelper.js';
 //not GWT import const DefaultListModelHelper
 
@@ -32,6 +30,48 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 //not plain js import { CommonStrings } 
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
+
+import { Dimension } from '../../../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { ActionEvent } from '../../../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { GroupLayout } from '../../../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JDialog } from '../../../../../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JLabel } from '../../../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JList } from '../../../../../../../../../javax/swing/JList.js';
+//not GWT import const JList
+
+import { JPanel } from '../../../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JScrollPane } from '../../../../../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { JTextField } from '../../../../../../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+import { ListSelectionEvent } from '../../../../../../../../../javax/swing/event/ListSelectionEvent.js';
+//not GWT import const ListSelectionEvent
+
+import { ListSelectionListener } from '../../../../../../../../../javax/swing/event/ListSelectionListener.js';
+//not GWT import const ListSelectionListener
 
 
 
@@ -51,40 +91,14 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { GenericProfileActions } from './GenericProfileActions.js';
+        import { GenericProfileActions } from './GenericProfileActions.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileActions
 import { GenericProfileActionJPanel } from './GenericProfileActionJPanel.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileActionJPanel
-import { JDialog } from './JDialog.js';
-//sameFolderImports - not GWT import - same folder const JDialog
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { JTextField } from './JTextField.js';
-//sameFolderImports - not GWT import - same folder const JTextField
-import { JScrollPane } from './JScrollPane.js';
-//sameFolderImports - not GWT import - same folder const JScrollPane
-import { JList } from './JList.js';
-//sameFolderImports - not GWT import - same folder const JList
-import { Dimension } from './Dimension.js';
-//sameFolderImports - not GWT import - same folder const Dimension
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-import { ListSelectionListener } from './ListSelectionListener.js';
-//sameFolderImports - not GWT import - same folder const ListSelectionListener
-import { ListSelectionEvent } from './ListSelectionEvent.js';
-//sameFolderImports - not GWT import - same folder const ListSelectionEvent
 import { GenericProfileAction } from './GenericProfileAction.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileAction
 
-export class GenericProfileActionsJPanel extends javax.swing.JPanel {
+export class GenericProfileActionsJPanel extends JPanel {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -104,29 +118,29 @@ public constructor (){
 
 
     initComponents(){
-this.newProfileActionJDialog= new javax.swing.JDialog();
+this.newProfileActionJDialog= new JDialog();
     
-this.newProfileActionJLabel= new javax.swing.JLabel();
+this.newProfileActionJLabel= new JLabel();
     
-this.okNewProfileActionJButton= new javax.swing.JButton();
+this.okNewProfileActionJButton= new JButton();
     
-this.newProfileActionJTextField= new javax.swing.JTextField();
+this.newProfileActionJTextField= new JTextField();
     
-this.genericProfileActionsJPanel= new javax.swing.JPanel();
+this.genericProfileActionsJPanel= new JPanel();
     
-this.genericProfileActionsJScrollPane= new javax.swing.JScrollPane();
+this.genericProfileActionsJScrollPane= new JScrollPane();
     
-this.genericProfileActionsJList= new javax.swing.JList();
+this.genericProfileActionsJList= new JList();
     
-this.newActionJButton= new javax.swing.JButton();
+this.newActionJButton= new JButton();
     
-this.deleteActionJButton= new javax.swing.JButton();
+this.deleteActionJButton= new JButton();
     
-this.saveJButton= new javax.swing.JButton();
+this.saveJButton= new JButton();
     
-this.blankGenericProfileActionJPanel= new javax.swing.JPanel();
+this.blankGenericProfileActionJPanel= new JPanel();
     
-this.newProfileActionJDialog!.setMinimumSize(new java.awt.Dimension(250, 150));
+this.newProfileActionJDialog!.setMinimumSize(new Dimension(250, 150));
     
 this.newProfileActionJDialog!.setResizable(false);
     
@@ -134,10 +148,10 @@ this.newProfileActionJLabel!.setText("New Action Name");
     
 this.okNewProfileActionJButton!.setText("Ok");
     
-this.okNewProfileActionJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.okNewProfileActionJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 okNewProfileActionJButtonActionPerformed(evt);
     
 }
@@ -145,20 +159,20 @@ okNewProfileActionJButtonActionPerformed(evt);
                                 }());
     
 
-    let newProfileActionJDialogLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.newProfileActionJDialog!.getContentPane());;
+    let newProfileActionJDialogLayout: GroupLayout = new GroupLayout(this.newProfileActionJDialog!.getContentPane());;
     
 this.newProfileActionJDialog!.getContentPane()!.setLayout(newProfileActionJDialogLayout);
     
-newProfileActionJDialogLayout!.setHorizontalGroup(newProfileActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(newProfileActionJDialogLayout!.createSequentialGroup()!.addGroup(newProfileActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(newProfileActionJDialogLayout!.createSequentialGroup()!.addGap(93, 93, 93)!.addComponent(this.okNewProfileActionJButton))!.addGroup(newProfileActionJDialogLayout!.createSequentialGroup()!.addGap(75, 75, 75)!.addComponent(this.newProfileActionJLabel))!.addGroup(newProfileActionJDialogLayout!.createSequentialGroup()!.addGap(29, 29, 29)!.addComponent(this.newProfileActionJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)))!.addContainerGap(34, Short.MAX_VALUE)));
+newProfileActionJDialogLayout!.setHorizontalGroup(newProfileActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(newProfileActionJDialogLayout!.createSequentialGroup()!.addGroup(newProfileActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(newProfileActionJDialogLayout!.createSequentialGroup()!.addGap(93, 93, 93)!.addComponent(this.okNewProfileActionJButton))!.addGroup(newProfileActionJDialogLayout!.createSequentialGroup()!.addGap(75, 75, 75)!.addComponent(this.newProfileActionJLabel))!.addGroup(newProfileActionJDialogLayout!.createSequentialGroup()!.addGap(29, 29, 29)!.addComponent(this.newProfileActionJTextField, GroupLayout.PREFERRED_SIZE, 178, GroupLayout.PREFERRED_SIZE)))!.addContainerGap(34, 32767)));
     
-newProfileActionJDialogLayout!.setVerticalGroup(newProfileActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newProfileActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.newProfileActionJLabel)!.addGap(21, 21, 21)!.addComponent(this.newProfileActionJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)!.addComponent(this.okNewProfileActionJButton)!.addContainerGap()));
+newProfileActionJDialogLayout!.setVerticalGroup(newProfileActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, newProfileActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.newProfileActionJLabel)!.addGap(21, 21, 21)!.addComponent(this.newProfileActionJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 20, 32767)!.addComponent(this.okNewProfileActionJButton)!.addContainerGap()));
     
-this.genericProfileActionsJPanel!.setPreferredSize(new java.awt.Dimension(10000, 10000));
+this.genericProfileActionsJPanel!.setPreferredSize(new Dimension(10000, 10000));
     
-this.genericProfileActionsJList!.addListSelectionListener(new class extends javax.swing.event.ListSelectionListener
+this.genericProfileActionsJList!.addListSelectionListener(new class extends ListSelectionListener
                                 {
                                 
-    public valueChanged(evt: javax.swing.event.ListSelectionEvent){
+    public valueChanged(evt: ListSelectionEvent){
 genericProfileActionsJListValueChanged(evt);
     
 }
@@ -169,10 +183,10 @@ this.genericProfileActionsJScrollPane!.setViewportView(this.genericProfileAction
     
 this.newActionJButton!.setText("New");
     
-this.newActionJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.newActionJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 newActionJButtonActionPerformed(evt);
     
 }
@@ -181,10 +195,10 @@ newActionJButtonActionPerformed(evt);
     
 this.deleteActionJButton!.setText("Delete");
     
-this.deleteActionJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.deleteActionJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 deleteActionJButtonActionPerformed(evt);
     
 }
@@ -193,44 +207,44 @@ deleteActionJButtonActionPerformed(evt);
     
 this.saveJButton!.setText("Save");
     
-this.saveJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.saveJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 saveJButtonActionPerformed(evt);
     
 }
 
                                 }());
     
-this.blankGenericProfileActionJPanel!.setMinimumSize(new java.awt.Dimension(500, 300));
+this.blankGenericProfileActionJPanel!.setMinimumSize(new Dimension(500, 300));
     
 
-    let blankGenericProfileActionJPanelLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.blankGenericProfileActionJPanel);;
+    let blankGenericProfileActionJPanelLayout: GroupLayout = new GroupLayout(this.blankGenericProfileActionJPanel);;
     
 this.blankGenericProfileActionJPanel!.setLayout(blankGenericProfileActionJPanelLayout);
     
-blankGenericProfileActionJPanelLayout!.setHorizontalGroup(blankGenericProfileActionJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 500, Short.MAX_VALUE));
+blankGenericProfileActionJPanelLayout!.setHorizontalGroup(blankGenericProfileActionJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 500, 32767));
     
-blankGenericProfileActionJPanelLayout!.setVerticalGroup(blankGenericProfileActionJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 296, Short.MAX_VALUE));
+blankGenericProfileActionJPanelLayout!.setVerticalGroup(blankGenericProfileActionJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 296, 32767));
     
 
-    let genericProfileActionsJPanelLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.genericProfileActionsJPanel);;
+    let genericProfileActionsJPanelLayout: GroupLayout = new GroupLayout(this.genericProfileActionsJPanel);;
     
 this.genericProfileActionsJPanel!.setLayout(genericProfileActionsJPanelLayout);
     
-genericProfileActionsJPanelLayout!.setHorizontalGroup(genericProfileActionsJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(genericProfileActionsJPanelLayout!.createSequentialGroup()!.addComponent(this.genericProfileActionsJScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.blankGenericProfileActionJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))!.addGroup(genericProfileActionsJPanelLayout!.createSequentialGroup()!.addComponent(this.newActionJButton)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.deleteActionJButton)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.saveJButton)!.addContainerGap()));
+genericProfileActionsJPanelLayout!.setHorizontalGroup(genericProfileActionsJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(genericProfileActionsJPanelLayout!.createSequentialGroup()!.addComponent(this.genericProfileActionsJScrollPane, GroupLayout.PREFERRED_SIZE, 95, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.blankGenericProfileActionJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767))!.addGroup(genericProfileActionsJPanelLayout!.createSequentialGroup()!.addComponent(this.newActionJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.deleteActionJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.saveJButton)!.addContainerGap()));
     
-genericProfileActionsJPanelLayout!.setVerticalGroup(genericProfileActionsJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(genericProfileActionsJPanelLayout!.createSequentialGroup()!.addGroup(genericProfileActionsJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.newActionJButton)!.addComponent(this.deleteActionJButton)!.addComponent(this.saveJButton))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(genericProfileActionsJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)!.addComponent(this.blankGenericProfileActionJPanel, 0, 296, Short.MAX_VALUE)!.addComponent(this.genericProfileActionsJScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 296, Short.MAX_VALUE))!.addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+genericProfileActionsJPanelLayout!.setVerticalGroup(genericProfileActionsJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(genericProfileActionsJPanelLayout!.createSequentialGroup()!.addGroup(genericProfileActionsJPanelLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.newActionJButton)!.addComponent(this.deleteActionJButton)!.addComponent(this.saveJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(genericProfileActionsJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addComponent(this.blankGenericProfileActionJPanel, 0, 296, 32767)!.addComponent(this.genericProfileActionsJScrollPane, GroupLayout.DEFAULT_SIZE, 296, 32767))!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.genericProfileActionsJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 596, javax.swing.GroupLayout.PREFERRED_SIZE)!.addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, 596, GroupLayout.PREFERRED_SIZE)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.genericProfileActionsJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 336, javax.swing.GroupLayout.PREFERRED_SIZE));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.genericProfileActionsJPanel, GroupLayout.PREFERRED_SIZE, 336, GroupLayout.PREFERRED_SIZE));
     
 }
 
@@ -251,7 +265,7 @@ layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Align
 }
 
 
-    saveJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    saveJButtonActionPerformed(evt: ActionEvent){
 
  try { this.getGenericProfileActions()!.save();
     
@@ -288,11 +302,11 @@ this.getGenericProfileActionJPanel()!.setGenericProfileAction(genericProfileActi
 this.getGenericProfileActionJPanel()!.updateProfileActionUI();
     
 
-    let layout: javax.swing.GroupLayout = this.blankGenericProfileActionJPanel!.getLayout() as javax.swing.GroupLayout;;
+    let layout: GroupLayout = this.blankGenericProfileActionJPanel!.getLayout() as GroupLayout;;
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(this.getGenericProfileActionJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, 32767)!.addComponent(this.getGenericProfileActionJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 256, Short.MAX_VALUE)!.addComponent(this.getGenericProfileActionJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 256, 32767)!.addComponent(this.getGenericProfileActionJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
     
 this.logUtil!.putF("Setting Configuration Profile Actions JPanel", this, "genericProfileActionsJListValueChanged");
     
@@ -302,7 +316,7 @@ this.logUtil!.putF("Setting Configuration Profile Actions JPanel", this, "generi
 }
 
 
-    genericProfileActionsJListValueChanged(evt: javax.swing.event.ListSelectionEvent){
+    genericProfileActionsJListValueChanged(evt: ListSelectionEvent){
 
  try { 
     let profileActionNameString: string = this.genericProfileActionsJList!.getSelectedValue() as string;;
@@ -323,7 +337,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "genericProfileActionsJLi
 }
 
 
-    okNewProfileActionJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    okNewProfileActionJButtonActionPerformed(evt: ActionEvent){
 
  try { 
     let newActionName: string = this.newProfileActionJTextField!.getText()!;;
@@ -352,7 +366,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "okNewProfileActionJButto
 }
 
 
-    deleteActionJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    deleteActionJButtonActionPerformed(evt: ActionEvent){
 
  try { 
     let anyType: any[] = this.genericProfileActionsJList!.getSelectedValues()!;;
@@ -446,33 +460,33 @@ this.genericProfileActions= genericProfileActions;
 }
 
 
-    newActionJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    newActionJButtonActionPerformed(evt: ActionEvent){
 this.newProfileActionJDialog!.setVisible(true);
     
 }
 
 
-    private blankGenericProfileActionJPanel: javax.swing.JPanel;
+    private blankGenericProfileActionJPanel: JPanel;
 
-    private deleteActionJButton: javax.swing.JButton;
+    private deleteActionJButton: JButton;
 
-    private genericProfileActionsJList: javax.swing.JList;
+    private genericProfileActionsJList: JList;
 
-    private genericProfileActionsJPanel: javax.swing.JPanel;
+    private genericProfileActionsJPanel: JPanel;
 
-    private genericProfileActionsJScrollPane: javax.swing.JScrollPane;
+    private genericProfileActionsJScrollPane: JScrollPane;
 
-    private newActionJButton: javax.swing.JButton;
+    private newActionJButton: JButton;
 
-    private newProfileActionJDialog: javax.swing.JDialog;
+    private newProfileActionJDialog: JDialog;
 
-    private newProfileActionJLabel: javax.swing.JLabel;
+    private newProfileActionJLabel: JLabel;
 
-    private newProfileActionJTextField: javax.swing.JTextField;
+    private newProfileActionJTextField: JTextField;
 
-    private okNewProfileActionJButton: javax.swing.JButton;
+    private okNewProfileActionJButton: JButton;
 
-    private saveJButton: javax.swing.JButton;
+    private saveJButton: JButton;
 
 }
 

@@ -98,6 +98,12 @@ import { Document } from '../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -235,7 +241,7 @@ this.log();
         this.transformInfoInterface= transformInfoInterface;
     
 
-    let categoryPath: string = .toCharArray();;
+    let categoryPath: string = (categoryPropertiesHashMap!.get(CategoryData.getInstance()!.NAME) as string);;
     
 this.abPath= new AbPath(categoryPath, StringUtil.getInstance()!.EMPTY_STRING);
     
@@ -459,7 +465,7 @@ categoryVector!.add(this.getValue());
 
     public log(){
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF(new StringMaker().append("filePath = ")!.append(this.fileAbPath!.toString())!.append("\npath = ")!.append(this.abPath!.toString())!.append("\ncategory = ")!.append(this.category)!.toString(), this, "log()");

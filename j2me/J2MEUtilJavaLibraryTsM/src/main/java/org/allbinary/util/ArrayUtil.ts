@@ -49,6 +49,8 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$imul = globalThis.Math.imul;
+
 export class ArrayUtil
             extends Object
          {
@@ -157,7 +159,7 @@ System.arraycopy(original, 0, copy, 0, this.mathUtil!.min(original.length, newLe
 
     let copy: string[] = 
                                                         
-                                                        new Array(newLength)
+                                                        new Array(newLength).fill('\0')
                                                     ;;
     
 System.arraycopy(original, 0, copy, 0, this.mathUtil!.min(original.length, newLength));
@@ -224,14 +226,14 @@ System.arraycopy(original, 0, copy, 0, this.mathUtil!.min(original.length, newLe
     let temp: number= 0;;
     
 
-    let size: number = globalThis.Math.trunc(length /2);;
+    let size: number = (length /2 | 0);;
     
 
 
 
 
                         for (
-    let index: number = 0;index <= size; index++)
+    let index: number = 0;index <= size; index= index +1 | 0)
         {
 temp= intArray[index]!;
     
@@ -246,7 +248,7 @@ intArray[length -index]= temp;
 
     public flip(intArray: number[], width: number, height: number){
 
-    let length: number = height -1;;
+    let length: number = height -1 | 0;;
     
 
     let temp: number= 0;;
@@ -262,7 +264,7 @@ intArray[length -index]= temp;
 
 
                         for (
-    let y: number = 0;y <= globalThis.Math.trunc(length /2); y++)
+    let y: number = 0;y <= (length /2 | 0); y++)
         {
 
 
@@ -271,9 +273,9 @@ intArray[length -index]= temp;
                         for (
     let x: number = 0;x < width; x++)
         {
-rowIndex= ((length -y) *width);
+rowIndex= (jr$imul((length -y), width));
     
-index= x +(y *width);
+index= x +(jr$imul(y, width)) | 0;
     
 temp= intArray[index]!;
     

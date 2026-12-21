@@ -141,9 +141,9 @@ this.init();
 
     let terrainTiledLayer: AllBinaryTiledLayer = this.geographicMapInterface!.getAllBinaryTiledLayer()!;;
     
-terrainTiledLayer!.moveDXY( -dx,  -dy);
+terrainTiledLayer!.moveDXY(( -dx | 0), ( -dy | 0));
     
-this.scrollMapEvent!.setDxDy( -dx,  -dy);
+this.scrollMapEvent!.setDxDy(( -dx | 0), ( -dy | 0));
     
 ScrollMapEventHandler.getInstance()!.fireEvent(this.scrollMapEvent);
     
@@ -167,7 +167,7 @@ this.maxRight= this.getSpecialWidth();
 
     let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
     
-this.move( -terrainTiledLayer!.getXP(), 0);
+this.move(( -terrainTiledLayer!.getXP() | 0), 0);
     
 
                         if(terrainTiledLayer!.getWidth() < displayInfo!.getLastWidth())
@@ -176,7 +176,7 @@ this.move( -terrainTiledLayer!.getXP(), 0);
                                     
     let diffX: number = ((displayInfo!.getLastWidth() -terrainTiledLayer!.getWidth())>>1);;
     
-this.move( -diffX, 0);
+this.move(( -diffX | 0), 0);
     
 
                                     }
@@ -218,7 +218,7 @@ this.move(diffX, 0);
                                     this.logUtil!.putF("Bottom", this, "scrollY");
     
 
-    let diffY: number = (terrainTiledLayer!.getHeight() -displayInfo!.getLastHeight());;
+    let diffY: number = (terrainTiledLayer!.getHeight() -displayInfo!.getLastHeight()) | 0;;
     
 this.move(0, diffY);
     
@@ -232,7 +232,7 @@ this.move(0, diffY);
                                     this.logUtil!.putF("Center", this, "scrollY");
     
 
-    let diffY: number = (terrainTiledLayer!.getHeight() -displayInfo!.getLastHeight()) /2;;
+    let diffY: number = ((terrainTiledLayer!.getHeight() -displayInfo!.getLastHeight() | 0) /2 | 0);;
     
 this.move(0, diffY);
     
@@ -255,7 +255,7 @@ this.move(0, diffY);
             
     up(){
 
-    let y: number = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() -10;;
+    let y: number = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() -10 | 0;;
     
 
                         if(this.keepOnMapMinY(y))
@@ -273,7 +273,7 @@ this.move(0, diffY);
             
     down(){
 
-    let y: number =  -this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() +10;;
+    let y: number =  -this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() +10 | 0;;
     
 
                         if(this.keepOnMapMaxY(y))
@@ -291,7 +291,7 @@ this.move(0, diffY);
             
     right(){
 
-    let x: number = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() +10;;
+    let x: number = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() +10 | 0;;
     
 
                         if(this.keepOnMapMinX(x))
@@ -309,7 +309,7 @@ this.move(0, diffY);
             
     left(){
 
-    let x: number =  -this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() -10;;
+    let x: number =  -this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() -10 | 0;;
     
 
                         if(this.keepOnMapMaxX(x))
@@ -415,7 +415,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return terrainTiledLayer!.getHeight() -displayInfo!.getLastHeight();
+                        return terrainTiledLayer!.getHeight() -displayInfo!.getLastHeight() | 0;
     
 
                                     }
@@ -425,7 +425,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return displayInfo!.getLastHeight() -terrainTiledLayer!.getHeight() +terrainTiledLayer!.getCellHeight();
+                        return displayInfo!.getLastHeight() -terrainTiledLayer!.getHeight() +terrainTiledLayer!.getCellHeight() | 0;
     
 
                         }
@@ -448,7 +448,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return terrainTiledLayer!.getWidth() -displayInfo!.getLastWidth();
+                        return terrainTiledLayer!.getWidth() -displayInfo!.getLastWidth() | 0;
     
 
                                     }
@@ -458,7 +458,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return displayInfo!.getLastWidth() -terrainTiledLayer!.getWidth() +terrainTiledLayer!.getCellWidth();
+                        return displayInfo!.getLastWidth() -terrainTiledLayer!.getWidth() +terrainTiledLayer!.getCellWidth() | 0;
     
 
                         }
@@ -471,7 +471,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
     let y: number = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP()!;;
     
 
-                        if(y > this.maxBottom +this.border)
+                        if(y > (this.maxBottom +this.border | 0))
                         
                                     {
                                     
@@ -501,7 +501,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
     let y: number = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP()!;;
     
 
-                        if(y <  -this.border)
+                        if(y <   -this.border)
                         
                                     {
                                     
@@ -531,7 +531,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
     let x: number = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getXP()!;;
     
 
-                        if(x <  -this.maxRight -this.border)
+                        if(x <  ( -this.maxRight -this.border | 0))
                         
                                     {
                                     

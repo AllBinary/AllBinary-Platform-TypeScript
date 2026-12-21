@@ -46,7 +46,7 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-export class GraphicsException extends java.lang.Exception {
+export class GraphicsException extends Exception {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;

@@ -113,7 +113,7 @@ this.myFontProcessor!.process(graphics);
     
 graphics.setColor(this.getBasicColorP()!.intValue());
     
-graphics.drawString(this.text, (width>>1) -this.topScoresWidth, this.fontHeight, this.anchor);
+graphics.drawString(this.text, ((width>>1) -this.topScoresWidth | 0), this.fontHeight, this.anchor);
     
 }
 

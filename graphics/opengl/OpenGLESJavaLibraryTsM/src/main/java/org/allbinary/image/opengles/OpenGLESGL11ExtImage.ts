@@ -74,6 +74,8 @@ import { PlatformTextureBaseFactory } from '../../../../org/allbinary/platform/o
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { OpenGLESImage } from './OpenGLESImage.js';
 //sameFolderImports - not GWT import - same folder const OpenGLESImage
+
+const jr$fround = globalThis.Math.fround;
 //Many devices don't support this even though it is supposed to
 export class OpenGLESGL11ExtImage extends OpenGLESImage {
         
@@ -92,7 +94,7 @@ public constructor (image: Image, bitmapFactory: PlatformBitmapBaseFactory, text
                     
 this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance()!.displayChangeEvent);
     
-this.rectangle= [0,this.getHeight(), this.getWidth(),  -this.getHeight();];
+this.rectangle= [0,this.getHeight(), this.getWidth(),  -this.getHeight()];
     
 }
 
@@ -149,7 +151,7 @@ gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties!.textureID);
 
     let gl11Ext: GL11Ext = gl as GL11Ext;;
     
-gl11Ext!.glDrawTexfOES(x, (this.a -y), z, this.getWidth(), this.getHeight());
+gl11Ext!.glDrawTexfOES(jr$fround(x), jr$fround((this.a -y) | 0), jr$fround(z), this.getWidth(), this.getHeight());
     
 gl.glDisable(GL10.GL_TEXTURE_2D);
     

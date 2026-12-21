@@ -54,6 +54,12 @@ import { Document } from '../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -101,7 +107,7 @@ public constructor (){
     public toXmlNode(document: Document): Node{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PAYMENT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENT))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "toXmlNode");
@@ -142,7 +148,7 @@ public constructor (){
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PAYMENT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENT))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.END, this, "toXmlNode()");
@@ -162,7 +168,7 @@ public constructor (){
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toXmlNode()", e);

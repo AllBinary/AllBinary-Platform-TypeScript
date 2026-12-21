@@ -63,6 +63,12 @@ import { AbSqlBean } from '../../../../../../org/allbinary/logic/communication/s
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
 type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringMaker;
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -107,10 +113,10 @@ this.setTableName(this.tableName);
  try { super.insert(values);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
     
 
                                     }
@@ -121,10 +127,10 @@ this.setTableName(this.tableName);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
     
 
                                     }
@@ -159,7 +165,7 @@ row.put(QuoteRequestData.getInstance()!.ID, id.toString());
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new org.allbinary.business.user.quoterequest.QuoteRequest(quoteRequestHashMap);
+                        return new QuoteRequest(quoteRequestHashMap);
     
 
                                     }
@@ -192,7 +198,7 @@ row.put(QuoteRequestData.getInstance()!.ID, id.toString());
  try { super.deleteWhere(key, value);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "deleteWhere");
@@ -206,7 +212,7 @@ row.put(QuoteRequestData.getInstance()!.ID, id.toString());
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "deleteWhere", e);
@@ -291,7 +297,7 @@ stringBuffer!.append(this.sqlStrings!.END);
 
     public dropTable(): string{
 
-    let result: string = dropTable.toCharArray();;
+    let result: string = (super.dropTable());;
     
 
 

@@ -42,6 +42,10 @@ type CanvasImage<T = any, U = any> = typeof CanvasImage extends abstract new (..
 const CanvasSurface = globalThis.playn.core.CanvasSurface;
 type CanvasSurface<T = any, U = any> = typeof CanvasSurface extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CanvasSurface;
 
+//not plain js import { CoreImage } 
+const CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = typeof CoreImage extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreImage;
+
 
 
 
@@ -62,6 +66,9 @@ type CanvasSurface<T = any, U = any> = typeof CanvasSurface extends abstract new
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
+
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
 
 export class ImageScaleUtil
             extends Object
@@ -102,10 +109,10 @@ private constructor (){
             
     public createImage3(imageCache: ImageCache, originalImage: Image, scaleNominatorX: number, scaleDenominatorX: number, scaleNominatorY: number, scaleDenominatorY: number, cached: boolean, mutable: boolean): Image{
 
-    let scaleX: number = scaleNominatorX /scaleDenominatorX;;
+    let scaleX: number = jr$fround(scaleNominatorX /scaleDenominatorX);;
     
 
-    let scaleY: number = scaleNominatorY /scaleDenominatorY;;
+    let scaleY: number = jr$fround(scaleNominatorY /scaleDenominatorY);;
     
 
 
@@ -132,14 +139,14 @@ private constructor (){
             
     public createImageInternal(originalImage: Image, scaleX: number, scaleY: number): Image{
 
-    let image: Image = ImageCreationUtil.getInstance()!.createImageWH(globalThis.Math.trunc((originalImage!.getWidth() *scaleX)), globalThis.Math.trunc((originalImage!.getHeight() *scaleY)))!;;
+    let image: Image = ImageCreationUtil.getInstance()!.createImageWH(jr$d2i(jr$fround(originalImage!.getWidth() *scaleX)), jr$d2i(jr$fround(originalImage!.getHeight() *scaleY)))!;;
     
 
                         if(image.isMutable())
                         
                                     {
                                     
-    let originalPlayNImage: playn.core.Image = 
+    let originalPlayNImage: CoreImage = 
                 null
             ;;
     
@@ -150,7 +157,7 @@ private constructor (){
                                     
     let originalHTMLImage: PlaynMutableImage = originalImage as PlaynMutableImage;;
     
-originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
     
 
                                     }
@@ -159,7 +166,7 @@ originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
                             
     let originalHTMLImage: PlaynImmutableImage = originalImage as PlaynImmutableImage;;
     
-originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
     
 
                         }

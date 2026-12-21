@@ -173,12 +173,12 @@ this.specialCharacters!.add("`");
 cleanString= cleanString!.trim();
     
 
-                        if(cleanString!.indexOf('-') !=  -1)
+                        if(cleanString!.indexOf('-') !=   -1)
                         cleanString= new Replace("-", commonSeps!.SPACE).all(cleanString)
 hashSet!.add(cleanString);
     
 
-                        if(cleanString!.indexOf(' ') !=  -1)
+                        if(cleanString!.indexOf(' ') !=   -1)
                         
                                     {
                                     
@@ -198,7 +198,7 @@ hashSet!.add(cleanString);
     let subCleanString: string = subKeywordVector!.get(spaceIndex) as string;;
     
 
-                        if(!isSpecialCharacter(subCleanString) && !numberOnly(subCleanString))
+                        if(!this.isSpecialCharacter(subCleanString) &&  !this.numberOnly(subCleanString))
                         
                                     {
                                     hashSet!.add(subCleanString);
@@ -213,7 +213,7 @@ hashSet!.add(cleanString);
                                 
 }
 
-index++;
+index= index +1 | 0;
     
 }
 
@@ -252,7 +252,7 @@ index++;
     
  }
  catch (caught: any) {
- if (caught instanceof NumberFormatException) {
+ if (caught instanceof NumberFormatException || caught?.name === 'java.lang.NumberFormatException') {
   const e = caught;
   
 

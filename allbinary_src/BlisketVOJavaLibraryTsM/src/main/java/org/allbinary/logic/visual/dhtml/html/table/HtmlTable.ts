@@ -130,13 +130,13 @@ this.after= after;
     
 this.htmlRowsVector= new BasicArrayListD();
     
-addAttribute(this.BORDER, CommonPhoneStrings.getInstance()!.ZERO);
+this.addAttribute(this.BORDER, CommonPhoneStrings.getInstance()!.ZERO);
     
-addAttribute(this.CELLPADDING, this.cellpadding);
+this.addAttribute(this.CELLPADDING, this.cellpadding);
     
-addAttribute(this.CELLSPACING, this.cellspacing);
+this.addAttribute(this.CELLSPACING, this.cellspacing);
     
-addAttribute(this.STYLE, this.BORDERCOLLAPSE);
+this.addAttribute(this.STYLE, this.BORDERCOLLAPSE);
     
 }
 
@@ -177,7 +177,7 @@ result += " ";
     let key: string = attributeKeys[i]! as string;;
     
 
-    let value: string = otherAttributes!.get(key) as string;;
+    let value: string = this.otherAttributes!.get(key) as string;;
     
 
                         if(value != 

@@ -48,7 +48,7 @@ export class StringMaker
 public constructor (){
 
             super();
-        this.charArray= new Array(20);
+        this.charArray= new Array(20).fill('\0');
     
 }
 
@@ -57,7 +57,7 @@ public constructor (){
 
     let stringLength: number = string.length!;;
     
-this.ensureCapacity(this.currentLength +stringLength);
+this.ensureCapacity((this.currentLength +stringLength | 0));
     
 
 
@@ -68,7 +68,7 @@ this.ensureCapacity(this.currentLength +stringLength);
         }
                                     ;
     
-this.currentLength += stringLength;
+this.currentLength= this.currentLength +stringLength | 0;
     
 
 
@@ -80,7 +80,7 @@ this.currentLength += stringLength;
 
 
     public appendchar(c: string): StringMaker{
-this.ensureCapacity(this.currentLength +1);
+this.ensureCapacity((this.currentLength +1 | 0));
     
 this.charArray[this.currentLength++]= c;
     
@@ -94,7 +94,7 @@ this.charArray[this.currentLength++]= c;
 
 
     public appendCharArray(charArray: string[], start: number, end: number): StringMaker{
-this.ensureCapacity(this.currentLength +(end -start));
+this.ensureCapacity((this.currentLength +(end -start) | 0));
     
 
 
@@ -181,7 +181,7 @@ this.append(f.toString());
                         if(bool)
                         
                                     {
-                                    this.ensureCapacity(this.currentLength +4);
+                                    this.ensureCapacity((this.currentLength +4 | 0));
     
 this.charArray[this.currentLength++]= 't';
     
@@ -195,7 +195,7 @@ this.charArray[this.currentLength++]= 'e';
                                     }
                                 
                         else {
-                            this.ensureCapacity(this.currentLength +5);
+                            this.ensureCapacity((this.currentLength +5 | 0));
     
 this.charArray[this.currentLength++]= 'f';
     
@@ -229,7 +229,7 @@ this.charArray[this.currentLength++]= 'e';
                         
                                     {
                                     
-    let newCapacity: number = oldCapacity *3;;
+    let newCapacity: number = oldCapacity *3 | 0;;
     
 
                         if(newCapacity < minSize)
@@ -237,7 +237,7 @@ this.charArray[this.currentLength++]= 'e';
 
     let copy: string[] = 
                                                         
-                                                        new Array(newCapacity)
+                                                        new Array(newCapacity).fill('\0')
                                                     ;;
     
 
@@ -264,7 +264,7 @@ this.charArray= copy;
 
 
     public delete(start: number, end: number): StringMaker{
-this.currentLength -= (end -start);
+this.currentLength= this.currentLength -(end -start) | 0;
     
 
 

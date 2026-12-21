@@ -29,6 +29,12 @@ import { ValidationComponentInterface } from '../../../org/allbinary/logic/contr
 import { TransformInfoInterface } from '../../../org/allbinary/logic/visual/transform/info/TransformInfoInterface.js';
 //not GWT import const TransformInfoInterface
 
+import { Document } from '../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
+import { Node } from '../../../org/w3c/dom/Node.js';
+//not GWT import const Node
+
 
 
 
@@ -49,10 +55,6 @@ import { TransformInfoInterface } from '../../../org/allbinary/logic/visual/tran
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ShippingMethodsView } from './ShippingMethodsView.js';
 //sameFolderImports - not GWT import - same folder const ShippingMethodsView
-import { Document } from './Document.js';
-//sameFolderImports - not GWT import - same folder const Document
-import { Node } from './Node.js';
-//sameFolderImports - not GWT import - same folder const Node
 
 export class ValidationView extends ShippingMethodsView implements ValidationComponentInterface {
         
@@ -76,7 +78,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 }
 
 
-    public toValidationInfoDoc(): org.w3c.dom.Document{
+    public toValidationInfoDoc(): Document{
 
 
 
@@ -86,7 +88,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 }
 
 
-    public toValidationInfoNode(document: org.w3c.dom.Document): org.w3c.dom.Node{
+    public toValidationInfoNode(document: Document): Node{
 
 
 

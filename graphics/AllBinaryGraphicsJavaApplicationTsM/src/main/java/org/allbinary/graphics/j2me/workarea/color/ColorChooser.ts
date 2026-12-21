@@ -18,6 +18,15 @@
         
 
 
+import { BorderLayout } from '../../../../../../java/awt/BorderLayout.js';
+//not GWT import const BorderLayout
+
+import { JColorChooser } from '../../../../../../javax/swing/JColorChooser.js';
+//not GWT import const JColorChooser
+
+import { JPanel } from '../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
 
 
 
@@ -36,14 +45,8 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JColorChooser } from './JColorChooser.js';
-//sameFolderImports - not GWT import - same folder const JColorChooser
-import { BorderLayout } from './BorderLayout.js';
-//sameFolderImports - not GWT import - same folder const BorderLayout
-
-export class ColorChooser extends javax.swing.JPanel {
+        
+export class ColorChooser extends JPanel {
         
 
 public constructor (){
@@ -55,16 +58,16 @@ public constructor (){
 
 
     initComponents(){
-this.jColorChooser1= new javax.swing.JColorChooser();
+this.jColorChooser1= new JColorChooser();
     
-setLayout(new java.awt.BorderLayout());
+setLayout(new BorderLayout());
     
-add(this.jColorChooser1, java.awt.BorderLayout.CENTER);
+add(this.jColorChooser1, BorderLayout.CENTER);
     
 }
 
 
-    private jColorChooser1: javax.swing.JColorChooser;
+    private jColorChooser1: JColorChooser;
 
 }
 

@@ -110,6 +110,10 @@ import { NullClip } from './NullClip.js';
 import { NullControl } from './NullControl.js';
 //sameFolderImports - not GWT import - same folder const NullControl
 
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
+const jr$fround = globalThis.Math.fround;
+
 export class PCClipWavPlayer extends BasicPlayer implements LineListener {
         
 
@@ -337,7 +341,7 @@ super.stop();
 
 
     public setVolume(leftVolume: number, rightVolume: number){
-this.setVolumeF((leftVolume) /100.0);
+this.setVolumeF(jr$fround((jr$fround(leftVolume)) /100.0));
     
 }
 
@@ -350,7 +354,7 @@ this.setVolumeF((leftVolume) /100.0);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Math.pow(10, masterGainFloatControl!.getValue() /20);
+                        return jr$fround(Math.pow(10, masterGainFloatControl!.getValue() /20));
     
 }
 
@@ -363,7 +367,7 @@ this.setVolumeF((leftVolume) /100.0);
                                     
 
 
-                            throw new IllegalArgumentException("Volume: " +volume);
+                            throw new IllegalArgumentException("Volume: " +jr$f2s(volume));
                     
 
                                     }
@@ -371,7 +375,7 @@ this.setVolumeF((leftVolume) /100.0);
 
     let masterGainFloatControl: FloatControl = this.clip.getControl(FloatControl.Type.MASTER_GAIN) as FloatControl;;
     
-masterGainFloatControl!.setValue(20 *Math.log10(volume));
+masterGainFloatControl!.setValue(jr$fround(20 *jr$fround(Math.log10(volume))));
     
 }
 

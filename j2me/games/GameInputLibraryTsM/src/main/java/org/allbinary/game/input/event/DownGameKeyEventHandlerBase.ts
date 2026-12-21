@@ -208,7 +208,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.TOSTR
  }
    }
  
-index++;
+index= index +1 | 0;
     
 }
 

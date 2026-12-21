@@ -105,6 +105,11 @@ import { PathFindingNode } from './PathFindingNode.js';
 import { MultipassState } from './MultipassState.js';
 //sameFolderImports - not GWT import - same folder const MultipassState
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class PathFinder extends GeographicPathFinderBase {
         
 
@@ -216,7 +221,7 @@ this.logUtil!.put(commonStrings!.EXCEPTION, this, "search", e);
                         if(multipassState!.step == 0)
                         
                                     {
-                                    multipassState!.step++;
+                                    multipassState!.step= multipassState!.step +1 | 0;
     
 
                                     }
@@ -360,7 +365,7 @@ this.closedSet!.clear();
                         for (
     let row: number = 0;row < sizeY; row++)
         {
-discoveryCalculation= this.mathUtil!.abs(column -targetColumn) +this.mathUtil!.abs(row -targetRow);
+discoveryCalculation= jr$ladd(this.mathUtil!.abs((column -targetColumn | 0)), this.mathUtil!.abs((row -targetRow | 0)));
     
 node= this.costArray[column]![row]!;
     
@@ -426,14 +431,14 @@ this.closedSet!.add(current);
 
 
                         for (
-    let column: number = current.geographicMapCellPosition!.getColumn() -1;column < current.geographicMapCellPosition!.getColumn() +2; column++)
+    let column: number = current.geographicMapCellPosition!.getColumn() -1 | 0;column < (current.geographicMapCellPosition!.getColumn() +2 | 0); column++)
         {
 
 
 
 
                         for (
-    let row: number = current.geographicMapCellPosition!.getRow() -1;row < current.geographicMapCellPosition!.getRow() +2; row++)
+    let row: number = current.geographicMapCellPosition!.getRow() -1 | 0;row < (current.geographicMapCellPosition!.getRow() +2 | 0); row++)
         {
 
                         if(column > 0 && row > 0 && column < allBinaryTiledLayer!.getColumns() && row < allBinaryTiledLayer!.getRows() && geographicMapInterface!.isOnMap(basicGeographicMapCellPositionFactory!.getAt(column, row)))
@@ -453,10 +458,10 @@ this.closedSet!.add(current);
                                 
 neighborInfo= neighbor.pathFindingNodeCostInfoP;
     
-calculatedCost= neighborInfo!.costToEndP +neighborInfo!.costFromStartP +current.pathFindingNodeCostInfoP!.totalCostP;
+calculatedCost= jr$ladd(jr$ladd(neighborInfo!.costToEndP, neighborInfo!.costFromStartP), current.pathFindingNodeCostInfoP!.totalCostP);
     
 
-                        if(calculatedCost < neighborInfo!.totalCostP || !this.openPriorityQueue!.contains(neighbor))
+                        if(calculatedCost < neighborInfo!.totalCostP ||  !this.openPriorityQueue!.contains(neighbor))
                         
                                     {
                                     neighborInfo!.totalCostP= calculatedCost;
@@ -542,7 +547,7 @@ this.closedSet!.clear();
                         for (
     let row: number = 0;row < sizeY; row++)
         {
-discoveryCalculation= this.mathUtil!.abs(column -targetColumn) +this.mathUtil!.abs(row -targetRow);
+discoveryCalculation= jr$ladd(this.mathUtil!.abs((column -targetColumn | 0)), this.mathUtil!.abs((row -targetRow | 0)));
     
 node= this.costArray[column]![row]!;
     
@@ -559,7 +564,7 @@ node.pathFindingNodeCostInfoP!.costToEndP= discoveryCalculation;
     
 this.openPriorityQueue!.add(startNode);
     
-multipassState!.step++;
+multipassState!.step= multipassState!.step +1 | 0;
     
 }
 
@@ -619,14 +624,14 @@ this.closedSet!.add(current);
 
 
                         for (
-    let column: number = current.geographicMapCellPosition!.getColumn() -1;column < current.geographicMapCellPosition!.getColumn() +2; column++)
+    let column: number = current.geographicMapCellPosition!.getColumn() -1 | 0;column < (current.geographicMapCellPosition!.getColumn() +2 | 0); column++)
         {
 
 
 
 
                         for (
-    let row: number = current.geographicMapCellPosition!.getRow() -1;row < current.geographicMapCellPosition!.getRow() +2; row++)
+    let row: number = current.geographicMapCellPosition!.getRow() -1 | 0;row < (current.geographicMapCellPosition!.getRow() +2 | 0); row++)
         {
 
                         if(column > 0 && row > 0 && column < allBinaryTiledLayer!.getColumns() && row < allBinaryTiledLayer!.getRows() && geographicMapInterface!.isOnMap(basicGeographicMapCellPositionFactory!.getAt(column, row)))
@@ -646,10 +651,10 @@ this.closedSet!.add(current);
                                 
 neighborInfo= neighbor.pathFindingNodeCostInfoP;
     
-calculatedCost= neighborInfo!.costToEndP +neighborInfo!.costFromStartP +current.pathFindingNodeCostInfoP!.totalCostP;
+calculatedCost= jr$ladd(jr$ladd(neighborInfo!.costToEndP, neighborInfo!.costFromStartP), current.pathFindingNodeCostInfoP!.totalCostP);
     
 
-                        if(calculatedCost < neighborInfo!.totalCostP || !this.openPriorityQueue!.contains(neighbor))
+                        if(calculatedCost < neighborInfo!.totalCostP ||  !this.openPriorityQueue!.contains(neighbor))
                         
                                     {
                                     neighborInfo!.totalCostP= calculatedCost;
@@ -682,7 +687,7 @@ neighbor.parent= current;
 
 }
 
-total++;
+total= total +1 | 0;
     
 
                         if(total > 10)

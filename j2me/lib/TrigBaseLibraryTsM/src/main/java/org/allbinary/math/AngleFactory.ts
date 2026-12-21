@@ -117,7 +117,7 @@ LogUtil.getInstance()!.putF(stringMaker!.toString(), "main", "main");
 
     public readonly QUARTER_TOTAL_ANGLE: number = 90;
 
-    private readonly angleArray: Angle[] = new Array(globalThis.Math.trunc(this.TOTAL_ANGLE));
+    private readonly angleArray: Angle[] = new Array(this.TOTAL_ANGLE);
 
     private readonly NEGATIVE_ONE: number =  -1;
 
@@ -138,7 +138,7 @@ public constructor (){
     let commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;;
     
 
-    let total: number = this.angleArray!.length;;
+    let total: number = (this.angleArray!.length << 16 >> 16);;
     
 this.UP= new NamedAngle(0, commonPhoneStrings!.UP);
     
@@ -151,7 +151,7 @@ this.angleArray[0]= this.UP;
                         for (
     let index: number = 1;index < 90; index++)
         {
-this.angleArray[index]= new Angle(index);
+this.angleArray[index]= new Angle((index << 16 >> 16));
     
 }
 
@@ -166,7 +166,7 @@ this.angleArray[90]= this.RIGHT;
                         for (
     let index: number = 91;index < 180; index++)
         {
-this.angleArray[index]= new Angle(index);
+this.angleArray[index]= new Angle((index << 16 >> 16));
     
 }
 
@@ -181,7 +181,7 @@ this.angleArray[180]= this.DOWN;
                         for (
     let index: number = 181;index < 270; index++)
         {
-this.angleArray[index]= new Angle(index);
+this.angleArray[index]= new Angle((index << 16 >> 16));
     
 }
 
@@ -196,7 +196,7 @@ this.angleArray[270]= this.LEFT;
                         for (
     let index: number = 271;index < total; index++)
         {
-this.angleArray[index]= new Angle(index);
+this.angleArray[index]= new Angle((index << 16 >> 16));
     
 }
 
@@ -207,7 +207,7 @@ this.angleArray[index]= new Angle(index);
 
     public getAt(index: number): Angle{
 
-    let adjustedIndex: number = globalThis.Math.trunc(this.frameUtil!.adjustAngleToFrameAngle(index));;
+    let adjustedIndex: number = this.frameUtil!.adjustAngleToFrameAngle(index)!;;
     
 
 

@@ -48,6 +48,8 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
         import { RectangleCollisionUtil } from './RectangleCollisionUtil.js';
 //sameFolderImports - not GWT import - same folder const RectangleCollisionUtil
 
+const jr$imul = globalThis.Math.imul;
+
 export class RectangleCollisionPointUtil
             extends Object
          {
@@ -110,7 +112,7 @@ point= list.objectArray[index]! as GPoint;
 point= list.objectArray[index]! as GPoint;
     
 
-                        if(!rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() *xCellSize, point.getY() *yCellSize))
+                        if(!rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, jr$imul(point.getX(), xCellSize), jr$imul(point.getY(), yCellSize)))
                         
                                     {
                                     

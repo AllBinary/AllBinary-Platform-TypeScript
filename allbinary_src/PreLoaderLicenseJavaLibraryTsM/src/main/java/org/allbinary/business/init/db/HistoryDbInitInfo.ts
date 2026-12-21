@@ -46,13 +46,13 @@ export class HistoryDbInitInfo extends DbInitInfo {
 
     public constructor(...args: any[]) {
         if(args.length === 0) {
-            super(INITFILE, true);
+            super(HistoryDbInitInfo.INITFILE, true);
             this.constructor$0();
             
         }
         else if(args.length === 1) {
             const read = args[0];
-            super(INITFILE, read);
+            super(HistoryDbInitInfo.INITFILE, read);
             this.constructor$1(read);
             
         }

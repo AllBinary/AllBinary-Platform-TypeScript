@@ -164,7 +164,7 @@ this.clear();
 
 
                         for (
-    let index: number = inputToGameKeyMapping!.getMaxMappable() -1;index >= 0; index--)
+    let index: number = inputToGameKeyMapping!.getMaxMappable() -1 | 0;index >= 0; index--)
         {
 
     let input: Input = inputToGameKeyMapping!.getInstance(index)!;;
@@ -189,7 +189,7 @@ this.clear();
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 
     let mappedToInput: Input = list.objectArray[index]! as Input;;
@@ -298,7 +298,7 @@ this.set(input, this.gameKeyFactory!.NONE);
     let key: number = canvas.getKeyCode(gameKey!.getId())!;;
     
 
-                        if(key < 0 &&  -key < this.negativePlatformToGameKeyMapping!.length)
+                        if(key < 0 && ( -key | 0) < this.negativePlatformToGameKeyMapping!.length)
                         
                                     {
                                     this.negativePlatformToGameKeyMapping[ -key]= gameKey;
@@ -382,10 +382,10 @@ nextKey= canvas.getKeyCode(this.mappedGameKeys[index]!.getId());
                         if(smallestKey < 0)
                         
                                     {
-                                    smallestKey--;
+                                    smallestKey= smallestKey -1 | 0;
     
 
-                        if(smallestKey <  -256)
+                        if(smallestKey <   -256)
                         
                                     {
                                     smallestKey=  -256;
@@ -393,7 +393,7 @@ nextKey= canvas.getKeyCode(this.mappedGameKeys[index]!.getId());
 
                                     }
                                 
-negativePlatformToGameKeyMapping= new Array( -smallestKey);
+negativePlatformToGameKeyMapping= new Array(( -smallestKey | 0));
     
 
 
@@ -453,7 +453,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.INIT,
                                     }
                                 
                              else 
-                        if(id < 0 &&  -id < this.negativePlatformToGameKeyMapping!.length)
+                        if(id < 0 && ( -id | 0) < this.negativePlatformToGameKeyMapping!.length)
                         
                                     {
                                     
@@ -493,7 +493,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.INIT,
                                     }
                                 
                              else 
-                        if(id < 0 &&  -id < this.negativePlatformToGameKeyMapping!.length)
+                        if(id < 0 && ( -id | 0) < this.negativePlatformToGameKeyMapping!.length)
                         
                                     {
                                     

@@ -24,8 +24,6 @@
         
             import { Integer } from '../../../../../java/lang/Integer.js';
         
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
 //not plain js import { ARunnable } 
 const ARunnable = globalThis.org.allbinary.thread.ARunnable;
 type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ARunnable;
@@ -48,6 +46,51 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { EventQueue } from '../../../../../java/awt/EventQueue.js';
+//not GWT import const EventQueue
+
+import { Frame } from '../../../../../java/awt/Frame.js';
+//not GWT import const Frame
+
+import { ActionEvent } from '../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { WindowAdapter } from '../../../../../java/awt/event/WindowAdapter.js';
+//not GWT import const WindowAdapter
+
+import { WindowEvent } from '../../../../../java/awt/event/WindowEvent.js';
+//not GWT import const WindowEvent
+
+import { GroupLayout } from '../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JDialog } from '../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JFrame } from '../../../../../javax/swing/JFrame.js';
+//not GWT import const JFrame
+
+import { JLabel } from '../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JTextField } from '../../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
+import { WindowConstants } from '../../../../../javax/swing/WindowConstants.js';
+//not GWT import const WindowConstants
+
 
 
 
@@ -66,48 +109,22 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JDialog } from './JDialog.js';
-//sameFolderImports - not GWT import - same folder const JDialog
-import { Frame } from './Frame.js';
-//sameFolderImports - not GWT import - same folder const Frame
-import { JTextField } from './JTextField.js';
-//sameFolderImports - not GWT import - same folder const JTextField
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-import { EventQueue } from './EventQueue.js';
-//sameFolderImports - not GWT import - same folder const EventQueue
-import { JFrame } from './JFrame.js';
-//sameFolderImports - not GWT import - same folder const JFrame
-import { WindowAdapter } from './WindowAdapter.js';
-//sameFolderImports - not GWT import - same folder const WindowAdapter
-import { WindowEvent } from './WindowEvent.js';
-//sameFolderImports - not GWT import - same folder const WindowEvent
-
-export class RotateJDialog extends javax.swing.JDialog {
+        
+export class RotateJDialog extends JDialog {
         
 
     public static main(args: string[]){
-java.awt.EventQueue.invokeLater(new class extends ARunnable
+EventQueue.invokeLater(new class extends ARunnable
                                 {
                                 
     public run(){
 
-    let dialog: RotateJDialog = new RotateJDialog(new javax.swing.JFrame(), true);;
+    let dialog: RotateJDialog = new RotateJDialog(new JFrame(), true);;
     
-dialog.addWindowListener(new class extends java.awt.event.WindowAdapter
+dialog.addWindowListener(new class extends WindowAdapter
                                 {
                                 
-    public windowClosing(e: java.awt.event.WindowEvent){
+    public windowClosing(e: WindowEvent){
 System.exit(0);
     
 }
@@ -127,7 +144,7 @@ dialog.setVisible(true);
 
     private hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;
 
-public constructor (parent: java.awt.Frame, modal: boolean){
+public constructor (parent: Frame, modal: boolean){
             super(parent, modal);
                     
 
@@ -139,19 +156,19 @@ this.initComponents();
 
 
     initComponents(){
-this.angleIncrementJTextField= new javax.swing.JTextField();
+this.angleIncrementJTextField= new JTextField();
     
-this.jLabel1= new javax.swing.JLabel();
+this.jLabel1= new JLabel();
     
-this.totalRotationJTextField= new javax.swing.JTextField();
+this.totalRotationJTextField= new JTextField();
     
-this.jLabel2= new javax.swing.JLabel();
+this.jLabel2= new JLabel();
     
-this.jPanel1= new javax.swing.JPanel();
+this.jPanel1= new JPanel();
     
-this.jButton1= new javax.swing.JButton();
+this.jButton1= new JButton();
     
-setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     
 this.angleIncrementJTextField!.setText("36");
     
@@ -163,10 +180,10 @@ this.jLabel2!.setText("Total Angular Rotation:");
     
 this.jButton1!.setText("OK");
     
-this.jButton1!.addActionListener(new class extends java.awt.event.ActionListener
+this.jButton1!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 jButton1ActionPerformed(evt);
     
 }
@@ -174,29 +191,29 @@ jButton1ActionPerformed(evt);
                                 }());
     
 
-    let jPanel1Layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.jPanel1);;
+    let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
     
 this.jPanel1!.setLayout(jPanel1Layout);
     
-jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addGap(62, 62, 62)!.addComponent(this.jButton1)!.addContainerGap(62, Short.MAX_VALUE)));
+jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(jPanel1Layout!.createSequentialGroup()!.addGap(62, 62, 62)!.addComponent(this.jButton1)!.addContainerGap(62, 32767)));
     
-jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.jButton1));
+jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jButton1));
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(getContentPane());;
+    let layout: GroupLayout = new GroupLayout(getContentPane());;
     
 getContentPane()!.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)!.addComponent(this.jLabel1)!.addComponent(this.jLabel2))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.totalRotationJTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)!.addComponent(this.angleIncrementJTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))!.addContainerGap())!.addComponent(this.jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.jLabel1)!.addComponent(this.jLabel2))!.addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.totalRotationJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 31, 32767)!.addComponent(this.angleIncrementJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 31, GroupLayout.PREFERRED_SIZE))!.addContainerGap())!.addComponent(this.jPanel1, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.angleIncrementJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel1))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.totalRotationJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)!.addComponent(this.jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addContainerGap()));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.angleIncrementJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel1))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.totalRotationJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 16, 32767)!.addComponent(this.jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addContainerGap()));
     
 pack();
     
 }
 
 
-    jButton1ActionPerformed(evt: java.awt.event.ActionEvent){
+    jButton1ActionPerformed(evt: ActionEvent){
 
  try { this.hashMap!.put(Integer.valueOf(0)Integer.valueOf(this.angleIncrementJTextField!.getText()));
     
@@ -223,17 +240,17 @@ this.logUtil!.putF(commonStrings!.EXCEPTION, this, "jButton1ActionPerformed");
 }
 
 
-    private angleIncrementJTextField: javax.swing.JTextField;
+    private angleIncrementJTextField: JTextField;
 
-    private jButton1: javax.swing.JButton;
+    private jButton1: JButton;
 
-    private jLabel1: javax.swing.JLabel;
+    private jLabel1: JLabel;
 
-    private jLabel2: javax.swing.JLabel;
+    private jLabel2: JLabel;
 
-    private jPanel1: javax.swing.JPanel;
+    private jPanel1: JPanel;
 
-    private totalRotationJTextField: javax.swing.JTextField;
+    private totalRotationJTextField: JTextField;
 
 }
 

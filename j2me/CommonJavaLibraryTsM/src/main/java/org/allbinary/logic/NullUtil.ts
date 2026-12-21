@@ -69,7 +69,7 @@
 
     /*actual*/ public readonly NULL_CHAR_ARRAY: string[] = 
                                                         
-                                                        new Array(0)
+                                                        new Array(0).fill('\0')
                                                     ;
 
     /*actual*/ public readonly NULL_BYTE_ARRAY: number[] = [];

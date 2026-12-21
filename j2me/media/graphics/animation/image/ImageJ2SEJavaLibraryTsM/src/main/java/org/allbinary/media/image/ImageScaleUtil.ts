@@ -62,6 +62,9 @@ import { ImageJ2SEUtil } from './ImageJ2SEUtil.js';
 import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class ImageScaleUtil
             extends Object
          {
@@ -113,10 +116,10 @@ private constructor (){
     let height: number = originalImage!.getHeight()!;;
     
 
-    let scaleX: number = scaleNominatorX /scaleDenominatorX;;
+    let scaleX: number = jr$fround(scaleNominatorX /scaleDenominatorX);;
     
 
-    let scaleY: number = scaleNominatorY /scaleDenominatorY;;
+    let scaleY: number = jr$fround(scaleNominatorY /scaleDenominatorY);;
     
 
     let image: Image;;
@@ -125,13 +128,13 @@ private constructor (){
                         if(cached)
                         
                                     {
-                                    image= imageCache!.get(this.constructor.name.toString()!, globalThis.Math.trunc((width *scaleX)), globalThis.Math.trunc((height *scaleY)));
+                                    image= imageCache!.get(this.constructor.name.toString()!, jr$d2i(jr$fround(width *scaleX)), jr$d2i(jr$fround(height *scaleY)));
     
 
                                     }
                                 
                         else {
-                            image= imageCache!.get("createImage", globalThis.Math.trunc((width *scaleX)), globalThis.Math.trunc((height *scaleY)));
+                            image= imageCache!.get("createImage", jr$d2i(jr$fround(width *scaleX)), jr$d2i(jr$fround(height *scaleY)));
     
 
                         }
@@ -151,7 +154,7 @@ this.scale(originalImage, image, scaleX, scaleY, true);
             
     public scale2(originalImage: Image, originalImageArray: Image[], ximageToShowArray: Image[], unused: number, scaleX: number, scaleY: number, maxScaleX: number, maxScaleY: number){
 
-                        if(maxScaleX *originalImage!.getWidth() > originalImageArray[0]!.getWidth() || maxScaleY *originalImage!.getHeight() > originalImageArray[0]!.getHeight())
+                        if(jr$fround(maxScaleX *originalImage!.getWidth()) > originalImageArray[0]!.getWidth() || jr$fround(maxScaleY *originalImage!.getHeight()) > originalImageArray[0]!.getHeight())
                         
                                     {
                                     originalImageArray[0]= this.imageCreationUtil!.createImage(originalImage!.getWidth(), originalImage!.getHeight(), maxScaleX, maxScaleY);

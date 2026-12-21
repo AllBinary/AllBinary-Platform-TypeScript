@@ -266,7 +266,7 @@ this.paths[geographicMapCellPosition!.getColumn()]![geographicMapCellPosition!.g
 
 
                         for (
-    let index: number = this.endList!.size() -1;index >= 0; index--)
+    let index: number = this.endList!.size() -1 | 0;index >= 0; index--)
         {
 endGeographicMapCellPosition= this.endList!.get(index) as GeographicMapCellPosition;
     

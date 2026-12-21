@@ -24,8 +24,6 @@
         
             import { Integer } from '../../../../java/lang/Integer.js';
         
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
             import { Thread } from '../../../../java/lang/Thread.js';
         
 import { BufferedImage } from '../../../../java/awt/image/BufferedImage.js';
@@ -75,6 +73,21 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 const BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
 type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract new (...args: any[]) => infer Instance ? Instance : typeof BasicArrayListD;
 
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { GroupLayout } from '../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
 
 
 
@@ -93,18 +106,11 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
+        
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
-export class CreateIconImagesJPanel extends javax.swing.JPanel implements ImageProcessorInputCompositeInterface {
+export class CreateIconImagesJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -119,7 +125,7 @@ public constructor (imageProcessorInput: ImageProcessorInput){
 
                             //For kotlin this is before the body of the constructor.
                     
-initComponents();
+this.initComponents();
     
 this.imageProcessorInput= imageProcessorInput;
     
@@ -215,9 +221,9 @@ iconHeightList!.add(864);
                         for (
     let index2: number = 0;index2 < size; index2++)
         {
-width= (iconWidthList!.get(index2) as Integer).intValue();
+width= jr$int(iconWidthList!.get(index2) as Integer);
     
-height= (iconHeightList!.get(index2) as Integer).intValue();
+height= jr$int(iconHeightList!.get(index2) as Integer);
     
 
     let generatedBufferedImageArray: BufferedImage[] = imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true)!;;
@@ -239,7 +245,7 @@ height= (iconHeightList!.get(index2) as Integer).intValue();
     let endIndex: number = filePath!.lastIndexOf('\\')!;;
     
 
-    let path: string = filePath!.substring(0, endIndex +1)!;;
+    let path: string = filePath!.substring(0, (endIndex +1 | 0))!;;
     
 stringMaker!.delete(0, stringMaker!.length());
     
@@ -299,14 +305,14 @@ this.imageProcessorInput= imageProcessorInput;
 
 
     initComponents(){
-this.aboveJButton= new javax.swing.JButton();
+this.aboveJButton= new JButton();
     
 this.aboveJButton!.setText("Process");
     
-this.aboveJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.aboveJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 aboveJButtonActionPerformed(evt);
     
 }
@@ -314,24 +320,24 @@ aboveJButtonActionPerformed(evt);
                                 }());
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.aboveJButton)!.addGap(0, 335, Short.MAX_VALUE)));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.aboveJButton)!.addGap(0, 335, 32767)));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.aboveJButton)!.addContainerGap(286, Short.MAX_VALUE)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.aboveJButton)!.addContainerGap(286, 32767)));
     
 }
 
 
-    aboveJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    aboveJButtonActionPerformed(evt: ActionEvent){
 this.process();
     
 }
 
 
-    private aboveJButton: javax.swing.JButton;
+    private aboveJButton: JButton;
 
 }
 

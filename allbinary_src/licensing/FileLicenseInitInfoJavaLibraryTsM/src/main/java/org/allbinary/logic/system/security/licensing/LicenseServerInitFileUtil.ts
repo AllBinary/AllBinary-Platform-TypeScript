@@ -158,7 +158,7 @@ fileOutputStream= fileStreamFactory!.getFileOutputStreamInstance(StringUtil.getI
 b= inputStream!.read();
     
 
-                        if(b ==  -1)
+                        if(b ==   -1)
                         
                                     {
                                     break;
@@ -169,7 +169,7 @@ b= inputStream!.read();
                                 
 fileOutputStream!.write(b);
     
-index++;
+index= index +1 | 0;
     
 }
 

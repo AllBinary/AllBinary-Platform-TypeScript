@@ -53,6 +53,9 @@ type ABHashtable<T = any, U = any> = typeof ABHashtable extends abstract new (..
 import { BasicColorFactory } from './BasicColorFactory.js';
 //sameFolderImports - not GWT import - same folder const BasicColorFactory
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicColorCacheFactory
             extends Object
          {
@@ -95,7 +98,7 @@ this.hashtable.put(new Integer(basicDefaultColor!.intValue()), basicDefaultColor
                                 )
                         
                                     {
-                                    basicColor= BasicColorFactory.getInstance()!.createInstance(integer.intValue());
+                                    basicColor= BasicColorFactory.getInstance()!.createInstance(jr$int(integer));
     
 this.hashtable.put(integer, basicColor);
     

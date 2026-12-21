@@ -36,6 +36,15 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 import { Node } from '../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+import { Document } from '../../../../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
 
 
 
@@ -56,8 +65,6 @@ import { Node } from '../../../../../../../org/w3c/dom/Node.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { NoShippingModule } from './NoShippingModule.js';
 //sameFolderImports - not GWT import - same folder const NoShippingModule
-import { Document } from './Document.js';
-//sameFolderImports - not GWT import - same folder const Document
 
 export class NoShippingModuleView extends NoShippingModule implements DomNodeInterface {
         
@@ -80,7 +87,7 @@ public constructor (){
 }
 
 
-    public toValidationInfoDoc(): org.w3c.dom.Document{
+    public toValidationInfoDoc(): Document{
 
 
 
@@ -90,7 +97,7 @@ public constructor (){
 }
 
 
-    public toValidationInfoNode(document: org.w3c.dom.Document): org.w3c.dom.Node{
+    public toValidationInfoNode(document: Document): Node{
 
 
 
@@ -100,7 +107,7 @@ public constructor (){
 }
 
 
-    public toXmlDoc(): org.w3c.dom.Document{
+    public toXmlDoc(): Document{
 
 
 
@@ -110,7 +117,7 @@ public constructor (){
 }
 
 
-    public toXmlNode(document: org.w3c.dom.Document): org.w3c.dom.Node{
+    public toXmlNode(document: Document): Node{
 
  try { 
     let shippingMethodNode: Node = document.createElement(ShippingMethodData.NAME)!;;
@@ -131,7 +138,7 @@ shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, Ship
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toXmlNode", e);

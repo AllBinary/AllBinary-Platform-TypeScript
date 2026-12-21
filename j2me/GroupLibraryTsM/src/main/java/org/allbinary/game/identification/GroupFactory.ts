@@ -90,7 +90,7 @@ export class GroupFactory
 
     let group: Group = this.list.objectArray[this.index]! as Group;;
     
-this.index++;
+this.index= this.index +1 | 0;
     
 
 
@@ -158,9 +158,9 @@ name= stringMaker!.append(TEAM)!.appendint(size)!.toString();
 
                         }
                             
-this.list.add(new Group(name, (size +3)));
+this.list.add(new Group(name, ((size +3) << 16 >> 16)));
     
-size++;
+size= size +1 | 0;
     
 }
 

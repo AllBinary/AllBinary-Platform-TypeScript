@@ -82,6 +82,41 @@ import { ItemPaintableFactory } from './ItemPaintableFactory.js';
 export class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements UpdateMyFontInterface {
         
 
+    private static readonly BUTTON_GAP: number = 3;
+
+    centeredLeft(width: number): number{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return ((this.rectangle.getMaxX() -width | 0) /2 | 0);
+    
+}
+
+
+    getXVerticalForm(index: number, item: ABCustomItem, dx: number, dy: number): number{
+
+    let buttonWidth: number = item.getMinimumWidth() +this.border -CommandCurrentSelectionForm.BUTTON_GAP | 0;;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.centeredLeft(buttonWidth) -dx +this.halfBorder +CommandCurrentSelectionForm.BUTTON_GAP | 0;
+    
+}
+
+
+    public getSelectedIndexForPointVerticalDx(index: number, item: ABCustomItem, dx: number, dy: number): number{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.centeredLeft((item.getMinimumWidth() +this.border | 0));;
+    
+}
+
+
     readonly selectedAnimationArray: Animation[] = new Array(16);
 
     readonly unSelectedAnimationArray: Animation[] = new Array(16);
@@ -171,16 +206,16 @@ this.addAt(index, items[index]!);
     let height: number = item.getMinimumHeight()!;;
     
 
-    let adjustedBorder: number = 3;;
+    let adjustedBorder: number = CommandCurrentSelectionForm.BUTTON_GAP;;
     
 
-    let offset: number =  -(this.halfBorder +adjustedBorder);;
+    let offset: number =  -(this.halfBorder +adjustedBorder) | 0;;
     
 
-    let rectWidth: number = width +this.border -adjustedBorder;;
+    let rectWidth: number = width +this.border -adjustedBorder | 0;;
     
 
-    let rectHeight: number = height +this.border -adjustedBorder;;
+    let rectHeight: number = height +this.border -adjustedBorder | 0;;
     
 
                         if(J2MEUtil.isJ2ME() || J2MEUtil.isHTML())
@@ -252,16 +287,16 @@ this.updateAt(index, items[index]!);
     let height: number = item.getMinimumHeight()!;;
     
 
-    let adjustedBorder: number = 3;;
+    let adjustedBorder: number = CommandCurrentSelectionForm.BUTTON_GAP;;
     
 
-    let offset: number =  -(this.halfBorder +adjustedBorder);;
+    let offset: number =  -(this.halfBorder +adjustedBorder) | 0;;
     
 
-    let rectWidth: number = width +this.border -adjustedBorder;;
+    let rectWidth: number = width +this.border -adjustedBorder | 0;;
     
 
-    let rectHeight: number = height +this.border -adjustedBorder;;
+    let rectHeight: number = height +this.border -adjustedBorder | 0;;
     
 
                         if(J2MEUtil.isJ2ME() || J2MEUtil.isHTML())

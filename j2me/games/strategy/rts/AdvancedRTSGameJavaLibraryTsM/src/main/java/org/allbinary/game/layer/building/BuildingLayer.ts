@@ -191,6 +191,9 @@ import { BuildingPropertiesFactory } from './BuildingPropertiesFactory.js';
 import { BuildingInfoHudPaintable } from './BuildingInfoHudPaintable.js';
 //sameFolderImports - not GWT import - same folder const BuildingInfoHudPaintable
 
+const jr$imul = globalThis.Math.imul;
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+
 export class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInterfaceCompositeInterface, TrackingEventListenerInterface {
         
 
@@ -367,10 +370,10 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "onMovement", e);
     let currentFrame: number = this.destroyAnimationInterface!.getFrame()!;;
     
 
-    let size: number = this.destroyAnimationInterface!.getSize() -1;;
+    let size: number = this.destroyAnimationInterface!.getSize() -1 | 0;;
     
 
-                        if(currentFrame == size && !this.timeDelayHelper!.isTimeTNT())
+                        if(currentFrame == size &&  !this.timeDelayHelper!.isTimeTNT())
                         
                                     {
                                     
@@ -436,20 +439,20 @@ this.indexedButShouldBeRotationAnimationInterface!.nextFrame();
 
     public getCost(): number{
 
-    let total: number = RTSLayerUtil.getInstance()!.getCostExponential((this.getLevel() *this.getBuildingLevelCost()))!;;
+    let total: number = RTSLayerUtil.getInstance()!.getCostExponential((jr$imul(this.getLevel(), this.getBuildingLevelCost())))!;;
     
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc(total);
+                        return jr$l2i(total);
     
 }
 
 
     public getDowngradeCost(): number{
 
-    let downgradeCost: number = RTSLayerUtil.getInstance()!.getCostExponential(((this.getLevel() -1) *this.getBuildingLevelCost()))!;;
+    let downgradeCost: number = RTSLayerUtil.getInstance()!.getCostExponential((jr$imul((this.getLevel() -1), this.getBuildingLevelCost())))!;;
     
 this.logUtil!.putF("Cost: " +downgradeCost, this, "getDowngradeCost");
     
@@ -457,20 +460,20 @@ this.logUtil!.putF("Cost: " +downgradeCost, this, "getDowngradeCost");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc(globalThis.Math.trunc(downgradeCost) *9 /10);
+                        return ((jr$l2i(downgradeCost) *9 | 0) /10 | 0);
     
 }
 
 
     public getUpgradeCost(): number{
 
-    let upgradeCost: number = RTSLayerUtil.getInstance()!.getCostExponential(((this.getLevel() +1) *this.getBuildingLevelCost()))!;;
+    let upgradeCost: number = RTSLayerUtil.getInstance()!.getCostExponential((jr$imul((this.getLevel() +1), this.getBuildingLevelCost())))!;;
     
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc(upgradeCost);
+                        return jr$l2i(upgradeCost);
     
 }
 
@@ -478,11 +481,11 @@ this.logUtil!.putF("Cost: " +downgradeCost, this, "getDowngradeCost");
     public downgrade(){
 super.downgrade();
     
-this.setProductivity(this.getProductivity() -1);
+this.setProductivity((this.getProductivity() -1 | 0));
     
-this.setEfficiency(this.getEfficiency() -this.calculateEfficiency());
+this.setEfficiency((this.getEfficiency() -this.calculateEfficiency() | 0));
     
-this.getHealthInterface()!.setMaxHealth(this.getHealthInterface()!.getMaxHealth() -((this.getLevel() +1) *100));
+this.getHealthInterface()!.setMaxHealth((this.getHealthInterface()!.getMaxHealth() -((this.getLevel() +1) *100) | 0));
     
 }
 
@@ -490,11 +493,11 @@ this.getHealthInterface()!.setMaxHealth(this.getHealthInterface()!.getMaxHealth(
     public upgrade(){
 super.upgrade();
     
-this.setProductivity(this.getProductivity() +1);
+this.setProductivity((this.getProductivity() +1 | 0));
     
-this.setEfficiency(this.getEfficiency() +this.calculateEfficiency());
+this.setEfficiency((this.getEfficiency() +this.calculateEfficiency() | 0));
     
-this.getHealthInterface()!.setMaxHealth(this.getHealthInterface()!.getMaxHealth() +(this.getLevel() *100));
+this.getHealthInterface()!.setMaxHealth((this.getHealthInterface()!.getMaxHealth() +(this.getLevel() *100) | 0));
     
 }
 
@@ -579,7 +582,7 @@ this.efficiency= efficiency;
 
 
                         for (
-    let index2: number = occupyList!.size() -1;index2 >= 0; index2--)
+    let index2: number = occupyList!.size() -1 | 0;index2 >= 0; index2--)
         {
 pathsList= new BasicArrayListD();
     
@@ -590,7 +593,7 @@ occupyGeographicMapCellPosition= occupyList!.get(index2) as GeographicMapCellPos
 
 
                         for (
-    let index: number = surroundList!.size() -1;index >= 0; index--)
+    let index: number = surroundList!.size() -1 | 0;index >= 0; index--)
         {
 surroundGeographicMapCellPosition= surroundList!.get(index) as GeographicMapCellPosition;
     
@@ -675,7 +678,7 @@ this.damageFloaters!.add(damage);
     
 
                         if(damage > 0)
-                        this.getHealthInterface()!.damage(damage)
+                        this.getHealthInterface()!.damage(damage);
 }
 
 
@@ -774,7 +777,7 @@ this.vibration.vibrate(this.duration, 0, 0);
                                     {
                                     this.shakeListener!.onMediumShakeEvent();
     
-this.vibration.vibrate(this.duration *2, 0, 0);
+this.vibration.vibrate((this.duration *2 | 0), 0, 0);
     
 
                                     }
@@ -785,7 +788,7 @@ this.vibration.vibrate(this.duration *2, 0, 0);
                                     {
                                     this.shakeListener!.onLargeShakeEvent();
     
-this.vibration.vibrate(this.duration *4, 0, 0);
+this.vibration.vibrate((this.duration *4 | 0), 0, 0);
     
 
                                     }

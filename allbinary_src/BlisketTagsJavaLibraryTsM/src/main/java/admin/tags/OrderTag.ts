@@ -62,6 +62,15 @@ import { LicensingException } from '../../org/allbinary/logic/system/security/li
 import { CustomTagSupport } from '../../tags/CustomTagSupport.js';
 //not GWT import const CustomTagSupport
 
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -121,7 +130,7 @@ this.storeName= value;
     let helperClass: Function = anyType!.constructor!;;
     
 
-    let method: Method = helperClass!.getMethod(commonStrings!.PROCESS, 
+    let method: Method = helperClass!.getMethod(this.commonStrings!.PROCESS, 
                             null)!;;
     
 
@@ -153,7 +162,7 @@ this.storeName= value;
     let error: string = "Failed to Process Order: ";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e);
@@ -217,7 +226,7 @@ this.storeName= value;
     let error: string = "Failed to setPaymentGateway for Order";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "setPaymentGateway()", e);
@@ -253,7 +262,7 @@ this.storeName= value;
 this.propertiesHashMap!.put(StoreFrontData.getInstance()!.NAME, this.storeName);
     
 
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.PROCESS) == 0)
+                        if(this.command.compareTo(GLOBALS2.PROCESS) == 0)
                         
                                     {
                                     this.process();

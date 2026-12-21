@@ -20,8 +20,6 @@
 
             import { Integer } from '../../../../../../../java/lang/Integer.js';
         
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
 //not plain js import { LogUtil } 
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
@@ -35,6 +33,36 @@ import { ColorRangeInterface } from '../../../../../../../org/allbinary/media/im
 //not plain js import { CommonStrings } 
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
+
+import { Dimension } from '../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { ActionEvent } from '../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { GroupLayout } from '../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JDialog } from '../../../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JLabel } from '../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JTextField } from '../../../../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
 
 
 
@@ -54,28 +82,13 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { ColorAtActionScriptConditionInterface } from './ColorAtActionScriptConditionInterface.js';
+        import { ColorAtActionScriptConditionInterface } from './ColorAtActionScriptConditionInterface.js';
 //sameFolderImports - not GWT import - same folder const ColorAtActionScriptConditionInterface
-import { JTextField } from './JTextField.js';
-//sameFolderImports - not GWT import - same folder const JTextField
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { JDialog } from './JDialog.js';
-//sameFolderImports - not GWT import - same folder const JDialog
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { Dimension } from './Dimension.js';
-//sameFolderImports - not GWT import - same folder const Dimension
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
 
-export class ColorAtActionScriptConditionJPanel extends javax.swing.JPanel {
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
+export class ColorAtActionScriptConditionJPanel extends JPanel {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -127,17 +140,17 @@ this.colorAtActionScriptConditionInterface!.log();
 
     let colorRangeInterface: ColorRangeInterface = this.colorAtActionScriptConditionInterface!.getColorRangeInterface()!;;
     
-colorRangeInterface!.setMinRed(Integer.valueOf(this.getMinRedJTextField()!.getText())!.intValue());
+colorRangeInterface!.setMinRed(jr$int(Integer.valueOf(this.getMinRedJTextField()!.getText())));
     
-colorRangeInterface!.setMaxRed(Integer.valueOf(this.getMaxRedJTextField()!.getText())!.intValue());
+colorRangeInterface!.setMaxRed(jr$int(Integer.valueOf(this.getMaxRedJTextField()!.getText())));
     
-colorRangeInterface!.setMinGreen(Integer.valueOf(this.getMinGreenJTextField()!.getText())!.intValue());
+colorRangeInterface!.setMinGreen(jr$int(Integer.valueOf(this.getMinGreenJTextField()!.getText())));
     
-colorRangeInterface!.setMaxGreen(Integer.valueOf(this.getMaxGreenJTextField()!.getText())!.intValue());
+colorRangeInterface!.setMaxGreen(jr$int(Integer.valueOf(this.getMaxGreenJTextField()!.getText())));
     
-colorRangeInterface!.setMinBlue(Integer.valueOf(this.getMinBlueJTextField()!.getText())!.intValue());
+colorRangeInterface!.setMinBlue(jr$int(Integer.valueOf(this.getMinBlueJTextField()!.getText())));
     
-colorRangeInterface!.setMaxBlue(Integer.valueOf(this.getMaxBlueJTextField()!.getText())!.intValue());
+colorRangeInterface!.setMaxBlue(jr$int(Integer.valueOf(this.getMaxBlueJTextField()!.getText())));
     
 
     let xString: string = this.getColorAtXJTextField()!.getText()!;;
@@ -168,7 +181,7 @@ this.colorAtActionScriptConditionInterface!.log();
 }
 
 
-    public getColorAtXJTextField(): javax.swing.JTextField{
+    public getColorAtXJTextField(): JTextField{
 
 
 
@@ -178,13 +191,13 @@ this.colorAtActionScriptConditionInterface!.log();
 }
 
 
-    public setColorAtXJTextField(colorAtXJTextField: javax.swing.JTextField){
+    public setColorAtXJTextField(colorAtXJTextField: JTextField){
 this.colorAtXJTextField= colorAtXJTextField;
     
 }
 
 
-    public getColorAtYJTextField(): javax.swing.JTextField{
+    public getColorAtYJTextField(): JTextField{
 
 
 
@@ -194,13 +207,13 @@ this.colorAtXJTextField= colorAtXJTextField;
 }
 
 
-    public setColorAtYJTextField(colorAtYJTextField: javax.swing.JTextField){
+    public setColorAtYJTextField(colorAtYJTextField: JTextField){
 this.colorAtYJTextField= colorAtYJTextField;
     
 }
 
 
-    public getMaxBlueJTextField(): javax.swing.JTextField{
+    public getMaxBlueJTextField(): JTextField{
 
 
 
@@ -210,13 +223,13 @@ this.colorAtYJTextField= colorAtYJTextField;
 }
 
 
-    public setMaxBlueJTextField(maxBlueJTextField: javax.swing.JTextField){
+    public setMaxBlueJTextField(maxBlueJTextField: JTextField){
 this.maxBlueJTextField= maxBlueJTextField;
     
 }
 
 
-    public getMaxGreenJTextField(): javax.swing.JTextField{
+    public getMaxGreenJTextField(): JTextField{
 
 
 
@@ -226,13 +239,13 @@ this.maxBlueJTextField= maxBlueJTextField;
 }
 
 
-    public setMaxGreenJTextField(maxGreenJTextField: javax.swing.JTextField){
+    public setMaxGreenJTextField(maxGreenJTextField: JTextField){
 this.maxGreenJTextField= maxGreenJTextField;
     
 }
 
 
-    public getMaxRedJTextField(): javax.swing.JTextField{
+    public getMaxRedJTextField(): JTextField{
 
 
 
@@ -242,13 +255,13 @@ this.maxGreenJTextField= maxGreenJTextField;
 }
 
 
-    public setMaxRedJTextField(maxRedJTextField: javax.swing.JTextField){
+    public setMaxRedJTextField(maxRedJTextField: JTextField){
 this.maxRedJTextField= maxRedJTextField;
     
 }
 
 
-    public getMinBlueJTextField(): javax.swing.JTextField{
+    public getMinBlueJTextField(): JTextField{
 
 
 
@@ -258,13 +271,13 @@ this.maxRedJTextField= maxRedJTextField;
 }
 
 
-    public setMinBlueJTextField(minBlueJTextField: javax.swing.JTextField){
+    public setMinBlueJTextField(minBlueJTextField: JTextField){
 this.minBlueJTextField= minBlueJTextField;
     
 }
 
 
-    public getMinGreenJTextField(): javax.swing.JTextField{
+    public getMinGreenJTextField(): JTextField{
 
 
 
@@ -274,13 +287,13 @@ this.minBlueJTextField= minBlueJTextField;
 }
 
 
-    public setMinGreenJTextField(minGreenJTextField: javax.swing.JTextField){
+    public setMinGreenJTextField(minGreenJTextField: JTextField){
 this.minGreenJTextField= minGreenJTextField;
     
 }
 
 
-    public getMinRedJTextField(): javax.swing.JTextField{
+    public getMinRedJTextField(): JTextField{
 
 
 
@@ -290,13 +303,13 @@ this.minGreenJTextField= minGreenJTextField;
 }
 
 
-    public setMinRedJTextField(minRedJTextField: javax.swing.JTextField){
+    public setMinRedJTextField(minRedJTextField: JTextField){
 this.minRedJTextField= minRedJTextField;
     
 }
 
 
-    public getYJLabel(): javax.swing.JLabel{
+    public getYJLabel(): JLabel{
 
 
 
@@ -306,13 +319,13 @@ this.minRedJTextField= minRedJTextField;
 }
 
 
-    public setYJLabel(yJLabel: javax.swing.JLabel){
+    public setYJLabel(yJLabel: JLabel){
 this.yJLabel= yJLabel;
     
 }
 
 
-    public getColorAtActionJDialog(): javax.swing.JDialog{
+    public getColorAtActionJDialog(): JDialog{
 
 
 
@@ -322,58 +335,58 @@ this.yJLabel= yJLabel;
 }
 
 
-    public setColorAtActionJDialog(colorAtActionJDialog: javax.swing.JDialog){
+    public setColorAtActionJDialog(colorAtActionJDialog: JDialog){
 this.colorAtActionJDialog= colorAtActionJDialog;
     
 }
 
 
     initComponents(){
-this.colorAtActionJDialog= new javax.swing.JDialog();
+this.colorAtActionJDialog= new JDialog();
     
-this.titleJLabel= new javax.swing.JLabel();
+this.titleJLabel= new JLabel();
     
-this.locationJLabel= new javax.swing.JLabel();
+this.locationJLabel= new JLabel();
     
-this.colorAtXJTextField= new javax.swing.JTextField();
+this.colorAtXJTextField= new JTextField();
     
-this.xJLabel= new javax.swing.JLabel();
+this.xJLabel= new JLabel();
     
-this.yJLabel= new javax.swing.JLabel();
+this.yJLabel= new JLabel();
     
-this.colorAtYJTextField= new javax.swing.JTextField();
+this.colorAtYJTextField= new JTextField();
     
-this.colorRangeJLabel= new javax.swing.JLabel();
+this.colorRangeJLabel= new JLabel();
     
-this.redJLabel= new javax.swing.JLabel();
+this.redJLabel= new JLabel();
     
-this.minJLabel= new javax.swing.JLabel();
+this.minJLabel= new JLabel();
     
-this.maxJLabel= new javax.swing.JLabel();
+this.maxJLabel= new JLabel();
     
-this.greenJLabel= new javax.swing.JLabel();
+this.greenJLabel= new JLabel();
     
-this.blueJLabel= new javax.swing.JLabel();
+this.blueJLabel= new JLabel();
     
-this.minRedJTextField= new javax.swing.JTextField();
+this.minRedJTextField= new JTextField();
     
-this.maxRedJTextField= new javax.swing.JTextField();
+this.maxRedJTextField= new JTextField();
     
-this.maxGreenJTextField= new javax.swing.JTextField();
+this.maxGreenJTextField= new JTextField();
     
-this.minBlueJTextField= new javax.swing.JTextField();
+this.minBlueJTextField= new JTextField();
     
-this.maxBlueJTextField= new javax.swing.JTextField();
+this.maxBlueJTextField= new JTextField();
     
-this.okJButton= new javax.swing.JButton();
+this.okJButton= new JButton();
     
-this.minGreenJTextField= new javax.swing.JTextField();
+this.minGreenJTextField= new JTextField();
     
-this.colorAtActionJButton= new javax.swing.JButton();
+this.colorAtActionJButton= new JButton();
     
-this.jLabel1= new javax.swing.JLabel();
+this.jLabel1= new JLabel();
     
-this.colorAtActionJDialog!.setMinimumSize(new java.awt.Dimension(350, 250));
+this.colorAtActionJDialog!.setMinimumSize(new Dimension(350, 250));
     
 this.titleJLabel!.setText("              Color At Action Options            ");
     
@@ -397,10 +410,10 @@ this.blueJLabel!.setText("Blue:");
     
 this.okJButton!.setText("OK");
     
-this.okJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.okJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 okJButtonActionPerformed(evt);
     
 }
@@ -408,22 +421,22 @@ okJButtonActionPerformed(evt);
                                 }());
     
 
-    let colorAtActionJDialogLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.colorAtActionJDialog!.getContentPane());;
+    let colorAtActionJDialogLayout: GroupLayout = new GroupLayout(this.colorAtActionJDialog!.getContentPane());;
     
 this.colorAtActionJDialog!.getContentPane()!.setLayout(colorAtActionJDialogLayout);
     
-colorAtActionJDialogLayout!.setHorizontalGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)!.addComponent(this.okJButton)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.blueJLabel)!.addComponent(this.greenJLabel)!.addComponent(this.redJLabel)!.addComponent(this.colorRangeJLabel))!.addGap(29, 29, 29))!.addGroup(javax.swing.GroupLayout.Alignment.TRAILING, colorAtActionJDialogLayout!.createSequentialGroup()!.addComponent(this.locationJLabel)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.xJLabel)!.addGap(18, 18, 18)))!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.minBlueJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)!.addComponent(this.minGreenJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)!.addComponent(this.minJLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.minRedJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)!.addComponent(this.colorAtXJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE))!.addGap(16, 16, 16)))!.addGap(6, 6, 6)!.addComponent(this.yJLabel)!.addGap(24, 24, 24)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)!.addComponent(this.maxJLabel, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addGroup(javax.swing.GroupLayout.Alignment.LEADING, colorAtActionJDialogLayout!.createSequentialGroup()!.addGap(1, 1, 1)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)!.addComponent(this.maxBlueJTextField, javax.swing.GroupLayout.Alignment.TRAILING)!.addComponent(this.maxRedJTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 43, Short.MAX_VALUE)!.addComponent(this.maxGreenJTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))!.addComponent(this.colorAtYJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE))!.addGap(22, 22, 22))!.addGroup(javax.swing.GroupLayout.Alignment.TRAILING, colorAtActionJDialogLayout!.createSequentialGroup()!.addComponent(this.titleJLabel)!.addGap(33, 33, 33)))));
+colorAtActionJDialogLayout!.setHorizontalGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.okJButton)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.blueJLabel)!.addComponent(this.greenJLabel)!.addComponent(this.redJLabel)!.addComponent(this.colorRangeJLabel))!.addGap(29, 29, 29))!.addGroup(GroupLayout.Alignment.TRAILING, colorAtActionJDialogLayout!.createSequentialGroup()!.addComponent(this.locationJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, 32767)!.addComponent(this.xJLabel)!.addGap(18, 18, 18)))!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.minBlueJTextField, GroupLayout.DEFAULT_SIZE, 40, 32767)!.addComponent(this.minGreenJTextField, GroupLayout.DEFAULT_SIZE, 40, 32767)!.addComponent(this.minJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addComponent(this.minRedJTextField, GroupLayout.DEFAULT_SIZE, 40, 32767)!.addComponent(this.colorAtXJTextField, GroupLayout.DEFAULT_SIZE, 40, 32767))!.addGap(16, 16, 16)))!.addGap(6, 6, 6)!.addComponent(this.yJLabel)!.addGap(24, 24, 24)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.TRAILING)!.addComponent(this.maxJLabel, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addGroup(GroupLayout.Alignment.LEADING, colorAtActionJDialogLayout!.createSequentialGroup()!.addGap(1, 1, 1)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addComponent(this.maxBlueJTextField, GroupLayout.Alignment.TRAILING)!.addComponent(this.maxRedJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 43, 32767)!.addComponent(this.maxGreenJTextField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 43, GroupLayout.PREFERRED_SIZE)))!.addComponent(this.colorAtYJTextField, GroupLayout.Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 44, 32767))!.addGap(22, 22, 22))!.addGroup(GroupLayout.Alignment.TRAILING, colorAtActionJDialogLayout!.createSequentialGroup()!.addComponent(this.titleJLabel)!.addGap(33, 33, 33)))));
     
-colorAtActionJDialogLayout!.setVerticalGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.titleJLabel)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGap(15, 15, 15)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.xJLabel)!.addComponent(this.locationJLabel)!.addComponent(this.colorAtXJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.yJLabel))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.minJLabel)!.addComponent(this.colorRangeJLabel))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.minRedJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.redJLabel))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.greenJLabel)!.addComponent(this.minGreenJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.blueJLabel)!.addComponent(this.minBlueJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)!.addComponent(this.okJButton))!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGap(14, 14, 14)!.addComponent(this.colorAtYJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.maxJLabel)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.maxRedJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.maxGreenJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.maxBlueJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))!.addContainerGap()));
+colorAtActionJDialogLayout!.setVerticalGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.titleJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGap(15, 15, 15)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.xJLabel)!.addComponent(this.locationJLabel)!.addComponent(this.colorAtXJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.yJLabel))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.minJLabel)!.addComponent(this.colorRangeJLabel))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.minRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.redJLabel))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.greenJLabel)!.addComponent(this.minGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(colorAtActionJDialogLayout!.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.blueJLabel)!.addComponent(this.minBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 17, 32767)!.addComponent(this.okJButton))!.addGroup(colorAtActionJDialogLayout!.createSequentialGroup()!.addGap(14, 14, 14)!.addComponent(this.colorAtYJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.maxJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.maxRedJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.maxGreenJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.maxBlueJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))!.addContainerGap()));
     
-setPreferredSize(new java.awt.Dimension(100, 0));
+setPreferredSize(new Dimension(100, 0));
     
 this.colorAtActionJButton!.setText("Edit");
     
-this.colorAtActionJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.colorAtActionJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 colorAtActionJButtonActionPerformed(evt);
     
 }
@@ -433,18 +446,18 @@ colorAtActionJButtonActionPerformed(evt);
 this.jLabel1!.setText("Color At:");
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)!.addComponent(this.colorAtActionJButton)));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 15, 32767)!.addComponent(this.colorAtActionJButton)));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.colorAtActionJButton)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.colorAtActionJButton)));
     
 }
 
 
-    okJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    okJButtonActionPerformed(evt: ActionEvent){
 this.update();
     
 this.getColorAtActionJDialog()!.setVisible(false);
@@ -452,55 +465,55 @@ this.getColorAtActionJDialog()!.setVisible(false);
 }
 
 
-    colorAtActionJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    colorAtActionJButtonActionPerformed(evt: ActionEvent){
 this.getColorAtActionJDialog()!.setVisible(true);
     
 }
 
 
-    private blueJLabel: javax.swing.JLabel;
+    private blueJLabel: JLabel;
 
-    private colorAtActionJButton: javax.swing.JButton;
+    private colorAtActionJButton: JButton;
 
-    private colorAtActionJDialog: javax.swing.JDialog;
+    private colorAtActionJDialog: JDialog;
 
-    private colorAtXJTextField: javax.swing.JTextField;
+    private colorAtXJTextField: JTextField;
 
-    private colorAtYJTextField: javax.swing.JTextField;
+    private colorAtYJTextField: JTextField;
 
-    private colorRangeJLabel: javax.swing.JLabel;
+    private colorRangeJLabel: JLabel;
 
-    private greenJLabel: javax.swing.JLabel;
+    private greenJLabel: JLabel;
 
-    private jLabel1: javax.swing.JLabel;
+    private jLabel1: JLabel;
 
-    private locationJLabel: javax.swing.JLabel;
+    private locationJLabel: JLabel;
 
-    private maxBlueJTextField: javax.swing.JTextField;
+    private maxBlueJTextField: JTextField;
 
-    private maxGreenJTextField: javax.swing.JTextField;
+    private maxGreenJTextField: JTextField;
 
-    private maxJLabel: javax.swing.JLabel;
+    private maxJLabel: JLabel;
 
-    private maxRedJTextField: javax.swing.JTextField;
+    private maxRedJTextField: JTextField;
 
-    private minBlueJTextField: javax.swing.JTextField;
+    private minBlueJTextField: JTextField;
 
-    private minGreenJTextField: javax.swing.JTextField;
+    private minGreenJTextField: JTextField;
 
-    private minJLabel: javax.swing.JLabel;
+    private minJLabel: JLabel;
 
-    private minRedJTextField: javax.swing.JTextField;
+    private minRedJTextField: JTextField;
 
-    private okJButton: javax.swing.JButton;
+    private okJButton: JButton;
 
-    private redJLabel: javax.swing.JLabel;
+    private redJLabel: JLabel;
 
-    private titleJLabel: javax.swing.JLabel;
+    private titleJLabel: JLabel;
 
-    private xJLabel: javax.swing.JLabel;
+    private xJLabel: JLabel;
 
-    private yJLabel: javax.swing.JLabel;
+    private yJLabel: JLabel;
 
 }
 

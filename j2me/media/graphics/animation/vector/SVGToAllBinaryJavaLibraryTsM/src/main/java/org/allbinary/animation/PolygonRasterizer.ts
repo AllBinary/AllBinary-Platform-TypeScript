@@ -29,6 +29,11 @@
 import { FixedPoint } from './FixedPoint.js';
 //sameFolderImports - not GWT import - same folder const FixedPoint
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class PolygonRasterizer
             extends Object
          {
@@ -57,11 +62,11 @@ export class PolygonRasterizer
                         for (
     let i: number = 0;i < pixelBuffer!.length; i++)
         {
-pixelBuffer[i]= 0xFFFFFFFF;
+pixelBuffer[i]= -1;
     
 }
 
-PolygonRasterizer.getInstance()!.fillPolygon(pathX, pathY, pointCount, pixelBuffer, width, height, 0xFFFF00FF);
+PolygonRasterizer.getInstance()!.fillPolygon(pathX, pathY, pointCount, pixelBuffer, width, height, -65281);
     
 
 
@@ -117,7 +122,7 @@ y[i]= fixedPoint!.toInt(polyY[i]!);
                         minY= 0
 
                         if(maxY >= height)
-                        maxY= height -1
+                        maxY= height -1 | 0
 
     let scanlineX: number[] = new Array(numPoints).fill(0);;
     
@@ -126,7 +131,7 @@ y[i]= fixedPoint!.toInt(polyY[i]!);
 
 
                         for (
-    let scanY: number = minY;scanY <= maxY; scanY++)
+    let scanY: number = minY;scanY <= maxY; scanY= scanY +1 | 0)
         {
 
     let intersectCount: number = 0;;
@@ -139,7 +144,7 @@ y[i]= fixedPoint!.toInt(polyY[i]!);
     let i: number = 0;i < numPoints; i++)
         {
 
-    let next: number = (i +1) % numPoints;;
+    let next: number = jr$rem((i +1) | 0, numPoints);;
     
 
     let x1: number = x[i]!;let y1: number = y[i]!;;
@@ -156,7 +161,7 @@ y[i]= fixedPoint!.toInt(polyY[i]!);
                         
                                     {
                                     
-    let interX: number = x1 +globalThis.Math.trunc((scanY -y1) *(x2 -x1) /(y2 -y1));;
+    let interX: number = x1 +jr$div(jr$imul((scanY -y1), (x2 -x1)), (y2 -y1) | 0) | 0;;
     
 scanlineX[intersectCount++]= interX;
     
@@ -173,14 +178,14 @@ scanlineX[intersectCount++]= interX;
 
 
                         for (
-    let i: number = 0;i < intersectCount -1; i++)
+    let i: number = 0;i < (intersectCount -1 | 0); i++)
         {
 
 
 
 
                         for (
-    let j: number = i +1;j < intersectCount; j++)
+    let j: number = i +1 | 0;j < intersectCount; j++)
         {
 
                         if(scanlineX[i] > scanlineX[j])
@@ -205,10 +210,10 @@ scanlineX[j]= temp;
 
 
                         for (
-    let i: number = 0;i < intersectCount; i += 2)
+    let i: number = 0;i < intersectCount; i= i +2 | 0)
         {
 
-                        if(i +1 >= intersectCount)
+                        if((i +1 | 0) >= intersectCount)
                         
                                     {
                                     break;
@@ -228,16 +233,16 @@ scanlineX[j]= temp;
                         startX= 0
 
                         if(endX >= width)
-                        endX= width -1
+                        endX= width -1 | 0
 
-    let rowOffset: number = scanY *width;;
+    let rowOffset: number = jr$imul(scanY, width);;
     
 
 
 
 
                         for (
-    let pixelX: number = startX;pixelX <= endX; pixelX++)
+    let pixelX: number = startX;pixelX <= endX; pixelX= pixelX +1 | 0)
         {
 buffer[rowOffset +pixelX]= colorRGB;
     

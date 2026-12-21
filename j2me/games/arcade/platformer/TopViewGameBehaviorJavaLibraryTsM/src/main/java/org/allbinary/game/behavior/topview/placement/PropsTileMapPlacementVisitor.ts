@@ -261,16 +261,16 @@ export class PropsTileMapPlacementVisitor extends TileMapPlacementVisitor {
     let countY: number = 0;;
     
 
-    let index3: number = index -1;;
+    let index3: number = index -1 | 0;;
     
 
 
 
 
                         for (
-    let index4: number = index2 -1;index4 > 0; index4--)
+    let index4: number = index2 -1 | 0;index4 > 0; index4--)
         {
-index3--;
+index3= index3 -1 | 0;
     
 
                         if(index3 < 0 || index4 < 0)
@@ -298,14 +298,14 @@ index3--;
 
 
                         for (
-    let index5: number = index3 +1;index5 < index -1; index5++)
+    let index5: number = index3 +1 | 0;index5 < (index -1 | 0); index5++)
         {
 
 
 
 
                         for (
-    let index6: number = index4 +1;index6 < index2 -1; index6++)
+    let index6: number = index4 +1 | 0;index6 < (index2 -1 | 0); index6++)
         {
 
                         if(mapArray[index5]![index6] != 14 || mapData[index5]![index6] != 0)
@@ -325,10 +325,10 @@ index3--;
 }
 
 
-    let x: number = index -(globalThis.Math.trunc(countX /2));;
+    let x: number = index -((countX /2 | 0)) | 0;;
     
 
-    let y: number = index2 -(globalThis.Math.trunc(countY /2));;
+    let y: number = index2 -((countY /2 | 0)) | 0;;
     
 
                         if(x >= 0 && y >= 0 && x < mapData!.length && y < mapData[0]!.length)
@@ -349,9 +349,9 @@ index3--;
 
                                     }
                                 
-countY++;
+countY= countY +1 | 0;
     
-countX++;
+countX= countX +1 | 0;
     
 }
 

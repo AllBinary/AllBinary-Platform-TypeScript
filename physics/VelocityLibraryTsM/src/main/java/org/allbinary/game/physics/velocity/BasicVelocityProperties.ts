@@ -76,6 +76,11 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
         import { BasicVelocityInterface } from './BasicVelocityInterface.js';
 //sameFolderImports - not GWT import - same folder const BasicVelocityInterface
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class BasicVelocityProperties
             extends Object
          implements BasicVelocityInterface {
@@ -212,26 +217,26 @@ this.addVelocity(magnitude, angle, otherAngle);
 
 
     public setVelocity(magnitude: number, angle: Angle, otherAngle: Angle){
-this.setVelocityi(magnitude, globalThis.Math.trunc(angle.getValue()), globalThis.Math.trunc(otherAngle!.getValue()));
+this.setVelocityi(magnitude, angle.getValue(), otherAngle!.getValue());
     
 }
 
 
     public addVelocity(magnitude: number, angle: Angle, otherAngle: Angle){
-this.addVelocityi(magnitude, globalThis.Math.trunc(angle.getValue()), globalThis.Math.trunc(otherAngle!.getValue()));
+this.addVelocityi(magnitude, angle.getValue(), otherAngle!.getValue());
     
 }
 
 
     public setVelocityi(magnitude: number, angle: number, otherAngle: number){
 
-    let xVector: number = (this.axisMathVectorUtil!.calculateX(magnitude, angle) /this.velocityXBasicDecimal!.getScaledFactorValue());;
+    let xVector: number = (jr$ldiv(this.axisMathVectorUtil!.calculateX(magnitude, angle), this.velocityXBasicDecimal!.getScaledFactorValue()));;
     
 
-    let yVector: number = (this.axisMathVectorUtil!.calculateY(magnitude, angle) /this.velocityYBasicDecimal!.getScaledFactorValue());;
+    let yVector: number = (jr$ldiv(this.axisMathVectorUtil!.calculateY(magnitude, angle), this.velocityYBasicDecimal!.getScaledFactorValue()));;
     
 
-    let zVector: number = (this.axisMathVectorUtil!.calculateZ(magnitude, otherAngle) /this.velocityZBasicDecimal!.getScaledFactorValue());;
+    let zVector: number = (jr$ldiv(this.axisMathVectorUtil!.calculateZ(magnitude, otherAngle), this.velocityZBasicDecimal!.getScaledFactorValue()));;
     
 this.velocityXBasicDecimal!.setlong(xVector);
     
@@ -244,13 +249,13 @@ this.velocityZBasicDecimal!.setlong(zVector);
 
     public addVelocityi(magnitude: number, angle: number, otherAngle: number){
 
-    let xVector: number = (this.axisMathVectorUtil!.calculateX(magnitude, angle) /this.velocityXBasicDecimal!.getScaledFactorValue());;
+    let xVector: number = (jr$ldiv(this.axisMathVectorUtil!.calculateX(magnitude, angle), this.velocityXBasicDecimal!.getScaledFactorValue()));;
     
 
-    let yVector: number = (this.axisMathVectorUtil!.calculateY(magnitude, angle) /this.velocityYBasicDecimal!.getScaledFactorValue());;
+    let yVector: number = (jr$ldiv(this.axisMathVectorUtil!.calculateY(magnitude, angle), this.velocityYBasicDecimal!.getScaledFactorValue()));;
     
 
-    let zVector: number = (this.axisMathVectorUtil!.calculateZ(magnitude, otherAngle) /this.velocityZBasicDecimal!.getScaledFactorValue());;
+    let zVector: number = (jr$ldiv(this.axisMathVectorUtil!.calculateZ(magnitude, otherAngle), this.velocityZBasicDecimal!.getScaledFactorValue()));;
     
 this.velocityXBasicDecimal!.addlong(xVector);
     

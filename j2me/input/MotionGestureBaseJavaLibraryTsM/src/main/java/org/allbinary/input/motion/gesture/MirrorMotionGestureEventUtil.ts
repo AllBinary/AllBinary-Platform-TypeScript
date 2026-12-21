@@ -124,13 +124,13 @@ event.setCurrentPoint(mirroredCurrentPoint);
                         if(x > halfWidth)
                         
                                     {
-                                    newX= halfWidth -(x -halfWidth);
+                                    newX= halfWidth -(x -halfWidth) | 0;
     
 
                                     }
                                 
                         else {
-                            newX= halfWidth +(halfWidth -x);
+                            newX= halfWidth +(halfWidth -x) | 0;
     
 
                         }

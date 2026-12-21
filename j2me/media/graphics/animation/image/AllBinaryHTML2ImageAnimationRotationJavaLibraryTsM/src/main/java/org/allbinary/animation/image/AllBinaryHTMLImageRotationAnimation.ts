@@ -47,9 +47,9 @@ import { ImageRotationUtil } from '../../../../org/allbinary/media/image/ImageRo
 import { PlaynMutableImage } from '../../../../org/microemu/device/playn/PlaynMutableImage.js';
 //not GWT import const PlaynMutableImage
 
-//not plain js import { Canvas } 
-const Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = typeof Canvas extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = typeof CoreCanvas extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreCanvas;
 
 //not plain js import { ImageImpl } 
 const ImageImpl = globalThis.playn.core.ImageImpl;
@@ -103,7 +103,7 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
 
     private readonly twoImages: Image[] = new Array(2);
 
-    private readonly canvasSurfaceArray: Canvas[] = new Array(2);
+    private readonly canvasSurfaceArray: CoreCanvas[] = new Array(2);
 
     private imageToShow: Image;
 
@@ -132,7 +132,7 @@ this.canvasSurfaceArray[1]= this.getCanvasSurface(this.twoImages[1]!);
 }
 
 
-    public getCanvasSurface(image: Image): Canvas{
+    public getCanvasSurface(image: Image): CoreCanvas{
 
     let htmlImage: PlaynMutableImage = image as PlaynMutableImage;;
     
@@ -146,9 +146,9 @@ this.canvasSurfaceArray[1]= this.getCanvasSurface(this.twoImages[1]!);
     let htmlGraphics: HtmlGraphics = playN!.graphics() as HtmlGraphics;;
     
 
-    let canvas: Canvas = htmlGraphics!.get(canvasImage as HtmlImage)!;;
+    let canvas: CoreCanvas = htmlGraphics!.get(canvasImage as HtmlImage)!;;
     
-canvas.translate(this.originalImage!.getWidth() /2, this.originalImage!.getHeight() /2);
+canvas.translate((this.originalImage!.getWidth() /2 | 0), (this.originalImage!.getHeight() /2 | 0));
     
 
 
@@ -235,7 +235,7 @@ this.updateImage();
 
     updateImage(){
 
-    let canvasSurface: Canvas = this.canvasSurfaceArray[this.bufferedImageIndex]!;;
+    let canvasSurface: CoreCanvas = this.canvasSurfaceArray[this.bufferedImageIndex]!;;
     
 canvasSurface!.save();
     

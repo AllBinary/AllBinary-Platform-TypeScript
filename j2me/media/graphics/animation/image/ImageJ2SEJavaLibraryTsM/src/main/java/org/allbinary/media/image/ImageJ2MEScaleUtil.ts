@@ -44,6 +44,10 @@ import { Image } from '../../../../javax/microedition/lcdui/Image.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class ImageJ2MEScaleUtil
             extends Object
          {
@@ -104,18 +108,18 @@ scaledImages[index]= this.scale(images[index]!, width, height);
     let sourceHeight: number = image.getHeight()!;;
     
 
-    let originalData: number[] = new Array(image.getWidth() *image.getHeight()).fill(0);;
+    let originalData: number[] = new Array(jr$imul(image.getWidth(), image.getHeight())).fill(0);;
     
 image.getRGB(originalData, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight());
     
 
-    let scaledData: number[] = new Array(width *height).fill(0);;
+    let scaledData: number[] = new Array(jr$imul(width, height)).fill(0);;
     
 
-    let heightRatioFactor: number = globalThis.Math.trunc((8 *sourceHeight) /height);;
+    let heightRatioFactor: number = jr$div((8 *sourceHeight) | 0, height);;
     
 
-    let widthRatioFactor: number = globalThis.Math.trunc((8 *sourceWidth) /width);;
+    let widthRatioFactor: number = jr$div((8 *sourceWidth) | 0, width);;
     
 
     let scaledIndex: number = scaledData!.length -1;;
@@ -133,7 +137,7 @@ image.getRGB(originalData, 0, image.getWidth(), 0, 0, image.getWidth(), image.ge
                         for (
     let index: number = height;--index >= 0; )
         {
-dy= (index *heightRatioFactor)>>3;
+dy= (jr$imul(index, heightRatioFactor))>>3;
     
 
 
@@ -142,9 +146,9 @@ dy= (index *heightRatioFactor)>>3;
                         for (
     let index2: number = width;--index2 >= 0; )
         {
-dx= (index2 *widthRatioFactor)>>3;
+dx= (jr$imul(index2, widthRatioFactor))>>3;
     
-scaledData[scaledIndex--]= originalData[(sourceWidth *dy) +dx]!;
+scaledData[scaledIndex--]= originalData[(jr$imul(sourceWidth, dy)) +dx]!;
     
 }
 

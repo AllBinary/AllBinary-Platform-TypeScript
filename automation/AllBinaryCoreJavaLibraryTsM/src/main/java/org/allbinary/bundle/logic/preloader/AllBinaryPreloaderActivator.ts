@@ -137,12 +137,12 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "start", e);
     let properties: ABHashtable<any, any> = StdUtil.getInstance()!.createHashtable()!;;
     
 
-    let serviceRegistration: ServiceRegistration = AllBinaryPreloaderActivator.context.registerService(CRYPT_REGISTRY_NAME, new CryptServiceFactory(), properties)!;;
+    let serviceRegistration: ServiceRegistration = AllBinaryPreloaderActivator.context.registerService(AllBinaryPreloaderActivator.CRYPT_REGISTRY_NAME, new CryptServiceFactory(), properties)!;;
     
 
     let serviceReference: ServiceReference = serviceRegistration!.getReference()!;;
     
-serviceReference= AllBinaryPreloaderActivator.context.getServiceReference(CRYPT_REGISTRY_NAME);
+serviceReference= AllBinaryPreloaderActivator.context.getServiceReference(AllBinaryPreloaderActivator.CRYPT_REGISTRY_NAME);
     
 
                         if(serviceReference == 

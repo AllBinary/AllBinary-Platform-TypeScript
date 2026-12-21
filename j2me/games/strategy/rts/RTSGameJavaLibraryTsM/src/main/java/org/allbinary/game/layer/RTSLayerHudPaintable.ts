@@ -63,6 +63,8 @@ import { UpdateMyFontInterface } from '../../../../org/allbinary/graphics/font/U
 import { RTSLayer } from './RTSLayer.js';
 //sameFolderImports - not GWT import - same folder const RTSLayer
 
+const jr$imul = globalThis.Math.imul;
+
 export class RTSLayerHudPaintable extends SelectionHudPaintable implements UpdateMyFontInterface {
         
 
@@ -102,7 +104,7 @@ super.updateMeasurement(graphics);
     
 this.fontHeight= font.getHeight();
     
-this.costY1= (this.y +((this.weaponProperties!.length +1) *this.fontHeight));
+this.costY1= (this.y +(jr$imul((this.weaponProperties!.length +1), this.fontHeight))) | 0;
     
 
                         if(!AndroidUtil.isAndroid())
@@ -114,7 +116,7 @@ this.costY1= (this.y +((this.weaponProperties!.length +1) *this.fontHeight));
                                     }
                                 
                         else {
-                            this.costY= (this.y +((this.weaponProperties!.length +2) *this.fontHeight));
+                            this.costY= (this.y +(jr$imul((this.weaponProperties!.length +2), this.fontHeight))) | 0;
     
 
                         }
@@ -149,7 +151,7 @@ super.paint(graphics);
                         for (
     let index: number = 0;index < size; index++)
         {
-graphics.drawString(this.weaponProperties[index]!, this.textX, this.y +((index +1) *this.fontHeight), 0);
+graphics.drawString(this.weaponProperties[index]!, this.textX, (this.y +(jr$imul((index +1), this.fontHeight)) | 0), 0);
     
 }
 

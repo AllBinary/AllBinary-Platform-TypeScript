@@ -79,6 +79,9 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
         import { BasePatrolAI } from './BasePatrolAI.js';
 //sameFolderImports - not GWT import - same folder const BasePatrolAI
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class FlockingAI extends BasicAI {
         
 
@@ -93,7 +96,7 @@ public constructor (hashtable: ABHashtable<any, any>, ownerLayerInterface: AllBi
 
     let allowedDistance: Integer = hashtable.get(BasePatrolAI.MAX_DISTANCE) as Integer;;
     
-this.allowedDistance= allowedDistance!.intValue();
+this.allowedDistance= jr$int(allowedDistance);
     
 }
 
@@ -224,16 +227,16 @@ farAllbinaryLayer= allBinaryLayer;
     let ownerLayerInterface: AllBinaryLayer = this.getOwnerLayerInterface()!;;
     
 
-    let xTotalDistance: number = (allBinaryLayer!.getXP() +allBinaryLayer!.getHalfWidth()) -(ownerLayerInterface!.getXP() +ownerLayerInterface!.getHalfWidth());;
+    let xTotalDistance: number = (allBinaryLayer!.getXP() +allBinaryLayer!.getHalfWidth()) -(ownerLayerInterface!.getXP() +ownerLayerInterface!.getHalfWidth()) | 0;;
     
 
-    let yTotalDistance: number = (allBinaryLayer!.getYP() +allBinaryLayer!.getHalfHeight()) -(ownerLayerInterface!.getYP() +ownerLayerInterface!.getHalfHeight());;
+    let yTotalDistance: number = (allBinaryLayer!.getYP() +allBinaryLayer!.getHalfHeight()) -(ownerLayerInterface!.getYP() +ownerLayerInterface!.getHalfHeight()) | 0;;
     
 
     let mathUtil: MathUtil = MathUtil.getInstance()!;;
     
 
-    let totalDistance: number = mathUtil!.abs(xTotalDistance) +mathUtil!.abs(yTotalDistance);;
+    let totalDistance: number = mathUtil!.abs(xTotalDistance) +mathUtil!.abs(yTotalDistance) | 0;;
     
 
 

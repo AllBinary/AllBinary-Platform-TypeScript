@@ -187,7 +187,7 @@ ForcedLogUtil.log(message +motionEvent!.getPointerCount(), this);
                         }
                             
 
-    let totalMinusOne: number = total -1;;
+    let totalMinusOne: number = total -1 | 0;;
     
 
                         if(action == MotionEvent.ACTION_DOWN)

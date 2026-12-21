@@ -77,6 +77,11 @@ import { CapturedBufferedImagesCacheSingleton } from './CapturedBufferedImagesCa
 import { CapturedImageWorkerResultsEvent } from './CapturedImageWorkerResultsEvent.js';
 //sameFolderImports - not GWT import - same folder const CapturedImageWorkerResultsEvent
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface {
         
 
@@ -134,7 +139,7 @@ this.setRunning(true);
     let timeHelper: TimeDelayHelper = new TimeDelayHelper(1000);;
     
 
-        while(isRunning())
+        while(this.isRunning())
         {
 timeHelper!.setStartTimeTNT();
     
@@ -142,16 +147,16 @@ timeHelper!.setStartTimeTNT();
     let bufferedImage: BufferedImage = this.screenScavangerRobot!.getScreenAsBufferedImages()[0]!;;
     
 
-    let frame: Long = new Long(index);;
+    let frame: Long = (ScreenCaptureImagesWorker.index);;
     
-ScreenCaptureImagesWorker.index++;
+ScreenCaptureImagesWorker.index= jr$ladd(ScreenCaptureImagesWorker.index, 1);
     
 CapturedBufferedImagesCacheSingleton.getInstance()!.add(new BufferedImageFrameCacheable(bufferedImage, frame));
     
 
     let capturedImageEvent: CapturedImageWorkerResultsEvent = new CapturedImageWorkerResultsEvent(this, frame, bufferedImage);;
     
-fireEvent(capturedImageEvent);
+this.fireEvent(capturedImageEvent);
     
 this.logUtil!.putF(CommonLabels.getInstance()!.ELAPSED +timeHelper!.getElapsedTNT(), this, this.commonStrings!.RUN);
     

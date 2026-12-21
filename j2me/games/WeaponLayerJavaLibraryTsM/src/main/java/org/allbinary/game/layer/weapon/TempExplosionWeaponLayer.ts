@@ -81,7 +81,7 @@ this.timeDelayHelper!.delay= timeDelay;
                                     {
                                     this.getCollidableInferface()!.collide(this, this);
     
-this.totalDamage= this.getInitDamage() +1;
+this.totalDamage= this.getInitDamage() +1 | 0;
     
 
                                     }

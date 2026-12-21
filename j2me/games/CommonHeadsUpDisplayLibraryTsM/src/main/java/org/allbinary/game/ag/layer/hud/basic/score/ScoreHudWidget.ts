@@ -84,7 +84,7 @@ this.updateMaxHeight= 14;
 
     let font: Font = graphics.getFont()!;;
     
-this.updateMaxWidth= font.getSize() *5;
+this.updateMaxWidth= font.getSize() *5 | 0;
     
 super.updateMeasurement(graphics);
     

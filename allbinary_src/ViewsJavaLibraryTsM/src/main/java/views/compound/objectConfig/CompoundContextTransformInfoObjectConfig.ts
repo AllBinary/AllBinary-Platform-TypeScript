@@ -86,6 +86,12 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
 import { Document } from '../../../org/w3c/dom/Document.js';
 //not GWT import const Document
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -165,13 +171,13 @@ stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
 stringBuffer!.append(RootTransformInfoData.NAME);
     
 
-    let rootComponentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(abeClientInformation, stringBuffer!.toString(), this.getTransformInfoInterface())!;;
+    let rootComponentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(this.abeClientInformation, stringBuffer!.toString(), this.getTransformInfoInterface())!;;
     
 
     let viewVector: BasicArrayList = this.getTransformDomNodes()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Root View Called with: " +viewVector!.size(), this, "get(transformInfoInterface)");
@@ -205,7 +211,7 @@ stringBuffer!.append(RootTransformInfoData.NAME);
     let templateKey: string = objectConfigTransformInfoDomNode!.getReplaceKey()!;;
     
 
-    let componentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(abeClientInformation, objectConfigTransformInfoDomNode!.getTransformInfoInterface()!.getName(), this.getTransformInfoInterface())!;;
+    let componentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(this.abeClientInformation, objectConfigTransformInfoDomNode!.getTransformInfoInterface()!.getName(), this.getTransformInfoInterface())!;;
     
 
     let replacementViewString: string = componentInterface!.view()!;;
@@ -224,7 +230,7 @@ stringBuffer!.append(endXMLHeader);
     let templateValue: string = stringBuffer!.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -250,7 +256,7 @@ rootView= replace.all(rootView);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("End: Result of a compound view: " +rootView, this, "get()");
@@ -277,7 +283,7 @@ rootView= replace.all(rootView);
     let bais: ByteArrayInputStream = new ByteArrayInputStream(completeTemplateViewBytes);;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Template: " +String.fromCharCode(...completeTemplateViewBytes).toString(), this, "createInputStream()");

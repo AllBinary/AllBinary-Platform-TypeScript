@@ -52,6 +52,10 @@ import { SmallIntegerSingletonFactory } from '../../../../../../org/allbinary/lo
         import { GeographicMapCellTypeFactory } from './GeographicMapCellTypeFactory.js';
 //sameFolderImports - not GWT import - same folder const GeographicMapCellTypeFactory
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GeographicMapCellType
             extends Object
          {
@@ -93,7 +97,7 @@ public constructor (type: number, reset: number){
                                 
                         else {
                             
-                        if(reset !=  -1)
+                        if(reset !=   -1)
                         
                                     {
                                     
@@ -128,7 +132,7 @@ public constructor (type: number, reset: number){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return SmallIntegerSingletonFactory.getInstance()!.getAt(this.type)!.toString();;
+                        return jr$btext(jr$int(SmallIntegerSingletonFactory.getInstance()!.getAt(this.type)), jr$int, null);
     
 }
 

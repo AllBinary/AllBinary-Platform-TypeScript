@@ -74,7 +74,7 @@ DisplayInfoSingleton.getInstance()!.process();
                 //@Throws(Exception.constructor)
             
     public processLoopSleep(){
-Thread.sleep(this.waitInMillis);
+Thread.sleep(Number(this.waitInMillis));
     
 }
 

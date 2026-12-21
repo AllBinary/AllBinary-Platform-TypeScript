@@ -181,7 +181,7 @@ this.myFontProcessor= MyFontProcessor.getInstance();
 
 
     processTempHorizontalForm(){
-this.dx= this.x -30 +(this.rectangle.getWidth()>>1);
+this.dx= this.x -30 +(this.rectangle.getWidth()>>1) | 0;
     
 this.dy= this.y;
     
@@ -207,13 +207,13 @@ this.dy= this.y;
         {
 item= this.get(index);
     
-totalWidth += item.getMinimumWidth() +this.border;
+totalWidth= totalWidth +(item.getMinimumWidth() +this.border) | 0;
     
 }
 
-this.dx= this.x +(this.rectangle.getWidth()>>1) -(totalWidth>>1);
+this.dx= this.x +(this.rectangle.getWidth()>>1) -(totalWidth>>1) | 0;
     
-this.dy= this.y +(this.rectangle.getHeight()>>1);
+this.dy= this.y +(this.rectangle.getHeight()>>1) | 0;
     
 
                         if(this.moveForSmallScreen)
@@ -265,17 +265,17 @@ item2= this.get(index);
 
                                     }
                                 
-totalHeight += item2.getMinimumHeight() +this.border;
+totalHeight= totalHeight +(item2.getMinimumHeight() +this.border) | 0;
     
 }
 
-this.dx= ((this.rectangle.getWidth() -this.maxWidth) /2);
+this.dx= (((this.rectangle.getWidth() -this.maxWidth | 0) /2 | 0));
     
 
                         if(this.size() > 0)
                         
                                     {
-                                    this.dy= this.y +((this.rectangle.getHeight() -totalHeight) /2);
+                                    this.dy= this.y +(((this.rectangle.getHeight() -totalHeight | 0) /2 | 0)) | 0;
     
 
                         if(this.moveForSmallScreen)
@@ -333,7 +333,7 @@ this.dx= ((this.rectangle.getWidth() -this.maxWidth) /2);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getDiffX(item) +this.halfBorder;
+                        return this.getDiffX(item) +this.halfBorder | 0;
     
 }
 
@@ -406,17 +406,17 @@ item= this.get(index);
                         if(index == this.getSelectedIndex())
                         
                                     {
-                                    delta= this.paintItem(graphics, index, item, deltaX +diffX, deltaY);
+                                    delta= this.paintItem(graphics, index, item, (deltaX +diffX | 0), deltaY);
     
-this.paintable.paint(graphics, index, deltaX +diffX, deltaY);
+this.paintable.paint(graphics, index, (deltaX +diffX | 0), deltaY);
     
 
                                     }
                                 
                         else {
-                            delta= this.paintUnselectedItem(graphics, index, item, deltaX +diffX, deltaY);
+                            delta= this.paintUnselectedItem(graphics, index, item, (deltaX +diffX | 0), deltaY);
     
-this.paintable.paint(graphics, index, deltaX +diffX, deltaY);
+this.paintable.paint(graphics, index, (deltaX +diffX | 0), deltaY);
     
 
                         }

@@ -72,6 +72,12 @@ import { Document } from '../../../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -94,6 +100,10 @@ import { Node } from '../../../../../../../../../org/w3c/dom/Node.js';
 //sameFolderImports - not GWT import - same folder const LogoData
 import { LogoImageFileUtil } from './LogoImageFileUtil.js';
 //sameFolderImports - not GWT import - same folder const LogoImageFileUtil
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class LogoValidation extends Validation implements DomNodeInterface {
         
@@ -178,7 +188,7 @@ this.logoAbPath= new AbPath(hashMap!.get(LogoData.getInstance()!.IMAGEPATH) as s
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -209,7 +219,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getFormData()");
     let fileData: FileData = FileData.getInstance()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("LogoValidation", this, this.commonStrings!.IS_VALID);
@@ -222,7 +232,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getFormData()");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("logoPath is invalid: " +this.logoAbPath!.toString(), this, this.commonStrings!.IS_VALID);
@@ -244,7 +254,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getFormData()");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("logoFile is invalid: " +this.logoFile, this, this.commonStrings!.IS_VALID);
@@ -285,7 +295,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getFormData()");
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Image File Is Not The Right Size. " +fileData!.MINIMAGEFILESIZE +"< > " +fileData!.MAXIMAGEFILESIZE, this, this.commonStrings!.IS_VALID);
@@ -306,10 +316,10 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getFormData()");
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("Logo Validation: " +valid, this, this.commonStrings!.IS_VALID);
+                                    this.logUtil!.putF("Logo Validation: " +jr$btext(valid, jr$bool, null), this, this.commonStrings!.IS_VALID);
     
 
                                     }
@@ -326,7 +336,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getFormData()");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
@@ -366,7 +376,7 @@ stringBuffer!.append("Logo is not valid.");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);
@@ -466,7 +476,7 @@ hashMap!.put(LogoData.getInstance()!.IMAGEFILENAME, this.logoFile);
             
     public processLogoFile(){
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     

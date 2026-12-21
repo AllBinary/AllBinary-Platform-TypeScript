@@ -121,7 +121,7 @@ this.getFormData();
             
     public getFormData(){
 
-    let hashMap: HashMap<any, any> = new RequestParams(request).toHashMap()!;;
+    let hashMap: HashMap<any, any> = new RequestParams(this.request).toHashMap()!;;
     
 
                         if(hashMap == 
@@ -137,7 +137,7 @@ this.getFormData();
 
                                     }
                                 
-this.id= hashMap!.get(basicItemData!.ID) as string;
+this.id= hashMap!.get(this.basicItemData!.ID) as string;
     
 this.downloadItemId= hashMap!.get(DownloadItemData.ID) as string;
     
@@ -148,9 +148,9 @@ this.downloadItemId= hashMap!.get(DownloadItemData.ID) as string;
             
     public isValid(): Boolean{
 
-                        if(id == 
+                        if(this.id == 
                                     null
-                                 || !StringValidationUtil.getInstance()!.isNumber(this.id))
+                                 ||  !StringValidationUtil.getInstance()!.isNumber(this.id))
                         
                                     {
                                     
@@ -258,7 +258,7 @@ this.downloadableItem= vector.get(0) as DownloadableItem;
 
                         if(this.id == 
                                     null
-                                 || !StringValidationUtil.getInstance()!.isNumber(this.id))
+                                 ||  !StringValidationUtil.getInstance()!.isNumber(this.id))
                         
                                     {
                                     stringBuffer!.append("Id is not valid.<br />");

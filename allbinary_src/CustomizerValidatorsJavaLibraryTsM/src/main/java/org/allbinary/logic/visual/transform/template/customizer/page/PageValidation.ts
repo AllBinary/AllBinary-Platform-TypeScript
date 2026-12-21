@@ -55,6 +55,12 @@ import { Document } from '../../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -74,6 +80,10 @@ import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class PageValidation extends Validation implements DomNodeInterface {
         
 
@@ -133,7 +143,7 @@ this.title= new TitleValidation(hashMap);
     let valid: Boolean = Boolean.TRUE;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("PageValidation", this, this.commonStrings!.IS_VALID);
@@ -142,7 +152,7 @@ this.title= new TitleValidation(hashMap);
                                     }
                                 
 
-                        if(!this.title.isValid().valueOf())
+                        if(!jr$bool(this.title.isValid()))
                         
                                     {
                                     valid= false;
@@ -151,10 +161,10 @@ this.title= new TitleValidation(hashMap);
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("PageValidation: " +valid, this, this.commonStrings!.IS_VALID);
+                                    this.logUtil!.putF("PageValidation: " +jr$btext(valid, jr$bool, null), this, this.commonStrings!.IS_VALID);
     
 
                                     }
@@ -171,7 +181,7 @@ this.title= new TitleValidation(hashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
@@ -198,7 +208,7 @@ this.title= new TitleValidation(hashMap);
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(!this.title.isValid().valueOf())
+                        if(!jr$bool(this.title.isValid()))
                         
                                     {
                                     stringBuffer!.append(this.title.validationInfo());
@@ -218,7 +228,7 @@ this.title= new TitleValidation(hashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

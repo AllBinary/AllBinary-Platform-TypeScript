@@ -69,7 +69,7 @@ export class AllAnalogControllerVisitor extends AnalogControllerVisitor {
 
 
                         for (
-    let index: number = analogLocationInputList!.size() -1;index >= 0; index--)
+    let index: number = analogLocationInputList!.size() -1 | 0;index >= 0; index--)
         {
 analogLocationInput= analogLocationInputList!.get(index) as AnalogLocationInput;
     

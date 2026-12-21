@@ -59,6 +59,10 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 import { Graphics2D } from './Graphics2D.js';
 //sameFolderImports - not GWT import - same folder const Graphics2D
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class MirrorImageUtil
             extends Object
          {
@@ -104,8 +108,8 @@ this.logUtil!.putF("Starting", this, "getImage");
                                     
     let tx: AffineTransform = AffineTransform.getScaleInstance(1,  -1)!;;
     
-tx.translate(0,  -bufferedImage!.getHeight(
-                            null));
+tx.translate(0, ( -bufferedImage!.getHeight(
+                            null) | 0));
     
 
     let op: AffineTransformOp = new AffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);;
@@ -123,8 +127,8 @@ bufferedImage= op.filter(bufferedImage,
                                     
     let tx: AffineTransform = AffineTransform.getScaleInstance( -1, 1)!;;
     
-tx.translate( -bufferedImage!.getWidth(
-                            null), 0);
+tx.translate(( -bufferedImage!.getWidth(
+                            null) | 0), 0);
     
 
     let op: AffineTransformOp = new AffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);;
@@ -165,17 +169,17 @@ g.dispose();
     let cellWidth: number = height;;
     
 
-    let numberOfFramesPerOrientation: number = globalThis.Math.trunc(width /cellWidth);;
+    let numberOfFramesPerOrientation: number = jr$div(width, cellWidth);;
     
 
     let numberOfFrames: number = numberOfFramesPerOrientation;;
     
 
                         if(verticle)
-                        numberOfFrames *= 2
+                        numberOfFrames= numberOfFrames *2 | 0
 
                         if(horizontal)
-                        numberOfFrames *= 2
+                        numberOfFrames= numberOfFrames *2 | 0
 this.logUtil!.putF("numberOfFramesPerOrientation: " +numberOfFramesPerOrientation +" numberOfFrames: " +numberOfFrames, this, "getImages");
     
 
@@ -192,7 +196,7 @@ this.logUtil!.putF("numberOfFramesPerOrientation: " +numberOfFramesPerOrientatio
     let index: number = 0;index < numberOfFramesPerOrientation; index++)
         {
 
-    let x: number = index *cellWidth;;
+    let x: number = jr$imul(index, cellWidth);;
     
 bufferedImageArray[index]= bufferedImage!.getSubimage(x, y, cellWidth, cellHeight);
     

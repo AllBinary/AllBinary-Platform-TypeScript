@@ -49,6 +49,8 @@ import { GameFeatureImageCacheFactory } from '../../../../org/allbinary/image/Ga
         import { ImageScaleUtil } from './ImageScaleUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageScaleUtil
 
+const jr$fround = globalThis.Math.fround;
+
 export class ImageJ2MEScaleUtil
             extends Object
          {
@@ -85,7 +87,7 @@ private constructor (){
 
     let image: Image = images[index]!;;
     
-images[index]= ImageScaleUtil.getInstance()!.createImage2(GameFeatureImageCacheFactory.getInstance(), image, width /2, image.getWidth(), height, image.getHeight(), false);
+images[index]= ImageScaleUtil.getInstance()!.createImage2(GameFeatureImageCacheFactory.getInstance(), image, jr$fround(width) /2, jr$fround(image.getWidth()), jr$fround(height), jr$fround(image.getHeight()), false);
     
 }
 
@@ -105,7 +107,7 @@ images[index]= ImageScaleUtil.getInstance()!.createImage2(GameFeatureImageCacheF
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ImageScaleUtil.getInstance()!.createImage2(GameFeatureImageCacheFactory.getInstance(), image, width, image.getWidth(), height, image.getHeight(), false);;
+                        return ImageScaleUtil.getInstance()!.createImage2(GameFeatureImageCacheFactory.getInstance(), image, jr$fround(width), jr$fround(image.getWidth()), jr$fround(height), jr$fround(image.getHeight()), false);;
     
 }
 

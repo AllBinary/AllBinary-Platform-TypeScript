@@ -176,7 +176,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance(
  }
    }
  
-index++;
+index= index +1 | 0;
     
 }
 
@@ -240,7 +240,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance(
  }
    }
  
-index++;
+index= index +1 | 0;
     
 }
 

@@ -74,7 +74,7 @@ PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance()!.
                                 )
                         
                                     {
-                                    className= anyType!.constructor.name.toString()!;
+                                    className= (anyType!.constructor.name.toString()!);
     
 
                                     }
@@ -82,7 +82,7 @@ PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance()!.
 
     let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
     
-console.log(LOG_SUCCESS + message);
+console.log(PreLogUtil.LOG_SUCCESS + message);
     
 }
 
@@ -91,7 +91,7 @@ console.log(LOG_SUCCESS + message);
 
     let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
     
-console.log(LOG_SUCCESS + message);
+console.log(PreLogUtil.LOG_SUCCESS + message);
     
 }
 

@@ -106,19 +106,19 @@ this.z= z;
 
 
     public moveDXY(dx: number, dy: number){
-this.x += dx;
+this.x= this.x +dx | 0;
     
-this.y += dy;
+this.y= this.y +dy | 0;
     
 }
 
 
     public moveDXYZ(dx: number, dy: number, dz: number){
-this.x += dx;
+this.x= this.x +dx | 0;
     
-this.y += dy;
+this.y= this.y +dy | 0;
     
-this.z += dz;
+this.z= this.z +dz | 0;
     
 }
 

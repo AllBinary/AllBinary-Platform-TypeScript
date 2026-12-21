@@ -44,6 +44,9 @@ import { GameConfigurationCentral } from '../../../org/allbinary/game/configurat
 import { AllBinaryNoVibration } from './AllBinaryNoVibration.js';
 //sameFolderImports - not GWT import - same folder const AllBinaryNoVibration
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class AllBinaryVibration extends AllBinaryVibrationME {
         
 
@@ -61,7 +64,7 @@ export class AllBinaryVibration extends AllBinaryVibrationME {
 
     public static init(){
 
-                        if(GameConfigurationCentral.getInstance()!.VIBRATION.getValue()!.intValue() == 0)
+                        if(jr$int(GameConfigurationCentral.getInstance()!.VIBRATION.getValue()) == 0)
                         
                                     {
                                     AllBinaryVibration.VIBRATION= AllBinaryNoVibration.NO_VIBRATION;

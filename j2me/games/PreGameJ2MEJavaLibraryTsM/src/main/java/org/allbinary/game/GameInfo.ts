@@ -195,7 +195,7 @@ this.logUtil!.putF(new StringMaker().append(this.NEW_LEVEL)!.appendint(this.getC
                         if(this.getCurrentLevel() < this.getHighestLevel())
                         
                                     {
-                                    this.currentLevel++;
+                                    this.currentLevel= this.currentLevel +1 | 0;
     
 
                                     }
@@ -208,7 +208,7 @@ this.logUtil!.putF(new StringMaker().append(CommonLabels.getInstance()!.NEXT)!.a
     public previousGameLevel(){
 
                         if(this.getCurrentLevel() > 1)
-                        this.currentLevel--
+                        this.currentLevel= this.currentLevel -1 | 0
 }
 
 

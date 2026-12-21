@@ -109,7 +109,7 @@ public constructor (selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGam
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 currentRTSLayer= list.get(index) as RTSLayer;
     

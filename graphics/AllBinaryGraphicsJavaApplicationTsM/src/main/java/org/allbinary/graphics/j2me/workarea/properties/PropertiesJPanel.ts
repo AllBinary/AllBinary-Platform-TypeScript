@@ -21,6 +21,21 @@
 import { swing } from '../../../../../../javax/swing.js';
 //not GWT import const swing
 
+import { Font } from '../../../../../../java/awt/Font.js';
+//not GWT import const Font
+
+import { GridLayout } from '../../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { JButton } from '../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JPanel } from '../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JTextField } from '../../../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
 
 
 
@@ -39,18 +54,8 @@ import { swing } from '../../../../../../javax/swing.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { JTextField } from './JTextField.js';
-//sameFolderImports - not GWT import - same folder const JTextField
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
-import { Font } from './Font.js';
-//sameFolderImports - not GWT import - same folder const Font
-
-export class PropertiesJPanel extends javax.swing.JPanel {
+        
+export class PropertiesJPanel extends JPanel {
         
 
 public constructor (){
@@ -70,55 +75,55 @@ this.repaint();
 
 
     initComponents(){
-this.workAreaPropertiesJPanel= new javax.swing.JPanel();
+this.workAreaPropertiesJPanel= new JPanel();
     
-this.modifierJPanel= new javax.swing.JPanel();
+this.modifierJPanel= new JPanel();
     
-this.copyVerticalJButton= new javax.swing.JButton();
+this.copyVerticalJButton= new JButton();
     
-this.copyHorizontalJButton= new javax.swing.JButton();
+this.copyHorizontalJButton= new JButton();
     
-this.rotateJPanel= new javax.swing.JPanel();
+this.rotateJPanel= new JPanel();
     
-this.rotateJButton= new javax.swing.JButton();
+this.rotateJButton= new JButton();
     
-this.angleJTextField= new javax.swing.JTextField();
+this.angleJTextField= new JTextField();
     
-this.jPanel7= new javax.swing.JPanel();
+this.jPanel7= new JPanel();
     
-this.upJButton= new javax.swing.JButton();
+this.upJButton= new JButton();
     
-this.downJButton= new javax.swing.JButton();
+this.downJButton= new JButton();
     
-this.jPanel8= new javax.swing.JPanel();
+this.jPanel8= new JPanel();
     
-this.leftJButton= new javax.swing.JButton();
+this.leftJButton= new JButton();
     
-this.rightJButton= new javax.swing.JButton();
+this.rightJButton= new JButton();
     
-setLayout(new java.awt.GridLayout(2, 1));
+setLayout(new GridLayout(2, 1));
     
-this.workAreaPropertiesJPanel!.setLayout(new java.awt.GridLayout());
+this.workAreaPropertiesJPanel!.setLayout(new GridLayout());
     
 add(this.workAreaPropertiesJPanel);
     
-this.modifierJPanel!.setLayout(new java.awt.GridLayout(6, 0));
+this.modifierJPanel!.setLayout(new GridLayout(6, 0));
     
-this.copyVerticalJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.copyVerticalJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.copyVerticalJButton!.setText("Copy Vertical");
     
 this.modifierJPanel!.add(this.copyVerticalJButton);
     
-this.copyHorizontalJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.copyHorizontalJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.copyHorizontalJButton!.setText("Copy Horizontal");
     
 this.modifierJPanel!.add(this.copyHorizontalJButton);
     
-this.rotateJPanel!.setLayout(new java.awt.GridLayout(1, 2));
+this.rotateJPanel!.setLayout(new GridLayout(1, 2));
     
-this.rotateJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.rotateJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.rotateJButton!.setText("Rotate");
     
@@ -130,15 +135,15 @@ this.rotateJPanel!.add(this.angleJTextField);
     
 this.modifierJPanel!.add(this.rotateJPanel);
     
-this.jPanel7!.setLayout(new java.awt.GridLayout(1, 2));
+this.jPanel7!.setLayout(new GridLayout(1, 2));
     
-this.upJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.upJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.upJButton!.setText("Up");
     
 this.jPanel7!.add(this.upJButton);
     
-this.downJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.downJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.downJButton!.setText("Down");
     
@@ -146,15 +151,15 @@ this.jPanel7!.add(this.downJButton);
     
 this.modifierJPanel!.add(this.jPanel7);
     
-this.jPanel8!.setLayout(new java.awt.GridLayout(1, 2));
+this.jPanel8!.setLayout(new GridLayout(1, 2));
     
-this.leftJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.leftJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.leftJButton!.setText("Left");
     
 this.jPanel8!.add(this.leftJButton);
     
-this.rightJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.rightJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.rightJButton!.setText("Right");
     
@@ -167,31 +172,31 @@ add(this.modifierJPanel);
 }
 
 
-    private rotateJButton: javax.swing.JButton;
+    private rotateJButton: JButton;
 
-    private copyVerticalJButton: javax.swing.JButton;
+    private copyVerticalJButton: JButton;
 
-    private leftJButton: javax.swing.JButton;
+    private leftJButton: JButton;
 
-    private rotateJPanel: javax.swing.JPanel;
+    private rotateJPanel: JPanel;
 
-    private angleJTextField: javax.swing.JTextField;
+    private angleJTextField: JTextField;
 
-    private workAreaPropertiesJPanel: javax.swing.JPanel;
+    private workAreaPropertiesJPanel: JPanel;
 
-    private modifierJPanel: javax.swing.JPanel;
+    private modifierJPanel: JPanel;
 
-    private upJButton: javax.swing.JButton;
+    private upJButton: JButton;
 
-    private jPanel8: javax.swing.JPanel;
+    private jPanel8: JPanel;
 
-    private downJButton: javax.swing.JButton;
+    private downJButton: JButton;
 
-    private jPanel7: javax.swing.JPanel;
+    private jPanel7: JPanel;
 
-    private rightJButton: javax.swing.JButton;
+    private rightJButton: JButton;
 
-    private copyHorizontalJButton: javax.swing.JButton;
+    private copyHorizontalJButton: JButton;
 
 }
 

@@ -91,7 +91,7 @@ public constructor (ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
                         if(x > displayInfo!.getLastWidth())
                         
                                     {
-                                    ownerLayerInterface!.setPosition( -width, y, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition(( -width | 0), y, ownerLayerInterface!.getZP());
     
 
                                     }
@@ -100,25 +100,25 @@ public constructor (ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
                         if(y > displayInfo!.getLastHeight())
                         
                                     {
-                                    ownerLayerInterface!.setPosition(x,  -height, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition(x, ( -height | 0), ownerLayerInterface!.getZP());
     
 
                                     }
                                 
 
-                        if(x <  -width)
+                        if(x < ( -width | 0))
                         
                                     {
-                                    ownerLayerInterface!.setPosition(displayInfo!.getLastWidth() +width, y, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition((displayInfo!.getLastWidth() +width | 0), y, ownerLayerInterface!.getZP());
     
 
                                     }
                                 
 
-                        if(y <  -height)
+                        if(y < ( -height | 0))
                         
                                     {
-                                    ownerLayerInterface!.setPosition(x, displayInfo!.getLastHeight() +height, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition(x, (displayInfo!.getLastHeight() +height | 0), ownerLayerInterface!.getZP());
     
 
                                     }

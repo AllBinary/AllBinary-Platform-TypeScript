@@ -99,7 +99,7 @@ public constructor (){
 
 
                         for (
-    let index: number = size -1;index >= this.size; index--)
+    let index: number = size -1 | 0;index >= this.size; index--)
         {
 this.addDefault();
     

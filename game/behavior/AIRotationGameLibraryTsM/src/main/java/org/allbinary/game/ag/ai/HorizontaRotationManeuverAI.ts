@@ -90,6 +90,12 @@ type CircularIndexUtil<T = any, U = any> = typeof CircularIndexUtil extends abst
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class HorizontaRotationManeuverAI extends BasicAI implements ArtificialIntelligenceTransitionInterface {
         
 
@@ -127,7 +133,7 @@ this.velocityInterface= this.baseVelocityInterface as unknown as VelocityInterfa
 
     let angleIncrementInfo: AngleIncrementInfo = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo()!;;
     
-rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME.intValue());
+rotationAnimationInterfaceCompositeInterface!.setFrame(jr$int(angleIncrementInfo!.RIGHT_FRAME));
     
 }
 
@@ -142,7 +148,7 @@ rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT
 
     let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
     
-rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME.intValue());
+rotationAnimationInterfaceCompositeInterface!.setFrame(jr$int(angleIncrementInfo!.RIGHT_FRAME));
     
 
     let allbinaryLayer: AllBinaryLayer = this.getOwnerLayerInterface()!;;
@@ -168,7 +174,7 @@ allbinaryLayer!.setPosition(allbinaryLayer!.getXP(), 1, allbinaryLayer!.getZP())
     let ownerLayerInterface: AllBinaryLayer = this.getOwnerLayerInterface()!;;
     
 
-                        if(ownerLayerInterface!.getXP() -ownerLayerInterface!.getWidth() <= 0 && frame == angleIncrementInfo!.LEFT_FRAME.intValue())
+                        if((ownerLayerInterface!.getXP() -ownerLayerInterface!.getWidth() | 0) <= 0 && frame == jr$int(angleIncrementInfo!.LEFT_FRAME))
                         
                                     {
                                     this.reverse();
@@ -182,7 +188,7 @@ this.drop();
     let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
     
 
-                        if(ownerLayerInterface!.getX2() +ownerLayerInterface!.getWidth() > displayInfo!.getLastWidth() && frame == angleIncrementInfo!.RIGHT_FRAME.intValue())
+                        if((ownerLayerInterface!.getX2() +ownerLayerInterface!.getWidth() | 0) > displayInfo!.getLastWidth() && frame == jr$int(angleIncrementInfo!.RIGHT_FRAME))
                         
                                     {
                                     this.reverse();
@@ -198,12 +204,12 @@ this.drop();
     let index: number = this.circularIndexUtil!.getIndex()!;;
     
 
-                        if(index % this.currentSpeedDivisor == 0 && index % 2 == 0)
+                        if(jr$rem(index, this.currentSpeedDivisor) == 0 && index % 2 == 0)
                         
                                     {
                                     super.processKeyAI(Canvas.UP);
     
-this.velocityInterface!.limitMaxXYVelocity(this.velocityInterface!.getMaxForwardVelocity() /this.currentSpeedDivisor);
+this.velocityInterface!.limitMaxXYVelocity(jr$div(this.velocityInterface!.getMaxForwardVelocity(), this.currentSpeedDivisor));
     
 
                                     }
@@ -211,7 +217,7 @@ this.velocityInterface!.limitMaxXYVelocity(this.velocityInterface!.getMaxForward
 this.circularIndexUtil!.next();
     
 
-                        if(frame == angleIncrementInfo!.LEFT_FRAME.intValue())
+                        if(frame == jr$int(angleIncrementInfo!.LEFT_FRAME))
                         
                                     {
                                     super.processKeyAI(Canvas.KEY_NUM0);
@@ -220,7 +226,7 @@ this.circularIndexUtil!.next();
                                     }
                                 
                              else 
-                        if(frame == angleIncrementInfo!.RIGHT_FRAME.intValue())
+                        if(frame == jr$int(angleIncrementInfo!.RIGHT_FRAME))
                         
                                     {
                                     super.processKeyAI(Canvas.KEY_POUND);
@@ -242,13 +248,13 @@ this.circularIndexUtil!.next();
     let frame: number = this.rotationAnimationInterface!.getFrame()!;;
     
 
-                        if(frame == angleIncrementInfo!.LEFT_FRAME.intValue())
+                        if(frame == jr$int(angleIncrementInfo!.LEFT_FRAME))
                         
                                     {
                                     
     let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
     
-rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME.intValue());
+rotationAnimationInterfaceCompositeInterface!.setFrame(jr$int(angleIncrementInfo!.RIGHT_FRAME));
     
 this.baseVelocityInterface!.zero();
     
@@ -256,13 +262,13 @@ this.baseVelocityInterface!.zero();
                                     }
                                 
                              else 
-                        if(frame == angleIncrementInfo!.RIGHT_FRAME.intValue())
+                        if(frame == jr$int(angleIncrementInfo!.RIGHT_FRAME))
                         
                                     {
                                     
     let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as unknown as RotationAnimationInterfaceCompositeInterface;;
     
-rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.LEFT_FRAME.intValue());
+rotationAnimationInterfaceCompositeInterface!.setFrame(jr$int(angleIncrementInfo!.LEFT_FRAME));
     
 this.baseVelocityInterface!.zero();
     
@@ -277,7 +283,7 @@ this.baseVelocityInterface!.zero();
                         if(this.currentSpeedDivisor > 1)
                         
                                     {
-                                    this.currentSpeedDivisor--;
+                                    this.currentSpeedDivisor= this.currentSpeedDivisor -1 | 0;
     
 
                                     }
@@ -296,7 +302,7 @@ this.baseVelocityInterface!.zero();
     let y: number = ownerLayerInterface!.getYP()!;;
     
 
-                        if(ownerLayerInterface!.getY2() +ownerLayerInterface!.getHeight() > displayInfo!.getLastHeight())
+                        if((ownerLayerInterface!.getY2() +ownerLayerInterface!.getHeight() | 0) > displayInfo!.getLastHeight())
                         
                                     {
                                     y= 0;
@@ -305,7 +311,7 @@ this.baseVelocityInterface!.zero();
                                     }
                                 
                         else {
-                            y += ownerLayerInterface!.getHeight() +1;
+                            y= y +(ownerLayerInterface!.getHeight() +1) | 0;
     
 
                         }

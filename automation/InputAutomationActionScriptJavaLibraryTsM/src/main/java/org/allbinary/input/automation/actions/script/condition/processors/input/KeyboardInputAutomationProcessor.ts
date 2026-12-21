@@ -169,7 +169,7 @@ Thread.sleep(keyActionScriptInputInterface!.getTime());
 
         while(!timeHelper!.isTimeTNT() || toLong > 6000)
         {
-toLong++;
+toLong= toLong +1 | 0;
     
 Thread.sleep(50);
     

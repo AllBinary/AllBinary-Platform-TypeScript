@@ -118,7 +118,7 @@ this.init(total, countedPickedUpLayerInterfaceFactory);
 
     let font: Font = graphics.getFont()!;;
     
-this.setXOffset(font.charsWidth(this.totalString, 0, this.primitiveLongUtil!.getCurrentTotalDigits()) +(font.getSize()>>1));
+this.setXOffset((font.charsWidth(this.totalString, 0, this.primitiveLongUtil!.getCurrentTotalDigits()) +(font.getSize()>>1) | 0));
     
 this.myFontProcessor= MyFontProcessor.getInstance();
     
@@ -140,7 +140,7 @@ this.total= total;
                         if(this.total > 0)
                         
                                     {
-                                    this.setTotal(this.total -1);
+                                    this.setTotal((this.total -1 | 0));
     
 
 

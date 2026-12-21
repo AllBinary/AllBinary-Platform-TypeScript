@@ -135,10 +135,10 @@ this.logUtil!.putF("Label: " +label, this, this.commonStrings!.CONSTRUCTOR);
 this.setJPopupMenu(new JPopupMenu());
     
 
-    let jMenuItemEdit: JMenuItem = new JMenuItem(EDIT);;
+    let jMenuItemEdit: JMenuItem = new JMenuItem(ProfileActionScriptItem.EDIT);;
     
 
-    let jMenuItemDelete: JMenuItem = new JMenuItem(DELETE);;
+    let jMenuItemDelete: JMenuItem = new JMenuItem(ProfileActionScriptItem.DELETE);;
     
 jMenuItemEdit!.addActionListener(this);
     

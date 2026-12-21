@@ -26,6 +26,12 @@
         
             import { Exception } from '../../../../../../../java/lang/Exception.js';
         
+import { EventListener } from '../../../../../../../java/util/EventListener.js';
+//not GWT import const EventListener
+
+import { EventListenerList } from '../../../../../../../javax/swing/event/EventListenerList.js';
+//not GWT import const EventListenerList
+
 
 
 
@@ -44,11 +50,7 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { EventListenerList } from './EventListenerList.js';
-//sameFolderImports - not GWT import - same folder const EventListenerList
-import { EventListener } from './EventListener.js';
-//sameFolderImports - not GWT import - same folder const EventListener
-import { MyGraphicItemEventListener } from './MyGraphicItemEventListener.js';
+        import { MyGraphicItemEventListener } from './MyGraphicItemEventListener.js';
 //sameFolderImports - not GWT import - same folder const MyGraphicItemEventListener
 import { MyGraphicItemEvent } from './MyGraphicItemEvent.js';
 //sameFolderImports - not GWT import - same folder const MyGraphicItemEvent
@@ -58,7 +60,7 @@ export class MyGraphicItemEventService
          {
         
 
-    private static listenerList: javax.swing.event.EventListenerList = new javax.swing.event.EventListenerList();
+    private static listenerList: EventListenerList = new EventListenerList();
 
     public static DELETE: string = "delete";
 
@@ -72,14 +74,14 @@ export class MyGraphicItemEventService
 //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static addListener(listener: MyGraphicItemEventListener){
-MyGraphicItemEventService.listenerList!.add(listener.constructor as Class<any>, listener as java.util.EventListener);
+MyGraphicItemEventService.listenerList!.add(listener.constructor as Class<any><any> as Class<EventListener><any>, listener as EventListener);
     
 }
 
 //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public static removeListener(listener: MyGraphicItemEventListener){
-MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any>, listener as java.util.EventListener);
+MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any><any> as Class<EventListener><any>, listener as EventListener);
     
 }
 
@@ -89,14 +91,14 @@ MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any
 
     public static fire(evt: MyGraphicItemEvent){
 
-    let listeners: any[] = listenerList!.getListenerList()!;;
+    let listeners: any[] = MyGraphicItemEventService.listenerList!.getListenerList()!;;
     
 
 
 
 
                         for (
-    let i: number = 0;i < listeners.length; i += 2)
+    let i: number = 0;i < listeners.length; i= i +2 | 0)
         {
 
                         if(listeners[i] == listeners[i +1]!.constructor)

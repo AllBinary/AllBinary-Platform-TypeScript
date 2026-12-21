@@ -119,7 +119,7 @@ scrollSelectionForm!.setButtonBasicColor(basicColor);
 
 
                         for (
-    let index: number = scrollSelectionForm!.size() -1;index >= 0; index--)
+    let index: number = scrollSelectionForm!.size() -1 | 0;index >= 0; index--)
         {
 item= scrollSelectionForm!.get(index) as ABTextItem;
     

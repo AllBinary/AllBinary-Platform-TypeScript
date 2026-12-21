@@ -132,7 +132,7 @@ this.inputIntegerArray[id]= input;
                         if(id < 0)
                         
                                     {
-                                    id=  -id;
+                                    id=  -id | 0;
     
 
                                     }

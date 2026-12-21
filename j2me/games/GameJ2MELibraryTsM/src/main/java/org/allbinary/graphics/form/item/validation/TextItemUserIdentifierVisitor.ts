@@ -155,7 +155,7 @@ this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.VISIT, e);
 
     public isLetter(charValue: string): boolean{
 
-    let value: number = globalThis.Math.trunc(charValue.charCodeAt(0));;
+    let value: number = charValue.charCodeAt(0);;
     
 
 

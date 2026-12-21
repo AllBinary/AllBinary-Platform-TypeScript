@@ -91,6 +91,12 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 const CommonSeps = globalThis.org.allbinary.string.CommonSeps;
 type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonSeps;
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -111,6 +117,9 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { UserEntityInterface } from './UserEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const UserEntityInterface
+
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class UserEntity extends AbSqlBean implements UserEntityInterface {
         
@@ -149,10 +158,10 @@ this.setTableName(this.tableName);
  try { super.insert(values);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
     
 
                                     }
@@ -163,10 +172,10 @@ this.setTableName(this.tableName);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
     
 
                                     }
@@ -223,7 +232,7 @@ keysAndValues!.put(UserData.PERMISSIONS, storeFrontInterface!.getName());
                         if(userHashMap != 
                                     null
                                 )
-                        usersVector!.add(new User(userHashMap))
+                        usersVector!.add(new User(userHashMap));
 }
 
 
@@ -278,7 +287,7 @@ keysAndValues!.put(UserRoleData.NAME.toString(), userRole!.toString());
                         if(userHashMap != 
                                     null
                                 )
-                        usersVector!.add(new User(userHashMap))
+                        usersVector!.add(new User(userHashMap));
 }
 
 
@@ -321,7 +330,7 @@ keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeFrontInterface!.getN
                         if(userHashMap != 
                                     null
                                 )
-                        usersVector!.add(new User(userHashMap))
+                        usersVector!.add(new User(userHashMap));
 }
 
 
@@ -377,7 +386,7 @@ row.put(UserData.USERNAME, userName);
  try { super.deleteWhere(key, value);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "deleteWhere");
@@ -391,7 +400,7 @@ row.put(UserData.USERNAME, userName);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "deleteWhere", e);
@@ -421,10 +430,10 @@ row.put(UserData.USERNAME, userName);
                         if(encryption != 
                                     null
                                  && encryption.compareTo(this.stringUtil!.EMPTY_STRING) != 0)
-                        isUserNameAndPasswordCorrect= result.compareTo(new SuperCrypt(new Integer(encryption).intValue()).encrypt(password))
+                        isUserNameAndPasswordCorrect= result.compareTo(new SuperCrypt(jr$int(new Integer(encryption))).encrypt(password))
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Command Success but login failed for user: " +userName +" because user did not exist", this, "login");
@@ -446,7 +455,7 @@ row.put(UserData.USERNAME, userName);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     
@@ -480,7 +489,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "login");
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     
@@ -492,7 +501,7 @@ stringBuffer!.append(userName);
     
 stringBuffer!.append(this.INVALID_PASSWORD_LABEL);
     
-stringBuffer!.append(new SuperCrypt(new Integer(encryption).intValue()).encrypt(password));
+stringBuffer!.append(new SuperCrypt(jr$int(new Integer(encryption))).encrypt(password));
     
 stringBuffer!.append(this.NOT_EQUAL);
     
@@ -520,7 +529,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "login");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "login", e);

@@ -66,6 +66,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class ImageCopyUtil
             extends Object
          {
@@ -182,10 +185,10 @@ private constructor (){
                                     }
                                 
 
-    let newWidth: number = globalThis.Math.trunc((originalImage!.getWidth() *canvasScale));;
+    let newWidth: number = jr$d2i(jr$fround(originalImage!.getWidth() *canvasScale));;
     
 
-    let newHeight: number = globalThis.Math.trunc((originalImage!.getHeight() *canvasScale));;
+    let newHeight: number = jr$d2i(jr$fround(originalImage!.getHeight() *canvasScale));;
     
 
                         if(resize)
@@ -220,10 +223,10 @@ private constructor (){
                         
                                     {
                                     
-    let halfWidthDelta: number = (newWidth -originalImage!.getWidth()) /2;;
+    let halfWidthDelta: number = ((newWidth -originalImage!.getWidth() | 0) /2 | 0);;
     
 
-    let halfHeightDelta: number = (newHeight -originalImage!.getHeight()) /2;;
+    let halfHeightDelta: number = ((newHeight -originalImage!.getHeight() | 0) /2 | 0);;
     
 
     let graphics: Graphics = image.getGraphics()!;;

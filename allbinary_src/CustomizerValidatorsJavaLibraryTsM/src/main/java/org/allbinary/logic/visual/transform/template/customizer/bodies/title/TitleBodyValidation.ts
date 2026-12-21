@@ -77,6 +77,12 @@ import { Node } from '../../../../../../../../../org/w3c/dom/Node.js';
 import { NodeList } from '../../../../../../../../../org/w3c/dom/NodeList.js';
 //not GWT import const NodeList
 
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -96,6 +102,10 @@ import { NodeList } from '../../../../../../../../../org/w3c/dom/NodeList.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class TitleBodyValidation extends Validation implements DomNodeInterface {
         
 
@@ -126,7 +136,7 @@ export class TitleBodyValidation extends Validation implements DomNodeInterface 
     
     private constructor$0(): void {
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
@@ -146,7 +156,7 @@ this.titleValidation= new TitleNotRequiredValidation();
     
     private constructor$1(document: Document): void {
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, "Constructor(document)");
@@ -182,7 +192,7 @@ this.titleValidation= new TitleNotRequiredValidation(titleNode);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("To Many Body Nodes", this, this.commonStrings!.CONSTRUCTOR);
@@ -200,7 +210,7 @@ this.titleValidation= new TitleNotRequiredValidation(titleNode);
     
     private constructor$2(hashMap: HashMap<any, any>): void {
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "Constructor(hashmap)");
@@ -229,7 +239,7 @@ this.titleValidation= new TitleNotRequiredValidation(hashMap);
     let isValid: Boolean = Boolean.TRUE;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("TitleBodyValidation", this, this.commonStrings!.IS_VALID);
@@ -247,7 +257,7 @@ this.titleValidation= new TitleNotRequiredValidation(hashMap);
                                     }
                                 
 
-                        if(!this.titleValidation!.isValid().valueOf())
+                        if(!jr$bool(this.titleValidation!.isValid()))
                         
                                     {
                                     isValid= false;
@@ -256,10 +266,10 @@ this.titleValidation= new TitleNotRequiredValidation(hashMap);
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("TitleBodyValidation: " +isValid, this, this.commonStrings!.IS_VALID);
+                                    this.logUtil!.putF("TitleBodyValidation: " +jr$btext(isValid, jr$bool, null), this, this.commonStrings!.IS_VALID);
     
 
                                     }
@@ -276,7 +286,7 @@ this.titleValidation= new TitleNotRequiredValidation(hashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
@@ -328,7 +338,7 @@ stringBuffer!.appendint(AbSqlData.MAXBLOB);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);
@@ -373,7 +383,7 @@ stringBuffer!.appendint(AbSqlData.MAXBLOB);
             
     public toXmlNode(document: Document): Node{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Title Body: " +this.body, this, "toXmlNode(document)");

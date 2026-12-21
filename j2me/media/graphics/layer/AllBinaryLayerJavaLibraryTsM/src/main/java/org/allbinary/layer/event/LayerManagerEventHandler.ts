@@ -218,7 +218,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance(
  }
    }
  
-listenerIndex++;
+listenerIndex= listenerIndex +1 | 0;
     
 }
 

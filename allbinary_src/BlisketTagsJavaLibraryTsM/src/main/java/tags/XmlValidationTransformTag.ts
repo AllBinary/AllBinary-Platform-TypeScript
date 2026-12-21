@@ -40,6 +40,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 import { LicensingException } from '../org/allbinary/logic/system/security/licensing/LicensingException.js';
 //not GWT import const LicensingException
 
+import { LogConfigTypeFactory } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -61,6 +67,9 @@ import { LicensingException } from '../org/allbinary/logic/system/security/licen
         import { TransformTag } from './TransformTag.js';
 //sameFolderImports - not GWT import - same folder const TransformTag
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class XmlValidationTransformTag extends TransformTag {
         
 
@@ -80,7 +89,7 @@ public constructor (){
     let helperClass: Function = this.getHelper()!.constructor!;;
     
 
-    let method: Method = helperClass!.getMethod(commonStrings!.IS_VALID, 
+    let method: Method = helperClass!.getMethod(this.commonStrings!.IS_VALID, 
                             null)!;;
     
 
@@ -91,7 +100,7 @@ public constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return result.valueOf();;
+                        return jr$bool(result);
     
  }
  catch (caught: any) {
@@ -99,7 +108,7 @@ public constructor (){
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.IS_VALID, e);

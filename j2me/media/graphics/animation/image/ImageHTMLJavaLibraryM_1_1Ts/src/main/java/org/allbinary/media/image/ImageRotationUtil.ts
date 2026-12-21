@@ -41,6 +41,10 @@ type CanvasImage<T = any, U = any> = typeof CanvasImage extends abstract new (..
 const CanvasSurface = globalThis.playn.core.CanvasSurface;
 type CanvasSurface<T = any, U = any> = typeof CanvasSurface extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CanvasSurface;
 
+//not plain js import { CoreImage } 
+const CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = typeof CoreImage extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreImage;
+
 
 
 
@@ -61,6 +65,8 @@ type CanvasSurface<T = any, U = any> = typeof CanvasSurface extends abstract new
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
+
+const jr$fround = globalThis.Math.fround;
 
 export class ImageRotationUtil
             extends Object
@@ -99,7 +105,7 @@ private constructor (){
 
     let canvasSurface: CanvasSurface = htmlImage!.getCanvasSurface(canvasImage)!;;
     
-canvasSurface!.translate(originalImage!.getWidth() /2, originalImage!.getHeight() /2);
+canvasSurface!.translate((originalImage!.getWidth() /2 | 0), (originalImage!.getHeight() /2 | 0));
     
 
     let image2: Image = this.rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)!;;
@@ -133,11 +139,11 @@ this.drawImage(originalImage, image, canvasSurface);
                         if(image.isMutable())
                         
                                     {
-                                    canvasSurface!.translate( -originalImage!.getWidth() /2,  -originalImage!.getHeight() /2);
+                                    canvasSurface!.translate((( -originalImage!.getWidth() | 0) /2 | 0), (( -originalImage!.getHeight() | 0) /2 | 0));
     
 canvasSurface!.clear();
     
-canvasSurface!.translate(originalImage!.getWidth() /2, originalImage!.getHeight() /2);
+canvasSurface!.translate((originalImage!.getWidth() /2 | 0), (originalImage!.getHeight() /2 | 0));
     
 
 
@@ -166,7 +172,7 @@ canvasSurface!.translate(originalImage!.getWidth() /2, originalImage!.getHeight(
                         if(image.isMutable())
                         
                                     {
-                                    canvasSurface!.rotate(Math.toRadians(totalAngle));
+                                    canvasSurface!.rotate(jr$fround(Math.toRadians(totalAngle)));
     
 
 
@@ -192,7 +198,7 @@ canvasSurface!.translate(originalImage!.getWidth() /2, originalImage!.getHeight(
 
     public drawImage(originalImage: Image, image: Image, canvasSurface: CanvasSurface){
 
-    let originalPlayNImage: playn.core.Image = 
+    let originalPlayNImage: CoreImage = 
                 null
             ;;
     
@@ -203,7 +209,7 @@ canvasSurface!.translate(originalImage!.getWidth() /2, originalImage!.getHeight(
                                     
     let originalHTMLImage: PlaynMutableImage = originalImage as PlaynMutableImage;;
     
-originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
     
 
                                     }
@@ -212,12 +218,12 @@ originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
                             
     let originalHTMLImage: PlaynImmutableImage = originalImage as PlaynImmutableImage;;
     
-originalPlayNImage= originalHTMLImage!.getImage() as playn.core.Image;
+originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
     
 
                         }
                             
-canvasSurface!.drawImage(originalPlayNImage,  -originalImage!.getWidth() /2,  -originalImage!.getHeight() /2);
+canvasSurface!.drawImage(originalPlayNImage, (( -originalImage!.getWidth() | 0) /2 | 0), (( -originalImage!.getHeight() | 0) /2 | 0));
     
 }
 

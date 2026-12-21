@@ -156,7 +156,7 @@ this.allowOnEmpty= allowOnEmpty;
     let label: string = this.textFieldItem!.getLabel()!;;
     
 
-    let name: string = label.substring(0, label.length -2)!;;
+    let name: string = label.substring(0, (label.length -2 | 0))!;;
     
 
                         if(textLength < this.min)

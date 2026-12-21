@@ -41,6 +41,12 @@ import { IntegerDimension } from '../../../../../../org/allbinary/graphics/j2me/
 import { Node } from '../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { KeyEvent } from '../../../../../../java/awt/event/KeyEvent.js';
+//not GWT import const KeyEvent
+
+import { MouseEvent } from '../../../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
 
 
 
@@ -65,10 +71,6 @@ import { Points } from './Points.js';
 //sameFolderImports - not GWT import - same folder const Points
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { MouseEvent } from './MouseEvent.js';
-//sameFolderImports - not GWT import - same folder const MouseEvent
-import { KeyEvent } from './KeyEvent.js';
-//sameFolderImports - not GWT import - same folder const KeyEvent
 
 export interface GraphicItemInterface {
         
@@ -117,25 +119,25 @@ export interface GraphicItemInterface {
 
     addPoint(point: GPoint): void;
 
-    mouseClicked(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
+    mouseClicked(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
 
-    mouseEntered(mouseEvent: java.awt.event.MouseEvent): void;
+    mouseEntered(mouseEvent: MouseEvent): void;
 
-    mouseExited(mouseEvent: java.awt.event.MouseEvent): void;
+    mouseExited(mouseEvent: MouseEvent): void;
 
-    mousePressed(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
+    mousePressed(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
 
-    mouseReleased(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
+    mouseReleased(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
 
-    mouseDragged(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
+    mouseDragged(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
 
-    mouseMoved(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
+    mouseMoved(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number): void;
 
-    keyPressed(keyEvent: java.awt.event.KeyEvent): void;
+    keyPressed(keyEvent: KeyEvent): void;
 
-    keyReleased(keyEvent: java.awt.event.KeyEvent): void;
+    keyReleased(keyEvent: KeyEvent): void;
 
-    keyTyped(keyEvent: java.awt.event.KeyEvent): void;
+    keyTyped(keyEvent: KeyEvent): void;
 
                 //@Throws(Exception.constructor)
             

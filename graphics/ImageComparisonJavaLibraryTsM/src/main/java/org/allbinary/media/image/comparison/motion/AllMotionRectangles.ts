@@ -68,7 +68,7 @@ export class AllMotionRectangles extends MotionRectangles {
     private static readonly NAME: string = "allMotionRectangles_";
 
 public constructor (imageComparisonResult: ImageComparisonResult){
-            super(NAME, imageComparisonResult);
+            super(AllMotionRectangles.NAME, imageComparisonResult);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -124,14 +124,14 @@ this.addPixelDeltaToAMotionRectangle(pixelDelta);
     let motionRectangle: MotionRectangle = vector.get(index) as MotionRectangle;;
     
 
-                        if(shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta))
+                        if(this.shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta))
                         
                                     {
                                     
-    let newWidth: number = pixelDelta!.getPoint()!.getX() -motionRectangle!.getRectangle()!.x;;
+    let newWidth: number = pixelDelta!.getPoint()!.getX() -motionRectangle!.getRectangle()!.x | 0;;
     
 
-    let newHeight: number = pixelDelta!.getPoint()!.getY() -motionRectangle!.getRectangle()!.y;;
+    let newHeight: number = pixelDelta!.getPoint()!.getY() -motionRectangle!.getRectangle()!.y | 0;;
     
 
                         if(newWidth < motionRectangle!.getRectangle()!.width)
@@ -177,7 +177,7 @@ motionRectangle!.getRectangle()!.setSize(newWidth, newHeight);
             
     addPixelDeltaToAMotionRectangle(pixelDelta: PixelDelta){
 
-                        if(!addPixelDeltaToExistingMotionRectangle(pixelDelta))
+                        if(!this.addPixelDeltaToExistingMotionRectangle(pixelDelta))
                         
                                     {
                                     
@@ -249,16 +249,16 @@ this.getVector()!.add(motionRectangle);
             
     isPixelDeltaLikelyPartOfMotionRectangle(motionRectangle: MotionRectangle, pixelDelta: PixelDelta): boolean{
 
-    let maxX: number = motionRectangle!.getRectangle()!.x +motionRectangle!.getRectangle()!.width;;
+    let maxX: number = motionRectangle!.getRectangle()!.x +motionRectangle!.getRectangle()!.width | 0;;
     
 
-    let maxY: number = motionRectangle!.getRectangle()!.y +motionRectangle!.getRectangle()!.height;;
+    let maxY: number = motionRectangle!.getRectangle()!.y +motionRectangle!.getRectangle()!.height | 0;;
     
 
-    let horizontalDistance: number = pixelDelta!.getPoint()!.getX() -maxX;;
+    let horizontalDistance: number = pixelDelta!.getPoint()!.getX() -maxX | 0;;
     
 
-    let verticalDistance: number = pixelDelta!.getPoint()!.getY() -maxY;;
+    let verticalDistance: number = pixelDelta!.getPoint()!.getY() -maxY | 0;;
     
 
                         if(horizontalDistance < this.MAX_PIXEL_DISTANCE_THRESHOLD && verticalDistance < this.MAX_PIXEL_DISTANCE_THRESHOLD)

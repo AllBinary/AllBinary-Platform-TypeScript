@@ -42,11 +42,10 @@ import { PlatformBitmapBase } from '../../../org/allbinary/platform/graphics/Pla
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //import { Config } from './Config.js';
-//sameFolderImports - not GWT import - same folder const Config
+        import { OpenGLBitmapConfig } from './OpenGLBitmapConfig.js';
+//sameFolderImports - not GWT import - same folder const OpenGLBitmapConfig
 import { OpenGLBitmap } from './OpenGLBitmap.js';
 //sameFolderImports - not GWT import - same folder const OpenGLBitmap
-type Config = InstanceType<OpenGLBitmapFactory['Config']>;
 
 export class OpenGLBitmapFactory extends PlatformBitmapBaseFactory {
         
@@ -63,26 +62,7 @@ export class OpenGLBitmapFactory extends PlatformBitmapBaseFactory {
 }
 
 
-//inner= member=true isStatic=
-Config = (() => { const outer$OpenGLBitmapFactory = this; return class
-            extends Object
-         {
-        
-/*Static stuff is not allowed for TypeScript inner classes*//**/
-
-
-    public readonly bitmapConfig: any;
-
-private constructor (bitmapConfig: any){
-
-            super();
-        this.bitmapConfig= bitmapConfig;
-    
-}
-
-
-}; })();
-    public readonly ARGB_8888 = new this.Config(
+    public readonly ARGB_8888: OpenGLBitmapConfig = new OpenGLBitmapConfig(
                             null);
 createBitmap(...args: any[]): any {
    
@@ -93,7 +73,7 @@ createBitmap(...args: any[]): any {
    
    throw new TypeError('No matching overload: createBitmap'); }
   
-    public createBitmap$overload1(width: number, height: number, config: OpenGLBitmapFactory.Config): OpenGLBitmap{
+    public createBitmap$overload1(width: number, height: number, config: OpenGLBitmapConfig): OpenGLBitmap{
 
 
 

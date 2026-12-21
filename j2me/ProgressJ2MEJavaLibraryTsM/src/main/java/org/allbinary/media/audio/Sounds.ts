@@ -77,6 +77,10 @@ import { SoundsFactoryInterface } from './SoundsFactoryInterface.js';
 import { Sound } from './Sound.js';
 //sameFolderImports - not GWT import - same folder const Sound
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class Sounds
             extends Object
          {
@@ -144,7 +148,7 @@ this.soundsFactoryInterface!.init();
                                     {
                                     indexInteger= smallIntegerSingletonFactory!.getAt(i);
     
-indexString= indexInteger!.toString();
+indexString= jr$btext(jr$int(indexInteger), jr$int, null);
     
 stringBuffer!.delete(0, stringBuffer!.length());
     

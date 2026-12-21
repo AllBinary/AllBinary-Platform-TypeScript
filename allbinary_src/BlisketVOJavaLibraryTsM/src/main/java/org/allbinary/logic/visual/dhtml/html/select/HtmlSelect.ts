@@ -262,7 +262,7 @@ result += "\" ";
     let key: string = attributeKeys[i]! as string;;
     
 
-    let value: string = otherAttributes!.get(key) as string;;
+    let value: string = this.otherAttributes!.get(key) as string;;
     
 
                         if(value != 

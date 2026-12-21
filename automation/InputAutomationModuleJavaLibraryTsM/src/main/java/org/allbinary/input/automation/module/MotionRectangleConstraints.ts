@@ -58,6 +58,8 @@ import { MotionRectangleConstraintsInterface } from '../../../../../org/allbinar
 import { Rectangle } from './Rectangle.js';
 //sameFolderImports - not GWT import - same folder const Rectangle
 
+const jr$imul = globalThis.Math.imul;
+
 export class MotionRectangleConstraints
             extends Object
          implements MotionRectangleConstraintsInterface {
@@ -126,7 +128,7 @@ public constructor (){
 
     public isAreaTooSmall(rectangle: Rectangle): boolean{
 
-                        if(rectangle.width *rectangle.height < this.getMinArea())
+                        if(jr$imul(rectangle.width, rectangle.height) < this.getMinArea())
                         
                                     {
                                     

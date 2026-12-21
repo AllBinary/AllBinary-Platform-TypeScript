@@ -78,6 +78,9 @@ import { AlwaysActionScriptConditionJPanel } from './AlwaysActionScriptCondition
 import { AlwaysActionScriptConditionData } from './AlwaysActionScriptConditionData.js';
 //sameFolderImports - not GWT import - same folder const AlwaysActionScriptConditionData
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class AlwaysActionScriptCondition extends BasicProfileActionScriptCondition implements AlwaysActionScriptConditionInterface {
         
 
@@ -124,7 +127,7 @@ public constructor (node: Node){
                                     
     let booleanString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.setIsOn(.valueOf());
+this.setIsOn(jr$bool(('true' === (booleanString).toLowerCase())));
     
 
                                     }

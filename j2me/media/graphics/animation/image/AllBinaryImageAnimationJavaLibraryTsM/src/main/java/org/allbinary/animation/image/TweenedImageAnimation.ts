@@ -66,6 +66,8 @@ type CircularIndexUtil<T = any, U = any> = typeof CircularIndexUtil extends abst
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$imul = globalThis.Math.imul;
+
 export class TweenedImageAnimation extends IndexedAnimation {
         
 
@@ -169,12 +171,12 @@ this.circularIndexUtil!.setIndex(index);
     let frame: number = this.getFrame()!;;
     
 
-    let currentX: number = this.dx *frame;;
+    let currentX: number = jr$imul(this.dx, frame);;
     
 
-    let currentY: number = this.dy *frame;;
+    let currentY: number = jr$imul(this.dy, frame);;
     
-graphics.drawImage(this.image, x +currentX, y +currentY, this.anchor);
+graphics.drawImage(this.image, (x +currentX | 0), (y +currentY | 0), this.anchor);
     
 }
 

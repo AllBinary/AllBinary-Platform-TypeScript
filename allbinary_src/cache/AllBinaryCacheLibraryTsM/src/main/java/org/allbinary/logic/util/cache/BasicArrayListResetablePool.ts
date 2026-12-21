@@ -75,7 +75,7 @@ public constructor (cacheableInterfaceFactoryInterface: CacheableInterfaceFactor
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.buffers.removeAt(size -1) as CacheableInterface;
+                        return this.buffers.removeAt((size -1 | 0)) as CacheableInterface;
     
 
                                     }

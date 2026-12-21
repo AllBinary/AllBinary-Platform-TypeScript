@@ -161,7 +161,7 @@ ResourceUtil.classLoader= classLoader;
     let index: number = resource.indexOf(commonSeps!.COLON)!;;
     
 
-    let resourcePath: string = resource.substring(index +startIndex)!;;
+    let resourcePath: string = resource.substring((index +startIndex | 0))!;;
     
 
     let inputStream: InputStream = resource..javaClass.getResourceAsStream(resourcePath)!;;

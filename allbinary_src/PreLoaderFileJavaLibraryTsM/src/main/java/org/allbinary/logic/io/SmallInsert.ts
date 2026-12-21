@@ -41,6 +41,12 @@ import { AbFileSystem } from '../../../../org/allbinary/logic/io/file/AbFileSyst
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -105,7 +111,7 @@ idOutData!.writeBytes(text +this.string);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.IDLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.IDLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "insertAtBeginning", e);
@@ -146,13 +152,13 @@ idOutData!.writeBytes(text +this.string);
 
                                     }
                                 
-index= index +after.length;
+index= index +after.length | 0;
     
 
     let start: string = this.string.substring(0, index)!;;
     
 
-    let end: string = this.string.substring(index +1, this.string.length)!;;
+    let end: string = this.string.substring((index +1 | 0), this.string.length)!;;
     
 
     let idFile: FileOutputStream = new FileOutputStream(this.fileName);;
@@ -178,7 +184,7 @@ idFile!.close();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.IDLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.IDLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "after", e);
@@ -221,7 +227,7 @@ idOutData!.writeBytes(this.string +text);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.IDLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.IDLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "insertAtEnd", e);

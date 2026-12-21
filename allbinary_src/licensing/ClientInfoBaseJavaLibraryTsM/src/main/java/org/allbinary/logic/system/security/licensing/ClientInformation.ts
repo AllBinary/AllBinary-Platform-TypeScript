@@ -281,10 +281,10 @@ clientInfoHashtable!.put(abeClientInformationData!.HARDWARE, hardwareString);
 
     public isLargerOrDifferentServerList(list: BasicArrayList): boolean{
 
-    let size: number = list.size() -1;;
+    let size: number = list.size() -1 | 0;;
     
 
-    let currentSize: number = this.licenseServers!.size() -1;;
+    let currentSize: number = this.licenseServers!.size() -1 | 0;;
     
 
                         if(size > currentSize)

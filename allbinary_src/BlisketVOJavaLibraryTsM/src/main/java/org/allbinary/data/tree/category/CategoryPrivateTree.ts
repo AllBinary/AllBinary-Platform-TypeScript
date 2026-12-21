@@ -51,6 +51,12 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { Document } from '../../../../../org/w3c/dom/Document.js';
 //not GWT import const Document
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -83,7 +89,7 @@ public constructor (categoryFactoryInterface: CategoryFactoryInterface){
 
             super();
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     
@@ -104,7 +110,7 @@ this.categoryFactoryInterface= categoryFactoryInterface;
 
     save(categoryInterface: CategoryInterface){
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Saving Category File: " +categoryInterface!.getFilePath(), this, "save()");
@@ -121,7 +127,7 @@ this.categoryFactoryInterface= categoryFactoryInterface;
 cryptFileWriter!.write(categoryInterface!.getFilePath(), document);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF("end", this, "save()");
@@ -148,7 +154,7 @@ cryptFileWriter!.write(categoryInterface!.getFilePath(), document);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Removed: " +categoryInterface!.getFilePath(), this, "delete(CategoryInterface)");
@@ -164,7 +170,7 @@ cryptFileWriter!.write(categoryInterface!.getFilePath(), document);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Not a leaf unable to remove", this, "delete(CategoryInterface)");

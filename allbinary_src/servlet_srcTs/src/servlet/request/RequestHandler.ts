@@ -45,6 +45,15 @@ import { WorkFlowInterface } from '../../org/allbinary/logic/control/workflow/Wo
 import { RequestWorkFlowFactory } from '../../org/allbinary/logic/control/workflow/RequestWorkFlowFactory.js';
 //not GWT import const RequestWorkFlowFactory
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+import { URLGLOBALS } from '../../abcs/globals/URLGLOBALS.js';
+//not GWT import const URLGLOBALS
+
 
 
 
@@ -105,7 +114,7 @@ super.init(config);
     let out: PrintWriter = response.getWriter()!;;
     
 
-    let workflowInterface: WorkFlowInterface = RequestWorkFlowFactory.getInstance(request as ServletRequest, response as ServletResponse, this.getServletConfig(), this.getServletContext())!;;
+    let workflowInterface: WorkFlowInterface = RequestWorkFlowFactory.getInstance$overload1(request as ServletRequest, response as ServletResponse, this.getServletConfig(), this.getServletContext())!;;
     
 
                         if(workflowInterface != 
@@ -128,7 +137,7 @@ out.close();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SERVLETERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SERVLETERROR))
                         
                                     {
                                     this.logUtil!.put("Servlet LicensingException", this, "processRequest()", e);
@@ -136,7 +145,7 @@ out.close();
 
                                     }
                                 
-response.sendRedirect(abcs.globals.URLGLOBALS.LICENSEERRORPAGE);
+response.sendRedirect(URLGLOBALS.LICENSEERRORPAGE);
     
 
  }
@@ -144,7 +153,7 @@ response.sendRedirect(abcs.globals.URLGLOBALS.LICENSEERRORPAGE);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SERVLETERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SERVLETERROR))
                         
                                     {
                                     this.logUtil!.put("Servlet Exception", this, "processRequest()", e);
@@ -152,7 +161,7 @@ response.sendRedirect(abcs.globals.URLGLOBALS.LICENSEERRORPAGE);
 
                                     }
                                 
-response.sendRedirect(abcs.globals.URLGLOBALS.ERRORPAGE);
+response.sendRedirect(URLGLOBALS.ERRORPAGE);
     
 
  }

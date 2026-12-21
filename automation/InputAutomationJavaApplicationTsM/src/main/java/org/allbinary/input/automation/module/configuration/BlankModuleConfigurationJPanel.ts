@@ -18,8 +18,15 @@
         
 
 
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
+import { GroupLayout } from '../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JLabel } from '../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
 
 
 
@@ -38,14 +45,8 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-
-export class BlankModuleConfigurationJPanel extends javax.swing.JPanel {
+        
+export class BlankModuleConfigurationJPanel extends JPanel {
         
 
 public constructor (){
@@ -57,23 +58,23 @@ public constructor (){
 
 
     initComponents(){
-this.jLabel1= new javax.swing.JLabel();
+this.jLabel1= new JLabel();
     
 this.jLabel1!.setText("No Configuration Available");
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()!.addContainerGap(231, Short.MAX_VALUE)!.addComponent(this.jLabel1)!.addGap(225, 225, 225)));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()!.addContainerGap(231, 32767)!.addComponent(this.jLabel1)!.addGap(225, 225, 225)));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.jLabel1)!.addContainerGap(362, Short.MAX_VALUE)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.jLabel1)!.addContainerGap(362, 32767)));
     
 }
 
 
-    private jLabel1: javax.swing.JLabel;
+    private jLabel1: JLabel;
 
 }
 

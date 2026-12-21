@@ -57,6 +57,9 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
 import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
 //not GWT import const LogConfigTypes
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
 
 
 
@@ -76,6 +79,13 @@ import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communicat
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lrem(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? a % b + 0 : jr$long(jr$big(a) % jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class Replace
             extends Object
          {
@@ -247,13 +257,13 @@ values= this.hashMap!.get(keys) as string[];
     let begin: number = replace.indexOf(keys[0]!, index)!;;
     
 
-                        if(begin !=  -1)
+                        if(begin !=   -1)
                         
                                     {
-                                    foundTotal++;
+                                    foundTotal= jr$ladd(foundTotal, 1);
     
 
-                        if(foundTotal % 100 == 0)
+                        if(jr$lrem(foundTotal, 100) == 0)
                         
                                     {
                                     console.log(this.FOUND_KEY +foundTotal);
@@ -263,7 +273,7 @@ values= this.hashMap!.get(keys) as string[];
                                 
 nextKey= keys[0]!;
     
-end= begin +nextKey!.length;
+end= begin +nextKey!.length | 0;
     
 newStringBuffer!.delete(0, newStringBuffer!.length());
     
@@ -286,11 +296,11 @@ replace= newStringBuffer!.toString();
 begin2= replace.indexOf(nextSecondKey, index);
     
 
-                        if(begin2 !=  -1)
+                        if(begin2 !=   -1)
                         
                                     {
                                     
-    let end2: number = begin2 +nextSecondKey!.length;;
+    let end2: number = begin2 +nextSecondKey!.length | 0;;
     
 newStringBuffer!.delete(0, newStringBuffer!.length());
     
@@ -310,7 +320,7 @@ replace= newStringBuffer!.toString();
 
                                     }
                                 
-totalNumberOfReplaces++;
+totalNumberOfReplaces= totalNumberOfReplaces +1 | 0;
     
 
                         if(total != Integer.MIN_VALUE && totalNumberOfReplaces >= total)
@@ -341,7 +351,7 @@ totalNumberOfReplaces++;
                         
                                     {
                                     
-                        if(LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.REPLACE))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.REPLACE))
                         
                                     {
                                     this.logUtil!.putF("Total Number Of Replaces: " +totalNumberOfReplaces, this, this.ALL);
@@ -404,13 +414,13 @@ newStringBuffer!.delete(0, newStringBuffer!.length());
     let begin: number = replace.indexOf(key, index)!;;
     
 
-                        if(begin !=  -1)
+                        if(begin !=   -1)
                         
                                     {
                                     console.log(this.FOUND_KEY);
     
 
-    let end: number = replace.indexOf('\n', begin +key.length) +1;;
+    let end: number = replace.indexOf('\n', (begin +key.length | 0)) +1 | 0;;
     
 
                         if(end >= 0)
@@ -424,7 +434,7 @@ newStringBuffer!.append(replace.substring(end, replace.length));
     
 replace= newStringBuffer!.toString();
     
-totalNumberOfReplaces++;
+totalNumberOfReplaces= totalNumberOfReplaces +1 | 0;
     
 
                                     }
@@ -444,7 +454,7 @@ totalNumberOfReplaces++;
 }
 
 
-                        if(LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.REPLACE))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.REPLACE))
                         
                                     {
                                     this.logUtil!.putF("Total Number Of Replaces: " +totalNumberOfReplaces, this, this.ALL);

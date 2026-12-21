@@ -267,7 +267,7 @@ this.STAIRS_DOWN_CELL_TYPE= STAIRS_DOWN_CELL_TYPE;
     
 this.OTHER_CELL_TYPE= OTHER_CELL_TYPE;
     
-type= this.maxTileId -1;
+type= this.maxTileId -1 | 0;
     
 
                         if(geographicMapCellTypeArray[type] == 
@@ -284,7 +284,7 @@ type= this.maxTileId -1;
                             
                         }
                             
-type= this.maxTileId -2;
+type= this.maxTileId -2 | 0;
     
 
                         if(geographicMapCellTypeArray[type] == 
@@ -309,7 +309,7 @@ type= this.maxTileId -2;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.maxTileId -1;
+                        return this.maxTileId -1 | 0;
     
 }
 
@@ -319,7 +319,7 @@ type= this.maxTileId -2;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.maxTileId -2;
+                        return this.maxTileId -2 | 0;
     
 }
 

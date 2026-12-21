@@ -75,6 +75,8 @@ import { BasicGeographicMap } from '../../../../../../../org/allbinary/media/gra
         import { BaseDropCellPositionGenerator } from './BaseDropCellPositionGenerator.js';
 //sameFolderImports - not GWT import - same folder const BaseDropCellPositionGenerator
 
+const jr$imul = globalThis.Math.imul;
+
 export class AnyRandomDropCellPositionGenerator extends BaseDropCellPositionGenerator {
         
 
@@ -97,7 +99,7 @@ this.geographicMapInterface= geographicMapInterface;
     let tiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
     
 
-    let total: number = tiledLayer!.getColumns() *tiledLayer!.getRows();;
+    let total: number = jr$imul(tiledLayer!.getColumns(), tiledLayer!.getRows());;
     
 
     let randomColumn: number= 0;;

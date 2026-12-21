@@ -207,6 +207,8 @@ import { BasicMenuInputProcessor } from './BasicMenuInputProcessor.js';
 import { ImmediateCommandFormInputProcessor } from './ImmediateCommandFormInputProcessor.js';
 //sameFolderImports - not GWT import - same folder const ImmediateCommandFormInputProcessor
 
+const jr$imul = globalThis.Math.imul;
+
 export class GameCommandCanvas extends MyCanvas implements MenuListener, DisplayChangeEventListener, UpdateMyFontInterface {
         
 
@@ -397,16 +399,16 @@ this.repaintBehavior!.onChangeRepaint(this);
 
     public createRectangle(size: number): Rectangle{
 
-    let height: number = size *this.fontHeight;;
+    let height: number = jr$imul(size, this.fontHeight);;
     
 
-    let startY: number = (this.displayInfo!.getLastHeight() *2 /3) -height;;
+    let startY: number = (((this.displayInfo!.getLastHeight() *2 | 0) /3 | 0)) -height | 0;;
     
 
     let pointFactory: PointFactory = PointFactory.getInstance()!;;
     
 
-    let rectangle: Rectangle = new Rectangle(pointFactory!.createXY(30, startY), this.displayInfo!.getLastWidth() -30, startY);;
+    let rectangle: Rectangle = new Rectangle(pointFactory!.createXY(30, startY), (this.displayInfo!.getLastWidth() -30 | 0), startY);;
     
 
 

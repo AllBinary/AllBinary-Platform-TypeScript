@@ -83,7 +83,7 @@ this.BASIC_COLOR_ARRAY[this.colorIndex]= basicDefaultColor;
     
 this.INDEX_TO_COLOR[this.colorIndex]= basicDefaultColor!.intValue();
     
-this.colorIndex++;
+this.colorIndex= this.colorIndex +1 | 0;
     
 }
 
@@ -115,7 +115,7 @@ this.colorIndex++;
 }
 
 
-    let ALPHA_MASK: number = globalThis.Math.trunc(0xFF000000);;
+    let ALPHA_MASK: number = -16777216;;
     
 basicColor= BasicColorFactory.getInstance()!.createInstanceAN(colorAsInt&ALPHA_MASK, colorAsInt&0x00FFFFFF, StringUtil.getInstance()!.EMPTY_STRING);
     

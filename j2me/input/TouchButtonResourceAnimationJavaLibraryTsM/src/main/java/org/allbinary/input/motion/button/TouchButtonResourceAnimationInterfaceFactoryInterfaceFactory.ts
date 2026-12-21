@@ -167,7 +167,7 @@ this.initImageCache(ImageCacheFactory.getInstance(), level);
 
     let progressCanvas: ProgressCanvas = ProgressCanvasFactory.getInstance()!;;
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 
     let touchButtonBlankResource: TouchButtonResource = TouchButtonBlankResource.getInstance()!;;
@@ -235,12 +235,12 @@ progressCanvas!.addPortion(portion, loadingString, index++);
 
                                     }
                                 
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 
     let imageCompleteUtil: ImageCompleteUtil = ImageCompleteUtil.getInstance()!;;
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonBlankResourceImage, touchButtonBlankResource!.RESOURCE);
     
@@ -248,7 +248,7 @@ this.add(touchButtonBlankResource!.RESOURCE, OneRowSpriteIndexedAnimationFactory
     
 this.add(touchButtonBlankResource!.HINT, nullAnimationFactory);
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonGenericActionResourceImage, touchButtonGenericActionResource!.RESOURCE);
     
@@ -256,13 +256,13 @@ this.add(touchButtonGenericActionResource!.RESOURCE, OneRowSpriteIndexedAnimatio
     
 this.add(touchButtonGenericActionResource!.HINT, nullAnimationFactory);
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonStartResourceImage, touchButtonStartResource!.RESOURCE);
     
 this.add(touchButtonStartResource!.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStartResourceImage, AnimationBehaviorFactory.getInstance()));
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonUpResourceImage, touchButtonUpResource!.RESOURCE);
     
@@ -270,7 +270,7 @@ this.add(touchButtonUpResource!.RESOURCE, OneRowSpriteIndexedAnimationFactory.cr
     
 this.add(touchButtonUpResource!.HINT, nullAnimationFactory);
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonDownResourceImage, touchButtonDownResource!.RESOURCE);
     
@@ -278,7 +278,7 @@ this.add(touchButtonDownResource!.RESOURCE, OneRowSpriteIndexedAnimationFactory.
     
 this.add(touchButtonDownResource!.HINT, nullAnimationFactory);
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonTurnLeftResourceImage, touchButtonTurnLeftResource!.RESOURCE);
     
@@ -286,7 +286,7 @@ this.add(touchButtonTurnLeftResource!.RESOURCE, OneRowSpriteIndexedAnimationFact
     
 this.add(touchButtonTurnLeftResource!.HINT, nullAnimationFactory);
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonTurnRightResourceImage, touchButtonTurnRightResource!.RESOURCE);
     
@@ -294,7 +294,7 @@ this.add(touchButtonTurnRightResource!.RESOURCE, OneRowSpriteIndexedAnimationFac
     
 this.add(touchButtonTurnRightResource!.HINT, nullAnimationFactory);
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonStrafeLeftResourceImage, touchButtonStrafeLeftResource!.RESOURCE);
     
@@ -302,7 +302,7 @@ this.add(touchButtonStrafeLeftResource!.RESOURCE, OneRowSpriteIndexedAnimationFa
     
 this.add(touchButtonStrafeLeftResource!.HINT, nullAnimationFactory);
     
-progressCanvas!.addPortion(portion, loadingString, index++);
+progressCanvas!.addPortion(portion, loadingString, ((index= index +1 | 0) - 1 | 0));
     
 imageCompleteUtil!.waitForImage(touchButtonStrafeRightResourceImage, touchButtonStrafeRightResource!.RESOURCE);
     

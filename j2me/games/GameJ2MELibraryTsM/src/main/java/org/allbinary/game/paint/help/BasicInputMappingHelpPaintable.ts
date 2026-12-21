@@ -173,7 +173,7 @@ key= keyList!.objectArray[index]! as Input;
 stringBuffer!.append(key.getName());
     
 
-                        if(index +1 < keyList!.size())
+                        if((index +1 | 0) < keyList!.size())
                         
                                     {
                                     
@@ -187,7 +187,7 @@ stringBuffer!.append(key.getName());
                                 
                         else {
                             
-                        if(index +2 == keyList!.size())
+                        if((index +2 | 0) == keyList!.size())
                         
                                     {
                                     stringBuffer!.append(commonSeps!.COMMA_SEP);

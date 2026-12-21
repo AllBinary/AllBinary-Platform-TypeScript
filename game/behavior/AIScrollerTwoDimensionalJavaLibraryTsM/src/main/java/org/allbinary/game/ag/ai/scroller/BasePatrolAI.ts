@@ -70,6 +70,9 @@ type ABHashtable<T = any, U = any> = typeof ABHashtable extends abstract new (..
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasePatrolAI extends BasicAI {
         
 
@@ -99,7 +102,7 @@ public constructor (hashtable: ABHashtable<any, any>, ownerLayerInterface: AllBi
                     
 this.maxDistance= hashtable.get(BasePatrolAI.MAX_DISTANCE) as Integer;
     
-this.currentDistance= this.maxDistance!.intValue();
+this.currentDistance= jr$int(this.maxDistance);
     
 }
 
@@ -119,7 +122,7 @@ this.changeDirectionIfReachedPacingAreaMax();
 
     let velocityProperties: BasicVelocityProperties = velocityInterfaceCompositeInterface!.getVelocityProperties()!;;
     
-this.xTotalDistance += velocityProperties!.getVelocityXBasicDecimalP()!.getScaled();
+this.xTotalDistance= this.xTotalDistance +velocityProperties!.getVelocityXBasicDecimalP()!.getScaled() | 0;
     
 }
 

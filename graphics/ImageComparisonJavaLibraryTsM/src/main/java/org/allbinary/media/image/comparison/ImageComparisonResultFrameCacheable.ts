@@ -50,6 +50,9 @@ import { CacheableInterface } from '../../../../../org/allbinary/logic/util/cach
         import { ImageComparisonResult } from './ImageComparisonResult.js';
 //sameFolderImports - not GWT import - same folder const ImageComparisonResult
 
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class ImageComparisonResultFrameCacheable
             extends Object
          implements CacheableInterface {
@@ -119,7 +122,7 @@ stringBuffer!.append(this.constructor.name.toString()!);
     
 stringBuffer!.append(" Frame: ");
     
-stringBuffer!.appendlong(this.getFrame());
+stringBuffer!.appendlong(jr$num(this.getFrame()));
     
 
 

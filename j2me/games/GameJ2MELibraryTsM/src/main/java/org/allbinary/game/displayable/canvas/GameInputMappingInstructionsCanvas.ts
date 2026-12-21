@@ -127,9 +127,9 @@ this.colorFillPaintable!.paint(graphics);
     
 graphics.setColor(this.foregroundColor);
     
-graphics.drawString(this.TITLE, halfWidth -beginWidth, this.fontHeight, this.anchor);
+graphics.drawString(this.TITLE, (halfWidth -beginWidth | 0), this.fontHeight, this.anchor);
     
-this.drawStringUtil!.drawCenterStrings(graphics, this.instructions, this.displayInfo!.getLastWidth(), this.fontHeight, halfWidth, 3 *this.fontHeight);
+this.drawStringUtil!.drawCenterStrings(graphics, this.instructions, this.displayInfo!.getLastWidth(), this.fontHeight, halfWidth, (3 *this.fontHeight | 0));
     
 super.paint(graphics);
     

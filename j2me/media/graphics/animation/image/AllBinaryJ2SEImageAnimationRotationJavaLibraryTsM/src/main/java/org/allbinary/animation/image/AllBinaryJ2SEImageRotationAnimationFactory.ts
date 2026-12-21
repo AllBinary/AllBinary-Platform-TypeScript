@@ -125,14 +125,14 @@ this.resizeCanvasForRotation= resizeCanvasForRotation;
     let features: Features = Features.getInstance()!;;
     
 
-                        if(this.resizeCanvasForRotation && !features.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL))
+                        if(this.resizeCanvasForRotation &&  !features.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL))
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ImageCopyUtil.getInstance()!.createImageScale(this.getImage(), 1.44, false);;
+                        return ImageCopyUtil.getInstance()!.createImageScale(this.getImage(), 1.440000057220459, false);;
     
 
                                     }

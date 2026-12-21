@@ -33,6 +33,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -70,7 +76,7 @@ export class PaymentFactory
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new org.allbinary.business.user.commerce.money.payment.Payment(request) as PaymentInterface;
+                        return new Payment(request) as PaymentInterface;
     
  }
  catch (caught: any) {
@@ -81,7 +87,7 @@ export class PaymentFactory
     let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.FACTORYERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR))
                         
                                     {
                                     logUtil!.put(commonStrings!.EXCEPTION, "PaymentFactory", commonStrings!.GET_INSTANCE, e);

@@ -41,6 +41,15 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class SmallLongFactory
             extends Object
          {
@@ -78,9 +87,9 @@ export class SmallLongFactory
 
 
                         for (
-    let index: number = value -1;index >= this.lastMin; index--)
+    let index: number = value -1 | 0;index >= this.lastMin; index--)
         {
-this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= new Long(index);
+this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= (index);
     
 }
 
@@ -89,9 +98,9 @@ this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= new Long(index);
 
 
                         for (
-    let index: number = negativeValue -1;index >= this.lastNegativeMin; index--)
+    let index: number = negativeValue -1 | 0;index >= this.lastNegativeMin; index--)
         {
-this.INTEGER_ARRAY[index]= new Long( -index);
+this.INTEGER_ARRAY[index]= (( -index | 0));
     
 }
 
@@ -136,7 +145,7 @@ this.MIN= value;
                         for (
     let index: number = this.POSITIVE_MAX -1;index >= this.lastMin; index--)
         {
-this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= new Long(index);
+this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= (index);
     
 }
 
@@ -147,7 +156,7 @@ this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= new Long(index);
                         for (
     let index: number = this.NEGATIVE_MAX -1;index >= this.lastNegativeMin; index--)
         {
-this.INTEGER_ARRAY[index]= new Long( -index);
+this.INTEGER_ARRAY[index]= (( -index | 0));
     
 }
 
@@ -172,7 +181,7 @@ private constructor (){
 
     public getInstanceNoThrow(index: number): Long{
 
-                        if(index +this.NEGATIVE_MAX > this.INTEGER_ARRAY.length -1)
+                        if(jr$ladd(index, this.NEGATIVE_MAX) > this.INTEGER_ARRAY.length -1)
                         
                                     {
                                     
@@ -188,14 +197,14 @@ private constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.INTEGER_ARRAY[(globalThis.Math.trunc(index)) +this.NEGATIVE_MAX]!;
+                        return this.INTEGER_ARRAY[(jr$l2i(index)) +this.NEGATIVE_MAX]!;
     
 }
 
 
     public getString(index: number): string{
 
-    let i: number = index +this.NEGATIVE_MAX;;
+    let i: number = index +this.NEGATIVE_MAX | 0;;
     
 
                         if(this.STRING_ARRAY[i] == 
@@ -203,7 +212,7 @@ private constructor (){
                                 )
                         
                                     {
-                                    this.STRING_ARRAY[i]= this.INTEGER_ARRAY[i]!.toString();
+                                    this.STRING_ARRAY[i]= jr$btext(jr$num(this.INTEGER_ARRAY[i]), jr$num, null);
     
 
                                     }

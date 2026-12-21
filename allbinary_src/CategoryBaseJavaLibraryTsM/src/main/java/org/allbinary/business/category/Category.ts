@@ -79,6 +79,12 @@ import { Document } from '../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -99,6 +105,9 @@ import { Node } from '../../../../org/w3c/dom/Node.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { CategoryInterface } from './CategoryInterface.js';
 //sameFolderImports - not GWT import - same folder const CategoryInterface
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class Category
             extends Object
@@ -144,7 +153,7 @@ export class Category
     
     private constructor$0(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, "Category(CategoryPropertiesFactoryInterface)");
@@ -197,7 +206,7 @@ this.log();
             
     public getRootFilePath(): AbPath{
 
-    let rootAbPath: AbPath = new AbPath(NOT_ROOT, StringUtil.getInstance()!.EMPTY_STRING);;
+    let rootAbPath: AbPath = new AbPath(Category.NOT_ROOT, StringUtil.getInstance()!.EMPTY_STRING);;
     
 
     let categoryInterface: CategoryInterface = this.categoryHierarchyInterface!.getRoot()!;;
@@ -280,7 +289,7 @@ this.typeVector!.add(this.PROPERTIES);
 this.removeDuplicateChild(categoryInterface);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF("adding", this, "addChild");
@@ -564,7 +573,7 @@ this.categoryHierarchyInterface= categoryHierarchyInterface;
 
     public isValid(): Boolean{
 
-                        if(!this.categoryPropertiesInterface!.isValid().valueOf())
+                        if(!jr$bool(this.categoryPropertiesInterface!.isValid()))
                         
                                     {
                                     
@@ -597,7 +606,7 @@ this.categoryHierarchyInterface= categoryHierarchyInterface;
     let categoryPropertiesInterface: CategoryPropertiesInterface = anyType as CategoryPropertiesInterface;;
     
 
-                        if(!categoryPropertiesInterface!.isValid().valueOf())
+                        if(!jr$bool(categoryPropertiesInterface!.isValid()))
                         
                                     {
                                     
@@ -620,7 +629,7 @@ this.categoryHierarchyInterface= categoryHierarchyInterface;
     let categoryInterface: CategoryInterface = anyType as CategoryInterface;;
     
 
-                        if(!categoryInterface!.isValid().valueOf())
+                        if(!jr$bool(categoryInterface!.isValid()))
                         
                                     {
                                     
@@ -718,7 +727,7 @@ categoryVector!.add(this.childCategoryVector);
             
     public log(){
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     

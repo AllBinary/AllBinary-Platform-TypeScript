@@ -89,6 +89,10 @@ import { XmlRpcRemoteHighScoresClient } from './XmlRpcRemoteHighScoresClient.js'
 import { RemoteHighScores } from './RemoteHighScores.js';
 //sameFolderImports - not GWT import - same folder const RemoteHighScores
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class RemoteHighScoresProcessor
             extends Object
          implements RemoteHighScoresProcessorInterface {
@@ -122,7 +126,7 @@ HashtableUtil.getInstance()!.putAll(gameInfo!.toHashtable(), hashtable);
     
 hashtable.put(gameInfoData!.SOFTWARE_INFORMATION, remoteHighScores!.getSoftwareInformation()!.toString());
     
-hashtable.put(remoteHighScores!.ASCENDING, remoteHighScores!.getAscending()!.toString());
+hashtable.put(remoteHighScores!.ASCENDING, jr$btext(jr$bool(remoteHighScores!.getAscending()), jr$bool, null));
     
 
     let displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;

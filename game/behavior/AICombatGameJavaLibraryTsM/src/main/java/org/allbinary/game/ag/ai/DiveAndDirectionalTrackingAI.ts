@@ -299,10 +299,10 @@ this.lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
     let y: number = this.lastTrackingLayerInterface!.getYP()!;;
     
 
-    let yDistance: number = ownerLayerInterface!.getYP() -y -ownerLayerInterface!.getHeight();;
+    let yDistance: number = ownerLayerInterface!.getYP() -y -ownerLayerInterface!.getHeight() | 0;;
     
 
-    let xDistance: number = ownerLayerInterface!.getXP() -x -ownerLayerInterface!.getWidth();;
+    let xDistance: number = ownerLayerInterface!.getXP() -x -ownerLayerInterface!.getWidth() | 0;;
     
 
     let directionFactory: DirectionFactory = DirectionFactory.getInstance()!;;
@@ -321,7 +321,7 @@ this.lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
                                     }
                                 
                              else 
-                        if(yDistance <  -this.MIN_DISTANCE)
+                        if(yDistance <   -this.MIN_DISTANCE)
                         
                                     {
                                     this.directionOfTarget= directionFactory!.DOWN;
@@ -343,7 +343,7 @@ this.lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
                                     }
                                 
                              else 
-                        if(xDistance <  -this.MIN_DISTANCE)
+                        if(xDistance <   -this.MIN_DISTANCE)
                         
                                     {
                                     this.directionOfTarget= directionFactory!.RIGHT;
@@ -422,7 +422,7 @@ this.lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
                                     }
                                 
 
-                        if(ownerLayerInterface!.getXP() > x -3 && ownerLayerInterface!.getXP() < x +3)
+                        if(ownerLayerInterface!.getXP() > (x -3 | 0) && ownerLayerInterface!.getXP() < (x +3 | 0))
                         
                                     {
                                     this.setDive();
@@ -458,7 +458,7 @@ this.lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
                                     }
                                 
 
-                        if(ownerLayerInterface!.getYP() > y -3 && ownerLayerInterface!.getYP() < y +3)
+                        if(ownerLayerInterface!.getYP() > (y -3 | 0) && ownerLayerInterface!.getYP() < (y +3 | 0))
                         
                                     {
                                     this.setDive();
@@ -568,7 +568,7 @@ this.aiVistor!.visit(this);
                         
                                     {
                                     
-                        if(this.getOwnerLayerInterface()!.getYP() > this.lastTrackingLayerInterface!.getYP() +this.MIN_DISTANCE)
+                        if(this.getOwnerLayerInterface()!.getYP() > (this.lastTrackingLayerInterface!.getYP() +this.MIN_DISTANCE | 0))
                         
                                     {
                                     
@@ -598,7 +598,7 @@ this.aiVistor!.visit(this);
                         
                                     {
                                     
-                        if(this.getOwnerLayerInterface()!.getYP() < this.lastTrackingLayerInterface!.getYP() +this.MIN_DISTANCE)
+                        if(this.getOwnerLayerInterface()!.getYP() < (this.lastTrackingLayerInterface!.getYP() +this.MIN_DISTANCE | 0))
                         
                                     {
                                     
@@ -628,7 +628,7 @@ this.aiVistor!.visit(this);
                         
                                     {
                                     
-                        if(this.getOwnerLayerInterface()!.getXP() > this.lastTrackingLayerInterface!.getXP() +this.MIN_DISTANCE)
+                        if(this.getOwnerLayerInterface()!.getXP() > (this.lastTrackingLayerInterface!.getXP() +this.MIN_DISTANCE | 0))
                         
                                     {
                                     
@@ -658,7 +658,7 @@ this.aiVistor!.visit(this);
                         
                                     {
                                     
-                        if(this.getOwnerLayerInterface()!.getXP() < this.lastTrackingLayerInterface!.getXP() +this.MIN_DISTANCE)
+                        if(this.getOwnerLayerInterface()!.getXP() < (this.lastTrackingLayerInterface!.getXP() +this.MIN_DISTANCE | 0))
                         
                                     {
                                     
@@ -716,6 +716,8 @@ this.list.add(trackingEvent);
                                     TrackingEventHandler.getInstance()!.removeListener(this);
     
 DestroyedEventHandler.getInstance()!.removeListener(this);
+    
+this.list.clear();
     
 
                                     }

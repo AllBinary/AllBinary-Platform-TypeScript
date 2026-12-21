@@ -139,6 +139,8 @@ import { TitleProgressBarSetProgressRunnable } from './TitleProgressBarSetProgre
 import { TitleProgressBarPortionSetProgressRunnable } from './TitleProgressBarPortionSetProgressRunnable.js';
 //sameFolderImports - not GWT import - same folder const TitleProgressBarPortionSetProgressRunnable
 
+const jr$fround = globalThis.Math.fround;
+
 export class AndroidBasicTitleProgressBar extends ProgressCanvas implements DisplayChangeEventListener {
         
 
@@ -390,7 +392,7 @@ this.animation= NullAnimationFactory.getFactoryInstance()!.getInstance(0);
                             
  }
  catch (caught: any) {
- if (caught instanceof IllegalArgumentException) {
+ if (caught instanceof IllegalArgumentException || caught?.name === 'java.lang.NumberFormatException') {
   const e = caught;
   
 this.logUtil!.putF("IllegalArgumentException " +ExceptionUtil.getInstance()!.getStackTrace(e), this, "loadProgressImages");
@@ -599,7 +601,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "setValue", e);
                         if(this.IMAGE[index] == NullImage.NULL_IMAGE)
                         
                                     {
-                                    this.IMAGE[index]= ImageScaleUtil.getInstance()!.createImage2(ImageCacheFactory.getInstance(), image, lastWidth, image.getWidth(), lastHeight -20, image.getHeight(), false);
+                                    this.IMAGE[index]= ImageScaleUtil.getInstance()!.createImage2(ImageCacheFactory.getInstance(), image, jr$fround(lastWidth), jr$fround(image.getWidth()), jr$fround(jr$fround(lastHeight) -20), jr$fround(image.getHeight()), false);
     
 
                                     }
@@ -609,13 +611,13 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "setValue", e);
                                 
                         else {
                             
-    let nextIndex: number = index +1;;
+    let nextIndex: number = index +1 | 0;;
     
 
                         if(this.IMAGE[nextIndex] == NullImage.NULL_IMAGE)
                         
                                     {
-                                    this.IMAGE[nextIndex]= ImageScaleUtil.getInstance()!.createImage2(ImageCacheFactory.getInstance(), image, lastWidth, image.getWidth(), lastHeight -28, image.getHeight(), false);
+                                    this.IMAGE[nextIndex]= ImageScaleUtil.getInstance()!.createImage2(ImageCacheFactory.getInstance(), image, jr$fround(lastWidth), jr$fround(image.getWidth()), jr$fround(jr$fround(lastHeight) -28), jr$fround(image.getHeight()), false);
     
 
                                     }

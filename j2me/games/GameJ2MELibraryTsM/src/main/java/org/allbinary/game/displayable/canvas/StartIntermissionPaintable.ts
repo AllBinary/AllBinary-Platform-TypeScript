@@ -185,7 +185,7 @@ this.basicSetColorUtil!.setBasicColorP3(graphics, this.basicColor, this.color);
                                 
 beginWidth= this.lastWidth[index]!;
     
-graphics.drawString(this.stringArray[index]!, displayInfo!.getLastHalfWidth() -beginWidth, displayInfo!.getLastHalfHeight() -this.lineYOffsetArray[index], this.anchor);
+graphics.drawString(this.stringArray[index]!, (displayInfo!.getLastHalfWidth() -beginWidth | 0), (displayInfo!.getLastHalfHeight() -this.lineYOffsetArray[index] | 0), this.anchor);
     
 }
 

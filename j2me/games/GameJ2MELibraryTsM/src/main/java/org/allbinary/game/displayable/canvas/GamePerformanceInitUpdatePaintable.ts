@@ -64,12 +64,14 @@ import { InitUpdatePaintable } from '../../../../../org/allbinary/graphics/paint
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$imul = globalThis.Math.imul;
+
 export class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements UpdateMyFontInterface {
         
 
     private readonly halfHeight: number = DisplayInfoSingleton.getInstance()!.getLastHalfHeight()!;
 
-    private readonly yArray: number[] = [this.halfHeight +30,this.halfHeight +30,this.halfHeight +30 +15,this.halfHeight +30 +15,this.halfHeight +30 +30,this.halfHeight +30 +30,this.halfHeight +30 +45,this.halfHeight +30 +45];
+    private readonly yArray: number[] = [(this.halfHeight +30 | 0),(this.halfHeight +30 | 0),(this.halfHeight +30 +15 | 0),(this.halfHeight +30 +15 | 0),(this.halfHeight +30 +30 | 0),(this.halfHeight +30 +30 | 0),(this.halfHeight +30 +45 | 0),(this.halfHeight +30 +45 | 0)];
 
     private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
@@ -125,7 +127,7 @@ graphics.setColor(this.RED);
 
 
                         for (
-    let index: number = size;index >= 0; index -= 2)
+    let index: number = size;index >= 0; index= index -2 | 0)
         {
 charArray= this.baseRefreshHelperCharArray[index]!;
     
@@ -137,7 +139,7 @@ size3= charArray2!.length;
     
 graphics.drawChars(charArray, 0, size2, 0, this.yArray[index]!, 0);
     
-graphics.drawChars(charArray2, 0, size3, size2 *this.defaultStringWidth, this.yArray[index +1]!, 0);
+graphics.drawChars(charArray2, 0, size3, jr$imul(size2, this.defaultStringWidth), this.yArray[index +1]!, 0);
     
 }
 

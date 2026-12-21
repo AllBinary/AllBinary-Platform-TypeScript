@@ -40,13 +40,17 @@ import { Time } from '../../../../../org/allbinary/business/time/Time.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+
 export class TimeCreated extends Time {
         
 
     public constructor(...args: any[]) {
         if(args.length === 1 && typeof args[0] === 'string') {
             const time = args[0];
-            super(time);
+            super(jr$lparse(time));
             this.constructor$0(time);
             
         }

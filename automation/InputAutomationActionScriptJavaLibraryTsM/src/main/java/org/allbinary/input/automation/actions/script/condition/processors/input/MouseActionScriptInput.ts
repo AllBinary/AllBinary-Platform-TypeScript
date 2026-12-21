@@ -97,6 +97,9 @@ import { MouseActionScriptInputData } from './MouseActionScriptInputData.js';
 import { MouseInputAutomationProcessor } from './MouseInputAutomationProcessor.js';
 //sameFolderImports - not GWT import - same folder const MouseInputAutomationProcessor
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class MouseActionScriptInput extends BasicProfileActionScriptInput implements MouseActionScriptInputInterface {
         
 
@@ -111,7 +114,7 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
     private mouseActionScriptInputJPanel: MouseActionScriptInputJPanel;
 
 public constructor (node: Node){
-            super(NAME, node);
+            super(MouseActionScriptInput.NAME, node);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -149,7 +152,7 @@ this.point= new Point();
                                     
     let buttons: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.setButtonClicks(Integer.valueOf(buttons)!.intValue());
+this.setButtonClicks(jr$int(Integer.valueOf(buttons)));
     
 
                                     }
@@ -177,7 +180,7 @@ this.setButtonClicks(Integer.valueOf(buttons)!.intValue());
     let mouseYInteger: Integer = Integer.valueOf(mouseYString)!;;
     
 
-    let newPoint: Point = new Point(mouseXInteger!.intValue(), mouseYInteger!.intValue());;
+    let newPoint: Point = new Point(jr$int(mouseXInteger), jr$int(mouseYInteger));;
     
 this.setPoint(newPoint);
     
@@ -215,7 +218,7 @@ this.mouseActionScriptInputJPanel= new MouseActionScriptInputJPanel(this);
 
 
 public constructor (){
-            super(NAME);
+            super(MouseActionScriptInput.NAME);
                     
 
                             //For kotlin this is before the body of the constructor.

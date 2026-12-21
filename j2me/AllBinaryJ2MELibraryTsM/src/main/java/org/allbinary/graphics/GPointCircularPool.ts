@@ -61,7 +61,7 @@ this.OBJECT_ARRAY= new Array(size);
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 this.OBJECT_ARRAY[index]= CustomGPoint.getInstance3(0, 0);
     

@@ -57,6 +57,8 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
         import { BasicGraphicsPipeline } from './BasicGraphicsPipeline.js';
 //sameFolderImports - not GWT import - same folder const BasicGraphicsPipeline
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+
 export class GraphicsPipeline extends BasicGraphicsPipeline {
         
 
@@ -86,7 +88,7 @@ public constructor (points: BasicArrayList){
     let index: number = 0;index < size; index++)
         {
 
-    let secondPoint: GPoint = pointBasicArrayList!.get(index) as GPoint;;
+    let secondPoint: GPoint = this.pointBasicArrayList!.get(index) as GPoint;;
     
 
     let secondX: number = (secondPoint!.getX() *Math.cos(aTheta)) -(secondPoint!.getY() *Math.sin(aTheta));;
@@ -95,7 +97,7 @@ public constructor (points: BasicArrayList){
     let secondY: number = (secondPoint!.getX() *Math.sin(aTheta)) +(secondPoint!.getY() *Math.cos(aTheta));;
     
 
-    let point: GPoint = PointFactory.getInstance()!.createXY((globalThis.Math.trunc(secondX)), (globalThis.Math.trunc(secondY)))!;;
+    let point: GPoint = PointFactory.getInstance()!.createXY((jr$d2i(secondX)), (jr$d2i(secondY)))!;;
     
 newVector!.add(point);
     

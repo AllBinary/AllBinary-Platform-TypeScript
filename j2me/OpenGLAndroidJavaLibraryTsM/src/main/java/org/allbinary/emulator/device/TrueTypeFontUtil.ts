@@ -101,6 +101,11 @@ import { AndroidImmutableImage } from '../../../../org/microemu/android/device/A
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { TrueTypeFontUtilBase } from './TrueTypeFontUtilBase.js';
 //sameFolderImports - not GWT import - same folder const TrueTypeFontUtilBase
+
+const jr$fround = globalThis.Math.fround;
+const jr$imul = globalThis.Math.imul;
+function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 //TTF
 export class TrueTypeFontUtil extends TrueTypeFontUtilBase {
         
@@ -178,28 +183,28 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.EXCEPTION, e);
                         
                                     {
                                     
-    let cellsPerRow2: number = this.CELLS_PER_ROW *2;;
+    let cellsPerRow2: number = this.CELLS_PER_ROW *2 | 0;;
     
 
-    let cellsPerRow3: number = this.CELLS_PER_ROW *3;;
+    let cellsPerRow3: number = this.CELLS_PER_ROW *3 | 0;;
     
 
-    let cellsPerRow4: number = this.CELLS_PER_ROW *4;;
+    let cellsPerRow4: number = this.CELLS_PER_ROW *4 | 0;;
     
 
-    let cellsPerRow5: number = this.CELLS_PER_ROW *5;;
+    let cellsPerRow5: number = this.CELLS_PER_ROW *5 | 0;;
     
 
-    let cellsPerRow6: number = this.CELLS_PER_ROW *6;;
+    let cellsPerRow6: number = this.CELLS_PER_ROW *6 | 0;;
     
 
-    let cellsPerRow7: number = this.CELLS_PER_ROW *7;;
+    let cellsPerRow7: number = this.CELLS_PER_ROW *7 | 0;;
     
 
     let typeface: Typeface = Typeface.DEFAULT;;
     
 
-    let textureSize: number = this.getAsTextureSize(this.CELLS_PER_ROW *cellSize)!;;
+    let textureSize: number = this.getAsTextureSize(jr$imul(this.CELLS_PER_ROW, cellSize))!;;
     
 
     let bitmap: Bitmap = Bitmap.createBitmap(textureSize, textureSize, Bitmap.Config.ARGB_8888)!;;
@@ -214,7 +219,7 @@ paint.setTypeface(typeface);
     
 paint.setTextSize(this.realFontSize);
     
-paint.setAlpha(globalThis.Math.trunc(basicColor!.alpha));
+paint.setAlpha(basicColor!.alpha);
     
 paint.setColor(basicColor!.intValue());
     
@@ -252,11 +257,11 @@ this._characterWidth[index]= bounds.right;
 
                                     }
                                 
-x= (index % this.CELLS_PER_ROW) *cellSize;
+x= jr$imul((jr$rem(index, this.CELLS_PER_ROW)), cellSize);
     
-x += (cellSize>>1);
+x= x +(cellSize>>1) | 0;
     
-x -= (this._characterWidth[index]>>1);
+x= x -(this._characterWidth[index]>>1) | 0;
     
 y= 0;
     
@@ -264,7 +269,7 @@ y= 0;
                         if(index >= this.CELLS_PER_ROW)
                         
                                     {
-                                    y += cellSize;
+                                    y= y +cellSize | 0;
     
 
                                     }
@@ -273,7 +278,7 @@ y= 0;
                         if(index >= cellsPerRow2)
                         
                                     {
-                                    y += cellSize;
+                                    y= y +cellSize | 0;
     
 
                                     }
@@ -282,7 +287,7 @@ y= 0;
                         if(index >= cellsPerRow3)
                         
                                     {
-                                    y += cellSize;
+                                    y= y +cellSize | 0;
     
 
                                     }
@@ -291,7 +296,7 @@ y= 0;
                         if(index >= cellsPerRow4)
                         
                                     {
-                                    y += cellSize;
+                                    y= y +cellSize | 0;
     
 
                                     }
@@ -300,7 +305,7 @@ y= 0;
                         if(index >= cellsPerRow5)
                         
                                     {
-                                    y += cellSize;
+                                    y= y +cellSize | 0;
     
 
                                     }
@@ -309,7 +314,7 @@ y= 0;
                         if(index >= cellsPerRow6)
                         
                                     {
-                                    y += cellSize;
+                                    y= y +cellSize | 0;
     
 
                                     }
@@ -318,16 +323,16 @@ y= 0;
                         if(index >= cellsPerRow7)
                         
                                     {
-                                    y += cellSize;
+                                    y= y +cellSize | 0;
     
 
                                     }
                                 
-y += cellSize;
+y= y +cellSize | 0;
     
-y -= (cellSize>>2);
+y= y -(cellSize>>2) | 0;
     
-canvas.drawText(this.characterArray, 0, 1, x -3, y -6, paint);
+canvas.drawText(this.characterArray, 0, 1, jr$fround(jr$fround(x) -3), jr$fround(jr$fround(y) -6), paint);
     
 }
 
@@ -369,7 +374,7 @@ this.fontImage= this.preResourceImageUtil!.encapsulate(image) as OpenGLESImage;
     
 paint.setTypeface(typeface);
     
-paint.setTextSize(fontSize);
+paint.setTextSize(jr$fround(fontSize));
     
 paint.setARGB(255, 255, 255, 255);
     

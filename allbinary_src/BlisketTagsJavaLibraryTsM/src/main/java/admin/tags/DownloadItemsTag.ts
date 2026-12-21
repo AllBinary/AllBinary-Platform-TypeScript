@@ -35,6 +35,9 @@ import { DownloadItemsRequestHelperFactory } from '../../admin/taghelpers/Downlo
 import { AbResponseHandler } from '../../org/allbinary/logic/communication/http/request/AbResponseHandler.js';
 //not GWT import const AbResponseHandler
 
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
 
 
 
@@ -88,7 +91,7 @@ this.setTagRequestHelperFactory(new DownloadItemsRequestHelperFactory());
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.BACKUP) != 0 && this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.RESTORE) != 0 && this.getCommand()!.compareTo(this.commonStrings!.CREATE) != 0 && this.getCommand()!.compareTo(this.commonStrings!.DROP) != 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.BACKUP) != 0 && this.getCommand()!.compareTo(GLOBALS2.RESTORE) != 0 && this.getCommand()!.compareTo(this.commonStrings!.CREATE) != 0 && this.getCommand()!.compareTo(this.commonStrings!.DROP) != 0)
                         
                                     {
                                     

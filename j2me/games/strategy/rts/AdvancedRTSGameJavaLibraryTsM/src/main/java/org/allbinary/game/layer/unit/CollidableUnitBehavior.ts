@@ -340,16 +340,16 @@ this.chase(ownerLayer, collidableInterfaceCompositeInterface);
                         
                                     {
                                     
-    let diff: number = ownerLayer!.getWidth() +1;;
+    let diff: number = ownerLayer!.getWidth() +1 | 0;;
     
-this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer,  -diff, 0, partialPositionList);
+this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer, ( -diff | 0), 0, partialPositionList);
     
 
                         if(!dropCellPositionHistory!.anyCellPositionWithDrop(partialPositionList))
                         
                                     {
                                     
-    let x: number = unitLayer!.getXP() -diff;;
+    let x: number = unitLayer!.getXP() -diff | 0;;
     
 
     let y: number = ownerLayer!.getYP()!;;
@@ -370,7 +370,7 @@ this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, unitLayer, dif
                         
                                     {
                                     
-    let x: number = unitLayer!.getXP() +diff;;
+    let x: number = unitLayer!.getXP() +diff | 0;;
     
 
     let y: number = unitLayer!.getYP()!;;
@@ -392,9 +392,9 @@ unitLayer!.setPosition(x, y, unitLayer!.getZP());
                         
                                     {
                                     
-    let diff: number = ownerLayer!.getHeight() +1;;
+    let diff: number = ownerLayer!.getHeight() +1 | 0;;
     
-this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer, 0,  -diff, partialPositionList);
+this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer, 0, ( -diff | 0), partialPositionList);
     
 
                         if(!dropCellPositionHistory!.anyCellPositionWithDrop(partialPositionList))
@@ -404,7 +404,7 @@ this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, ownerLayer, 0,
     let x: number = ownerLayer!.getXP()!;;
     
 
-    let y: number = unitLayer!.getYP() -diff;;
+    let y: number = unitLayer!.getYP() -diff | 0;;
     
 x= tiledLayerUtil!.keepOnMapX(tiledLayer, x, ownerLayer!.getWidth());
     
@@ -425,7 +425,7 @@ this.layerPartialCellPositionsUtil!.getAllDXY(basicGeographicMap, unitLayer, 0, 
     let x: number = unitLayer!.getXP()!;;
     
 
-    let y: number = unitLayer!.getYP() +diff;;
+    let y: number = unitLayer!.getYP() +diff | 0;;
     
 x= tiledLayerUtil!.keepOnMapX(tiledLayer, x, unitLayer!.getWidth());
     

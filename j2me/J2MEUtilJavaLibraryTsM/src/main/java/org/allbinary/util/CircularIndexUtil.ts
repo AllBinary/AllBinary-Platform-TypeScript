@@ -105,7 +105,7 @@ this.setIndex(index);
                                     }
                                 
                         else {
-                            this.index++;
+                            this.index= this.index +1 | 0;
     
 
                         }
@@ -130,7 +130,7 @@ this.setIndex(index);
                                     }
                                 
                         else {
-                            this.index--;
+                            this.index= this.index -1 | 0;
     
 
                         }
@@ -176,7 +176,7 @@ this.index= index;
     public setSize(size: number){
 this.size= size;
     
-this.lastIndex= size -1;
+this.lastIndex= size -1 | 0;
     
 this.index= 0;
     

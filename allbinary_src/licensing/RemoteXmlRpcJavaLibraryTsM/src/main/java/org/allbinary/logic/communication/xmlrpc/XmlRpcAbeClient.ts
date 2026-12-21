@@ -147,9 +147,9 @@ this.clientInfo= clientInfo;
                         if(clientInfo!.getNumberOfLicenseServers() > 1)
                         
                                     {
-                                    this.maxServers= clientInfo!.getNumberOfLicenseServers() -2;
+                                    this.maxServers= clientInfo!.getNumberOfLicenseServers() -2 | 0;
     
-this.start= this.myRandomFactory!.getAbsoluteNextInt(this.maxServers) +1;
+this.start= this.myRandomFactory!.getAbsoluteNextInt(this.maxServers) +1 | 0;
     
 
                                     }
@@ -203,10 +203,10 @@ ForcedLogUtil.log(this.commonStrings!.NOT_IMPLEMENTED, this);
             
     tryAnother(anyType: any): any{
 
-                        if(getServer() < getMaxServers())
+                        if(this.getServer() < this.getMaxServers())
                         
                                     {
-                                    this.setServer(getServer() +1);
+                                    this.setServer((this.getServer() +1 | 0));
     
 
                                     }
@@ -218,7 +218,7 @@ ForcedLogUtil.log(this.commonStrings!.NOT_IMPLEMENTED, this);
                         }
                             
 
-                        if(getServer() != getStart() && !isIsDone())
+                        if(this.getServer() != this.getStart() &&  !this.isIsDone())
                         
                                     {
                                     

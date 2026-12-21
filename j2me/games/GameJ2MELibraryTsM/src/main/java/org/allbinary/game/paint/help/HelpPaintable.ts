@@ -72,6 +72,8 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$imul = globalThis.Math.imul;
+
 export class HelpPaintable extends Paintable implements UpdateMyFontInterface {
         
 
@@ -151,7 +153,7 @@ this.myFontProcessor!.process(graphics);
     
 graphics.setColor(this.basicColor!.intValue());
     
-graphics.drawString(this.title, halfWidth -this.titleBeginWidth, this.charHeight, this.anchor);
+graphics.drawString(this.title, (halfWidth -this.titleBeginWidth | 0), this.charHeight, this.anchor);
     
 
     let size: number = this.inputInfo!.length
@@ -164,7 +166,7 @@ graphics.drawString(this.title, halfWidth -this.titleBeginWidth, this.charHeight
                         for (
     let index: number = 0;index < size; index++)
         {
-graphics.drawString(this.inputInfo[index]!, halfWidth -this.beginWidthArray[index], (index +3) *this.charHeight, this.anchor);
+graphics.drawString(this.inputInfo[index]!, (halfWidth -this.beginWidthArray[index] | 0), jr$imul((index +3), this.charHeight), this.anchor);
     
 }
 

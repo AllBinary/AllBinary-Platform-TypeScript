@@ -60,11 +60,11 @@ export class AngleIncrementInfoFactory
 }
 
 
-    private readonly angleIncrementInfo: AngleIncrementInfo[] = new Array(globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE));
+    private readonly angleIncrementInfo: AngleIncrementInfo[] = new Array(AngleFactory.getInstance()!.TOTAL_ANGLE);
 
     public getAt(angleIncrement: number): AngleIncrementInfo{
 
-    let halfAngleIncrement: number = (globalThis.Math.trunc(angleIncrement)>>1);;
+    let halfAngleIncrement: number = (angleIncrement>>1);;
     
 
     let angleIncrementInfo: AngleIncrementInfo;;

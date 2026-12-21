@@ -84,6 +84,10 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { CapturedBufferedImagesCacheSingleton } from './CapturedBufferedImagesCacheSingleton.js';
 //sameFolderImports - not GWT import - same folder const CapturedBufferedImagesCacheSingleton
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class CapturedImageInputOutput
             extends Object
          implements ImageIOInterface {
@@ -127,7 +131,7 @@ this.save(capturedBufferedImageCacheable!.getBufferedImage(), frame);
     
 filePathStringBuffer!.append(ImageOutputData.SAVE_PATH);
     
-filePathStringBuffer!.append(LongUtil.fillIn(frame.toString()));
+filePathStringBuffer!.append(LongUtil.fillIn(jr$btext(jr$num(frame), jr$num, null)));
     
 filePathStringBuffer!.append(MediaDataFactory.getInstance()!.JPG.getExtension());
     

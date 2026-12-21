@@ -74,7 +74,7 @@ this.circularIndexUtil!.next();
     
 highScores= this.highScoresArrayP[this.circularIndexUtil!.getIndex()]!;
     
-index++;
+index= index +1 | 0;
     
 }
 

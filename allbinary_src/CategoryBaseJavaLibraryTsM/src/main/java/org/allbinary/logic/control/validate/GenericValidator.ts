@@ -64,7 +64,7 @@ public constructor (){
 }
 
 
-    public toValidationInfoNode(document: org.w3c.dom.Document): Node{
+    public toValidationInfoNode(document: Document): Node{
 
 
 

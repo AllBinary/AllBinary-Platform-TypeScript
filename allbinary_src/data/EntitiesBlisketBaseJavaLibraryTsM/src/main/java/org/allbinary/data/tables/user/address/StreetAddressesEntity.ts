@@ -22,8 +22,6 @@
         
             import { Integer } from '../../../../../../java/lang/Integer.js';
         
-            import { Long } from '../../../../../../java/lang/Long.js';
-        
 import { Calendar } from '../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -75,6 +73,12 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
 type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringUtil;
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -95,6 +99,11 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { StreetAddressesEntityInterface } from './StreetAddressesEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const StreetAddressesEntityInterface
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesEntityInterface {
         
@@ -130,12 +139,12 @@ this.userName= userName;
     
 whereHashMap!.put(UserData.USERNAME, this.userName);
     
-whereHashMap!.put(StreetAddressData.ID, index.toString() as string);
+whereHashMap!.put(StreetAddressData.ID, jr$btext(jr$int(index), jr$int, null) as string);
     
 super.deleteWhere(whereHashMap);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "remove");
@@ -149,7 +158,7 @@ super.deleteWhere(whereHashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "remove", e);
@@ -166,9 +175,9 @@ super.deleteWhere(whereHashMap);
 add(...args: any[]): any {
    
    
-    if (args.length === 1) return this.add$overload1(args[0]);
-   
     if (args.length === 2 && typeof args[1] === 'string') return this.add$overload2(args[0], args[1]);
+   
+    if (args.length === 1) return this.add$overload1(args[0]);
    
    throw new TypeError('No matching overload: add'); }
   
@@ -205,16 +214,16 @@ values.add(address.getCountry());
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 values.add(time);
     
 super.insert(values);
     
-this.setDefault(getLastId());
+this.setDefault(this.getLastId());
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "add");
@@ -228,7 +237,7 @@ this.setDefault(getLastId());
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "add", e);
@@ -260,7 +269,7 @@ super.updateWhere(whereKeyValuePairs, addressHashMap);
 this.setDefault(address.getId());
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "update");
@@ -274,7 +283,7 @@ this.setDefault(address.getId());
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "add", e);
@@ -361,7 +370,7 @@ keyAndValue!.put(UserData.USERNAME, this.userName);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.GET, e);
@@ -389,7 +398,7 @@ keyAndValue!.put(UserData.USERNAME, this.userName);
     
 keyAndValue!.put(UserData.USERNAME, this.userName);
     
-keyAndValue!.put(StreetAddressData.ID, index.toString());
+keyAndValue!.put(StreetAddressData.ID, jr$btext(jr$int(index), jr$int, null));
     
 
     let addressHashMap: HashMap<any, any> = super.getRow(keyAndValue)!;;
@@ -425,7 +434,7 @@ keyAndValue!.put(StreetAddressData.ID, index.toString());
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, this.commonStrings!.GET, e);
@@ -470,7 +479,7 @@ addressHashMap= super.getRow(updateKeyAndValue);
     let streetAddress: StreetAddress = new StreetAddress(addressHashMap);;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "getDefault");
@@ -489,7 +498,7 @@ addressHashMap= super.getRow(updateKeyAndValue);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF("No Default Address Found", this, "getDefault");
@@ -512,7 +521,7 @@ addressHashMap= super.getRow(updateKeyAndValue);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "getDefault", e);
@@ -568,7 +577,7 @@ updateKeyAndValue!.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT);
 super.updateWhere(whereKeyAndValue, updateKeyAndValue);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "setDefault");
@@ -582,7 +591,7 @@ super.updateWhere(whereKeyAndValue, updateKeyAndValue);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "setShippingAddress", e);

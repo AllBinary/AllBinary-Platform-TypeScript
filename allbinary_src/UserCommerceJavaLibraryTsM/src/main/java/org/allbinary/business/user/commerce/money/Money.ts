@@ -62,6 +62,22 @@ type CommonPhoneStrings<T = any, U = any> = typeof CommonPhoneStrings extends ab
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$d2l(a: number): any { return jr$safe(a) ? globalThis.Math.trunc(a) + 0 : a !== a ? 0 : a >= 9223372036854775807 ? jr$big('9223372036854775807') : a <= -9223372036854775808 ? jr$big('-9223372036854775808') : jr$big(globalThis.Math.trunc(a)); }
+const jr$fround = globalThis.Math.fround;
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$lit(a: string): any { return (globalThis as any).BigInt(a); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; } return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class Money
             extends Object
          {
@@ -96,13 +112,13 @@ export class Money
     }
     
     private constructor$0(money: Money): void {
-        this.units= new Long(money.getUnits());
+        this.units= (money.getUnits());
     
 
     }
     
     private constructor$1(): void {
-        this.units= new Long(0);
+        this.units= (0);
     
 
     }
@@ -114,7 +130,7 @@ export class Money
                                  && StringValidationUtil.getInstance()!.isNumber(usDollarStr))
                         
                                     {
-                                    this.units= new Long(convertUsdToUnits(usDollarStr));
+                                    this.units= (this.convertUsdToUnits(usDollarStr));
     
 
                                     }
@@ -123,7 +139,7 @@ export class Money
     }
     
     private constructor$3(units: number): void {
-        this.units= new Long(units);
+        this.units= (units);
     
 
     }
@@ -132,7 +148,7 @@ export class Money
 
                         if(this.units != 
                                     null
-                                 && this.units.longValue() > 0 && this.units.longValue() < Long.MAX_VALUE)
+                                 && jr$num(this.units) > 0 && jr$num(this.units) < jr$lit('9223372036854775807'))
                         
                                     {
                                     
@@ -159,9 +175,9 @@ export class Money
 add(...args: any[]): any {
    
    
-    if (args.length === 1) return this.add$overload1(args[0]);
-   
     if (args.length === 1 && typeof args[0] === 'string') return this.add$overload2(args[0]);
+   
+    if (args.length === 1) return this.add$overload1(args[0]);
    
    throw new TypeError('No matching overload: add'); }
   
@@ -172,33 +188,33 @@ this.add(moreMoney!.toString());
 
 
     public add$overload2(usDollarStr: string){
-this.units= new Long(this.units.longValue() +convertUsdToUnits(usDollarStr));
+this.units= (jr$ladd(jr$num(this.units), this.convertUsdToUnits(usDollarStr)));
     
 }
 
 
     public subtract(usDollarStr: string){
-this.units= new Long(this.units.longValue() -convertUsdToUnits(usDollarStr));
+this.units= (jr$lsub(jr$num(this.units), this.convertUsdToUnits(usDollarStr)));
     
 }
 
 multiply(...args: any[]): any {
    
    
-    if (args.length === 1) return this.multiply$overload1(args[0]);
-   
     if (args.length === 1 && typeof args[0] === 'number') return this.multiply$overload2(args[0]);
+   
+    if (args.length === 1) return this.multiply$overload1(args[0]);
    
    throw new TypeError('No matching overload: multiply'); }
   
     public multiply$overload1(multiplier: number){
-this.units= new Long(new number(this.units.longValue() *multiplier).longValue());
+this.units= (jr$d2l(jr$num((jr$fround(Number(jr$num(this.units)) *jr$num(multiplier))))));
     
 }
 
 
     public multiply$overload2(multiplier: number){
-this.units= new Long(this.units.longValue() *multiplier);
+this.units= (jr$lmul(jr$num(this.units), multiplier));
     
 }
 
@@ -212,12 +228,12 @@ this.units= new Long(this.units.longValue() *multiplier);
                         
                                     {
                                     
-    let dollar: number = this.units.longValue() /100;;
+    let dollar: number = jr$ldiv(jr$num(this.units), 100);;
     
 
-    let cents: number = this.units.longValue() -(dollar *100);;
+    let cents: number = jr$lsub(jr$num(this.units), (jr$lmul(dollar, 100)));;
     
-stringBuffer!.append(new Long(dollar).toString());
+stringBuffer!.append(jr$btext(jr$num((dollar)), jr$num, null));
     
 stringBuffer!.append(AbPathData.getInstance()!.EXTENSION_SEP);
     
@@ -230,7 +246,7 @@ stringBuffer!.append(AbPathData.getInstance()!.EXTENSION_SEP);
 
                                     }
                                 
-stringBuffer!.append(new Long(cents).toString());
+stringBuffer!.append(jr$btext(jr$num((cents)), jr$num, null));
     
 
                                     }
@@ -264,7 +280,7 @@ stringBuffer!.append(new Long(cents).toString());
                         if(index < 1)
                         
                                     {
-                                    dollarStr= usDollarStr.toCharArray().slice(0, ).join('');
+                                    dollarStr= (usDollarStr);
     
 centsStr= "00";
     
@@ -272,16 +288,16 @@ centsStr= "00";
                                     }
                                 
                         else {
-                            dollarStr= substring.toCharArray();
+                            dollarStr= (usDollarStr!.substring(0, index));
     
-centsStr= substring.toCharArray();
+centsStr= (usDollarStr!.substring((index +1 | 0)));
     
 
                         }
                             
-localUnit= new Long(new Long(dollarStr).longValue() *100).longValue();
+localUnit= jr$num((jr$lmul(jr$num(jr$lparse(dollarStr)), 100)));
     
-localUnit += new Long(centsStr).longValue();
+localUnit= jr$ladd(localUnit, jr$num(jr$lparse(centsStr)));
     
 
 
@@ -297,7 +313,7 @@ localUnit += new Long(centsStr).longValue();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.units.longValue();;
+                        return jr$num(this.units);
     
 }
 
@@ -317,7 +333,7 @@ localUnit += new Long(centsStr).longValue();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return convertUnitsTo.toCharArray();
+                        return (this.convertUnitsTo(this.DEFAULT_CURRENCY));
     
 }
 

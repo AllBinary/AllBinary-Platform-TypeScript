@@ -46,6 +46,10 @@ import { Image } from '../../../../javax/microedition/lcdui/Image.js';
         import { ImageRotationUtil } from './ImageRotationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageRotationUtil
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class ImageToRotationImageArrayUtil
             extends Object
          {
@@ -76,7 +80,7 @@ private constructor (){
     let imageRotationUtil: ImageRotationUtil = ImageRotationUtil.getInstance()!;;
     
 
-    let totalFrames: number = globalThis.Math.trunc(totalAngle /angleIncrement);;
+    let totalFrames: number = jr$div(totalAngle, angleIncrement);;
     
 
     let imageArray: Image[] = new Array(totalFrames);;
@@ -90,7 +94,7 @@ imageArray[0]= image;
                         for (
     let index: number = 1;index < totalFrames; index++)
         {
-imageArray[index]= imageRotationUtil!.createRotatedImage(image, index *angleIncrement);
+imageArray[index]= imageRotationUtil!.createRotatedImage(image, jr$imul(index, angleIncrement));
     
 }
 

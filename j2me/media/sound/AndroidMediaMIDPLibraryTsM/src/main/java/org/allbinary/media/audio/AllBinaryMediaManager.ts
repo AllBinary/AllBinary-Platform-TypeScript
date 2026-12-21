@@ -251,7 +251,7 @@ logUtil!.putF(commonString!.START, AllBinaryMediaManager.THIS, "shutdown");
                 //@Throws(Exception.constructor)
             
     public static createPlayer(resource: string): Player{
-AllBinaryMediaManager.mostUsedTotal++;
+AllBinaryMediaManager.mostUsedTotal= AllBinaryMediaManager.mostUsedTotal +1 | 0;
     
 
     let logUtil: LogUtil = LogUtil.getInstance()!;;

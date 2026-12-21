@@ -78,6 +78,10 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class DatabaseEncoder
             extends Object
          {
@@ -98,7 +102,7 @@ export class DatabaseEncoder
                         for (
     let index: number = 0;index < array.length; index++)
         {
-stringBuffer!.append(Number(array[index]!).toString());
+stringBuffer!.append(jr$btext(jr$num((array[index])), jr$num, null));
     
 
                         if(index < array.length -1)

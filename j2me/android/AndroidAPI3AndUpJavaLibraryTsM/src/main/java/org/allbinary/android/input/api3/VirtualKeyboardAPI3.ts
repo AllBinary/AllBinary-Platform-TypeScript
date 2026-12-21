@@ -70,6 +70,9 @@ import { EventStrings } from '../../../../../org/allbinary/logic/util/event/Even
 import { HideVirtualKeyboardRunnable } from './HideVirtualKeyboardRunnable.js';
 //sameFolderImports - not GWT import - same folder const HideVirtualKeyboardRunnable
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class VirtualKeyboardAPI3 extends VirtualKeyboard implements VirtualKeyboardEventListenerInterface {
         
 
@@ -118,7 +121,7 @@ ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this);
     let isShow: Boolean = virtualKeyboardEvent!.getSource() as Boolean;;
     
 
-                        if(isShow.valueOf())
+                        if(jr$bool(isShow))
                         
                                     {
                                     this.showVirtualKeyboard();

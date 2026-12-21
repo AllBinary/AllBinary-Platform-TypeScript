@@ -43,6 +43,12 @@ import { FileItem } from '../../../../../../../org/apache/commons/fileupload/Fil
 import { FileItemStream } from '../../../../../../../org/apache/commons/fileupload/FileItemStream.js';
 //not GWT import const FileItemStream
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -126,10 +132,10 @@ stringBuffer!.append("Size:");
 stringBuffer!.append(" Not Calculated Yet");
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTP))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTP))
                         
                                     {
-                                    logUtil!.putF(stringBuffer!.toString(), getInstance(), "log()");
+                                    logUtil!.putF(stringBuffer!.toString(), HttpFileUploadUtil.getInstance(), "log()");
     
 
                                     }
@@ -174,10 +180,10 @@ stringBuffer!.append("Size:");
 stringBuffer!.appendlong(fileItem!.getSize());
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
-                                    logUtil!.putF(stringBuffer!.toString(), getInstance(), "log()");
+                                    logUtil!.putF(stringBuffer!.toString(), HttpFileUploadUtil.getInstance(), "log()");
     
 
                                     }
@@ -199,7 +205,7 @@ private constructor (){
 
                         if(anyType != 
                                     null
-                                 && !(((value: any) => typeof value === 'string' || value instanceof String)(anyType)))
+                                 &&  !(((value: any) => typeof value === 'string' || value instanceof String)(anyType)))
                         
                                     {
                                     

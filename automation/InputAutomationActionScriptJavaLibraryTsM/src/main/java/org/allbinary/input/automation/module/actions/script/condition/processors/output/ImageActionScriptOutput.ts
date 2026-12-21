@@ -86,6 +86,9 @@ import { ImageActionScriptOutputData } from './ImageActionScriptOutputData.js';
 import { ImageActionScriptOutputProcessor } from './ImageActionScriptOutputProcessor.js';
 //sameFolderImports - not GWT import - same folder const ImageActionScriptOutputProcessor
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ImageActionScriptOutput extends BasicProfileActionScriptOutput implements ImageActionScriptOutputInterface {
         
 
@@ -102,7 +105,7 @@ export class ImageActionScriptOutput extends BasicProfileActionScriptOutput impl
     private actionScriptOutputJPanel: ImageActionScriptOutputJPanel;
 
 public constructor (node: Node){
-            super(NAME, node);
+            super(ImageActionScriptOutput.NAME, node);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -138,7 +141,7 @@ this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUC
                                     
     let booleanString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.setSaved(.valueOf());
+this.setSaved(jr$bool(('true' === (booleanString).toLowerCase())));
     
 
                                     }
@@ -150,7 +153,7 @@ this.setSaved(.valueOf());
                                     
     let booleanString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.setSaved(.valueOf());
+this.setSaved(jr$bool(('true' === (booleanString).toLowerCase())));
     
 
                                     }
@@ -195,7 +198,7 @@ this.actionScriptOutputJPanel= new ImageActionScriptOutputJPanel(this);
 
 
 public constructor (){
-            super(NAME);
+            super(ImageActionScriptOutput.NAME);
                     
 
                             //For kotlin this is before the body of the constructor.

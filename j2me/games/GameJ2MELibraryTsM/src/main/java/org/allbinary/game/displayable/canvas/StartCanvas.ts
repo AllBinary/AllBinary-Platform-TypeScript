@@ -317,6 +317,10 @@ import { GameRunnable } from './GameRunnable.js';
 import { GameInputMappingCanvas } from './GameInputMappingCanvas.js';
 //sameFolderImports - not GWT import - same folder const GameInputMappingCanvas
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener {
         
 
@@ -511,7 +515,7 @@ commandList!.add(gameCommandsFactory!.START_COMMAND);
     let list: BasicArrayList = LockableFeatureFactory.getInstance()!.getList()!;;
     
 
-                        if(list.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(list.get(0) as LockableFeature))
+                        if(list.size() > 0 &&  !inApplicationPurchaseFactory!.isPurchased(list.get(0) as LockableFeature))
                         
                                     {
                                     commandList!.add(gameCommandsFactory!.BUY_COMMAND);
@@ -913,7 +917,7 @@ this.logUtil!.putF("Not Implemented since not a game", this, "setGameOver");
 
     demoStateChange(){
 
-    let newState: number = this.state +1;;
+    let newState: number = this.state +1 | 0;;
     
 
                         if(newState > 2)
@@ -972,7 +976,7 @@ this.updateDemoState();
     private readonly SET_STATE: string = "setState";
 
     updateDemoState(){
-PreLogUtil.put(SmallIntegerSingletonFactory.getInstance()!.createInstance(this.state)!.toString(), this, this.SET_STATE);
+PreLogUtil.put(jr$btext(jr$int(SmallIntegerSingletonFactory.getInstance()!.createInstance(this.state)), jr$int, null), this, this.SET_STATE);
     
 this.getBasicGameDemoPaintable()!.setState(this.state);
     
@@ -1211,7 +1215,7 @@ super.setRunning(running);
     
 
  try { 
-                        if((this.features.isDefault(this.openGLFeatureFactory!.OPENGL) || J2MEUtil.isHTML()) && !running)
+                        if((this.features.isDefault(this.openGLFeatureFactory!.OPENGL) || J2MEUtil.isHTML()) &&  !running)
                         
                                     {
                                     

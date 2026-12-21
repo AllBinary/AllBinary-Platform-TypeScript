@@ -65,6 +65,9 @@ type ABHashtable<T = any, U = any> = typeof ABHashtable extends abstract new (..
         import { KeyPressesAI } from './KeyPressesAI.js';
 //sameFolderImports - not GWT import - same folder const KeyPressesAI
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class MultiKeyPressesAI extends KeyPressesAI {
         
 
@@ -114,10 +117,10 @@ this.update();
     let index: number = 0;index < size; index++)
         {
 
-    let key: number = keys[index]!.intValue()!;;
+    let key: number = jr$int(keys[index]);;
     
 
-                        if(key !=  -1)
+                        if(key !=   -1)
                         
                                     {
                                     gameInput!.add(this.gameKeyEventFactory!.getInstanceForKey(this, key));
@@ -139,10 +142,10 @@ this.update();
     let index: number = 0;index < size; index++)
         {
 
-    let key: number = keys[index]!.intValue()!;;
+    let key: number = jr$int(keys[index]);;
     
 
-                        if(key !=  -1)
+                        if(key !=   -1)
                         
                                     {
                                     gameInput!.addForRemoval(this.gameKeyEventFactory!.getInstanceForKey(this, key));

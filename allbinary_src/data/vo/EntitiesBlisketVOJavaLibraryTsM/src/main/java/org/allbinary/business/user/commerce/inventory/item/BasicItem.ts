@@ -24,8 +24,6 @@
         
             import { Integer } from '../../../../../../../java/lang/Integer.js';
         
-            import { Long } from '../../../../../../../java/lang/Long.js';
-        
 import { Calendar } from '../../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -75,6 +73,12 @@ type CommonPhoneStrings<T = any, U = any> = typeof CommonPhoneStrings extends ab
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -97,6 +101,11 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 //sameFolderImports - not GWT import - same folder const ItemInterface
 import { BasicItemData } from './BasicItemData.js';
 //sameFolderImports - not GWT import - same folder const BasicItemData
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class BasicItem
             extends Object
@@ -185,7 +194,7 @@ export class BasicItem
     
     private constructor$0(itemHashMap: HashMap<any, any>): void {
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "Constructor(HashMap)");
@@ -256,7 +265,7 @@ this.specials= itemHashMap!.get(this.basicItemData!.SPECIALS) as string;
     
     private constructor$1(): void {
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
@@ -477,7 +486,7 @@ this.downloads= value;
     let downloadInteger: Integer = Integer.valueOf(this.downloads)!;;
     
 
-                        if(downloadInteger!.intValue() != 0)
+                        if(jr$int(downloadInteger) != 0)
                         
                                     {
                                     this.setDownloadable(true);
@@ -831,7 +840,7 @@ this.downloadable= downloadable;
 
     let itemTotal: Money = new Money(this.price);;
     
-itemTotal!.multiply(new Integer(this.number).intValue());
+itemTotal!.multiply(jr$int(new Integer(this.number)));
     
 
 
@@ -844,7 +853,7 @@ itemTotal!.multiply(new Integer(this.number).intValue());
 
     public toHashMap(): HashMap<any, any>{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "toHashMap");
@@ -897,7 +906,7 @@ hashMap!.put(this.basicItemData!.LARGEIMAGE, this.largeImage);
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString()!;;
+    let time: string = jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null);;
     
 hashMap!.put(EntryData.getInstance()!.LASTMODIFIED, time);
     
@@ -928,7 +937,7 @@ hashMap!.put(this.basicItemData!.SPECIALS, this.specials);
 
     public toVector(): BasicArrayList{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "toVector");
@@ -981,7 +990,7 @@ values.add(this.getLargeImage());
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString()!;;
+    let time: string = jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null);;
     
 values.add(time);
     

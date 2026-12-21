@@ -56,6 +56,10 @@ import { HealthInterface } from './HealthInterface.js';
 import { Health } from './Health.js';
 //sameFolderImports - not GWT import - same folder const Health
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class HealthBar extends Paintable implements HealthListenerInterface {
         
 
@@ -82,7 +86,7 @@ this.onHealthChange();
 
 
     public onHealthChange(){
-this.animationInterface!.onHealthChange(this.healthInterface!.getHealth() *this.allbinaryLayer!.getWidth() /this.healthInterface!.getMaxHealth());
+this.animationInterface!.onHealthChange(jr$div(jr$imul(this.healthInterface!.getHealth(), this.allbinaryLayer!.getWidth()), this.healthInterface!.getMaxHealth()));
     
 }
 

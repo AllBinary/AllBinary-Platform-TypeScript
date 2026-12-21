@@ -48,6 +48,8 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$imul = globalThis.Math.imul;
+
 export class CellPosition extends V {
         
 
@@ -100,7 +102,7 @@ public constructor (column: number, row: number, columns: number, rows: number){
     
 this.row= row;
     
-this.id= (row *columns) +column;
+this.id= (jr$imul(row, columns)) +column | 0;
     
 }
 

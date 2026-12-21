@@ -100,7 +100,7 @@ public constructor (){
 
 
                         for (
-    let index: number = startIndex +1;index < size; index++)
+    let index: number = startIndex +1 | 0;index < size; index++)
         {
 collidableInterfaceCompositeInterface2= layerManager!.getLayerAt(index) as CollidableCompositeLayer;
     

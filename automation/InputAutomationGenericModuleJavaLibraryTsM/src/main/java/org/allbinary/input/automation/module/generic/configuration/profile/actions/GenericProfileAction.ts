@@ -180,7 +180,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
 
     let node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.NAME, this.toHashMap())!;;
     
-node.appendChild(getGenericProfileActionScript()!.toXmlNode(document));
+node.appendChild(this.getGenericProfileActionScript()!.toXmlNode(document));
     
 
 

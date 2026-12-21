@@ -87,7 +87,7 @@ this.velocityInterface!.getVelocityYBasicDecimalP()!.setint(0);
             
     public processAI(allBinaryLayerManager: AllBinaryLayerManager){
 
-    let y: number = this.getOwnerLayerInterface()!.getHeight() *270;;
+    let y: number = this.getOwnerLayerInterface()!.getHeight() *270 | 0;;
     
 
                         if(this.index < 5)
@@ -100,7 +100,7 @@ basicDecimal!.setint(0);
     
 basicDecimal!.addint(y);
     
-this.index++;
+this.index= this.index +1 | 0;
     
 
                                     }
@@ -116,7 +116,7 @@ basicDecimal!.setint(0);
     
 basicDecimal!.subtractint(y);
     
-this.index++;
+this.index= this.index +1 | 0;
     
 
                                     }

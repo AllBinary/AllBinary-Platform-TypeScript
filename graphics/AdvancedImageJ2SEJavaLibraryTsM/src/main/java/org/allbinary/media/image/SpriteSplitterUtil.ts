@@ -74,6 +74,12 @@ import { ImageProcessorInput } from './ImageProcessorInput.js';
 import { ImageProcessedVisitor } from './ImageProcessedVisitor.js';
 //sameFolderImports - not GWT import - same folder const ImageProcessedVisitor
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class SpriteSplitterUtil
             extends Object
          {
@@ -143,10 +149,10 @@ this.logUtil!.putF(spriteType, this, this.commonStrings!.RUN);
                         
                                     {
                                     
-    let cellHeight: number = bufferedImage!.getHeight() /totalAnimations;;
+    let cellHeight: number = jr$div(bufferedImage!.getHeight(), totalAnimations);;
     
 
-    let cellWidth: number = bufferedImage!.getWidth() /totalFrames;;
+    let cellWidth: number = jr$div(bufferedImage!.getWidth(), totalFrames);;
     
 
     let columns: number = totalFrames;;
@@ -182,7 +188,7 @@ this.logUtil!.putF("Processing Individual Cells cellHeight: " +cellHeight +" cel
                         for (
     let index2: number = 0;index2 < rows; index2++)
         {
-y= cellHeight *index2;
+y= jr$imul(cellHeight, index2);
     
 
 
@@ -191,15 +197,15 @@ y= cellHeight *index2;
                         for (
     let index3: number = 0;index3 < columns; index3++)
         {
-x= cellWidth *index3;
+x= jr$imul(cellWidth, index3);
     
-generatedBufferedImageArray[index2]![index3]= bufferedImage!.getSubimage(x +widthReduction, y +heightReduction, cellWidth -(widthReduction *2), cellHeight -(heightReduction *2));
+generatedBufferedImageArray[index2]![index3]= bufferedImage!.getSubimage((x +widthReduction | 0), (y +heightReduction | 0), (cellWidth -(widthReduction *2) | 0), (cellHeight -(heightReduction *2) | 0));
     
 
                         if(increaseWidth != 0 || increaseHeight != 0)
                         
                                     {
-                                    generatedBufferedImageArray[index2]![index3]= imageUtil!.createBufferedImageAllowTranslate(generatedBufferedImageArray[index2]![index3]!, cellWidth +increaseWidth, cellHeight +increaseHeight, false, true);
+                                    generatedBufferedImageArray[index2]![index3]= imageUtil!.createBufferedImageAllowTranslate(generatedBufferedImageArray[index2]![index3]!, (cellWidth +increaseWidth | 0), (cellHeight +increaseHeight | 0), false, true);
     
 
                                     }
@@ -222,7 +228,7 @@ imageUnifierProperties!.setRows(.valueOf());
 imageUnifierProperties!.setColumns(columns.valueOf());
     
 
-    let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell(Integer.valueOf(cellWidth -(2 *widthReduction))Integer.valueOf(cellHeight -(2 *heightReduction)));;
+    let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell(Integer.valueOf((cellWidth -(2 *widthReduction) | 0))Integer.valueOf((cellHeight -(2 *heightReduction) | 0)));;
     
 imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
     
@@ -233,7 +239,7 @@ imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
                         for (
     let index2: number = 0;index2 < rows; index2++)
         {
-y= cellHeight *index2;
+y= jr$imul(cellHeight, index2);
     
 
     let tempBufferedImageArray: BufferedImage[] = new Array(columns);;
@@ -276,10 +282,10 @@ visitor.visit(generatedBufferedImage, nameEnding, index);
     let totalFrames2: number = 4;;
     
 
-    let cellHeight: number = bufferedImage!.getHeight() /totalFrames2;;
+    let cellHeight: number = (bufferedImage!.getHeight() /totalFrames2 | 0);;
     
 
-    let cellWidth: number = bufferedImage!.getWidth() /totalAnimations;;
+    let cellWidth: number = jr$div(bufferedImage!.getWidth(), totalAnimations);;
     
 
     let columns: number = totalAnimations;;
@@ -310,7 +316,7 @@ this.logUtil!.putF("Processing Individual Cells for each Direction", this, this.
                         for (
     let index2: number = 0;index2 < rows; index2++)
         {
-y= cellHeight *index2;
+y= jr$imul(cellHeight, index2);
     
 
 
@@ -319,15 +325,15 @@ y= cellHeight *index2;
                         for (
     let index3: number = 0;index3 < columns; index3++)
         {
-x= cellWidth *index3;
+x= jr$imul(cellWidth, index3);
     
-generatedBufferedImageArray[index2]![index3]= bufferedImage!.getSubimage(x +widthReduction, y +heightReduction, cellWidth -(widthReduction *2), cellHeight -(heightReduction *2));
+generatedBufferedImageArray[index2]![index3]= bufferedImage!.getSubimage((x +widthReduction | 0), (y +heightReduction | 0), (cellWidth -(widthReduction *2) | 0), (cellHeight -(heightReduction *2) | 0));
     
 
                         if(increaseWidth != 0 || increaseHeight != 0)
                         
                                     {
-                                    generatedBufferedImageArray[index2]![index3]= ImageUtil.getInstance()!.createBufferedImageAllowTranslate(generatedBufferedImageArray[index2]![index3]!, cellWidth +increaseWidth, cellHeight +increaseHeight, false, true);
+                                    generatedBufferedImageArray[index2]![index3]= ImageUtil.getInstance()!.createBufferedImageAllowTranslate(generatedBufferedImageArray[index2]![index3]!, (cellWidth +increaseWidth | 0), (cellHeight +increaseHeight | 0), false, true);
     
 
                                     }
@@ -348,7 +354,7 @@ imageUnifierProperties!.setRows(.valueOf());
 imageUnifierProperties!.setColumns(columns.valueOf());
     
 
-    let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell(Integer.valueOf(cellWidth -(2 *widthReduction)) +increaseWidth, Integer.valueOf(cellHeight -(2 *heightReduction) +increaseHeight));;
+    let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell((jr$int(Integer.valueOf((cellWidth -(2 *widthReduction) | 0))) +increaseWidth | 0), Integer.valueOf((cellHeight -(2 *heightReduction) +increaseHeight | 0)));;
     
 imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
     
@@ -361,7 +367,7 @@ this.logUtil!.putF("Processing Rows from Cells for each Direction", this, this.c
                         for (
     let index2: number = 0;index2 < rows; index2++)
         {
-y= cellHeight *index2;
+y= jr$imul(cellHeight, index2);
     
 
     let tempBufferedImageArray: BufferedImage[] = new Array(columns);;

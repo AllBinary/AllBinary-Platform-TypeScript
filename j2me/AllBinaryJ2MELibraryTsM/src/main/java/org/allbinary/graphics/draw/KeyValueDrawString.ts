@@ -82,9 +82,9 @@ this.labelX= x;
 
     public updateMeasurement(graphics: Graphics){
 
-    let labelWidth: number = graphics.getFont()!.stringWidth(this.LABEL) -this.LABEL.length;;
+    let labelWidth: number = graphics.getFont()!.stringWidth(this.LABEL) -this.LABEL.length | 0;;
     
-this.valueX= labelWidth +this.labelX;
+this.valueX= labelWidth +this.labelX | 0;
     
 this.myFontProcessor= MyFontProcessor.getInstance();
     

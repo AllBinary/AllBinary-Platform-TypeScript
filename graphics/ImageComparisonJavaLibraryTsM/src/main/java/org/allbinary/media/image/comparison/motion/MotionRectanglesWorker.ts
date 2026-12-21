@@ -101,6 +101,11 @@ import { MotionRectanglesResultsEvent } from './MotionRectanglesResultsEvent.js'
 import { MotionRectangles } from './MotionRectangles.js';
 //sameFolderImports - not GWT import - same folder const MotionRectangles
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class MotionRectanglesWorker extends BasicEventHandler implements ImageComparisonResultsListener {
         
 
@@ -196,7 +201,7 @@ this.fireEvent(new MotionRectanglesResultsEvent(this, imageComparisonInfo!.getFr
     
 this.imageComparisonInfoVector!.remove(imageComparisonResultsEvent);
     
-this.index++;
+this.index= jr$ladd(this.index, 1);
     
 this.logUtil!.putF(CommonLabels.getInstance()!.ELAPSED +timeHelper!.getElapsedTNT(), this, this.commonStrings!.RUN);
     

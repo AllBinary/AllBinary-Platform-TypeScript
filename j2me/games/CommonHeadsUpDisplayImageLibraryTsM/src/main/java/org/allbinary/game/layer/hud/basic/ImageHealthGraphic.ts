@@ -80,9 +80,9 @@ this.image= new Array(this.healthInterface!.getMaxHealth());
 
 
                         for (
-    let numOfHealth: number = 0;numOfHealth <= max; numOfHealth++)
+    let numOfHealth: number = 0;numOfHealth <= max; numOfHealth= numOfHealth +1 | 0)
         {
-this.image[numOfHealth]= imageCacheFactory!.get(this, numOfHealth +1 *10, 10);
+this.image[numOfHealth]= imageCacheFactory!.get(this, (numOfHealth +1 *10 | 0), 10);
     
 }
 
@@ -91,7 +91,7 @@ this.image[numOfHealth]= imageCacheFactory!.get(this, numOfHealth +1 *10, 10);
 
 
                         for (
-    let numOfHealth: number = 0;numOfHealth <= max; numOfHealth++)
+    let numOfHealth: number = 0;numOfHealth <= max; numOfHealth= numOfHealth +1 | 0)
         {
 
 
@@ -100,7 +100,7 @@ this.image[numOfHealth]= imageCacheFactory!.get(this, numOfHealth +1 *10, 10);
                         for (
     let index: number = 0;index < numOfHealth; index++)
         {
-this.animationInterface!.paint(this.image[numOfHealth]!.getGraphics(), numOfHealth *10, 0);
+this.animationInterface!.paint(this.image[numOfHealth]!.getGraphics(), (numOfHealth *10 | 0), 0);
     
 }
 

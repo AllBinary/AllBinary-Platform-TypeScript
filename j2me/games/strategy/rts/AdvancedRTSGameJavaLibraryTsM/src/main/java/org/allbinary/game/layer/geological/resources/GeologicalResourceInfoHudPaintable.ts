@@ -81,7 +81,7 @@ super.updateMeasurement(graphics);
 
     let font: Font = graphics.getFont()!;;
     
-this.fontHeight= (2 *font.getHeight());
+this.fontHeight= (2 *font.getHeight()) | 0;
     
 }
 
@@ -108,7 +108,7 @@ super.updateSelectionInfo();
 
     let geographicMapCellPosition: GeologicalGeographicMapCellPosition = list.get(index) as GeologicalGeographicMapCellPosition;;
     
-total += geographicMapCellPosition!.getGeologicalResource()!.getTotal();
+total= total +geographicMapCellPosition!.getGeologicalResource()!.getTotal() | 0;
     
 }
 
@@ -120,7 +120,7 @@ this.keyvalueDrawString!.update(this.getPrimitiveLongUtil()!.getCharArray(total)
     public paint(graphics: Graphics){
 super.paint(graphics);
     
-this.keyvalueDrawString!.paint(graphics, (this.y +this.fontHeight));
+this.keyvalueDrawString!.paint(graphics, (this.y +this.fontHeight | 0));
     
 }
 

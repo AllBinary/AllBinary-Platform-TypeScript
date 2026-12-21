@@ -110,6 +110,12 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
 type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringUtil;
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -130,6 +136,10 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { OrderItemsEntityInterface } from './OrderItemsEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const OrderItemsEntityInterface
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
         
@@ -213,7 +223,7 @@ vector.add(order.getStoreName());
     
 vector.add(itemInterface!.getId());
     
-vector.add(basket.getNumberOf(item)!.toString());
+vector.add(jr$btext(jr$int(basket.getNumberOf(item)), jr$int, null));
     
 vector.add(itemInterface!.getNewOrUsed());
     
@@ -292,10 +302,10 @@ this.insert(vector);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.putF("Command Success Added: " +items.size(), this, INSERT);
+                                    this.logUtil!.putF("Command Success Added: " +items.size(), this, this.INSERT);
     
 
                                     }
@@ -306,10 +316,10 @@ this.insert(vector);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.put("Command Failed: " +vector.toString(), this, INSERT, e);
+                                    this.logUtil!.put("Command Failed: " +vector.toString(), this, this.INSERT, e);
     
 
                                     }
@@ -343,7 +353,7 @@ super.updateWhere(whereHashMap, updateHashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "setStatus", e);
@@ -403,7 +413,7 @@ super.updateWhere(whereHashMap, updateHashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "isEverythingShipped", e);
@@ -514,7 +524,7 @@ basketReview!.addItem(item);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "getBasketReview", e);

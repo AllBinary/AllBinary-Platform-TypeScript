@@ -55,6 +55,13 @@ type CommonLabels<T = any, U = any> = typeof CommonLabels extends abstract new (
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$lit(a: string): any { return (globalThis as any).BigInt(a); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class TimeDelayHelper
             extends Object
          {
@@ -62,7 +69,7 @@ export class TimeDelayHelper
 
     private startTime: number =  -1;
 
-    private elapsedTimeAtPause: number = Long.MIN_VALUE;
+    private elapsedTimeAtPause: number = jr$lit('-9223372036854775808');
 
     public delay: number;
 
@@ -81,7 +88,7 @@ this.setStartTimeTNT();
     let currentTime: number = Date.now()!;;
     
 
-                        if(currentTime -this.startTime > this.delay)
+                        if(jr$lsub(currentTime, this.startTime) > this.delay)
                         
                                     {
                                     this.startTime= currentTime;
@@ -109,7 +116,7 @@ this.setStartTimeTNT();
     let currentTime: number = Date.now()!;;
     
 
-                        if(currentTime -this.startTime > delay)
+                        if(jr$lsub(currentTime, this.startTime) > delay)
                         
                                     {
                                     this.startTime= currentTime;
@@ -134,7 +141,7 @@ this.setStartTimeTNT();
 
     public isTime(currentTime: number): boolean{
 
-                        if(currentTime -this.startTime > this.delay)
+                        if(jr$lsub(currentTime, this.startTime) > this.delay)
                         
                                     {
                                     this.startTime= currentTime;
@@ -159,7 +166,7 @@ this.setStartTimeTNT();
 
     public isTimeWithoutReset(currentTime: number): boolean{
 
-                        if(currentTime -this.startTime > this.delay)
+                        if(jr$lsub(currentTime, this.startTime) > this.delay)
                         
                                     {
                                     
@@ -182,7 +189,7 @@ this.setStartTimeTNT();
 
     public isTimeSince(delay: number, currentTime: number): boolean{
 
-                        if(currentTime -this.startTime > this.delay)
+                        if(jr$lsub(currentTime, this.startTime) > this.delay)
                         
                                     {
                                     this.startTime= currentTime;
@@ -210,7 +217,7 @@ this.setStartTimeTNT();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Date.now() -this.startTime;
+                        return jr$lsub(Date.now(), this.startTime);
     
 }
 
@@ -220,7 +227,7 @@ this.setStartTimeTNT();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return currentTime -this.startTime;
+                        return jr$lsub(currentTime, this.startTime);
     
 }
 
@@ -304,19 +311,19 @@ this.startTime= Date.now();
     public pause(){
 this.elapsedTimeAtPause= this.getElapsedTNT();
     
-this.startTime= Long.MAX_VALUE;
+this.startTime= jr$lit('9223372036854775807');
     
 }
 
 
     public resume(): boolean{
 
-                        if(this.elapsedTimeAtPause != Long.MIN_VALUE)
+                        if(this.elapsedTimeAtPause != jr$lit('-9223372036854775808'))
                         
                                     {
-                                    this.startTime= Date.now() +this.elapsedTimeAtPause;
+                                    this.startTime= jr$ladd(Date.now(), this.elapsedTimeAtPause);
     
-this.elapsedTimeAtPause= Long.MIN_VALUE;
+this.elapsedTimeAtPause= jr$lit('-9223372036854775808');
     
 this.setStartTimeTNT();
     

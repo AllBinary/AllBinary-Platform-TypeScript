@@ -52,9 +52,9 @@ public constructor (before: string, name: string, value: string, after: string){
 
                             //For kotlin this is before the body of the constructor.
                     
-setSize(new Integer(19));
+this.setSize(new Integer(19));
     
-setMaxLength(new Integer(60));
+this.setMaxLength(new Integer(60));
     
 }
 

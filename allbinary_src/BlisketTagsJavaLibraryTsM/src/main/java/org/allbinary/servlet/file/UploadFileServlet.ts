@@ -96,6 +96,12 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { FileItem } from '../../../../org/apache/commons/fileupload/FileItem.js';
 //not GWT import const FileItem
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -212,7 +218,7 @@ response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Please Login");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "processRequest()", e);
@@ -280,7 +286,7 @@ response.sendError(HttpServletResponse.SC_NOT_FOUND);
     let file: AbFile = AbFile.createAbFile(URLGLOBALS.getWebappPath() +filePath)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     

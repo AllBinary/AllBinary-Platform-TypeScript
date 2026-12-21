@@ -147,17 +147,17 @@ super.processKeyAI(this.keyDirection);
     let currentOwnerLayerX: number = layerInterface!.getXP()!;;
     
 
-                        if(currentOwnerLayerX <  -layerInterface!.getWidth())
+                        if(currentOwnerLayerX < ( -layerInterface!.getWidth() | 0))
                         
                                     {
                                     
     let y: number = MyRandomFactory.getInstance()!.getAbsoluteNextIntAllowZero(50)!;;
     
-layerInterface!.setPosition(this.displayInfoSingleton!.getLastWidth() +layerInterface!.getWidth() +50, y, layerInterface!.getZP());
+layerInterface!.setPosition((this.displayInfoSingleton!.getLastWidth() +layerInterface!.getWidth() +50 | 0), y, layerInterface!.getZP());
     
 this.firedIndex= 0;
     
-this.firingX= this.displayInfoSingleton!.getLastHalfWidth() +MyRandomFactory.getInstance()!.getNextInt(this.displayInfoSingleton!.getLastHalfWidth());
+this.firingX= this.displayInfoSingleton!.getLastHalfWidth() +MyRandomFactory.getInstance()!.getNextInt(this.displayInfoSingleton!.getLastHalfWidth()) | 0;
     
 this.secondaryPlayerQueue!.add(this.sound);
     
@@ -165,7 +165,7 @@ this.secondaryPlayerQueue!.add(this.sound);
                                     }
                                 
 
-                        if(currentOwnerLayerX < this.firingX && currentOwnerLayerX >  -layerInterface!.getWidth())
+                        if(currentOwnerLayerX < this.firingX && currentOwnerLayerX > ( -layerInterface!.getWidth() | 0))
                         
                                     {
                                     super.processKeyAI(Canvas.KEY_NUM1);
@@ -196,7 +196,7 @@ this.firingX= Integer.MIN_VALUE;
 
                                     }
                                 
-this.firedIndex++;
+this.firedIndex= this.firedIndex +1 | 0;
     
 
                                     }

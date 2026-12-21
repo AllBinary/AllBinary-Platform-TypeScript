@@ -57,6 +57,10 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class SmallIntegerSingletonFactory
             extends Object
          {
@@ -202,7 +206,7 @@ logUtil!.put("This means you loaded the InputFactory before determining the plat
 
 
                         for (
-    let index: number = value -1;index >= this.lastMin; index--)
+    let index: number = value -1 | 0;index >= this.lastMin; index--)
         {
 this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= new Integer(index);
     
@@ -213,9 +217,9 @@ this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= new Integer(index);
 
 
                         for (
-    let index: number = negativeValue -1;index >= this.lastNegativeMin; index--)
+    let index: number = negativeValue -1 | 0;index >= this.lastNegativeMin; index--)
         {
-this.INTEGER_ARRAY[index]= new Integer( -index);
+this.INTEGER_ARRAY[index]= new Integer(( -index | 0));
     
 }
 
@@ -265,7 +269,7 @@ this.INTEGER_ARRAY[index +this.NEGATIVE_MAX]= new Integer(index);
                         for (
     let index: number = this.NEGATIVE_MAX -1;index >= this.lastNegativeMin; index--)
         {
-this.INTEGER_ARRAY[index]= new Integer( -index);
+this.INTEGER_ARRAY[index]= new Integer(( -index | 0));
     
 }
 
@@ -301,7 +305,7 @@ private constructor (){
 
     public getAtNoThrow(index: number): Integer{
 
-                        if(index +this.NEGATIVE_MAX > this.INTEGER_ARRAY.length -1)
+                        if((index +this.NEGATIVE_MAX | 0) > this.INTEGER_ARRAY.length -1)
                         
                                     {
                                     
@@ -348,7 +352,7 @@ private constructor (){
 
     public getString(index: number): string{
 
-    let i: number = index +this.NEGATIVE_MAX;;
+    let i: number = index +this.NEGATIVE_MAX | 0;;
     
 
                         if(this.STRING_ARRAY[i] == 
@@ -356,7 +360,7 @@ private constructor (){
                                 )
                         
                                     {
-                                    this.STRING_ARRAY[i]= this.INTEGER_ARRAY[i]!.toString();
+                                    this.STRING_ARRAY[i]= jr$btext(jr$int(this.INTEGER_ARRAY[i]), jr$int, null);
     
 
                                     }

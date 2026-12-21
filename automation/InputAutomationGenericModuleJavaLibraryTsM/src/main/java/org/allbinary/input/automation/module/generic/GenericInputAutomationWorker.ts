@@ -99,6 +99,10 @@ import { MotionRectanglesWorker } from '../../../../../../org/allbinary/media/im
 import { CaptureWorkerUtil } from './CaptureWorkerUtil.js';
 //sameFolderImports - not GWT import - same folder const CaptureWorkerUtil
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class GenericInputAutomationWorker extends AbstractInputAutomationWorker {
         
 
@@ -106,7 +110,7 @@ export class GenericInputAutomationWorker extends AbstractInputAutomationWorker 
 
     readonly PROCESS_DATA_WORKER_RESULTS: string = "processDataWorkerResults";
 
-    private lastFrame: Long = new Long( -1);
+    private lastFrame: Long = ( -1);
 
     private frame: Long;
 
@@ -193,10 +197,10 @@ this.waitForDataWorkers();
 this.setFrame(keyArray[keyArray!.length -1]! as Long);
     
 
-                        if(getFrame() > this.lastFrame)
+                        if(jr$num(this.getFrame()) > jr$num(this.lastFrame))
                         
                                     {
-                                    this.logUtil!.putF("Processing new frame: " +getFrame(), this, this.PROCESS_DATA_WORKER_RESULTS);
+                                    this.logUtil!.putF("Processing new frame: " +jr$btext(this.getFrame(), jr$num, null), this, this.PROCESS_DATA_WORKER_RESULTS);
     
 
     let hashMap: HashMap<any, any> = this.getGenericProfile()!.getGenericProfileActions()!.getHashMap()!;;
@@ -234,7 +238,7 @@ this.logUtil!.putF("Processing Action: " +actionNameString, this, this.PROCESS_D
 
     let vector: BasicArrayList = genericProfileActionScript!.getProfileActionConditionInterfaceVector()!;;
     
-CaptureWorkerUtil.processProfileActionConditions(vector, getFrame());
+CaptureWorkerUtil.processProfileActionConditions(vector, this.getFrame());
     
 }
 

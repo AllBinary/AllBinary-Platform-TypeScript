@@ -50,6 +50,12 @@ import { TransformInfoInterface } from '../../../../../../org/allbinary/logic/vi
 import { TransformInfoObjectConfigInterface } from '../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigInterface.js';
 //not GWT import const TransformInfoObjectConfigInterface
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -108,7 +114,7 @@ generateComponentsFromObjectConfig(...args: any[]): any {
             
     public generateComponentsFromObjectConfig$overload1(abeClientInformation: Object, transformInfoInterface: Object, group: string): string{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Started Group: " +group, this, "generateComponentsFromObjectConfig(2)");
@@ -123,7 +129,7 @@ generateComponentsFromObjectConfig(...args: any[]): any {
     let result: string = this.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("End Group: " +group, this, "generateComponentsFromObjectConfig(2)");
@@ -144,7 +150,7 @@ generateComponentsFromObjectConfig(...args: any[]): any {
             
     public generateComponentsFromObjectConfig$overload2(abeClientInformation: Object, transformInfoObjectConfigInterface: Object, transformInfoInterface: Object, group: string): string{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Started Group: " +group, this, "generateComponentsFromObjectConfig()");
@@ -156,7 +162,7 @@ generateComponentsFromObjectConfig(...args: any[]): any {
     let transformInfoObjectConfigComponentVector: BasicArrayList = transformInfoObjectConfigInterface!.getTransformsGroup(group)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -205,7 +211,7 @@ TransformGeneratorUtil.getInstance()!.generate(abeClientInformation, transformIn
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Done Group: " +group, this, "generateComponentsFromObjectConfig()");

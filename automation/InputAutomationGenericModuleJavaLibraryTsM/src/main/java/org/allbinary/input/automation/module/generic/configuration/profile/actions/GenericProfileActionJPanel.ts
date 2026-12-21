@@ -18,8 +18,6 @@
         
 
 
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
 import { JTreeInterfaceFactory } from '../../../../../../../../../org/allbinary/input/automation/actions/script/JTreeInterfaceFactory.js';
 //not GWT import const JTreeInterfaceFactory
 
@@ -42,6 +40,33 @@ import { GenericProfileActionScriptJPanel } from '../../../../../../../../../org
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
 
+import { Dimension } from '../../../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { ActionEvent } from '../../../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { GroupLayout } from '../../../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JLabel } from '../../../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JScrollPane } from '../../../../../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { LayoutStyle } from '../../../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -60,26 +85,10 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { GenericProfileAction } from './GenericProfileAction.js';
+        import { GenericProfileAction } from './GenericProfileAction.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileAction
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-import { JScrollPane } from './JScrollPane.js';
-//sameFolderImports - not GWT import - same folder const JScrollPane
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { Dimension } from './Dimension.js';
-//sameFolderImports - not GWT import - same folder const Dimension
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
 
-export class GenericProfileActionJPanel extends javax.swing.JPanel {
+export class GenericProfileActionJPanel extends JPanel {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -111,11 +120,11 @@ this.getGenericProfileActionScriptJPanel()!.setGenericProfileActionScript(this.g
 this.getGenericProfileActionScriptJPanel()!.updateJTree();
     
 
-    let layout: javax.swing.GroupLayout = this.blankProfileActionScriptJPanel!.getLayout() as javax.swing.GroupLayout;;
+    let layout: GroupLayout = this.blankProfileActionScriptJPanel!.getLayout() as GroupLayout;;
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(this.getGenericProfileActionScriptJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, 32767)!.addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 256, Short.MAX_VALUE)!.addComponent(this.getGenericProfileActionScriptJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 256, 32767)!.addComponent(this.getGenericProfileActionScriptJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
     
 this.logUtil!.putF("Updated UI", this, "updateUI");
     
@@ -155,34 +164,34 @@ this.genericProfileActionScriptJPanel= genericProfileActionScriptJPanel;
 
 
     initComponents(){
-this.genericProfileActionScriptJScrollPane= new javax.swing.JScrollPane();
+this.genericProfileActionScriptJScrollPane= new JScrollPane();
     
-this.blankProfileActionScriptJPanel= new javax.swing.JPanel();
+this.blankProfileActionScriptJPanel= new JPanel();
     
-this.ifJLabel= new javax.swing.JLabel();
+this.ifJLabel= new JLabel();
     
-this.newColorAtJButton= new javax.swing.JButton();
+this.newColorAtJButton= new JButton();
     
-this.newTimeIntervalJButton= new javax.swing.JButton();
+this.newTimeIntervalJButton= new JButton();
     
-this.newAlwaysJButton= new javax.swing.JButton();
+this.newAlwaysJButton= new JButton();
     
-setMinimumSize(new java.awt.Dimension(440, 275));
+setMinimumSize(new Dimension(440, 275));
     
-setPreferredSize(new java.awt.Dimension(440, 275));
+setPreferredSize(new Dimension(440, 275));
     
-this.genericProfileActionScriptJScrollPane!.setPreferredSize(new java.awt.Dimension(474, 270));
+this.genericProfileActionScriptJScrollPane!.setPreferredSize(new Dimension(474, 270));
     
-this.blankProfileActionScriptJPanel!.setMinimumSize(new java.awt.Dimension(400, 200));
+this.blankProfileActionScriptJPanel!.setMinimumSize(new Dimension(400, 200));
     
 
-    let blankProfileActionScriptJPanelLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.blankProfileActionScriptJPanel);;
+    let blankProfileActionScriptJPanelLayout: GroupLayout = new GroupLayout(this.blankProfileActionScriptJPanel);;
     
 this.blankProfileActionScriptJPanel!.setLayout(blankProfileActionScriptJPanelLayout);
     
-blankProfileActionScriptJPanelLayout!.setHorizontalGroup(blankProfileActionScriptJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 9996, Short.MAX_VALUE));
+blankProfileActionScriptJPanelLayout!.setHorizontalGroup(blankProfileActionScriptJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 9996, 32767));
     
-blankProfileActionScriptJPanelLayout!.setVerticalGroup(blankProfileActionScriptJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 9967, Short.MAX_VALUE));
+blankProfileActionScriptJPanelLayout!.setVerticalGroup(blankProfileActionScriptJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 9967, 32767));
     
 this.genericProfileActionScriptJScrollPane!.setViewportView(this.blankProfileActionScriptJPanel);
     
@@ -190,10 +199,10 @@ this.ifJLabel!.setText("Conditions:");
     
 this.newColorAtJButton!.setText("Color Range At");
     
-this.newColorAtJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.newColorAtJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 newColorAtJButtonActionPerformed(evt);
     
 }
@@ -202,10 +211,10 @@ newColorAtJButtonActionPerformed(evt);
     
 this.newTimeIntervalJButton!.setText("Time Interval");
     
-this.newTimeIntervalJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.newTimeIntervalJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 newTimeIntervalJButtonActionPerformed(evt);
     
 }
@@ -214,10 +223,10 @@ newTimeIntervalJButtonActionPerformed(evt);
     
 this.newAlwaysJButton!.setText("Always On/Off");
     
-this.newAlwaysJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.newAlwaysJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 newAlwaysJButtonActionPerformed(evt);
     
 }
@@ -225,18 +234,18 @@ newAlwaysJButtonActionPerformed(evt);
                                 }());
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.ifJLabel)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newColorAtJButton)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newTimeIntervalJButton)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newAlwaysJButton)!.addContainerGap(61, Short.MAX_VALUE))!.addComponent(this.genericProfileActionScriptJScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.ifJLabel)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newColorAtJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newTimeIntervalJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newAlwaysJButton)!.addContainerGap(61, 32767))!.addComponent(this.genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 440, 32767));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.ifJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.newColorAtJButton)!.addComponent(this.newTimeIntervalJButton)!.addComponent(this.newAlwaysJButton))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.genericProfileActionScriptJScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.ifJLabel, GroupLayout.PREFERRED_SIZE, 14, GroupLayout.PREFERRED_SIZE)!.addComponent(this.newColorAtJButton)!.addComponent(this.newTimeIntervalJButton)!.addComponent(this.newAlwaysJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.genericProfileActionScriptJScrollPane, GroupLayout.DEFAULT_SIZE, 246, 32767)));
     
 }
 
 
-    newTimeIntervalJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    newTimeIntervalJButtonActionPerformed(evt: ActionEvent){
 this.logUtil!.putF("New Time Interval Action Condition", this, "newTimeIntervalJButtonActionPerformed");
     
 this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new TimeIntervalActionScriptCondition() as ProfileActionScriptConditionInterface);
@@ -246,7 +255,7 @@ this.updateProfileActionUI();
 }
 
 
-    newAlwaysJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    newAlwaysJButtonActionPerformed(evt: ActionEvent){
 this.logUtil!.putF("New EveryTime Action Condition", this, "newEveryTimeJButtonActionPerformed");
     
 this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new AlwaysActionScriptCondition() as ProfileActionScriptConditionInterface);
@@ -256,7 +265,7 @@ this.updateProfileActionUI();
 }
 
 
-    newColorAtJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    newColorAtJButtonActionPerformed(evt: ActionEvent){
 this.logUtil!.putF("New Color At Action Condition", this, "newColorAtJButtonActionPerformed");
     
 this.getGenericProfileAction()!.getGenericProfileActionScript()!.addCondition(new ColorAtActionScriptCondition() as ProfileActionScriptConditionInterface);
@@ -266,17 +275,17 @@ this.updateProfileActionUI();
 }
 
 
-    private blankProfileActionScriptJPanel: javax.swing.JPanel;
+    private blankProfileActionScriptJPanel: JPanel;
 
-    private genericProfileActionScriptJScrollPane: javax.swing.JScrollPane;
+    private genericProfileActionScriptJScrollPane: JScrollPane;
 
-    private ifJLabel: javax.swing.JLabel;
+    private ifJLabel: JLabel;
 
-    private newAlwaysJButton: javax.swing.JButton;
+    private newAlwaysJButton: JButton;
 
-    private newColorAtJButton: javax.swing.JButton;
+    private newColorAtJButton: JButton;
 
-    private newTimeIntervalJButton: javax.swing.JButton;
+    private newTimeIntervalJButton: JButton;
 
 }
 

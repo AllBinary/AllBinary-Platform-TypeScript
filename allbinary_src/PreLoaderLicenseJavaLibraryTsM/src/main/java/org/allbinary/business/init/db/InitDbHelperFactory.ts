@@ -78,14 +78,12 @@ static getInstance(...args: any[]): any {
 
     let classes: Function[] = new Array(1);;
     
-classes[0]= 
-                                    //Otherwise - expression - AssignExpr - value - ClassExpr
-;
+classes[0]= DatabaseConnectionInfoInterface;
     
 params[0]= databaseConnectionInfoInterface;
     
 
-    let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, CLASSNAME, classes, params)!;;
+    let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, InitDbHelperFactory.CLASSNAME, classes, params)!;;
     
 
 
@@ -100,7 +98,7 @@ params[0]= databaseConnectionInfoInterface;
             
     public static getInstance$overload2(abeClientInformation: AbeClientInformationInterface): any{
 
-    let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, CLASSNAME, 
+    let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, InitDbHelperFactory.CLASSNAME, 
                             null, 
                             null)!;;
     

@@ -56,6 +56,9 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
 import { HitPointGameObjectInterface } from './HitPointGameObjectInterface.js';
 //sameFolderImports - not GWT import - same folder const HitPointGameObjectInterface
 
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class HitPointGameObject extends MeteredGameObject implements HitPointGameObjectInterface {
         
 
@@ -76,7 +79,7 @@ public constructor (bufferedImage: BufferedImage[], minX: Integer, maxX: Integer
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(this.getRatios()[bufferedImage!.length -1]!.doubleValue() < 1.0F)
+                        if(jr$num(this.getRatios()[bufferedImage!.length -1]) < 1.0)
                         
                                     {
                                     this.setDamaged(true);
@@ -91,7 +94,7 @@ public constructor (bufferedImage: BufferedImage[], minX: Integer, maxX: Integer
                         }
                             
 
-                        if(this.getRatios()[bufferedImage!.length -1]!.doubleValue() > 0.25F)
+                        if(jr$num(this.getRatios()[bufferedImage!.length -1]) > 0.25)
                         
                                     {
                                     this.closeDeath= false;
@@ -110,7 +113,7 @@ public constructor (bufferedImage: BufferedImage[], minX: Integer, maxX: Integer
 
     public isMoreThan(aFloat: number): boolean{
 
-                        if(this.getRatios()[this.getRatios()!.length -1]!.doubleValue() > aFloat)
+                        if(jr$num(this.getRatios()[this.getRatios()!.length -1]) > aFloat)
                         
                                     {
                                     

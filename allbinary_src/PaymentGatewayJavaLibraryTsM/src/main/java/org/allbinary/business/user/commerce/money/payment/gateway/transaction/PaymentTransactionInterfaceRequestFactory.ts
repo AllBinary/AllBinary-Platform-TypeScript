@@ -100,6 +100,15 @@ import { TransformInfoInterface } from '../../../../../../../../../org/allbinary
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { GLOBALS2 } from '../../../../../../../../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -176,12 +185,12 @@ getInstance(...args: any[]): any {
     let httpServletRequest: HttpServletRequest = pageContext!.getRequest() as HttpServletRequest;;
     
 
-    let command: string = httpServletRequest!.getParameter(org.allbinary.globals.GLOBALS2.ADMINCOMMAND)!;;
+    let command: string = httpServletRequest!.getParameter(GLOBALS2.ADMINCOMMAND)!;;
     
 
                         if(command != 
                                     null
-                                 && command.compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)
+                                 && command.compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)
                         
                                     {
                                     
@@ -225,7 +234,7 @@ orderPaymentInfo!.setTenderType(TenderTypeFactory.getInstance()!.CREDITCARD.toSt
 orderReview!.setPaymentInfo(orderPaymentInfo);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PAYMENT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENT))
                         
                                     {
                                     this.logUtil!.putF(orderReview!.getId(), this, "getPaymentTransactionInterface()");
@@ -251,7 +260,7 @@ orderReview!.setPaymentInfo(orderPaymentInfo);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PAYMENTERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENTERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "getPaymentTransactionInterface()", e);
@@ -441,7 +450,7 @@ orderReview!.setPaymentInfo(payment);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PAYMENTERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENTERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "generatePaymentTransactionInterfaceFromTestData()", e);

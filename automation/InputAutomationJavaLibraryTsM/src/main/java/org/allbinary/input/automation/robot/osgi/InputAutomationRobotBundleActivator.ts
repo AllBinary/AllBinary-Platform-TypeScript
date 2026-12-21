@@ -114,7 +114,7 @@ public constructor (){
                 //@Throws(Exception.constructor)
             
     public registerAsService(bundleContext: BundleContext){
-OSGIActivatorUtil.registerAsService(bundleContext, getServiceFactory(), InputAutomationRobotServiceInterface.toString()!);
+OSGIActivatorUtil.registerAsService(bundleContext, this.getServiceFactory(), InputAutomationRobotServiceInterface.toString()!);
     
 }
 

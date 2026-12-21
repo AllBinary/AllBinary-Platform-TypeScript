@@ -93,6 +93,12 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -161,7 +167,7 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
                                     
     let transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = transformInfoInterface as TransformInfoHttpStoreInterface;;
     
-fileName= transformInfoInterface!.getName()!.substring(transformInfoHttpStoreInterface!.getStoreName()!.length() +1);
+fileName= transformInfoInterface!.getName()!.substring((transformInfoHttpStoreInterface!.getStoreName()!.length +1 | 0));
     
 
     let outputMappingHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
@@ -233,7 +239,7 @@ this.fileAbPath= abPath;
 this.file= AbFile.createAbFileFromAbPath(this.fileAbPath);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("File: " +this.fileAbPath!.toString(), this, this.commonStrings!.CONSTRUCTOR);
@@ -248,7 +254,7 @@ this.file= AbFile.createAbFileFromAbPath(this.fileAbPath);
             
     public process(input: string): string{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Processing", this, this.commonStrings!.PROCESS);
@@ -287,7 +293,7 @@ FileUtil.getInstance()!.write(inputStream, this.file);
                         }
                             
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Processed", this, this.commonStrings!.PROCESS);

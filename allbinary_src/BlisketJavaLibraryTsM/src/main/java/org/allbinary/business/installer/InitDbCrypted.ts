@@ -130,7 +130,10 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //Warning you must have sql root access
+        
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+//Warning you must have sql root access
 export class InitDbCrypted extends AbDatabaseManagement {
         
 
@@ -337,7 +340,7 @@ this.logDbInitInfo= new LogDbInitInfo();
     let CUSTOMERDB: string = this.userDbInitInfo!.getName()!;;
     
 
-                        if(!this.addDb(CUSTOMERDB))
+                        if(!jr$bool(this.addDb(CUSTOMERDB)))
                         
                                     {
                                     this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE +CUSTOMERDB, this, this.METHOD_ADD_DATABASES);
@@ -355,7 +358,7 @@ this.logDbInitInfo= new LogDbInitInfo();
     let INVENTORYDB: string = this.inventoryDbInitInfo!.getName()!;;
     
 
-                        if(!this.addDb(INVENTORYDB))
+                        if(!jr$bool(this.addDb(INVENTORYDB)))
                         
                                     {
                                     this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE +INVENTORYDB, this, this.METHOD_ADD_DATABASES);
@@ -373,7 +376,7 @@ this.logDbInitInfo= new LogDbInitInfo();
     let HISTORYDB: string = this.historyDbInitInfo!.getName()!;;
     
 
-                        if(!this.addDb(HISTORYDB))
+                        if(!jr$bool(this.addDb(HISTORYDB)))
                         
                                     {
                                     this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE +HISTORYDB, this, this.METHOD_ADD_DATABASES);
@@ -391,7 +394,7 @@ this.logDbInitInfo= new LogDbInitInfo();
     let STATICPAGESDB: string = this.staticpagesDbInitInfo!.getName()!;;
     
 
-                        if(!this.addDb(STATICPAGESDB))
+                        if(!jr$bool(this.addDb(STATICPAGESDB)))
                         
                                     {
                                     this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE +STATICPAGESDB, this, this.METHOD_ADD_DATABASES);
@@ -409,7 +412,7 @@ this.logDbInitInfo= new LogDbInitInfo();
     let LOGDB: string = this.logDbInitInfo!.getName()!;;
     
 
-                        if(!this.addDb(LOGDB))
+                        if(!jr$bool(this.addDb(LOGDB)))
                         
                                     {
                                     this.logUtil!.putF(this.UNABLE_TO_CREATE_DATABASE +LOGDB, this, this.METHOD_ADD_DATABASES);
@@ -498,7 +501,7 @@ stringBuffer!.append(StaticPagesEntityFactory.getInstance()!.getStaticPagesEntit
     
 stringBuffer!.append(TransformInfoEntityBuilder.getInstance()!.createTable());
     
-this.logUtil!.putF(ADD_TABLES_RESULTS_LABEL +stringBuffer!.toString(), this, this.METHOD_ADD_TABLES);
+this.logUtil!.putF(this.ADD_TABLES_RESULTS_LABEL +stringBuffer!.toString(), this, this.METHOD_ADD_TABLES);
     
 
 

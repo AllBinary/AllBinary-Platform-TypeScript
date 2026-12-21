@@ -66,6 +66,9 @@ type EnumerationUtil<T = any, U = any> = typeof EnumerationUtil extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class LevelLayersFinder
             extends Object
          {
@@ -111,7 +114,7 @@ layerHashtableCanBeNull= hashtable.get(this.enumerationUtil!.nextElement(enumera
     
 integerCanBeNull= layerHashtableCanBeNull!.get(Layer.ID) as Integer;
     
-cachedIntegerCanBeNull= smallIntegerSingletonFactory!.getAt(integerCanBeNull!.intValue());
+cachedIntegerCanBeNull= smallIntegerSingletonFactory!.getAt(jr$int(integerCanBeNull));
     
 
                         if(!list.contains(cachedIntegerCanBeNull))

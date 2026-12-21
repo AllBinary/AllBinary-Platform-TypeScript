@@ -118,6 +118,12 @@ import { ThreadPool } from '../../../../../../org/allbinary/thread/ThreadPool.js
 import { ProgressEndListener } from './ProgressEndListener.js';
 //sameFolderImports - not GWT import - same folder const ProgressEndListener
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ProgressCanvas extends RunnableCanvas implements PaintableInterface, UpdateMyFontInterface {
         
 
@@ -174,7 +180,7 @@ this.pathFindingThreadPool!.runAPriorityTask();
                     
 this.backgroundBasicColor= backgroundBasicColor;
     
-this.gauge= new ABCustomGaugeItem(StringUtil.getInstance()!.EMPTY_STRING, globalThis.Math.trunc(this.maxValue), 0, backgroundBasicColor, foregroundBasicColor);
+this.gauge= new ABCustomGaugeItem(StringUtil.getInstance()!.EMPTY_STRING, jr$d2i(this.maxValue), 0, backgroundBasicColor, foregroundBasicColor);
     
 }
 
@@ -183,7 +189,7 @@ this.gauge= new ABCustomGaugeItem(StringUtil.getInstance()!.EMPTY_STRING, global
 
     let font: Font = graphics.getFont()!;;
     
-this.gauge.setHeight(font.getHeight() +2);
+this.gauge.setHeight((font.getHeight() +2 | 0));
     
 this.myFontProcessor= MyFontProcessor.getInstance();
     
@@ -334,19 +340,19 @@ this.inGameProcessor= this.IN_GAME_PROCESSOR;
     readonly ADD_EARLY_PORTION: string = "addEarlyPortion";
 
     public addEarlyPortion(value: number, text: string, index: number){
-this.setText(new StringMaker().append(text)!.append(SmallIntegerSingletonFactory.getInstance()!.getAt(index)!.toString())!.toString());
+this.setText(new StringMaker().append(text)!.append(jr$btext(jr$int(SmallIntegerSingletonFactory.getInstance()!.getAt(index)), jr$int, null))!.toString());
     
-this.gauge.setValue(this.gauge.getValue() +this.getMaxValue() /value);
+this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /value)));
     
 }
 
 
     public addPortion(value: number, text: string, index: number){
-this.setText(new StringMaker().append(text)!.append(SmallIntegerSingletonFactory.getInstance()!.getAt(index)!.toString())!.toString());
+this.setText(new StringMaker().append(text)!.append(jr$btext(jr$int(SmallIntegerSingletonFactory.getInstance()!.getAt(index)), jr$int, null))!.toString());
     
 PreLogUtil.put(this.text, this, this.ADD_PORTION);
     
-this.gauge.setValue(this.gauge.getValue() +this.getMaxValue() /value);
+this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /value)));
     
 }
 
@@ -363,15 +369,15 @@ this.gauge.setValue(this.gauge.getValue() +this.getMaxValue() /value);
                                 
 this.setText(text);
     
-this.gauge.setValue(this.gauge.getValue() +this.getMaxValue() /value);
+this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /value)));
     
 }
 
 
     setValue(value: number){
-this.value= value;
+this.value= jr$fround(value);
     
-this.gauge.setValue(value);
+this.gauge.setValue(jr$fround(value));
     
 }
 

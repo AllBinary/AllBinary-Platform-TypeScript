@@ -136,7 +136,7 @@ this.update();
                         
                                     {
                                     
-                        if(this.lastKeyDirection != keyDirection || !this.isFollowLimitedByTerrain)
+                        if(this.lastKeyDirection != this.keyDirection ||  !this.isFollowLimitedByTerrain)
                         
                                     {
                                     super.processKeyAI(Canvas.LEFT);
@@ -144,11 +144,11 @@ this.update();
 
                                     }
                                 
-keyDirection= Canvas.LEFT;
+this.keyDirection= Canvas.LEFT;
     
-this.lastKeyDirection= keyDirection;
+this.lastKeyDirection= this.keyDirection;
     
-xTotalDistance= 0;
+this.xTotalDistance= 0;
     
 super.processKeyAI(Canvas.KEY_NUM1);
     
@@ -160,7 +160,7 @@ super.processKeyAI(Canvas.KEY_NUM1);
                         
                                     {
                                     
-                        if(this.lastKeyDirection != keyDirection || !this.isFollowLimitedByTerrain)
+                        if(this.lastKeyDirection != this.keyDirection ||  !this.isFollowLimitedByTerrain)
                         
                                     {
                                     super.processKeyAI(Canvas.RIGHT);
@@ -168,11 +168,11 @@ super.processKeyAI(Canvas.KEY_NUM1);
 
                                     }
                                 
-keyDirection= Canvas.RIGHT;
+this.keyDirection= Canvas.RIGHT;
     
-this.lastKeyDirection= keyDirection;
+this.lastKeyDirection= this.keyDirection;
     
-xTotalDistance= 0;
+this.xTotalDistance= 0;
     
 super.processKeyAI(Canvas.KEY_NUM1);
     
@@ -228,23 +228,23 @@ lastTrackingLayerInterface= lastTrackingEvent!.getLayerInterface();
     let y: number = lastTrackingLayerInterface!.getYP()!;;
     
 
-    let yDistance: number = ownerLayerInterface!.getYP() -y -ownerLayerInterface!.getHeight();;
+    let yDistance: number = ownerLayerInterface!.getYP() -y -ownerLayerInterface!.getHeight() | 0;;
     
 
-    let xDistance: number = ownerLayerInterface!.getXP() -x -ownerLayerInterface!.getWidth();;
+    let xDistance: number = ownerLayerInterface!.getXP() -x -ownerLayerInterface!.getWidth() | 0;;
     
 
-    let absXDistance: number = Math.abs(xDistance)!;;
+    let absXDistance: number = Math.abs(xDistance) | 0;;
     
 
-    let absYDistance: number = Math.abs(yDistance)!;;
+    let absYDistance: number = Math.abs(yDistance) | 0;;
     
 
                         if(absYDistance <= 100)
                         
                                     {
                                     
-                        if(absXDistance < getFiringDistance() /2)
+                        if(absXDistance < (this.getFiringDistance() /2 | 0))
                         
                                     {
                                     directionCompositeInterface= this.getOwnerLayerInterface() as DirectionCompositeInterface;

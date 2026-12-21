@@ -250,7 +250,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, GameInputStrings.getInsta
             
     public processMotionInputs(): number{
 
-    let lastIndex: number = this.motionGestureEventList!.size() -1;;
+    let lastIndex: number = this.motionGestureEventList!.size() -1 | 0;;
     
 
                         if(lastIndex >= 0)
@@ -312,7 +312,7 @@ this.motionGestureEventList!.clear();
     let rectPoint: GPoint = this.rectangle.getPoint()!;;
     
 
-                        if(this.rectangleCollisionUtil!.isInside(rectPoint!.getX(), rectPoint!.getY(), this.rectangle.getMaxX() +20, this.rectangle.getMaxY(), point.getX(), point.getY()))
+                        if(this.rectangleCollisionUtil!.isInside(rectPoint!.getX(), rectPoint!.getY(), (this.rectangle.getMaxX() +20 | 0), this.rectangle.getMaxY(), point.getX(), point.getY()))
                         
                                     {
                                     

@@ -75,6 +75,9 @@ import { BooleanFactory } from '../../../../../../../org/allbinary/logic/java/bo
 import { StringValidationUtil } from '../../../../../../../org/allbinary/logic/string/StringValidationUtil.js';
 //not GWT import const StringValidationUtil
 
+import { GLOBALS2 } from '../../../../../../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
 
 
 
@@ -182,9 +185,9 @@ this.session.setAttribute(PaymentGatewayData.NAME.toString(), value);
 setAuthenticated(...args: any[]): any {
    
    
-    if (args.length === 0) return this.setAuthenticated$overload1();
-   
     if (args.length === 1 && typeof args[0] === 'boolean') return this.setAuthenticated$overload2(args[0]);
+   
+    if (args.length === 0) return this.setAuthenticated$overload1();
    
    throw new TypeError('No matching overload: setAuthenticated'); }
   
@@ -223,7 +226,7 @@ this.session.setAttribute(StoreFrontData.getInstance()!.NAME, value);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.session.getAttribute(org.allbinary.globals.GLOBALS2.WEBAPPPATH) as string;
+                        return this.session.getAttribute(GLOBALS2.WEBAPPPATH) as string;
     
 }
 

@@ -56,6 +56,9 @@ import { Document } from '../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { CreditCardType } from '../../../../../../../org/allbinary/business/user/commerce/money/payment/types/CreditCardType.js';
+//not GWT import const CreditCardType
+
 
 
 
@@ -78,8 +81,9 @@ import { Node } from '../../../../../../../org/w3c/dom/Node.js';
 //sameFolderImports - not GWT import - same folder const PaymentInterface
 import { PaymentData } from './PaymentData.js';
 //sameFolderImports - not GWT import - same folder const PaymentData
-import { CreditCardType } from './CreditCardType.js';
-//sameFolderImports - not GWT import - same folder const CreditCardType
+
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class Payment
             extends Object
@@ -148,7 +152,7 @@ this.expiration= payment.get(PaymentData.EXPIRATION) as string;
     
 this.encryption= payment.get(EntryData.getInstance()!.ENCRYPTION) as string;
     
-this.number= new SuperCrypt(new Integer(this.encryption).intValue()).decrypt(payment.get(PaymentData.NUMBER) as string) as string;
+this.number= new SuperCrypt(jr$int(new Integer(this.encryption))).decrypt(payment.get(PaymentData.NUMBER) as string) as string;
     
 this.id= payment.get(PaymentData.ID) as string;
     
@@ -299,7 +303,7 @@ this.magneticInkCheckReader= request.getParameter(PaymentData.MAGNETICINKCHECKRE
                                     }
                                 
 
-                        if(this.number.length > org.allbinary.business.user.commerce.money.payment.types.CreditCardType.MAXLEN)
+                        if(this.number.length > CreditCardType.MAXLEN)
                         
                                     {
                                     
@@ -567,7 +571,7 @@ this.number= value;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.number.substring(this.number.length -4);;
+                        return this.number.substring((this.number.length -4 | 0));;
     
 
                                     }

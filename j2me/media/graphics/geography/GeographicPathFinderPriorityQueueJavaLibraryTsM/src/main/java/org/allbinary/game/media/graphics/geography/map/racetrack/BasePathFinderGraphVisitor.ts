@@ -98,7 +98,7 @@ this.maxPathWeight= maxPathWeight;
 
 
                         for (
-    let index: number = startPathFindingNodeList!.size() -1;index >= 0; index--)
+    let index: number = startPathFindingNodeList!.size() -1 | 0;index >= 0; index--)
         {
 startPathFindingNode= startPathFindingNodeList!.get(index) as PathFindingNode;
     

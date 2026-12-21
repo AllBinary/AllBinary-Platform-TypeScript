@@ -65,7 +65,7 @@ this.numberOfLaps= 1;
 
 
     public add(){
-this.numberOfLaps++;
+this.numberOfLaps= this.numberOfLaps +1 | 0;
     
 }
 

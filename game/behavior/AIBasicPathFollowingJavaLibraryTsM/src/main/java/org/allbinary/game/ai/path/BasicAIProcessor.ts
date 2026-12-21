@@ -119,9 +119,9 @@ this.init();
     public init(){
 this.geographicMapCellPathHistoryInfo= new GeographicMapCellPathHistoryInfo();
     
-this.geographicMapCellPathHistoryInfo!.setPreviousOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get(this.geographicMapCellPositionBasicArrayList!.size() -1) as GeographicMapCellPosition);
+this.geographicMapCellPathHistoryInfo!.setPreviousOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get((this.geographicMapCellPositionBasicArrayList!.size() -1 | 0)) as GeographicMapCellPosition);
     
-this.geographicMapCellPathHistoryInfo!.setNextOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get(this.geographicMapCellPositionBasicArrayList!.size() -1) as GeographicMapCellPosition);
+this.geographicMapCellPathHistoryInfo!.setNextOnPathGeographicMapCellPosition(this.geographicMapCellPositionBasicArrayList!.get((this.geographicMapCellPositionBasicArrayList!.size() -1 | 0)) as GeographicMapCellPosition);
     
 this.update();
     

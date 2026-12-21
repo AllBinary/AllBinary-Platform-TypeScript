@@ -58,6 +58,12 @@ import { LicensingException } from '../../org/allbinary/logic/system/security/li
 import { CustomTagSupport } from '../../tags/CustomTagSupport.js';
 //not GWT import const CustomTagSupport
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -77,6 +83,9 @@ import { CustomTagSupport } from '../../tags/CustomTagSupport.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasketTag extends CustomTagSupport {
         
 
@@ -125,7 +134,7 @@ this.storeName= value;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return emptyBoolean.valueOf();;
+                        return jr$bool(emptyBoolean);
     
  }
  catch (caught: any) {
@@ -143,7 +152,7 @@ this.storeName= value;
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "isBasketEmpty()", e);
@@ -183,7 +192,7 @@ this.storeName= value;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return emptyBoolean.valueOf();;
+                        return jr$bool(emptyBoolean);
     
  }
  catch (caught: any) {
@@ -204,7 +213,7 @@ this.storeName= value;
     let error: string = "Failed to add item from Basket";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "addItemToBasket()", e);
@@ -244,7 +253,7 @@ this.storeName= value;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return emptyBoolean.valueOf();;
+                        return jr$bool(emptyBoolean);
     
  }
  catch (caught: any) {
@@ -265,7 +274,7 @@ this.storeName= value;
     let error: string = "Failed to remove item from Basket";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "removeItemFromBasket()", e);
@@ -305,7 +314,7 @@ this.storeName= value;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return emptyBoolean.valueOf();;
+                        return jr$bool(emptyBoolean);
     
  }
  catch (caught: any) {
@@ -326,7 +335,7 @@ this.storeName= value;
     let error: string = "Failed to Adjust Basket";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "adjustBasket()", e);

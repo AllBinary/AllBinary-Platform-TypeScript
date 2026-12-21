@@ -67,6 +67,12 @@ import { AbeClientInformationInterface } from '../../../../org/allbinary/logic/s
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -163,7 +169,7 @@ export class InitializerDatabase
 
     let values: string[] = map.get(key) as string[];;
     
-hashMap!.put(key.toCharArray().slice(0, ).join(''), .toCharArray());
+hashMap!.put((key), (values[0]));
     
 stringBuffer!.delete(0, stringBuffer!.length());
     
@@ -213,19 +219,19 @@ this.setAdminPort(hashMap!.get(initializerData!.ADMINPORT) as string);
 
     let adminDbName: string = StringUtil.getInstance()!.EMPTY_STRING;;
     
-dbConnectionInfo!.setJdbcDriver(getAdminJdbcDriver());
+dbConnectionInfo!.setJdbcDriver(this.getAdminJdbcDriver());
     
 dbConnectionInfo!.setName(adminDbName);
     
-dbConnectionInfo!.setUserName(getAdminDbUserName());
+dbConnectionInfo!.setUserName(this.getAdminDbUserName());
     
-dbConnectionInfo!.setPassword(getAdminDbPassword());
+dbConnectionInfo!.setPassword(this.getAdminDbPassword());
     
-dbConnectionInfo!.setSchema(getAdminSchema());
+dbConnectionInfo!.setSchema(this.getAdminSchema());
     
-dbConnectionInfo!.setServer(getAdminServer());
+dbConnectionInfo!.setServer(this.getAdminServer());
     
-dbConnectionInfo!.setPort(getAdminPort());
+dbConnectionInfo!.setPort(this.getAdminPort());
     
 this.initDb= new DynamicInitDb(abeClientInformation, dbConnectionInfo as DatabaseConnectionInfoInterface);
     
@@ -259,7 +265,7 @@ this.logUtil!.put("Unable to get form data", this, "getFormData()", e);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRELOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRELOADERERROR))
                         
                                     {
                                     

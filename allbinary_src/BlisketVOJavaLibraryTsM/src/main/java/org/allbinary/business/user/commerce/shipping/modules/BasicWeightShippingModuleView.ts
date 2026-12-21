@@ -42,6 +42,12 @@ import { Document } from '../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -84,7 +90,7 @@ public constructor (){
 }
 
 
-    public toValidationInfoDoc(): org.w3c.dom.Document{
+    public toValidationInfoDoc(): Document{
 
 
 
@@ -94,7 +100,7 @@ public constructor (){
 }
 
 
-    public toValidationInfoNode(document: org.w3c.dom.Document): org.w3c.dom.Node{
+    public toValidationInfoNode(document: Document): Node{
 
 
 
@@ -114,7 +120,7 @@ public constructor (){
 }
 
 
-    public toXmlNode(document: org.w3c.dom.Document): org.w3c.dom.Node{
+    public toXmlNode(document: Document): Node{
 
  try { 
     let shippingMethodNode: Node = document.createElement(ShippingMethodData.NAME)!;;
@@ -135,7 +141,7 @@ shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, Ship
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toXmlNode", e);
@@ -156,7 +162,7 @@ shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, Ship
 }
 
 
-    public toXmlDoc(): org.w3c.dom.Document{
+    public toXmlDoc(): Document{
 
  try { 
     let document: Document = DomDocumentHelper.create()!;;
@@ -173,7 +179,7 @@ shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, Ship
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toXmlDoc", e);
@@ -200,7 +206,7 @@ shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, Ship
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return commonStrings!.NOT_IMPLEMENTED;
+                        return this.commonStrings!.NOT_IMPLEMENTED;
     
  }
  catch (caught: any) {
@@ -208,7 +214,7 @@ shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, Ship
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view", e);

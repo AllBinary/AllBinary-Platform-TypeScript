@@ -37,6 +37,9 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { EventQueue } from '../../../java/awt/EventQueue.js';
+//not GWT import const EventQueue
+
 
 
 
@@ -55,16 +58,14 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { EventQueue } from './EventQueue.js';
-//sameFolderImports - not GWT import - same folder const EventQueue
-
+        
 export class ImageTool
             extends Object
          {
         
 
     public static main(args: string[]){
-java.awt.EventQueue.invokeLater(new class extends ARunnable
+EventQueue.invokeLater(new class extends ARunnable
                                 {
                                 
     public run(){

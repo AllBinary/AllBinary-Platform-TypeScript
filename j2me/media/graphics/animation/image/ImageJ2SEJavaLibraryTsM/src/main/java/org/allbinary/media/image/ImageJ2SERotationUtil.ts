@@ -54,6 +54,11 @@ import { BufferedImage } from '../../../../java/awt/image/BufferedImage.js';
 import { ImageJ2SEUtil } from './ImageJ2SEUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageJ2SEUtil
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class ImageJ2SERotationUtil
             extends Object
          {
@@ -107,9 +112,9 @@ private constructor (){
 
 
     drawRotatedImageRadians(bufferedImage: Image, newBufferedImage: BufferedImage, g: Graphics2D, radians: number): BufferedImage{
-g.rotate(radians, newBufferedImage!.getWidth(
-                            null) /2, newBufferedImage!.getHeight(
-                            null) /2);
+g.rotate(radians, (newBufferedImage!.getWidth(
+                            null) /2 | 0), (newBufferedImage!.getHeight(
+                            null) /2 | 0));
     
 g.drawImage(bufferedImage, 0, 0, bufferedImage!.getWidth(
                             null), bufferedImage!.getHeight(
@@ -164,7 +169,7 @@ g.clearRect(0, 0, newBufferedImage!.getWidth(), newBufferedImage!.getHeight());
     let bufferedImageArray: BufferedImage[] = new Array(numberOfFrames);;
     
 
-    let arc: number = () *totalAngle /360;;
+    let arc: number = (this.TWO_PIE) *totalAngle /360;;
     
 
     let size: number = bufferedImageArray!.length
@@ -213,13 +218,13 @@ bufferedImageArray[index]= this.getRotatedImageRadians(bufferedImage, radians);
 
                                     }
                                 
-rows= (globalThis.Math.trunc(size /columns));
+rows= (jr$div(size, columns));
     
 
-                        if(size % columns != 0)
+                        if(jr$rem(size, columns) != 0)
                         
                                     {
-                                    rows++;
+                                    rows= rows +1 | 0;
     
 
                                     }
@@ -228,9 +233,9 @@ rows= (globalThis.Math.trunc(size /columns));
     let firstBufferedImage: BufferedImage = bufferedImageArray[0]!;;
     
 
-    let bufferedImage: BufferedImage = this.imageUtil!.create(firstBufferedImage!.getWidth(
-                            null) *columns, firstBufferedImage!.getHeight(
-                            null) *rows)!;;
+    let bufferedImage: BufferedImage = this.imageUtil!.create(jr$imul(firstBufferedImage!.getWidth(
+                            null), columns), jr$imul(firstBufferedImage!.getHeight(
+                            null), rows))!;;
     
 
     let g: Graphics2D = bufferedImage!.createGraphics()!;;
@@ -252,10 +257,10 @@ rows= (globalThis.Math.trunc(size /columns));
     let index: number = 0;index < size; index++)
         {
 
-                        if(globalThis.Math.trunc(index /9) != 0 && index % 9 == 0)
+                        if((index /9 | 0) != 0 && index % 9 == 0)
                         
                                     {
-                                    rowIndex++;
+                                    rowIndex= rowIndex +1 | 0;
     
 columnIndex= 0;
     
@@ -264,14 +269,14 @@ columnIndex= 0;
                                 
 nextBufferedImage= bufferedImageArray[index]!;
     
-g.drawImage(nextBufferedImage, nextBufferedImage!.getWidth(
-                            null) *columnIndex, nextBufferedImage!.getHeight(
-                            null) *rowIndex, nextBufferedImage!.getWidth(
+g.drawImage(nextBufferedImage, jr$imul(nextBufferedImage!.getWidth(
+                            null), columnIndex), jr$imul(nextBufferedImage!.getHeight(
+                            null), rowIndex), nextBufferedImage!.getWidth(
                             null), nextBufferedImage!.getHeight(
                             null), 
                             null);
     
-columnIndex++;
+columnIndex= columnIndex +1 | 0;
     
 }
 

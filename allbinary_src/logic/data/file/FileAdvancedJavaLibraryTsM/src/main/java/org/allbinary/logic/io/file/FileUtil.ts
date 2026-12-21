@@ -93,6 +93,12 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 const BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
 type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract new (...args: any[]) => infer Instance ? Instance : typeof BasicArrayList;
 
+import { File } from '../../../../../java/io/File.js';
+//not GWT import const File
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -119,6 +125,14 @@ import { FileWrapperUtil } from './FileWrapperUtil.js';
 //sameFolderImports - not GWT import - same folder const FileWrapperUtil
 import { FileUtil2 } from './FileUtil2.js';
 //sameFolderImports - not GWT import - same folder const FileUtil2
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 //data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
 export class FileUtil
             extends Object
@@ -160,7 +174,7 @@ export class FileUtil
                         if(lastIndex >= newDirectory!.length)
                         
                                     {
-                                    newDirectory= newDirectory!.substring(0, newDirectory!.length -1);
+                                    newDirectory= newDirectory!.substring(0, (newDirectory!.length -1 | 0));
     
 lastIndex= newDirectory!.lastIndexOf(separatorChar);
     
@@ -196,13 +210,13 @@ write(...args: any[]): any {
    
     if (args.length === 2 && args[1] instanceof AbDataOutputStream) return this.write$overload2(args[0], args[1]);
     
+    if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.write$overload4(args[0], args[1]);
+   
     if (args.length === 2) return this.write$overload1(args[0], args[1]);
    
     if (args.length === 2 && args[1] == null) return this.write$overload2(args[0], args[1]);
    
     if (args.length === 3) return this.write$overload3(args[0], args[1], args[2]);
-   
-    if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.write$overload4(args[0], args[1]);
    
     if (args.length === 2) return this.write$overload2(args[0], args[1]);
     
@@ -286,7 +300,7 @@ StreamUtil.getInstance()!.close(dataInputStream);
             
     fixPath(file: AbFile, path: AbPath, realPath: AbPath, cloud: string): AbPath{
 
-    let beginIndex: number = file.getPath()!.indexOf(cloud) +cloud.length;;
+    let beginIndex: number = file.getPath()!.indexOf(cloud) +cloud.length | 0;;
     
 
     let endIndex: number = file.getPath()!.indexOf(file.getName())!;;
@@ -303,7 +317,7 @@ this.directory.create(fixedPath);
     let string: string = fixedPath!.toFileSystemString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     this.logUtil!.putF(string, this, "fixPath");
@@ -327,13 +341,13 @@ copyToCloud(...args: any[]): any {
    
     if (args.length === 4 && typeof args[3] === 'string' && args[1] instanceof AbPath) return this.copyToCloud$overload1(args[0], args[1], args[2], args[3]);
     
-    if (args.length === 4 && typeof args[3] === 'string' && args[1] == null) return this.copyToCloud$overload1(args[0], args[1], args[2], args[3]);
-   
     if (args.length === 6 && typeof args[3] === 'string' && typeof args[4] === 'boolean' && typeof args[5] === 'boolean') return this.copyToCloud$overload2(args[0], args[1], args[2], args[3], args[4], args[5]);
    
-    if (args.length === 2) return this.copyToCloud$overload3(args[0], args[1]);
-   
     if (args.length === 4 && typeof args[2] === 'boolean' && typeof args[3] === 'boolean') return this.copyToCloud$overload4(args[0], args[1], args[2], args[3]);
+   
+    if (args.length === 4 && typeof args[3] === 'string' && args[1] == null) return this.copyToCloud$overload1(args[0], args[1], args[2], args[3]);
+   
+    if (args.length === 2) return this.copyToCloud$overload3(args[0], args[1]);
    
     if (args.length === 4 && typeof args[3] === 'string') return this.copyToCloud$overload1(args[0], args[1], args[2], args[3]);
     
@@ -372,7 +386,7 @@ this.copyToCloud(file, path, realPath, cloud, false, false);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     
@@ -388,7 +402,7 @@ stringBuffer!.append(file.getPath());
     
 stringBuffer!.append(" to cloud.");
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyToCloud");
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud");
     
 
                                     }
@@ -410,7 +424,7 @@ this.copy(fileInputStream, dataOutputStream);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
                         
                                     {
                                     
@@ -422,7 +436,7 @@ stringBuffer!.append(file.toString());
     
 stringBuffer!.append(" to cloud.");
     
-this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyToCloud", e);
+this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud", e);
     
 
                                     }
@@ -469,7 +483,7 @@ this.copyToCloud(file, outFile, false, false);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -484,7 +498,7 @@ stringBuffer!.append(file.getPath());
     
 stringBuffer!.append(" to cloud.");
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyToCloud");
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud");
     
 
                                     }
@@ -506,7 +520,7 @@ this.copy(fileInputStream, dataOutputStream);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
                         
                                     {
                                     
@@ -518,7 +532,7 @@ stringBuffer!.append(file.toString());
     
 stringBuffer!.append(" to cloud.");
     
-this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyToCloud", e);
+this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud", e);
     
 
                                     }
@@ -550,7 +564,7 @@ this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyToCloud", e);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -559,7 +573,7 @@ stringBuffer!.append("Overwriting File: ");
     
 stringBuffer!.append(toFile!.getPath());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile");
     
 
                                     }
@@ -576,14 +590,14 @@ toFile!.createNewFile();
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
     
 stringBuffer!.append("Newer by: ");
     
-stringBuffer!.appendlong(fromFile!.lastModified() -toFile!.lastModified());
+stringBuffer!.appendlong(jr$lsub(fromFile!.lastModified(), toFile!.lastModified()));
     
 stringBuffer!.append("ms ");
     
@@ -591,7 +605,7 @@ stringBuffer!.append("Copying File: ");
     
 stringBuffer!.append(toFile!.getPath());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile");
     
 
                                     }
@@ -605,7 +619,7 @@ toFile!.createNewFile();
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -631,7 +645,7 @@ stringBuffer!.append(CommonLabels.getInstance()!.COLON_SEP);
     
 stringBuffer!.append(toFile!.getPath());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile");
     
 
                                     }
@@ -665,9 +679,9 @@ this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
 copyFile(...args: any[]): any {
    
    
-    if (args.length === 2) return this.copyFile$overload1(args[0], args[1]);
-   
     if (args.length === 4 && typeof args[2] === 'boolean' && typeof args[3] === 'boolean') return this.copyFile$overload2(args[0], args[1], args[2], args[3]);
+   
+    if (args.length === 2) return this.copyFile$overload1(args[0], args[1]);
    
    throw new TypeError('No matching overload: copyFile'); }
   
@@ -684,7 +698,7 @@ this.copyFile(fromFile, toFile, false, false);
     copyFile$overload2(fromFile: AbFile, toFile: AbFile, overwriteNewer: boolean, overwriteAll: boolean){
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     
@@ -702,7 +716,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(toFile!.getPath());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyFile");
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile");
     
 
                                     }
@@ -734,7 +748,7 @@ this.copy(fileInputStream, dataOutputStream);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
                         
                                     {
                                     
@@ -748,7 +762,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(toFile!.toString());
     
-this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyFile", e);
+this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile", e);
     
 
                                     }
@@ -801,13 +815,13 @@ stringBuffer!.append(" Total: ");
 stringBuffer!.appendint(size);
     
 
-    let portion: number = globalThis.Math.trunc(size /total) +1;;
+    let portion: number = jr$div(size, total) +1 | 0;;
     
 
-    let start: number = portion *current;;
+    let start: number = jr$imul(portion, current);;
     
 
-    let end: number = start +portion;;
+    let end: number = start +portion | 0;;
     
 
                         if(end > size)
@@ -827,10 +841,10 @@ stringBuffer!.append(" - ");
 stringBuffer!.appendint(end);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
-                                    this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copySomeFilesToDirectory()");
+                                    this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copySomeFilesToDirectory()");
     
 
                                     }
@@ -859,13 +873,13 @@ nextFile= fileList!.get(index) as AbFile;
     let path: string = new AbPath(nextFile!.getPath(), StringUtil.getInstance()!.EMPTY_STRING).getPath()!;;
     
 
-    let beginIndex: number = fromDirectoryAbPath!.getPath()!.length()!;;
+    let beginIndex: number = fromDirectoryAbPath!.getPath()!.length!;;
     
 
                         if(path.indexOf(URLGLOBALS.getWebappPath()) < 0)
                         
                                     {
-                                    beginIndex -= new AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance()!.EMPTY_STRING).getPath()!.length();
+                                    beginIndex= beginIndex -new AbPath(URLGLOBALS.getWebappPath(), StringUtil.getInstance()!.EMPTY_STRING).getPath()!.length | 0;
     
 
                                     }
@@ -891,7 +905,7 @@ this.copyFile(nextFile, toFile, overwriteNewer, overwriteAll);
     copyDirectory(fromFile: AbFile, to: AbFile){
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     
@@ -905,7 +919,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(to.getPath());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyDirectory");
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyDirectory");
     
 
                                     }
@@ -936,7 +950,7 @@ this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyDirectory");
                 ;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     
@@ -954,7 +968,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(to.getPath());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), "copyDirectory");
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyDirectory");
     
 
                                     }
@@ -1006,7 +1020,7 @@ file= fileArray[index]!;
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
                         
                                     {
                                     
@@ -1020,7 +1034,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(to.toString());
     
-this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyDirectory", e);
+this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyDirectory", e);
     
 
                                     }
@@ -1046,7 +1060,7 @@ this.logUtil!.put(stringBuffer!.toString(), getInstance(), "copyDirectory", e);
     
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     
@@ -1060,7 +1074,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(to.toString());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
     
 
                                     }
@@ -1113,7 +1127,7 @@ this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
 this.copyFile(fromLocationFile, file);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     
@@ -1131,7 +1145,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(toLocationFile!.getPath());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
     
 
                                     }
@@ -1143,7 +1157,7 @@ this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
                             this.copyFile(fromLocationFile, toLocationFile);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
                                     
@@ -1159,7 +1173,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(toLocationFile!.getPath());
     
-this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
+this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
     
 
                                     }
@@ -1175,14 +1189,14 @@ this.logUtil!.putF(stringBuffer!.toString(), getInstance(), COPY);
                         
                                     {
                                     
-                        if(fromAbPath!.toFileSystemString()[fromAbPath!.toFileSystemString()!.length() -1] == java.io.File.separatorChar)
+                        if(fromAbPath!.toFileSystemString()[(fromAbPath!.toFileSystemString()!.length -1 | 0)] == File.separatorChar)
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
-                                    this.logUtil!.putF("Copying subdirectories", getInstance(), COPY);
+                                    this.logUtil!.putF("Copying subdirectories", FileUtil.getInstance(), COPY);
     
 
                                     }
@@ -1233,10 +1247,10 @@ this.copyFile(file, aFile);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
-                                    this.logUtil!.putF("Copied subdirectories", getInstance(), COPY);
+                                    this.logUtil!.putF("Copied subdirectories", FileUtil.getInstance(), COPY);
     
 
                                     }
@@ -1246,10 +1260,10 @@ this.copyFile(file, aFile);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
-                                    this.logUtil!.putF("Copyinhg directory", getInstance(), COPY);
+                                    this.logUtil!.putF("Copyinhg directory", FileUtil.getInstance(), COPY);
     
 
                                     }
@@ -1257,10 +1271,10 @@ this.copyFile(file, aFile);
 this.copyDirectory(fromLocationFile, toLocationFile);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
                         
                                     {
-                                    this.logUtil!.putF("Copied directory", getInstance(), COPY);
+                                    this.logUtil!.putF("Copied directory", FileUtil.getInstance(), COPY);
     
 
                                     }
@@ -1283,7 +1297,7 @@ this.copyDirectory(fromLocationFile, toLocationFile);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
+                        if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILEERROR))
                         
                                     {
                                     
@@ -1297,7 +1311,7 @@ stringBuffer!.append(" to: ");
     
 stringBuffer!.append(to.toString());
     
-this.logUtil!.put(stringBuffer!.toString(), getInstance(), COPY, e);
+this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), COPY, e);
     
 
                                     }

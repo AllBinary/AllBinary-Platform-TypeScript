@@ -165,9 +165,9 @@ this.JUMP_THRU_CELL_TYPE= JUMP_THRU_CELL_TYPE;
     
 this.LADDER_CELL_TYPE= LADDER_CELL_TYPE;
     
-new GeographicMapCellType(this.maxTileId -1, 0);
+new GeographicMapCellType((this.maxTileId -1 | 0), 0);
     
-new GeographicMapCellType(this.maxTileId -2, 0);
+new GeographicMapCellType((this.maxTileId -2 | 0), 0);
     
 }
 
@@ -177,7 +177,7 @@ new GeographicMapCellType(this.maxTileId -2, 0);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.maxTileId -1;
+                        return this.maxTileId -1 | 0;
     
 }
 
@@ -187,7 +187,7 @@ new GeographicMapCellType(this.maxTileId -2, 0);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.maxTileId -2;
+                        return this.maxTileId -2 | 0;
     
 }
 

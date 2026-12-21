@@ -64,13 +64,13 @@ public constructor (points: number){
 
 
     public addPoints(points: number){
-this.points += points;
+this.points= this.points +points | 0;
     
 }
 
 
     public removePoints(points: number){
-this.points -= points;
+this.points= this.points -points | 0;
     
 }
 

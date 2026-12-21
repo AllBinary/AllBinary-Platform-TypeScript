@@ -99,7 +99,7 @@ export class TsUtil
 
     let anyType: any = any;;
     
-anyType!.wait(timeoutMillis);
+anyType!.wait(Number(timeoutMillis));
     
 }
 

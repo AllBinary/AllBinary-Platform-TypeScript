@@ -58,6 +58,9 @@ import { AngleInfo } from '../../../../../org/allbinary/math/AngleInfo.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicDirectionAIHelper
             extends Object
          {
@@ -88,7 +91,7 @@ this.angleInfo= angleInfo;
     let angle: number = this.angleInfo!.getAngle()!;;
     
 
-    let degrees: number = Math.abs(directionAngle -angle)!;;
+    let degrees: number = Math.abs((directionAngle -angle | 0)) | 0;;
     
 
                         if(degrees < 180)
@@ -148,7 +151,7 @@ this.angleInfo= angleInfo;
 
     getAIKeyPressed(frame: Integer): number{
 
-    let angle: number = this.angleInfo!.getAngleIncrementInfo()!.getFrameAngle(frame.intValue());;
+    let angle: number = (this.angleInfo!.getAngleIncrementInfo()!.getFrameAngle(jr$int(frame)) << 16 >> 16);;
     
 
                         if(this.angleInfo!.getAngle() != angle)
@@ -158,7 +161,7 @@ this.angleInfo= angleInfo;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.turnAI(frame.intValue());;
+                        return this.turnAI(jr$int(frame));;
     
 
                                     }

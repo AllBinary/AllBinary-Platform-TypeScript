@@ -53,6 +53,11 @@ type CommonLabels<T = any, U = any> = typeof CommonLabels extends abstract new (
 import { PathFindingNodeCostInfoData } from './PathFindingNodeCostInfoData.js';
 //sameFolderImports - not GWT import - same folder const PathFindingNodeCostInfoData
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class PathFindingNodeCostInfo
             extends Object
          implements Comparable<PathFindingNodeCostInfo> {
@@ -93,7 +98,7 @@ this.totalCostP= totalCost;
                 //@Throws(Exception.constructor)
             
     public setCalculatedTotalCost(){
-this.totalCostP= this.costFromStartP +this.costToEndP;
+this.totalCostP= jr$ladd(this.costFromStartP, this.costToEndP);
     
 
                         if(this.totalCostP > this.pathFindingNodeCostInfoData!.MAX_NODE_COST)
@@ -117,7 +122,7 @@ this.costFromStartP= cost;
 
 
     public addCostFromStart(cost: number){
-this.costFromStartP += cost;
+this.costFromStartP= jr$ladd(this.costFromStartP, cost);
     
 }
 

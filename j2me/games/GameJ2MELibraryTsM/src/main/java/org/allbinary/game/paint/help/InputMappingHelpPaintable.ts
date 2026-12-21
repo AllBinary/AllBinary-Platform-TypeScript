@@ -106,6 +106,8 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 import { UpdateMyFontProperties } from './UpdateMyFontProperties.js';
 //sameFolderImports - not GWT import - same folder const UpdateMyFontProperties
 
+const jr$imul = globalThis.Math.imul;
+
 export class InputMappingHelpPaintable extends HelpPaintable {
         
 
@@ -262,7 +264,7 @@ updateMyFontProperties!.inputDeltaXArray[index]![index2]= font.stringWidth(input
 updateMyFontProperties!.sepArray[index]![index2]= this.EMPTY_STRING;
     
 
-                        if(index2 +1 < list.size())
+                        if((index2 +1 | 0) < list.size())
                         
                                     {
                                     
@@ -276,7 +278,7 @@ updateMyFontProperties!.sepArray[index]![index2]= this.EMPTY_STRING;
                                 
                         else {
                             
-                        if(index2 +2 == list.size())
+                        if((index2 +2 | 0) == list.size())
                         
                                     {
                                     updateMyFontProperties!.sepArray[index]![index2]= InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND;
@@ -456,7 +458,7 @@ key= keyList!.objectArray[index]! as Input;
 stringBuffer!.append(key.getName());
     
 
-                        if(index +1 < keyList!.size())
+                        if((index +1 | 0) < keyList!.size())
                         
                                     {
                                     
@@ -470,7 +472,7 @@ stringBuffer!.append(key.getName());
                                 
                         else {
                             
-                        if(index +2 == keyList!.size())
+                        if((index +2 | 0) == keyList!.size())
                         
                                     {
                                     stringBuffer!.append(InputMappingHelpPaintable.MORE_THAN_TWO_IN_LIST_AND);
@@ -509,7 +511,7 @@ this.myFontProcessor!.process(graphics);
     
 graphics.setColor(this.basicColor!.intValue());
     
-graphics.drawString(this.title, halfWidth -this.titleBeginWidth, this.updateMyFontProperties!.charHeight, this.anchor);
+graphics.drawString(this.title, (halfWidth -this.titleBeginWidth | 0), this.updateMyFontProperties!.charHeight, this.anchor);
     
 
     let inputInfo: string[] = this.inputInfo;;
@@ -549,7 +551,7 @@ graphics.drawString(this.title, halfWidth -this.titleBeginWidth, this.updateMyFo
                         for (
     let index: number = 0;index < size; index++)
         {
-y= (index +3) *this.updateMyFontProperties!.charHeight;
+y= jr$imul((index +3), this.updateMyFontProperties!.charHeight);
     
 deltaX= 0;
     
@@ -563,9 +565,9 @@ graphics.setColor(this.actionBasicColor[index]!.intValue());
     
 actionString= this.updateMyFontProperties!.actionStringArray[index]!;
     
-graphics.drawString(actionString, halfWidth -beginWidth +deltaX, y, this.anchor);
+graphics.drawString(actionString, (halfWidth -beginWidth +deltaX | 0), y, this.anchor);
     
-deltaX += this.updateMyFontProperties!.actionStringDeltaXArray[index]!;
+deltaX= deltaX +this.updateMyFontProperties!.actionStringDeltaXArray[index] | 0;
     
 
 
@@ -578,17 +580,17 @@ input= list.objectArray[index2]! as Input;
     
 graphics.setColor(this.inputBasicColorArray[index]![index2]!.intValue());
     
-graphics.drawString(input.getName(), halfWidth -beginWidth +deltaX, y, this.anchor);
+graphics.drawString(input.getName(), (halfWidth -beginWidth +deltaX | 0), y, this.anchor);
     
-deltaX += this.updateMyFontProperties!.inputDeltaXArray[index]![index2]!;
+deltaX= deltaX +this.updateMyFontProperties!.inputDeltaXArray[index]![index2] | 0;
     
 sep= this.updateMyFontProperties!.sepArray[index]![index2]!;
     
 graphics.setColor(this.basicColor!.intValue());
     
-graphics.drawString(sep, halfWidth -beginWidth +deltaX, y, this.anchor);
+graphics.drawString(sep, (halfWidth -beginWidth +deltaX | 0), y, this.anchor);
     
-deltaX += this.updateMyFontProperties!.sepWidthArray[index]![index2]!;
+deltaX= deltaX +this.updateMyFontProperties!.sepWidthArray[index]![index2] | 0;
     
 }
 

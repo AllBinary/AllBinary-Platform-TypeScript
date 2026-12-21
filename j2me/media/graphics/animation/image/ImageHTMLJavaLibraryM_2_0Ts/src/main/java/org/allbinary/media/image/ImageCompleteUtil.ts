@@ -62,6 +62,8 @@ type CoreImage<T = any, U = any> = typeof CoreImage extends abstract new (...arg
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$fround = globalThis.Math.fround;
+
 export class ImageCompleteUtil
             extends Object
          {
@@ -99,7 +101,7 @@ export class ImageCompleteUtil
     let playnCoreImage: CoreImage = playnImage!.getImage() as CoreImage;;
     
 
-                        if(!playnCoreImage!.isReady() || playnCoreImage!.width() +playnCoreImage!.height() <= 0)
+                        if(!playnCoreImage!.isReady() || jr$fround(playnCoreImage!.width() +playnCoreImage!.height()) <= 0)
                         
                                     {
                                     this.handleTimeout(name);

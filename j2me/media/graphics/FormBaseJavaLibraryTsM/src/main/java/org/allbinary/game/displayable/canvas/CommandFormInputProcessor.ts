@@ -341,7 +341,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
             
     public processMotionInputs(): number{
 
-    let lastIndex: number = this.motionGestureEventList!.size() -1;;
+    let lastIndex: number = this.motionGestureEventList!.size() -1 | 0;;
     
 
                         if(lastIndex >= 0)
@@ -390,7 +390,7 @@ this.motionGestureEventList!.clear();
     let index: number = this.form.getSelectedIndexForPoint(point)!;;
     
 
-                        if(index !=  -1)
+                        if(index !=   -1)
                         
                                     {
                                     PrimaryPlayerQueueFactory.getInstance()!.add(SelectSound.getInstance());

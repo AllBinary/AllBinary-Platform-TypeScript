@@ -77,6 +77,9 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
 import { ABCustomItem } from './ABCustomItem.js';
 //sameFolderImports - not GWT import - same folder const ABCustomItem
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class CommandTextItemArrayFactory
             extends Object
          {
@@ -144,7 +147,7 @@ command= vectorUtil!.elementAt(vector, index) as Command;
     let aBoolean: Boolean = this.visitorInterface!.visit(command) as Boolean;;
     
 
-                        if(aBoolean.valueOf())
+                        if(jr$bool(aBoolean))
                         
                                     {
                                     textItem= new CommandTextItem(command, ImageItem.LAYOUT_DEFAULT, StringUtil.getInstance()!.EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);

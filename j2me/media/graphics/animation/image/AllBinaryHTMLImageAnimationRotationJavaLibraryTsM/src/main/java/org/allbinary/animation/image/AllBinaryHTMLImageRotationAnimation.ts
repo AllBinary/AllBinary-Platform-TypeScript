@@ -130,7 +130,7 @@ this.canvasSurfaceArray[1]= this.getCanvasSurface(this.twoImages[1]!);
 
     let canvasSurface: CanvasSurface = htmlImage!.getCanvasSurface(canvasImage)!;;
     
-canvasSurface!.translate(this.originalImage!.getWidth() /2, this.originalImage!.getHeight() /2);
+canvasSurface!.translate((this.originalImage!.getWidth() /2 | 0), (this.originalImage!.getHeight() /2 | 0));
     
 
 

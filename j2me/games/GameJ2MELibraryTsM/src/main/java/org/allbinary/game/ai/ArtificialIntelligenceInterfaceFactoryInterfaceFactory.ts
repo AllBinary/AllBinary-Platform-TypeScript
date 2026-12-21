@@ -61,6 +61,9 @@ type BasicArrayListUtil<T = any, U = any> = typeof BasicArrayListUtil extends ab
 import { ArtificialIntelligenceInterfaceFactoryInterface } from './ArtificialIntelligenceInterfaceFactoryInterface.js';
 //sameFolderImports - not GWT import - same folder const ArtificialIntelligenceInterfaceFactoryInterface
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ArtificialIntelligenceInterfaceFactoryInterfaceFactory
             extends Object
          {
@@ -91,7 +94,7 @@ this.list= new BasicArrayListD();
     let typeInteger: Integer = hashtable.get(BasicAI.ID) as Integer;;
     
 
-    let type: number = typeInteger!.intValue()!;;
+    let type: number = jr$int(typeInteger);;
     
 
     let artificialIntelligenceInterfaceFactoryInterface: ArtificialIntelligenceInterfaceFactoryInterface = this.list.objectArray[type -1]! as ArtificialIntelligenceInterfaceFactoryInterface;;

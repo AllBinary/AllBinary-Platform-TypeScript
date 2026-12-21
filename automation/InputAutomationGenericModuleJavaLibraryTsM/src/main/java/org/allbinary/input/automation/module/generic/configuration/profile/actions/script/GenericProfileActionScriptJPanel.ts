@@ -47,6 +47,24 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { Dimension } from '../../../../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { GridLayout } from '../../../../../../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { MouseAdapter } from '../../../../../../../../../../java/awt/event/MouseAdapter.js';
+//not GWT import const MouseAdapter
+
+import { JPanel } from '../../../../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JScrollPane } from '../../../../../../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { JTree } from '../../../../../../../../../../javax/swing/JTree.js';
+//not GWT import const JTree
+
 
 
 
@@ -65,26 +83,14 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { GenericProfileActionScript } from './GenericProfileActionScript.js';
+        import { GenericProfileActionScript } from './GenericProfileActionScript.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileActionScript
-import { JTree } from './JTree.js';
-//sameFolderImports - not GWT import - same folder const JTree
-import { JScrollPane } from './JScrollPane.js';
-//sameFolderImports - not GWT import - same folder const JScrollPane
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
-import { Dimension } from './Dimension.js';
-//sameFolderImports - not GWT import - same folder const Dimension
-import { MouseAdapter } from './MouseAdapter.js';
-//sameFolderImports - not GWT import - same folder const MouseAdapter
 import { JPopupMenu } from './JPopupMenu.js';
 //sameFolderImports - not GWT import - same folder const JPopupMenu
 import { JComponent } from './JComponent.js';
 //sameFolderImports - not GWT import - same folder const JComponent
 
-export class GenericProfileActionScriptJPanel extends javax.swing.JPanel implements JTreeInterface {
+export class GenericProfileActionScriptJPanel extends JPanel implements JTreeInterface {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -134,7 +140,7 @@ this.genericProfileActionScript= genericProfileActionScript;
 }
 
 
-    public getActionScriptJTree(): javax.swing.JTree{
+    public getActionScriptJTree(): JTree{
 
 
 
@@ -144,30 +150,30 @@ this.genericProfileActionScript= genericProfileActionScript;
 }
 
 
-    public setActionScriptJTree(actionScriptJTree: javax.swing.JTree){
+    public setActionScriptJTree(actionScriptJTree: JTree){
 this.actionScriptJTree= actionScriptJTree;
     
 }
 
 
     initComponents(){
-this.jScrollPane1= new javax.swing.JScrollPane();
+this.jScrollPane1= new JScrollPane();
     
-this.actionScriptJTree= new javax.swing.JTree();
+this.actionScriptJTree= new JTree();
     
-setLayout(new java.awt.GridLayout(1, 0));
+setLayout(new GridLayout(1, 0));
     
-this.actionScriptJTree!.setPreferredSize(new java.awt.Dimension(500, 500));
+this.actionScriptJTree!.setPreferredSize(new Dimension(500, 500));
     
-this.actionScriptJTree!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.actionScriptJTree!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mouseClicked(evt: java.awt.event.MouseEvent){
+    public mouseClicked(evt: MouseEvent){
 actionScriptJTreeMouseClicked(evt);
     
 }
 
-    public mouseReleased(evt: java.awt.event.MouseEvent){
+    public mouseReleased(evt: MouseEvent){
 actionScriptJTreeMouseReleased(evt);
     
 }
@@ -181,7 +187,7 @@ add(this.jScrollPane1);
 }
 
 
-    actionScriptJTreeMouseReleased(evt: java.awt.event.MouseEvent){
+    actionScriptJTreeMouseReleased(evt: MouseEvent){
 
     let button: number = evt.getButton()!;;
     
@@ -225,13 +231,13 @@ jPopupMenu!.show(evt.getSource() as JComponent, evt.getX(), evt.getY());
 }
 
 
-    actionScriptJTreeMouseClicked(evt: java.awt.event.MouseEvent){
+    actionScriptJTreeMouseClicked(evt: MouseEvent){
 }
 
 
-    private actionScriptJTree: javax.swing.JTree;
+    private actionScriptJTree: JTree;
 
-    private jScrollPane1: javax.swing.JScrollPane;
+    private jScrollPane1: JScrollPane;
 
 }
 

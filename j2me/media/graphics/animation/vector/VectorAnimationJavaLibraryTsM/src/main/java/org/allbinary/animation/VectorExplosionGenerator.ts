@@ -194,7 +194,7 @@ pointBasicArrayList= this.createListFromPoints(tempBasicArrayList, points, howMu
     
 pointsBasicArrayList!.add(pointBasicArrayList);
     
-frameIndex++;
+frameIndex= frameIndex +1 | 0;
     
 }
 
@@ -254,7 +254,7 @@ sectionBasicArrayList= new BasicArrayListD();
         {
 sectionBasicArrayList!.add(tempBasicArrayList!.objectArray[index]!);
     
-index++;
+index= index +1 | 0;
     
 
                         if(index >= points.length)
@@ -309,7 +309,7 @@ pointBasicArrayList!.add(sectionBasicArrayList!.objectArray[index2]!);
                                     {
                                     pointBasicArrayList!.add(tempBasicArrayList!.objectArray[index]!);
     
-index++;
+index= index +1 | 0;
     
 
                                     }

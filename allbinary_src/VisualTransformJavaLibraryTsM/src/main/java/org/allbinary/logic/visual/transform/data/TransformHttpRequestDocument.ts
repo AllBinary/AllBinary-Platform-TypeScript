@@ -61,6 +61,12 @@ import { Document } from '../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -124,10 +130,10 @@ this.document= DomDocumentHelper.create();
     let contentTypeNode: Node = this.document.createElement(contentType)!;;
     
 
-    let languageTypeNode: Node = this.document.createElement(language)!;;
+    let languageTypeNode: Node = this.document.createElement(TransformHttpRequestDocument.language)!;;
     
 
-    let localTypeNode: Node = this.document.createElement(local)!;;
+    let localTypeNode: Node = this.document.createElement(TransformHttpRequestDocument.local)!;;
     
 this.baseNode= localTypeNode;
     
@@ -138,7 +144,7 @@ contentTypeNode!.appendChild(languageTypeNode);
 this.document.appendChild(contentTypeNode);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.putF(this.log(), this, this.commonStrings!.CONSTRUCTOR);
@@ -152,7 +158,7 @@ this.document.appendChild(contentTypeNode);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONSTRUCTOR, e);
@@ -183,10 +189,10 @@ this.document= DomDocumentHelper.create();
     let contentTypeNode: Node = this.document.createElement(contentType)!;;
     
 
-    let languageTypeNode: Node = this.document.createElement(language)!;;
+    let languageTypeNode: Node = this.document.createElement(TransformHttpRequestDocument.language)!;;
     
 
-    let localTypeNode: Node = this.document.createElement(local)!;;
+    let localTypeNode: Node = this.document.createElement(TransformHttpRequestDocument.local)!;;
     
 this.baseNode= localTypeNode;
     
@@ -202,7 +208,7 @@ this.document.appendChild(contentTypeNode);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONSTRUCTOR, e);

@@ -20,8 +20,6 @@
 
             import { Exception } from '../../../../../java/lang/Exception.js';
         
-            import { Long } from '../../../../../java/lang/Long.js';
-        
 import { Enumeration } from '../../../../../java/util/Enumeration.js';
 //not GWT import const Enumeration
 
@@ -99,6 +97,10 @@ import { RemoteHighScoresSubmissionProcessorFactory } from './RemoteHighScoresSu
 //sameFolderImports - not GWT import - same folder const RemoteHighScoresSubmissionProcessorFactory
 import { RemoteHighScoresData } from './RemoteHighScoresData.js';
 //sameFolderImports - not GWT import - same folder const RemoteHighScoresData
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
 
 export class RemoteHighScores extends HighScores {
         
@@ -241,7 +243,7 @@ this.getList()!.clear();
     let score: string = highScoreVector!.get(1) as string;;
     
 
-    let longScore: number = Number(score)!;;
+    let longScore: number = jr$lparse(score);;
     
 
     let highScore: HighScore = new HighScore( -1, displayName, 

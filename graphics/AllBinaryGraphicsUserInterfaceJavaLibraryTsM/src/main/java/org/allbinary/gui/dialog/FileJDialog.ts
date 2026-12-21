@@ -18,8 +18,6 @@
         
 
 
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
 //not plain js import { ARunnable } 
 const ARunnable = globalThis.org.allbinary.thread.ARunnable;
 type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ARunnable;
@@ -30,6 +28,33 @@ import { File } from '../../../../java/io/File.js';
 //not plain js import { LogUtil } 
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
+
+import { EventQueue } from '../../../../java/awt/EventQueue.js';
+//not GWT import const EventQueue
+
+import { Frame } from '../../../../java/awt/Frame.js';
+//not GWT import const Frame
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { JDialog } from '../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JFileChooser } from '../../../../javax/swing/JFileChooser.js';
+//not GWT import const JFileChooser
+
+import { JFrame } from '../../../../javax/swing/JFrame.js';
+//not GWT import const JFrame
+
+import { WindowConstants } from '../../../../javax/swing/WindowConstants.js';
+//not GWT import const WindowConstants
+
+import { GroupLayout } from '../../../../org/jdesktop/layout/GroupLayout.js';
+//not GWT import const GroupLayout
 
 
 
@@ -49,34 +74,18 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JDialog } from './JDialog.js';
-//sameFolderImports - not GWT import - same folder const JDialog
-import { FileJDialogListenerInterface } from './FileJDialogListenerInterface.js';
+        import { FileJDialogListenerInterface } from './FileJDialogListenerInterface.js';
 //sameFolderImports - not GWT import - same folder const FileJDialogListenerInterface
-import { Frame } from './Frame.js';
-//sameFolderImports - not GWT import - same folder const Frame
-import { JFileChooser } from './JFileChooser.js';
-//sameFolderImports - not GWT import - same folder const JFileChooser
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-import { EventQueue } from './EventQueue.js';
-//sameFolderImports - not GWT import - same folder const EventQueue
-import { JFrame } from './JFrame.js';
-//sameFolderImports - not GWT import - same folder const JFrame
 
-export class FileJDialog extends javax.swing.JDialog {
+export class FileJDialog extends JDialog {
         
 
     public static main(args: string[]){
-java.awt.EventQueue.invokeLater(new class extends ARunnable
+EventQueue.invokeLater(new class extends ARunnable
                                 {
                                 
     public run(){
-new FileJDialog(new javax.swing.JFrame(), true).setVisible(true);
+new FileJDialog(new JFrame(), true).setVisible(true);
     
 }
 
@@ -102,7 +111,7 @@ this.getJFileChooser1()!.setMultiSelectionEnabled(true);
 }
 
 
-public constructor (parent: java.awt.Frame, modal: boolean){
+public constructor (parent: Frame, modal: boolean){
             super(parent, modal);
                     
 
@@ -122,14 +131,14 @@ this.finishedListenerInterface= finishedListenerInterface;
 
 
     initComponents(){
-this.jFileChooser1= new javax.swing.JFileChooser();
+this.jFileChooser1= new JFileChooser();
     
-setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     
-this.jFileChooser1!.addActionListener(new class extends java.awt.event.ActionListener
+this.jFileChooser1!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 jFileChooser1ActionPerformed(evt);
     
 }
@@ -137,20 +146,20 @@ jFileChooser1ActionPerformed(evt);
                                 }());
     
 
-    let layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(getContentPane());;
+    let layout: GroupLayout = new GroupLayout(getContentPane());;
     
 getContentPane()!.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup()!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(this.jFileChooser1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addContainerGap()));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(GroupLayout.TRAILING, layout.createSequentialGroup()!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)!.add(this.jFileChooser1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addContainerGap()));
     
-layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.addContainerGap()!.add(this.jFileChooser1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 357, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.addContainerGap()!.add(this.jFileChooser1, GroupLayout.PREFERRED_SIZE, 357, GroupLayout.PREFERRED_SIZE)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
     
 pack();
     
 }
 
 
-    jFileChooser1ActionPerformed(evt: java.awt.event.ActionEvent){
+    jFileChooser1ActionPerformed(evt: ActionEvent){
 this.logUtil!.putF("Starting Action Command: " +evt.getActionCommand(), this, "ActionPerformed");
     
 
@@ -186,7 +195,7 @@ this.logUtil!.putF("Starting Action Command: " +evt.getActionCommand(), this, "A
 }
 
 
-    public getJFileChooser1(): javax.swing.JFileChooser{
+    public getJFileChooser1(): JFileChooser{
 
 
 
@@ -196,13 +205,13 @@ this.logUtil!.putF("Starting Action Command: " +evt.getActionCommand(), this, "A
 }
 
 
-    public setJFileChooser1(jFileChooser1: javax.swing.JFileChooser){
+    public setJFileChooser1(jFileChooser1: JFileChooser){
 this.jFileChooser1= jFileChooser1;
     
 }
 
 
-    private jFileChooser1: javax.swing.JFileChooser;
+    private jFileChooser1: JFileChooser;
 
 }
 

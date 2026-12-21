@@ -20,8 +20,6 @@
 
             import { Exception } from '../../../../../../../../../java/lang/Exception.js';
         
-            import { Long } from '../../../../../../../../../java/lang/Long.js';
-        
 import { Calendar } from '../../../../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -69,6 +67,12 @@ import { AbSqlBean } from '../../../../../../../../../org/allbinary/logic/commun
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
 type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringMaker;
 
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -89,6 +93,10 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { TransactionEntityInterface } from './TransactionEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const TransactionEntityInterface
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class TransactionEntity extends AbSqlBean implements TransactionEntityInterface {
         
@@ -120,7 +128,7 @@ whereHashMap!.put(UserData.USERNAME, userName);
 super.deleteWhere(whereHashMap);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "remove");
@@ -134,7 +142,7 @@ super.deleteWhere(whereHashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "remove", e);
@@ -164,7 +172,7 @@ values.addAllList(paymentTransactionInterface!.toVector());
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 values.add(time);
     
@@ -173,7 +181,7 @@ values.add(time);
 super.insert(values);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.SUCCESS, this, "add");
@@ -187,7 +195,7 @@ super.insert(values);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "add", e);

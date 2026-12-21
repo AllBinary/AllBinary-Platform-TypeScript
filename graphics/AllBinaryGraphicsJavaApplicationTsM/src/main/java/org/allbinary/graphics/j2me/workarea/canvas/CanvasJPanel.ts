@@ -138,6 +138,27 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
 import { Node } from '../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { GridLayout } from '../../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { KeyEvent } from '../../../../../../java/awt/event/KeyEvent.js';
+//not GWT import const KeyEvent
+
+import { KeyListener } from '../../../../../../java/awt/event/KeyListener.js';
+//not GWT import const KeyListener
+
+import { MouseEvent } from '../../../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
+import { MouseListener } from '../../../../../../java/awt/event/MouseListener.js';
+//not GWT import const MouseListener
+
+import { MouseMotionListener } from '../../../../../../java/awt/event/MouseMotionListener.js';
+//not GWT import const MouseMotionListener
+
+import { JPanel } from '../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
 
 
 
@@ -156,15 +177,7 @@ import { Node } from '../../../../../../org/w3c/dom/Node.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { MouseListener } from './MouseListener.js';
-//sameFolderImports - not GWT import - same folder const MouseListener
-import { MouseMotionListener } from './MouseMotionListener.js';
-//sameFolderImports - not GWT import - same folder const MouseMotionListener
-import { KeyListener } from './KeyListener.js';
-//sameFolderImports - not GWT import - same folder const KeyListener
-import { IntegerDimension } from './IntegerDimension.js';
+        import { IntegerDimension } from './IntegerDimension.js';
 //sameFolderImports - not GWT import - same folder const IntegerDimension
 import { CanvasTreeLabel } from './CanvasTreeLabel.js';
 //sameFolderImports - not GWT import - same folder const CanvasTreeLabel
@@ -176,16 +189,18 @@ import { Dimension } from './Dimension.js';
 //sameFolderImports - not GWT import - same folder const Dimension
 import { CanvasDom } from './CanvasDom.js';
 //sameFolderImports - not GWT import - same folder const CanvasDom
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { MouseEvent } from './MouseEvent.js';
-//sameFolderImports - not GWT import - same folder const MouseEvent
-import { KeyEvent } from './KeyEvent.js';
-//sameFolderImports - not GWT import - same folder const KeyEvent
 
-export class CanvasJPanel extends javax.swing.JPanel implements java.awt.event.MouseListener, java.awt.event.MouseMotionListener, java.awt.event.KeyListener, MyGraphicItemEventListener {
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
+export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionListener, KeyListener, MyGraphicItemEventListener {
         
 
     private static frame: number = 0;
@@ -338,11 +353,11 @@ this.workAreaJTreeJPanel!.repaint();
                 //@Throws(Exception.constructor)
             
     initMyComponents(){
-this.frameLabel= new CanvasTreeLabel("FrameLabel" +new Integer(CanvasJPanel.frame).toString());
+this.frameLabel= new CanvasTreeLabel("FrameLabel" +jr$btext(jr$int(new Integer(CanvasJPanel.frame)), jr$int, null));
     
 this.canvasTreeNode= new DefaultMutableTreeNode(this.frameLabel);
     
-CanvasJPanel.frame++;
+CanvasJPanel.frame= CanvasJPanel.frame +1 | 0;
     
 this.workAreaJTreeJPanel!.add(this.getTreeNode());
     
@@ -378,7 +393,7 @@ MyGraphicItemEventService.addListener(this);
 
 
     initComponents(){
-setLayout(new java.awt.GridLayout(1, 1));
+setLayout(new GridLayout(1, 1));
     
 }
 
@@ -443,9 +458,9 @@ this.grid.isChanged= true;
 setGrid(...args: any[]): any {
    
    
-    if (args.length === 1) return this.setGrid$overload1(args[0]);
-   
     if (args.length === 2 && typeof args[0] === 'number' && typeof args[1] === 'number') return this.setGrid$overload2(args[0], args[1]);
+   
+    if (args.length === 1) return this.setGrid$overload1(args[0]);
    
    throw new TypeError('No matching overload: setGrid'); }
   
@@ -458,25 +473,25 @@ this.setGrid(point.getX(), point.getY());
     public setGrid$overload2(xSize: number, ySize: number){
 
  try { 
-                        if(xSize >= getCanvasDimension()!.getWidth() /2 || xSize < 1)
+                        if(xSize >= (this.getCanvasDimension()!.getWidth() /2 | 0) || xSize < 1)
                         
                                     {
                                     
 
 
-                            throw new GraphicsException("X Size Error: " +xSize +" WorkArea X: " +getCanvasDimension()!.getWidth(), this, "setGrid");
+                            throw new GraphicsException("X Size Error: " +xSize +" WorkArea X: " +this.getCanvasDimension()!.getWidth(), this, "setGrid");
                     
 
                                     }
                                 
 
-                        if(ySize >= getCanvasDimension()!.getHeight() /2 || ySize < 1)
+                        if(ySize >= (this.getCanvasDimension()!.getHeight() /2 | 0) || ySize < 1)
                         
                                     {
                                     
 
 
-                            throw new GraphicsException("Y Size Error" +ySize +" WorkArea Y: " +getCanvasDimension()!.getHeight(), this, "setGrid");
+                            throw new GraphicsException("Y Size Error" +ySize +" WorkArea Y: " +this.getCanvasDimension()!.getHeight(), this, "setGrid");
                     
 
                                     }
@@ -883,7 +898,7 @@ this.duplicateGraphicItem(graphicItem);
 
     public drawItems(graphics: Graphics){
 
-    let angleDouble: number = new number(this.angle);;
+    let angleDouble: number = (this.angle);;
     
 
     let graphicItemArray: any[] = this.getGraphicItemHashMap()!.keys().toArray()!;;
@@ -935,7 +950,7 @@ graphics.setColor(CanvasJPanel.gridColor);
 
 
                         for (
-    let value: number = yAdjust;value <= this.getHeight() -yAdjust; value += this.getYPixelsPerWorkAreaPixel())
+    let value: number = yAdjust;value <= this.getHeight() -yAdjust; value= value +this.getYPixelsPerWorkAreaPixel() | 0)
         {
 graphics.drawLine(xLeft, value, xRight, value);
     
@@ -946,7 +961,7 @@ graphics.drawLine(xLeft, value, xRight, value);
 
 
                         for (
-    let value: number = xAdjust;value <= this.getWidth() -xAdjust; value += this.getYPixelsPerWorkAreaPixel())
+    let value: number = xAdjust;value <= this.getWidth() -xAdjust; value= value +this.getYPixelsPerWorkAreaPixel() | 0)
         {
 graphics.drawLine(value, yUpper, value, yLower);
     
@@ -978,7 +993,7 @@ this.drawGrid(graphics);
                                 
 this.drawItems(graphics);
     
-graphics.drawString(new number(this.getAngle()).toString(), this.getWidth() -75, this.getHeight() -15);
+graphics.drawString(jr$btext(jr$num((this.getAngle())), jr$num, jr$d2s), this.getWidth() -75, this.getHeight() -15);
     
 this.grid.isChanged= false;
     
@@ -1032,7 +1047,7 @@ this.grid.isChanged= true;
 }
 
 
-    public mouseClicked(mouseEvent: java.awt.event.MouseEvent){
+    public mouseClicked(mouseEvent: MouseEvent){
 StatusFactory.getInstance()!.setStatusNoLog(MouseStrings.getInstance()!.MOUSE_CLICKED_LABEL +this.logMouseEvent(mouseEvent));
     
 
@@ -1082,19 +1097,19 @@ this.workAreaJTreeJPanel!.repaint();
 }
 
 
-    public mouseEntered(mouseEvent: java.awt.event.MouseEvent){
+    public mouseEntered(mouseEvent: MouseEvent){
 StatusFactory.getInstance()!.setStatusNoLog(this.logMouseEvent(mouseEvent));
     
 }
 
 
-    public mouseExited(mouseEvent: java.awt.event.MouseEvent){
+    public mouseExited(mouseEvent: MouseEvent){
 StatusFactory.getInstance()!.setStatusNoLog(this.logMouseEvent(mouseEvent));
     
 }
 
 
-    public mousePressed(mouseEvent: java.awt.event.MouseEvent){
+    public mousePressed(mouseEvent: MouseEvent){
 StatusFactory.getInstance()!.setStatusNoLog(MouseStrings.getInstance()!.MOUSE_PRESSED_LABEL +this.logMouseEvent(mouseEvent));
     
 
@@ -1120,7 +1135,7 @@ this.repaint();
 }
 
 
-    public mouseReleased(mouseEvent: java.awt.event.MouseEvent){
+    public mouseReleased(mouseEvent: MouseEvent){
 StatusFactory.getInstance()!.setStatusNoLog(MouseStrings.getInstance()!.MOUSE_RELEASED_LABEL +this.logMouseEvent(mouseEvent));
     
 
@@ -1146,7 +1161,7 @@ this.repaint();
 }
 
 
-    public mouseDragged(mouseEvent: java.awt.event.MouseEvent){
+    public mouseDragged(mouseEvent: MouseEvent){
 StatusFactory.getInstance()!.setStatusNoLog(MouseStrings.getInstance()!.MOUSE_DRAGGED_LABEL +this.logMouseEvent(mouseEvent));
     
 
@@ -1172,7 +1187,7 @@ this.repaint();
 }
 
 
-    public mouseMoved(mouseEvent: java.awt.event.MouseEvent){
+    public mouseMoved(mouseEvent: MouseEvent){
 StatusFactory.getInstance()!.setStatusNoLog(MouseStrings.getInstance()!.MOUSE_MOVED_LABEL +this.logMouseEvent(mouseEvent));
     
 
@@ -1198,19 +1213,19 @@ this.repaint();
 }
 
 
-    logMouseEvent(mouseEvent: java.awt.event.MouseEvent): string{
+    logMouseEvent(mouseEvent: MouseEvent): string{
 
     let stringBuffer: StringMaker = new StringMaker();;
     
 stringBuffer!.append(PositionStrings.getInstance()!.X_LABEL);
     
-stringBuffer!.appendint(mouseEvent!.getX() /this.getXPixelsPerWorkAreaPixel());
+stringBuffer!.appendint(jr$div(mouseEvent!.getX(), this.getXPixelsPerWorkAreaPixel()));
     
 stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
     
 stringBuffer!.append(PositionStrings.getInstance()!.Y_LABEL);
     
-stringBuffer!.appendint(mouseEvent!.getY() /this.getYPixelsPerWorkAreaPixel());
+stringBuffer!.appendint(jr$div(mouseEvent!.getY(), this.getYPixelsPerWorkAreaPixel()));
     
 
 
@@ -1221,7 +1236,7 @@ stringBuffer!.appendint(mouseEvent!.getY() /this.getYPixelsPerWorkAreaPixel());
 }
 
 
-    public keyPressed(keyEvent: java.awt.event.KeyEvent){
+    public keyPressed(keyEvent: KeyEvent){
 StatusFactory.getInstance()!.setStatus("Key Pressed");
     
 
@@ -1333,11 +1348,11 @@ this.repaint();
 }
 
 
-    public keyReleased(keyEvent: java.awt.event.KeyEvent){
+    public keyReleased(keyEvent: KeyEvent){
 }
 
 
-    public keyTyped(keyEvent: java.awt.event.KeyEvent){
+    public keyTyped(keyEvent: KeyEvent){
 }
 
 

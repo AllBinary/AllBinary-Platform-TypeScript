@@ -77,7 +77,7 @@ export class ConstrainedMotionRectangles extends MotionRectangles {
     private motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface;
 
 public constructor (motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles){
-            super(NAME, motionRectangles!.getImageComparisonResult());
+            super(ConstrainedMotionRectangles.NAME, motionRectangles!.getImageComparisonResult());
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -173,8 +173,8 @@ this.logUtil!.putF("Start - Size Before: " +motionRectangles!.getVector()!.size(
                                     }
                                 
 
-                        if(!isTooSmall && !isAreaTooSmall && !isTooBig && isValid)
-                        vector.add(motionRectangle)
+                        if(!isTooSmall &&  !isAreaTooSmall &&  !isTooBig && isValid)
+                        vector.add(motionRectangle);
 }
 
 this.setVector(vector);

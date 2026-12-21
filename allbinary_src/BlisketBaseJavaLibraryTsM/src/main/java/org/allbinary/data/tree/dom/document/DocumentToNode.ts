@@ -73,7 +73,7 @@ documentString= DocumentToNode.remove(documentString, DocumentToNode.XMLJSPROOTS
 documentString= DocumentToNode.remove(documentString, DocumentToNode.XMLJSPROOTENDSTART, DocumentToNode.XMLEND);
     
 
-    let replaceXmlRoot: Replace = new Replace(XMLROOT, StringUtil.getInstance()!.EMPTY_STRING);;
+    let replaceXmlRoot: Replace = new Replace(DocumentToNode.XMLROOT, StringUtil.getInstance()!.EMPTY_STRING);;
     
 
 
@@ -89,7 +89,7 @@ documentString= DocumentToNode.remove(documentString, DocumentToNode.XMLJSPROOTE
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return DocumentToNode.remove(documentString, XMLROOTSTART, XMLROOTEND);;
+                        return DocumentToNode.remove(documentString, DocumentToNode.XMLROOTSTART, DocumentToNode.XMLROOTEND);;
     
 }
 
@@ -99,7 +99,7 @@ documentString= DocumentToNode.remove(documentString, DocumentToNode.XMLJSPROOTE
     let startIndex: number= 0;;
     
 
-        while((startIndex= documentString!.indexOf(start)) !=  -1)
+        while((startIndex= documentString!.indexOf(start)) !=   -1)
         {
 
                         if(startIndex >= 0)
@@ -116,7 +116,7 @@ documentString= DocumentToNode.remove(documentString, DocumentToNode.XMLJSPROOTE
     let startString: string = documentString!.substring(0, startIndex)!;;
     
 
-    let resultString: string = documentString!.substring(endIndex +1)!;;
+    let resultString: string = documentString!.substring((endIndex +1 | 0))!;;
     
 
 

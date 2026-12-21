@@ -131,7 +131,7 @@ MapSelectionRunnable = (() => { const outer$MapSelectionGameInputProcessor = thi
 SecondaryPlayerQueueFactory.getInstance()!.add(SelectSound.getInstance());
     
 
-    let track: number = this.inputProcessor!.preGameSelectorPaintable!.getPreGameSelectionForm()!.getSelectedIndex() +1;;
+    let track: number = this.inputProcessor!.preGameSelectorPaintable!.getPreGameSelectionForm()!.getSelectedIndex() +1 | 0;;
     
 
     let wave: number = this.inputProcessor!.raceTrackGeographicMapInterfaceFactoryInterface!.getFirstWaveWithTrack(track)!;;
@@ -255,7 +255,7 @@ break;
     let selectedIndex: number = this.preGameSelectorPaintable!.getPreGameSelectionForm()!.getSelectedIndex()!;;
     
 
-                        if(selectedIndex < this.lockedIndex || !LockedUtil.getInstance()!.isLocked())
+                        if(selectedIndex < this.lockedIndex ||  !LockedUtil.getInstance()!.isLocked())
                         
                                     {
                                     

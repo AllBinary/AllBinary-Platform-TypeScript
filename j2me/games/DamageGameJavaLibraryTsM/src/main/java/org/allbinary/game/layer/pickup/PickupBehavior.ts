@@ -230,7 +230,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, "doPickup", e);
 
     add(countedPickedUpLayerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactoryInterface){
 
-    let partIndex: number = countedPickedUpLayerInterfaceFactoryInterface!.getId() +this.countedIndex;;
+    let partIndex: number = countedPickedUpLayerInterfaceFactoryInterface!.getId() +this.countedIndex | 0;;
     
 this.addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex);
     
@@ -244,7 +244,7 @@ this.addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex);
 
     let countedLayerInterfaceFactory: CountedLayerInterfaceFactoryPart = collidableDestroyableDamageableLayer!.getPartInterfaceArray()[partIndex]! as CountedLayerInterfaceFactoryPart;;
     
-countedLayerInterfaceFactory!.setTotal(countedLayerInterfaceFactory!.getTotal() +countedPickedUpLayerInterfaceFactoryInterface!.getTotal());
+countedLayerInterfaceFactory!.setTotal((countedLayerInterfaceFactory!.getTotal() +countedPickedUpLayerInterfaceFactoryInterface!.getTotal() | 0));
     
 }
 
@@ -364,7 +364,7 @@ nextCountedLayerInterfaceFactory= collidableDestroyableDamageableLayer!.getPartI
                                     }
                                 
                         else {
-                            currentSlot++;
+                            currentSlot= currentSlot +1 | 0;
     
 
                         }

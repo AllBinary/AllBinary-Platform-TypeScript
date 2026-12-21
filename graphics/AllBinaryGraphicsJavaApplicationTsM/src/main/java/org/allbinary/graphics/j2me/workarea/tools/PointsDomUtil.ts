@@ -24,9 +24,6 @@
         
             import { Integer } from '../../../../../../java/lang/Integer.js';
         
-            //import { Double } from '../../../../../../java/lang/Double.js';
-            const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
-        
 import { GPoint } from '../../../../../../org/allbinary/graphics/GPoint.js';
 //not GWT import const GPoint
 
@@ -50,6 +47,9 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 import { Node } from '../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { Document } from '../../../../../../org/w3c/dom/Document.js';
+//not GWT import const Document
+
 
 
 
@@ -70,8 +70,6 @@ import { Node } from '../../../../../../org/w3c/dom/Node.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { PointsUtil } from './PointsUtil.js';
 //sameFolderImports - not GWT import - same folder const PointsUtil
-import { Document } from './Document.js';
-//sameFolderImports - not GWT import - same folder const Document
 
 export class PointsDomUtil
             extends Object
@@ -106,10 +104,10 @@ export class PointsDomUtil
             
     public toDom(canvasDom: CanvasDom, pointVector: BasicArrayList): Node{
 
-    let tempPointVector: BasicArrayList = PointsUtil.getInstance()!.doTransforms(pointVector, new number(canvasDom!.getAngle()), PointFactory.getInstance()!.createXY(canvasDom!.getDimension()!.getWidth(), canvasDom!.getDimension()!.getHeight()))!;;
+    let tempPointVector: BasicArrayList = PointsUtil.getInstance()!.doTransforms(pointVector, (canvasDom!.getAngle()), PointFactory.getInstance()!.createXY(canvasDom!.getDimension()!.getWidth(), canvasDom!.getDimension()!.getHeight()))!;;
     
 
-    let document: org.w3c.dom.Document = WorkAreaJPanel.getDocument()!;;
+    let document: Document = WorkAreaJPanel.getDocument()!;;
     
 
     let linesNode: Node = document.createElement(this.LINES) as Node;;
@@ -141,7 +139,7 @@ export class PointsDomUtil
     
 firstPoint= pointVector!.get(index) as GPoint;
     
-index++;
+index= index +1 | 0;
     
 
                                     }
@@ -184,7 +182,7 @@ rotatedFirstPoint= rotatedSecondPoint;
     
 linesNode!.appendChild(lineNode);
     
-index++;
+index= index +1 | 0;
     
 }
 
@@ -199,7 +197,7 @@ index++;
 
     getPointNode(point: GPoint, pointName: string): Node{
 
-    let document: org.w3c.dom.Document = WorkAreaJPanel.getDocument()!;;
+    let document: Document = WorkAreaJPanel.getDocument()!;;
     
 
     let pointNode: Node = document.createElement(pointName) as Node;;

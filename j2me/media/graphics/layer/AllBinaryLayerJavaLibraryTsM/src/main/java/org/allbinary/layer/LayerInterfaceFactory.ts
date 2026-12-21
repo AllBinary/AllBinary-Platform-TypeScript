@@ -81,6 +81,9 @@ import { LayerInterfaceFactoryInterface } from './LayerInterfaceFactoryInterface
 import { AllBinaryLayer } from './AllBinaryLayer.js';
 //sameFolderImports - not GWT import - same folder const AllBinaryLayer
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class LayerInterfaceFactory
             extends Object
          {
@@ -122,7 +125,7 @@ this.logUtil!.putF(new StringMaker().append(this.HASHTABLE_LABEL)!.append(String
     let typeInteger: Integer = hashtable.get(Layer.ID) as Integer;;
     
 
-    let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface = this.list.objectArray[typeInteger!.intValue() -1]! as LayerInterfaceFactoryInterface;;
+    let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface = this.list.objectArray[jr$int(typeInteger) -1]! as LayerInterfaceFactoryInterface;;
     
 
 

@@ -91,6 +91,13 @@ import { ShapeType } from './ShapeType.js';
 import { Number } from './Number.js';
 //sameFolderImports - not GWT import - same folder const Number
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$d2l(a: number): any { return jr$safe(a) ? globalThis.Math.trunc(a) + 0 : a !== a ? 0 : a >= 9223372036854775807 ? jr$big('9223372036854775807') : a <= -9223372036854775808 ? jr$big('-9223372036854775808') : jr$big(globalThis.Math.trunc(a)); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class SVGAsJSONSimpleLoader
             extends Object
          {
@@ -399,13 +406,13 @@ this.addSeparator(pointVector);
     let index: number = 0;index <= this.CIRCLE_SEGMENTS; index++)
         {
 
-    let angle: number = (Math.PI *2.0d *index) /this.CIRCLE_SEGMENTS;;
+    let angle: number = (Math.PI *2.0 *index) /this.CIRCLE_SEGMENTS;;
     
 
-    let x: number = globalThis.Math.trunc(Math.round(cx +(Math.cos(angle) *radius)));;
+    let x: number = jr$l2i(jr$d2l(Math.round(cx +(Math.cos(angle) *radius))));;
     
 
-    let y: number = globalThis.Math.trunc(Math.round(cy +(Math.sin(angle) *radius)));;
+    let y: number = jr$l2i(jr$d2l(Math.round(cy +(Math.sin(angle) *radius))));;
     
 this.addPoint(pointVector, x, y);
     
@@ -433,11 +440,11 @@ this.addSeparator(pointVector);
     
 this.addPoint(pointVector, x, y);
     
-this.addPoint(pointVector, x +width, y);
+this.addPoint(pointVector, (x +width | 0), y);
     
-this.addPoint(pointVector, x +width, y +height);
+this.addPoint(pointVector, (x +width | 0), (y +height | 0));
     
-this.addPoint(pointVector, x, y +height);
+this.addPoint(pointVector, x, (y +height | 0));
     
 this.addPoint(pointVector, x, y);
     
@@ -460,9 +467,9 @@ pointVector!.add([this.SHAPE_SEPARATOR[0],this.SHAPE_SEPARATOR[1]]);
 readInt(...args: any[]): any {
    
    
-    if (args.length === 2 && typeof args[1] === 'string') return this.readInt$overload1(args[0], args[1]);
-   
     if (args.length === 3 && typeof args[1] === 'string' && typeof args[2] === 'number') return this.readInt$overload2(args[0], args[1], args[2]);
+   
+    if (args.length === 2 && typeof args[1] === 'string') return this.readInt$overload1(args[0], args[1]);
    
    throw new TypeError('No matching overload: readInt'); }
   
@@ -542,7 +549,7 @@ e.printStackTrace();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc(Math.round((value as Number).doubleValue()));
+                        return jr$l2i(jr$d2l(Math.round(jr$num(value as Number))));
     
 
                                     }
@@ -555,7 +562,7 @@ e.printStackTrace();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc(Math.round(Double.parseDouble(value as string)));
+                        return jr$l2i(jr$d2l(Math.round(Double.parseDouble(value as string))));
     
 
                                     }
@@ -615,11 +622,7 @@ e.printStackTrace();
     let index: number = 0;index < pointVector!.size(); index++)
         {
 
-    let point: number[] = 
-                        //Otherwise - castExpression - ArrayType - INT
-pointVector!.get(index)
-                        //Otherwise - castExpression - ArrayType - INT
-;;
+    let point: number[] = pointVector!.get(index) as number[];;
     
 points[index]= point;
     

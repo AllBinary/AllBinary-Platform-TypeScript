@@ -136,14 +136,14 @@ this.logUtil!.put(commonStrings!.EXCEPTION, this, "updateRectangle", e);
 
 
                         for (
-    let index: number = totalColumns -1;index >= 0; index--)
+    let index: number = totalColumns -1 | 0;index >= 0; index--)
         {
 
 
 
 
                         for (
-    let rowIndex: number = totalRows -1;rowIndex >= 0; rowIndex--)
+    let rowIndex: number = totalRows -1 | 0;rowIndex >= 0; rowIndex--)
         {
 this.paintableTable[index]![rowIndex]= TouchButton.createButton(BasicTouchInputFactory.getInstance()!.NONE, TouchButtonBlankResource.getInstance(), commonButtons!.NORMAL_BUTTON, cellPositionFactory!.getInstanceColRow(index, rowIndex), this.touchButtonLocationHelper!.getColumnsRemainderHalf(), this.touchButtonLocationHelper!.getRowsRemainderHalf());
     
@@ -172,14 +172,14 @@ this.paintableTable[index]![rowIndex]= TouchButton.createButton(BasicTouchInputF
 
 
                         for (
-    let index: number = totalColumns -1;index >= 0; index--)
+    let index: number = totalColumns -1 | 0;index >= 0; index--)
         {
 
 
 
 
                         for (
-    let rowIndex: number = totalRows -1;rowIndex >= 0; rowIndex--)
+    let rowIndex: number = totalRows -1 | 0;rowIndex >= 0; rowIndex--)
         {
 this.paintableTable[index]![rowIndex]!.paint(graphics);
     

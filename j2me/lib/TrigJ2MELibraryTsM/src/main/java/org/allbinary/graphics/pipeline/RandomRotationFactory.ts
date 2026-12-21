@@ -99,7 +99,7 @@ graphicsPipe!.rotateToAngle(this.angleFactory!.getAt(this.getNextRandomAngle(how
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.myRandomFactory!.getNextInt(howMuch *10);;
+                        return this.myRandomFactory!.getNextInt((howMuch *10 | 0));;
     
 }
 

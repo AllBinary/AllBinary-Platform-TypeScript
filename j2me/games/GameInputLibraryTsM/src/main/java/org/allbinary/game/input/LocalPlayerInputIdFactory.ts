@@ -120,7 +120,7 @@ this.deviceIdToplayerId[index]=  -1;
     let playerInputId: number = this.deviceIdToplayerId[deviceId]!;;
     
 
-                        if(playerInputId !=  -1)
+                        if(playerInputId !=   -1)
                         
                                     {
                                     
@@ -141,7 +141,7 @@ this.deviceIdToplayerId[index]=  -1;
 
 
                         for (
-    index= this.totalDevicesMapped -1; index >= 0; index--)
+    index= this.totalDevicesMapped -1 | 0; index >= 0; index--)
         {
 
                         if(this.playerIdToDeviceId[index] == deviceId)
@@ -182,7 +182,7 @@ this.playerIdToDeviceId[index]= deviceId;
     
 AnalogLocationInputFactory.getInstance()!.addPlayer(this.totalDevicesMapped);
     
-this.totalDevicesMapped++;
+this.totalDevicesMapped= this.totalDevicesMapped +1 | 0;
     
 this.logUtil!.putF(new StringMaker().append("Added DeviceId: ")!.appendint(deviceId)!.append(" at: ")!.appendint(index)!.append(" Total: ")!.appendint(this.totalDevicesMapped)!.toString(), this, "getPlayerForDevice");
     
@@ -204,13 +204,13 @@ this.logUtil!.putF(new StringMaker().append("Added DeviceId: ")!.appendint(devic
 
 
                         for (
-    let index: number = this.totalDevicesMapped -1;index >= 0; index--)
+    let index: number = this.totalDevicesMapped -1 | 0;index >= 0; index--)
         {
 
                         if(this.playersInPlay[index] == true)
                         
                                     {
-                                    total++;
+                                    total= total +1 | 0;
     
 
                                     }

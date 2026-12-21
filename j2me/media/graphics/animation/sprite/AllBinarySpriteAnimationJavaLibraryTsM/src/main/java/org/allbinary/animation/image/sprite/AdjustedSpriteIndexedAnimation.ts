@@ -82,7 +82,7 @@ this.dy= dy;
     public paintFrame(graphics: Graphics, frame: number, x: number, y: number){
 this.setFrame(frame);
     
-this.sprite.setPosition(x +this.dx, y +this.dy);
+this.sprite.setPosition((x +this.dx | 0), (y +this.dy | 0));
     
 super.paint(graphics);
     
@@ -90,7 +90,7 @@ super.paint(graphics);
 
 
     public paintXY(g: Graphics, x: number, y: number){
-this.sprite.setPosition(x +this.dx, y +this.dy);
+this.sprite.setPosition((x +this.dx | 0), (y +this.dy | 0));
     
 super.paint(g);
     

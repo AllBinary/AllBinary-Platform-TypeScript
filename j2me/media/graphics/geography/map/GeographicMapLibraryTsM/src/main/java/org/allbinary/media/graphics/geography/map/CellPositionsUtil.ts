@@ -84,10 +84,10 @@ reusableList!.clear();
     let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface!.getGeographicMapCellPositionFactory()!;;
     
 
-    let lastColumn: number = topRightGeographicMapCellPosition!.getColumn() +columns;;
+    let lastColumn: number = topRightGeographicMapCellPosition!.getColumn() +columns | 0;;
     
 
-    let lastRow: number = topRightGeographicMapCellPosition!.getRow() +rows;;
+    let lastRow: number = topRightGeographicMapCellPosition!.getRow() +rows | 0;;
     
 
                         if((columns > 1 && lastColumn > geographicMapInterface!.getAllBinaryTiledLayer()!.getColumns()) || (rows > 1 && lastRow > geographicMapInterface!.getAllBinaryTiledLayer()!.getRows()))
@@ -117,7 +117,7 @@ reusableList!.clear();
     let columnIndex: number = 0;columnIndex < columns; columnIndex++)
         {
 
-    let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory!.getAt(topRightGeographicMapCellPosition!.getColumn() +columnIndex, topRightGeographicMapCellPosition!.getRow() +rowIndex)!;;
+    let geographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory!.getAt((topRightGeographicMapCellPosition!.getColumn() +columnIndex | 0), (topRightGeographicMapCellPosition!.getRow() +rowIndex | 0))!;;
     
 reusableList!.add(geographicMapCellPosition);
     
@@ -146,7 +146,7 @@ reusableList!.clear();
 
 
                         for (
-    let index: number = occupyList!.size() -1;index >= 0; index--)
+    let index: number = occupyList!.size() -1 | 0;index >= 0; index--)
         {
 
     let layerGeographicMapCellPosition: GeographicMapCellPosition = occupyList!.get(index) as GeographicMapCellPosition;;
@@ -159,13 +159,13 @@ reusableList!.clear();
 
 
                         for (
-    let index2: number = surroundingGeographicMapCellPositionList!.size() -1;index2 >= 0; index2--)
+    let index2: number = surroundingGeographicMapCellPositionList!.size() -1 | 0;index2 >= 0; index2--)
         {
 
     let geographicMapCellPosition: GeographicMapCellPosition = surroundingGeographicMapCellPositionList!.get(index2) as GeographicMapCellPosition;;
     
 
-                        if(!reusableList!.contains(geographicMapCellPosition) && !occupyList!.contains(geographicMapCellPosition))
+                        if(!reusableList!.contains(geographicMapCellPosition) &&  !occupyList!.contains(geographicMapCellPosition))
                         
                                     {
                                     reusableList!.add(geographicMapCellPosition);
@@ -223,9 +223,9 @@ reusableSurroundingList!.clear();
                         for (
     let index: number = 0;index < 8; index++)
         {
-column= layerGeographicMapCellPosition!.getColumn() +this.surroundArray[index]![0];
+column= layerGeographicMapCellPosition!.getColumn() +this.surroundArray[index]![0] | 0;
     
-row= layerGeographicMapCellPosition!.getRow() +this.surroundArray[index]![1];
+row= layerGeographicMapCellPosition!.getRow() +this.surroundArray[index]![1] | 0;
     
 
                         if(tiledLayer!.isOnTileLayer(column, row))

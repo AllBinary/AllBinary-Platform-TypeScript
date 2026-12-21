@@ -73,9 +73,7 @@ export class UserEmailEventListenerFactory
 
     let classes: Function[] = new Array(1);;
     
-classes[0]= 
-                                    //Otherwise - expression - AssignExpr - value - ClassExpr
-;
+classes[0]= UserInterface;
     
 params[0]= userInterface;
     

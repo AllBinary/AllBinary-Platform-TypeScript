@@ -70,6 +70,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 //sameFolderImports - not GWT import - same folder const TitleProgressBarPortionSetProgressRunnable
 //import { TitleProgressBarSetProgressRunnable } from './TitleProgressBarSetProgressRunnable.js';
 //sameFolderImports - not GWT import - same folder const TitleProgressBarSetProgressRunnable
+
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
 type TitleProgressBarSetProgressRunnable = InstanceType<AndroidTitleProgressBar['TitleProgressBarSetProgressRunnable']>;
 type TitleProgressBarPortionSetProgressRunnable = InstanceType<AndroidTitleProgressBar['TitleProgressBarPortionSetProgressRunnable']>;
 type ShowTitleProgressBarRunnable = InstanceType<AndroidTitleProgressBar['ShowTitleProgressBarRunnable']>;
@@ -103,7 +106,7 @@ TitleProgressBarSetProgressRunnable = (() => { const outer$AndroidTitleProgressB
     
 
  try { 
-    let value: number = globalThis.Math.trunc(this.androidTitleProgressBar!.getValue());;
+    let value: number = jr$d2i(this.androidTitleProgressBar!.getValue());;
     
 this.androidTitleProgressBar!.progressActivity!.onTitleProgressBarSetProgress(value);
     
@@ -147,7 +150,7 @@ TitleProgressBarPortionSetProgressRunnable = (() => { const outer$AndroidTitlePr
     
 
  try { 
-    let value: number = globalThis.Math.trunc((this.androidTitleProgressBar!.getValue() +this.androidTitleProgressBar!.getMaxValue() /this.androidTitleProgressBar!.portion));;
+    let value: number = jr$d2i(jr$fround(this.androidTitleProgressBar!.getValue() +jr$fround(this.androidTitleProgressBar!.getMaxValue() /this.androidTitleProgressBar!.portion)));;
     
 this.androidTitleProgressBar!.progressActivity!.onTitleProgressBarSetProgress(value);
     
@@ -191,7 +194,7 @@ ShowTitleProgressBarRunnable = (() => { const outer$AndroidTitleProgressBar = th
     
 
  try { 
-    let maxValue: number = globalThis.Math.trunc(this.androidTitleProgressBar!.getMaxValue());;
+    let maxValue: number = jr$d2i(this.androidTitleProgressBar!.getMaxValue());;
     
 this.androidTitleProgressBar!.progressActivity!.onShowTitleProgressBar(maxValue, false);
     

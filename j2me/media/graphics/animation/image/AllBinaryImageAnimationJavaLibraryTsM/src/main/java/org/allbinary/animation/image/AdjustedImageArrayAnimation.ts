@@ -79,7 +79,7 @@ this.setDy(dy);
 
 
     public paintXY(graphics: Graphics, x: number, y: number){
-super.paintXY(graphics, x +this.dx, y +this.dy);
+super.paintXY(graphics, (x +this.dx | 0), (y +this.dy | 0));
     
 }
 

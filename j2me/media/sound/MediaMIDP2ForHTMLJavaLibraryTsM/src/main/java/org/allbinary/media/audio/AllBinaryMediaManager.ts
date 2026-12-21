@@ -162,7 +162,7 @@ TsUtil.getInstance()!.gc();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Manager.createPlayer(resource.substring(0, resource.length -4));;
+                        return Manager.createPlayer(resource.substring(0, (resource.length -4 | 0)));;
     
 
                         }

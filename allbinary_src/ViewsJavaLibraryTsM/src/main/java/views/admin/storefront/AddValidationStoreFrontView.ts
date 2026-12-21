@@ -71,6 +71,15 @@ import { Node } from '../../../org/w3c/dom/Node.js';
 import { HttpContextView } from '../../../views/business/context/HttpContextView.js';
 //not GWT import const HttpContextView
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
+import { ValidationOnlyTempUtil } from '../../../views/ValidationOnlyTempUtil.js';
+//not GWT import const ValidationOnlyTempUtil
+
 
 
 
@@ -109,7 +118,7 @@ this.newStoreFrontInterface= new StoreFront(this.getPageContext()!.getRequest() 
                         if(this.newStoreFrontInterface!.getName() == 
                                     null
                                 )
-                        this.newStoreFrontInterface!.setName(this.getWeblisketSession()!.getStoreName())
+                        this.newStoreFrontInterface!.setName(this.getWeblisketSession()!.getStoreName());
 }
 
 
@@ -159,7 +168,7 @@ this.newStoreFrontInterface= new StoreFront(this.getPageContext()!.getRequest() 
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
@@ -247,7 +256,7 @@ stringBuffer!.append(this.newStoreFrontInterface!.getName());
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);
@@ -295,7 +304,7 @@ stringBuffer!.append(this.newStoreFrontInterface!.getName());
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return views.ValidationOnlyTempUtil.getInstance()!.view(this);;
+                        return ValidationOnlyTempUtil.getInstance()!.view(this);;
     
 }
 

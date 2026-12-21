@@ -66,6 +66,9 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class NumberTextFieldItemValidator extends ValidatorBase {
         
 
@@ -130,7 +133,7 @@ this.maxChars= maxChars;
     
  }
  catch (caught: any) {
- if (caught instanceof NumberFormatException) {
+ if (caught instanceof NumberFormatException || caught?.name === 'java.lang.NumberFormatException') {
   const e = caught;
   
 result= BooleanFactory.getInstance()!.FALSE;
@@ -187,7 +190,7 @@ result= BooleanFactory.getInstance()!.FALSE;
     let label: string = this.textFieldItem!.getLabel()!;;
     
 
-    let name: string = label.substring(0, label.length -2)!;;
+    let name: string = label.substring(0, (label.length -2 | 0))!;;
     
 
     let smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()!;;
@@ -204,7 +207,7 @@ result= BooleanFactory.getInstance()!.FALSE;
     let number: Integer = smallIntegerSingletonFactory!.createInstance(Integer.parseInt(this.textFieldItem!.getString()))!;;
     
 
-                        if(number.intValue() > this.min)
+                        if(jr$int(number) > this.min)
                         
                                     {
                                     stringMaker!.delete(0, stringMaker!.length());
@@ -215,7 +218,7 @@ list.add(stringMaker!.append(name)!.append(" is to small")!.toString());
                                     }
                                 
                              else 
-                        if(number.intValue() > this.max)
+                        if(jr$int(number) > this.max)
                         
                                     {
                                     stringMaker!.delete(0, stringMaker!.length());
@@ -227,7 +230,7 @@ list.add(stringMaker!.append(name)!.append(" is to large")!.toString());
                                 
  }
  catch (caught: any) {
- if (caught instanceof NumberFormatException) {
+ if (caught instanceof NumberFormatException || caught?.name === 'java.lang.NumberFormatException') {
   const e = caught;
   
 stringMaker!.delete(0, stringMaker!.length());

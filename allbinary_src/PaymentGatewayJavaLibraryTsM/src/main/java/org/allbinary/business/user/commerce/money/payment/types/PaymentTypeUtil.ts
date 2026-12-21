@@ -92,6 +92,12 @@ import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 import { NodeList } from '../../../../../../../../org/w3c/dom/NodeList.js';
 //not GWT import const NodeList
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -241,7 +247,7 @@ this.paymentTypeVector!.add(paymentType);
             
     public initDefault(storeName: string){
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PAYMENT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENT))
                         
                                     {
                                     this.logUtil!.putF("initDefault Payment: " +this.defaultName, this, "initDefault");
@@ -295,7 +301,7 @@ stringBuffer!.append(this.PAYMENTGATEWAYFILEPATHSTRING);
     let defaultPaymentGatewayNodeValue: string = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PAYMENT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENT))
                         
                                     {
                                     this.logUtil!.putF("DefaultPaymentGatewayNodeValue: " +defaultPaymentGatewayNodeValue, this, "initDefault");
@@ -324,7 +330,7 @@ stringBuffer!.append(this.PAYMENTGATEWAYFILEPATHSTRING);
             
     public getDefault(storeName: string): PaymentType{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PAYMENT))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENT))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "getDefault");
@@ -384,7 +390,7 @@ this.initDefault(storeName);
     
 
                         if(!a_PaymentTypeVector!.contains(paymentType))
-                        diff.add(paymentType)
+                        diff.add(paymentType);
 }
 
 

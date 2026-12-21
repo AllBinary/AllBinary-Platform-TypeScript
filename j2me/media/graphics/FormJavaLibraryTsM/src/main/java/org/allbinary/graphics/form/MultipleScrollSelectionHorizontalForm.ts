@@ -207,7 +207,7 @@ this.myFontProcessor= MyFontProcessor.getInstance();
             
     paintHorizontal(graphics: Graphics, index: number, item: ABCustomItem, dx: number, dy: number): number{
 
-    let dx2: number = this.paintItem(graphics, index, item, dx, dy) +this.border;;
+    let dx2: number = this.paintItem(graphics, index, item, dx, dy) +this.border | 0;;
     
 this.paintable.paint(graphics, index, dx, dy);
     
@@ -266,7 +266,7 @@ this.paintable.paint(graphics, index, dx, dy);
     
 this.rectPaintable!.paint(graphics);
     
-graphics.drawString(this.getTitle(), this.x, this.y -this.fontHeight, 0);
+graphics.drawString(this.getTitle(), this.x, (this.y -this.fontHeight | 0), 0);
     
 
     let item: ABCustomItem;;

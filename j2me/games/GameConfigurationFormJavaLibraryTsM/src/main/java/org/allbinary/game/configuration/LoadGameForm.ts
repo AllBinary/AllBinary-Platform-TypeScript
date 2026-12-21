@@ -86,6 +86,9 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class LoadGameForm extends CommandForm {
         
 
@@ -252,7 +255,7 @@ choiceGroup!.append(anyType!.toString(), NullImage.NULL_IMAGE);
     let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
     
 
-    let value: number = Integer.valueOf(choiceGroup!.getString(choiceGroup!.getSelectedIndex()))!.intValue()!;;
+    let value: number = jr$int(Integer.valueOf(choiceGroup!.getString(choiceGroup!.getSelectedIndex())));;
     
 
 

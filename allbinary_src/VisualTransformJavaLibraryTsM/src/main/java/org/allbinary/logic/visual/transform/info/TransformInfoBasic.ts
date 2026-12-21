@@ -104,7 +104,7 @@ this.storeFrontInterface= storeFrontInterface;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return commonStrings!.NOT_IMPLEMENTED;
+                        return this.commonStrings!.NOT_IMPLEMENTED;
     
 }
 
@@ -213,7 +213,7 @@ this.storeFrontInterface= storeFrontInterface;
 
 
 
-                            throw new Exception(commonStrings!.NOT_IMPLEMENTED);
+                            throw new Exception(this.commonStrings!.NOT_IMPLEMENTED);
                     
 }
 

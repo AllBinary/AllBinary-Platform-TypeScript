@@ -18,6 +18,27 @@
         
 
 
+import { Font } from '../../../../../../java/awt/Font.js';
+//not GWT import const Font
+
+import { GridLayout } from '../../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { MouseAdapter } from '../../../../../../java/awt/event/MouseAdapter.js';
+//not GWT import const MouseAdapter
+
+import { MouseEvent } from '../../../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
+import { JButton } from '../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JList } from '../../../../../../javax/swing/JList.js';
+//not GWT import const JList
+
+import { JPanel } from '../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
 
 
 
@@ -36,26 +57,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { JList } from './JList.js';
-//sameFolderImports - not GWT import - same folder const JList
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
-import { Font } from './Font.js';
-//sameFolderImports - not GWT import - same folder const Font
-import { LinesGraphicItem } from './LinesGraphicItem.js';
+        import { LinesGraphicItem } from './LinesGraphicItem.js';
 //sameFolderImports - not GWT import - same folder const LinesGraphicItem
-import { MouseAdapter } from './MouseAdapter.js';
-//sameFolderImports - not GWT import - same folder const MouseAdapter
-import { MouseEvent } from './MouseEvent.js';
-//sameFolderImports - not GWT import - same folder const MouseEvent
 import { ToolFactory } from './ToolFactory.js';
 //sameFolderImports - not GWT import - same folder const ToolFactory
 
-export class ToolJPanel extends javax.swing.JPanel {
+export class ToolJPanel extends JPanel {
         
 
 public constructor (){
@@ -67,52 +74,52 @@ public constructor (){
 
 
     initComponents(){
-this.lineJButton= new javax.swing.JButton();
+this.lineJButton= new JButton();
     
-this.rectJButton= new javax.swing.JButton();
+this.rectJButton= new JButton();
     
-this.arcJButton= new javax.swing.JButton();
+this.arcJButton= new JButton();
     
-this.stringJButton= new javax.swing.JButton();
+this.stringJButton= new JButton();
     
-this.charJButton= new javax.swing.JButton();
+this.charJButton= new JButton();
     
-this.roundRectJButton= new javax.swing.JButton();
+this.roundRectJButton= new JButton();
     
-this.imageJButton= new javax.swing.JButton();
+this.imageJButton= new JButton();
     
-this.fillArcJButton= new javax.swing.JButton();
+this.fillArcJButton= new JButton();
     
-this.fillRectJButton= new javax.swing.JButton();
+this.fillRectJButton= new JButton();
     
-this.fillRoundRectJButton= new javax.swing.JButton();
+this.fillRoundRectJButton= new JButton();
     
-this.dottedLineJButton= new javax.swing.JButton();
+this.dottedLineJButton= new JButton();
     
-this.dottedRectButton= new javax.swing.JButton();
+this.dottedRectButton= new JButton();
     
-this.dottedArcJButton= new javax.swing.JButton();
+this.dottedArcJButton= new JButton();
     
-this.dottedFillRectJButton= new javax.swing.JButton();
+this.dottedFillRectJButton= new JButton();
     
-this.dottedFillArcJButton= new javax.swing.JButton();
+this.dottedFillArcJButton= new JButton();
     
-this.dottedFillRountRectJButton= new javax.swing.JButton();
+this.dottedFillRountRectJButton= new JButton();
     
-this.colorJPanel= new javax.swing.JPanel();
+this.colorJPanel= new JPanel();
     
-this.colorJList= new javax.swing.JList();
+this.colorJList= new JList();
     
-this.setLayout(new java.awt.GridLayout(17, 1));
+this.setLayout(new GridLayout(17, 1));
     
-this.lineJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.lineJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.lineJButton!.setText(LinesGraphicItem.getStaticName());
     
-this.lineJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.lineJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mouseClicked(evt: java.awt.event.MouseEvent){
+    public mouseClicked(evt: MouseEvent){
 lineJButtonMouseClicked(evt);
     
 }
@@ -121,14 +128,14 @@ lineJButtonMouseClicked(evt);
     
 add(this.lineJButton);
     
-this.rectJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.rectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.rectJButton!.setText("Rect");
     
-this.rectJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.rectJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mouseClicked(evt: java.awt.event.MouseEvent){
+    public mouseClicked(evt: MouseEvent){
 rectJButtonMouseClicked(evt);
     
 }
@@ -137,14 +144,14 @@ rectJButtonMouseClicked(evt);
     
 add(this.rectJButton);
     
-this.arcJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.arcJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.arcJButton!.setText("Arc");
     
-this.arcJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.arcJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 arcJButtonMousePressed(evt);
     
 }
@@ -153,14 +160,14 @@ arcJButtonMousePressed(evt);
     
 add(this.arcJButton);
     
-this.stringJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.stringJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.stringJButton!.setText("String");
     
-this.stringJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.stringJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 stringJButtonMousePressed(evt);
     
 }
@@ -169,14 +176,14 @@ stringJButtonMousePressed(evt);
     
 add(this.stringJButton);
     
-this.charJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.charJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.charJButton!.setText("Char");
     
-this.charJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.charJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 charJButtonMousePressed(evt);
     
 }
@@ -185,14 +192,14 @@ charJButtonMousePressed(evt);
     
 add(this.charJButton);
     
-this.roundRectJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.roundRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.roundRectJButton!.setText("Round Rect");
     
-this.roundRectJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.roundRectJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 roundRectJButtonMousePressed(evt);
     
 }
@@ -201,14 +208,14 @@ roundRectJButtonMousePressed(evt);
     
 add(this.roundRectJButton);
     
-this.imageJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.imageJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.imageJButton!.setText("Image");
     
-this.imageJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.imageJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 imageJButtonMousePressed(evt);
     
 }
@@ -217,14 +224,14 @@ imageJButtonMousePressed(evt);
     
 add(this.imageJButton);
     
-this.fillArcJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.fillArcJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.fillArcJButton!.setText("Fill Arc");
     
-this.fillArcJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.fillArcJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 fillArcJButtonMousePressed(evt);
     
 }
@@ -233,14 +240,14 @@ fillArcJButtonMousePressed(evt);
     
 add(this.fillArcJButton);
     
-this.fillRectJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.fillRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.fillRectJButton!.setText("Fill Rect");
     
-this.fillRectJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.fillRectJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 fillRectJButtonMousePressed(evt);
     
 }
@@ -249,14 +256,14 @@ fillRectJButtonMousePressed(evt);
     
 add(this.fillRectJButton);
     
-this.fillRoundRectJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.fillRoundRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.fillRoundRectJButton!.setText("Fill Rnd Rect");
     
-this.fillRoundRectJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.fillRoundRectJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 fillRoundRectJButtonMousePressed(evt);
     
 }
@@ -265,14 +272,14 @@ fillRoundRectJButtonMousePressed(evt);
     
 add(this.fillRoundRectJButton);
     
-this.dottedLineJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.dottedLineJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedLineJButton!.setText("Dot Line");
     
-this.dottedLineJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.dottedLineJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 dottedLineJButtonMousePressed(evt);
     
 }
@@ -281,14 +288,14 @@ dottedLineJButtonMousePressed(evt);
     
 add(this.dottedLineJButton);
     
-this.dottedRectButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.dottedRectButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedRectButton!.setText("Dot Rect");
     
-this.dottedRectButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.dottedRectButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 dottedRectButtonMousePressed(evt);
     
 }
@@ -297,14 +304,14 @@ dottedRectButtonMousePressed(evt);
     
 add(this.dottedRectButton);
     
-this.dottedArcJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.dottedArcJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedArcJButton!.setText("Dot Arc");
     
-this.dottedArcJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.dottedArcJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 dottedArcJButtonMousePressed(evt);
     
 }
@@ -313,14 +320,14 @@ dottedArcJButtonMousePressed(evt);
     
 add(this.dottedArcJButton);
     
-this.dottedFillRectJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.dottedFillRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedFillRectJButton!.setText("Dot Fill Rect");
     
-this.dottedFillRectJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.dottedFillRectJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 dottedFillRectJButtonMousePressed(evt);
     
 }
@@ -329,14 +336,14 @@ dottedFillRectJButtonMousePressed(evt);
     
 add(this.dottedFillRectJButton);
     
-this.dottedFillArcJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.dottedFillArcJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedFillArcJButton!.setText("Dot Fill Arc");
     
-this.dottedFillArcJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.dottedFillArcJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 dottedFillArcJButtonMousePressed(evt);
     
 }
@@ -345,14 +352,14 @@ dottedFillArcJButtonMousePressed(evt);
     
 add(this.dottedFillArcJButton);
     
-this.dottedFillRountRectJButton!.setFont(new java.awt.Font("Dialog", 0, 10));
+this.dottedFillRountRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedFillRountRectJButton!.setText("Dot Fill Rnd Rect");
     
-this.dottedFillRountRectJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.dottedFillRountRectJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 dottedFillRountRectJButtonMousePressed(evt);
     
 }
@@ -361,7 +368,7 @@ dottedFillRountRectJButtonMousePressed(evt);
     
 add(this.dottedFillRountRectJButton);
     
-this.colorJPanel!.setLayout(new java.awt.GridLayout(1, 1));
+this.colorJPanel!.setLayout(new GridLayout(1, 1));
     
 this.colorJPanel!.add(this.colorJList);
     
@@ -370,137 +377,137 @@ add(this.colorJPanel);
 }
 
 
-    dottedFillRountRectJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    dottedFillRountRectJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.dottedFillRountRectJButton!.getText());
     
 }
 
 
-    dottedFillArcJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    dottedFillArcJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.dottedFillArcJButton!.getText());
     
 }
 
 
-    dottedFillRectJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    dottedFillRectJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.dottedFillRectJButton!.getText());
     
 }
 
 
-    dottedArcJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    dottedArcJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.dottedArcJButton!.getText());
     
 }
 
 
-    dottedRectButtonMousePressed(evt: java.awt.event.MouseEvent){
+    dottedRectButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.dottedRectButton!.getText());
     
 }
 
 
-    dottedLineJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    dottedLineJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.dottedLineJButton!.getText());
     
 }
 
 
-    fillRoundRectJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    fillRoundRectJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.fillRoundRectJButton!.getText());
     
 }
 
 
-    fillRectJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    fillRectJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.fillRectJButton!.getText());
     
 }
 
 
-    fillArcJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    fillArcJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.fillArcJButton!.getText());
     
 }
 
 
-    imageJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    imageJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.imageJButton!.getText());
     
 }
 
 
-    roundRectJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    roundRectJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.roundRectJButton!.getText());
     
 }
 
 
-    charJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    charJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.charJButton!.getText());
     
 }
 
 
-    stringJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    stringJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.stringJButton!.getText());
     
 }
 
 
-    arcJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    arcJButtonMousePressed(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.arcJButton!.getText());
     
 }
 
 
-    rectJButtonMouseClicked(evt: java.awt.event.MouseEvent){
+    rectJButtonMouseClicked(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.rectJButton!.getText());
     
 }
 
 
-    lineJButtonMouseClicked(evt: java.awt.event.MouseEvent){
+    lineJButtonMouseClicked(evt: MouseEvent){
 ToolFactory.getInstance()!.setSelectedTool(this.lineJButton!.getText());
     
 }
 
 
-    private arcJButton: javax.swing.JButton;
+    private arcJButton: JButton;
 
-    private charJButton: javax.swing.JButton;
+    private charJButton: JButton;
 
-    private colorJList: javax.swing.JList;
+    private colorJList: JList;
 
-    private colorJPanel: javax.swing.JPanel;
+    private colorJPanel: JPanel;
 
-    private dottedArcJButton: javax.swing.JButton;
+    private dottedArcJButton: JButton;
 
-    private dottedFillArcJButton: javax.swing.JButton;
+    private dottedFillArcJButton: JButton;
 
-    private dottedFillRectJButton: javax.swing.JButton;
+    private dottedFillRectJButton: JButton;
 
-    private dottedFillRountRectJButton: javax.swing.JButton;
+    private dottedFillRountRectJButton: JButton;
 
-    private dottedLineJButton: javax.swing.JButton;
+    private dottedLineJButton: JButton;
 
-    private dottedRectButton: javax.swing.JButton;
+    private dottedRectButton: JButton;
 
-    private fillArcJButton: javax.swing.JButton;
+    private fillArcJButton: JButton;
 
-    private fillRectJButton: javax.swing.JButton;
+    private fillRectJButton: JButton;
 
-    private fillRoundRectJButton: javax.swing.JButton;
+    private fillRoundRectJButton: JButton;
 
-    private imageJButton: javax.swing.JButton;
+    private imageJButton: JButton;
 
-    private lineJButton: javax.swing.JButton;
+    private lineJButton: JButton;
 
-    private rectJButton: javax.swing.JButton;
+    private rectJButton: JButton;
 
-    private roundRectJButton: javax.swing.JButton;
+    private roundRectJButton: JButton;
 
-    private stringJButton: javax.swing.JButton;
+    private stringJButton: JButton;
 
 }
 

@@ -71,16 +71,20 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class FrameLog
             extends Object
          {
         
 
-    private static frameBytes: number[] = Array.from(new TextEncoder().encode("Frame: "), byte => (byte << 24) >> 24)!;
+    private static frameBytes: number[] = Array.from(new TextEncoder().encode(("Frame: ")), byte => (byte << 24) >> 24)!;
 
-    private static info: number[] = Array.from(new TextEncoder().encode("Info: \n"), byte => (byte << 24) >> 24)!;
+    private static info: number[] = Array.from(new TextEncoder().encode(("Info: \n")), byte => (byte << 24) >> 24)!;
 
-    private static actions: number[] = Array.from(new TextEncoder().encode("Actions: \n"), byte => (byte << 24) >> 24)!;
+    private static actions: number[] = Array.from(new TextEncoder().encode(("Actions: \n")), byte => (byte << 24) >> 24)!;
 
     private readonly frame: Long;
 
@@ -136,7 +140,7 @@ this.actionsStringBuffer!.append(CommonSeps.getInstance()!.NEW_LINE);
     
 filePathStringBuffer!.append(ImageOutputData.SAVE_PATH);
     
-filePathStringBuffer!.append(LongUtil.fillIn(this.frame.toString()));
+filePathStringBuffer!.append(LongUtil.fillIn(jr$btext(jr$num(this.frame), jr$num, null)));
     
 filePathStringBuffer!.append(".txt");
     
@@ -148,15 +152,15 @@ filePathStringBuffer!.append(".txt");
     
 fileOutputStream!.write(FrameLog.frameBytes);
     
-fileOutputStream!.write(Array.from(new TextEncoder().encode(getFrame()!.toString()!), byte => (byte << 24) >> 24));
+fileOutputStream!.write(Array.from(new TextEncoder().encode(jr$btext(jr$num(this.getFrame()), jr$num, null)), byte => (byte << 24) >> 24));
     
-fileOutputStream!.write('\n');
+fileOutputStream!.write(10);
     
 fileOutputStream!.write(FrameLog.info);
     
 fileOutputStream!.write(Array.from(new TextEncoder().encode(this.infoStringBuffer!.toString()!), byte => (byte << 24) >> 24));
     
-fileOutputStream!.write('\n');
+fileOutputStream!.write(10);
     
 fileOutputStream!.write(FrameLog.actions);
     

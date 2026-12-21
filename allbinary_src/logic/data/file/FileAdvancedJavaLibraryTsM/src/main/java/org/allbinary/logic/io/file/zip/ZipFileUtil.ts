@@ -201,7 +201,7 @@ this.logUtil!.putF("Skipping File (Probably Local): " +file.getPath(), this, "cr
 
                                     }
                                 
-current++;
+current= current +1 | 0;
     
 }
 

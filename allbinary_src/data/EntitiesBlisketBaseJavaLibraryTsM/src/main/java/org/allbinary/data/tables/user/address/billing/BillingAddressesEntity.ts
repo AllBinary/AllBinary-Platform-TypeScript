@@ -51,7 +51,7 @@ public constructor (userName: string){
 
                             //For kotlin this is before the body of the constructor.
                     
-setTableName(this.TABLENAME);
+this.setTableName(this.TABLENAME);
     
 }
 

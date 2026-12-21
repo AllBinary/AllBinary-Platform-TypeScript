@@ -184,7 +184,7 @@ this.FAKE_WAYPOINT_LAYER= fakeWaypoint;
 
 
     initRange(weaponRange: number){
-this.longWeaponRange= globalThis.Math.trunc(weaponRange /2);
+this.longWeaponRange= (weaponRange /2 | 0);
     
 }
 
@@ -471,7 +471,7 @@ this.associatedAdvancedRTSGameLayer!.setClosestGeographicMapCellHistory(pathsLis
 this.associatedAdvancedRTSGameLayer!.waypointLogHelperP!.needToMove(this.associatedAdvancedRTSGameLayer, this);
     
 
-                        if(this.isTrackingWaypoint() || this.sensorAction == SensorActionFactory.getInstance()!.EVADE || (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() && this.getCurrentTargetDistance() >= this.longWeaponRange +this.currentTargetLayerInterfaceP!.getHalfHeight()))
+                        if(this.isTrackingWaypoint() || this.sensorAction == SensorActionFactory.getInstance()!.EVADE || (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() && this.getCurrentTargetDistance() >= (this.longWeaponRange +this.currentTargetLayerInterfaceP!.getHalfHeight() | 0)))
                         
                                     {
                                     this.repeatedToLong!.setStartTimeTNT();
@@ -532,7 +532,7 @@ stringBuffer!.appendint(this.getCurrentTargetDistance());
     
 stringBuffer!.append(" >= ");
     
-stringBuffer!.appendint(this.longWeaponRange +this.currentTargetLayerInterfaceP!.getHalfHeight());
+stringBuffer!.appendint((this.longWeaponRange +this.currentTargetLayerInterfaceP!.getHalfHeight() | 0));
     
 
                                     }

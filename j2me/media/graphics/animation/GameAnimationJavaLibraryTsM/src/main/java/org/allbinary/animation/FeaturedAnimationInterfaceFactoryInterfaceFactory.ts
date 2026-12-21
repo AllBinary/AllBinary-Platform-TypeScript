@@ -85,6 +85,10 @@ import { BasicAnimationInterfaceFactoryInterface } from './BasicAnimationInterfa
 import { NullAnimationFactory } from './NullAnimationFactory.js';
 //sameFolderImports - not GWT import - same folder const NullAnimationFactory
 
+const jr$imul = globalThis.Math.imul;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class FeaturedAnimationInterfaceFactoryInterfaceFactory extends FeaturedResourceFactory {
         
 
@@ -128,7 +132,7 @@ private constructor (){
     let list: BasicArrayList = this.getList()!;;
     
 
-    let scale: number = GameConfigurationCentral.getInstance()!.SCALE.getValue()!.intValue()!;;
+    let scale: number = jr$int(GameConfigurationCentral.getInstance()!.SCALE.getValue());;
     
 
     let size: number = this.getList()!.size()!;;
@@ -158,7 +162,7 @@ private constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new Rectangle(pointFactory!.createXY(x, y), ((rectangle.getWidth() *scale)>>1), ((rectangle.getHeight() *scale)>>1));
+                        return new Rectangle(pointFactory!.createXY(x, y), ((jr$imul(rectangle.getWidth(), scale))>>1), ((jr$imul(rectangle.getHeight(), scale))>>1));
     
 
                                     }

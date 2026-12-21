@@ -80,6 +80,12 @@ import { Document } from '../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -144,7 +150,7 @@ export class CategoryProperties
     }
     
     private constructor$2(categoryPropertiesHashMap: HashMap<any, any>): void {
-        this.category= .toCharArray();
+        this.category= (categoryPropertiesHashMap!.get(CategoryData.getInstance()!.NAME) as string);
     
 
     }
@@ -255,7 +261,7 @@ list.addAt(0, pathStringBuffer!.append(abPathData!.SEPARATOR)!.append(nextParent
                                 
 nextParentCategoryInterface= nextParentCategoryInterface!.getHierarchy()!.getParent();
     
-depthIndex++;
+depthIndex= depthIndex +1 | 0;
     
 
                         if(depthIndex > CategoryProperties.MAXDEPTH)
@@ -295,7 +301,7 @@ pathStringBuffer!.append(list.get(index) as string);
 pathStringBuffer!.append(abPathData!.SEPARATOR);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.CATEGORY))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
                                     {
                                     this.logUtil!.putF("path = " +pathStringBuffer!.toString(), this, "getPath");

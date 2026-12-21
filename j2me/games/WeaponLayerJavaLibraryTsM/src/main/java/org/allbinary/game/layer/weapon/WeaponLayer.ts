@@ -104,6 +104,8 @@ import { ViewPositionBase } from '../../../../../org/allbinary/view/ViewPosition
         import { CollidableWeaponBehavior } from './CollidableWeaponBehavior.js';
 //sameFolderImports - not GWT import - same folder const CollidableWeaponBehavior
 
+const jr$imul = globalThis.Math.imul;
+
 export class WeaponLayer extends MultiPlayerGameLayer implements TickableInterface {
         
 
@@ -243,7 +245,7 @@ this.movement.init(weaponProperties!.getSpeed(), angle, otherAngle);
             
     public processTick(allBinaryLayerManager: AllBinaryLayerManager){
 
-                        if(this.isExhausted() && !this.isDestroyed())
+                        if(this.isExhausted() &&  !this.isDestroyed())
                         
                                     {
                                     
@@ -257,7 +259,7 @@ this.movement.init(weaponProperties!.getSpeed(), angle, otherAngle);
     let currentFrame: number = indexedAnimationInterface!.getFrame()!;;
     
 
-                        if(currentFrame < indexedAnimationInterface!.getAnimationSize() -1)
+                        if(currentFrame < (indexedAnimationInterface!.getAnimationSize() -1 | 0))
                         
                                     {
                                     indexedAnimationInterface!.nextFrame();
@@ -305,7 +307,7 @@ this.setReadyForExplosion(true);
                                 
 this.movement.process(this);
     
-this.totalDamage += this.weaponProperties!.getDissipation();
+this.totalDamage= this.totalDamage +this.weaponProperties!.getDissipation() | 0;
     
 }
 
@@ -321,13 +323,13 @@ this.totalDamage += this.weaponProperties!.getDissipation();
 
 
     public damage(damage: number, damageType: number){
-this.totalDamage += damage *damage;
+this.totalDamage= this.totalDamage +jr$imul(damage, damage) | 0;
     
 }
 
 
     givePoints(total: number){
-this.scoreableInterface!.addPoints(GameConfigurationUtil.getInstance()!.getCompetitionValue() *total);
+this.scoreableInterface!.addPoints(jr$imul(GameConfigurationUtil.getInstance()!.getCompetitionValue(), total));
     
 }
 
@@ -365,7 +367,7 @@ this.scoreableInterface!.addPoints(GameConfigurationUtil.getInstance()!.getCompe
                         
                                     {
                                     
-    let total: number = this.getInitDamage() -this.totalDamage;;
+    let total: number = this.getInitDamage() -this.totalDamage | 0;;
     
 this.givePoints(total);
     
@@ -476,7 +478,7 @@ this.sourceLayerInterface= sourceLayerInterface;
 
     let viewPosition: ViewPositionBase = this.getViewPosition()!;;
     
-this.animationInterface!.paintXY(graphics, viewPosition!.getX() -this.getHalfWidth(), viewPosition!.getY() -this.getHalfHeight());
+this.animationInterface!.paintXY(graphics, (viewPosition!.getX() -this.getHalfWidth() | 0), (viewPosition!.getY() -this.getHalfHeight() | 0));
     
 }
 
@@ -485,7 +487,7 @@ this.animationInterface!.paintXY(graphics, viewPosition!.getX() -this.getHalfWid
 
     let viewPosition: ViewPositionBase = this.getViewPosition()!;;
     
-this.animationInterface!.paintThreedXYZ(graphics, viewPosition!.getX() -this.getHalfWidth(), viewPosition!.getY() -this.getHalfHeight(), viewPosition!.getZ() -this.getHalfDepth());
+this.animationInterface!.paintThreedXYZ(graphics, (viewPosition!.getX() -this.getHalfWidth() | 0), (viewPosition!.getY() -this.getHalfHeight() | 0), (viewPosition!.getZ() -this.getHalfDepth() | 0));
     
 }
 

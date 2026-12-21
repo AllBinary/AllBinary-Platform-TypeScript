@@ -51,6 +51,12 @@ import { FileItemStream } from '../../../../../../../org/apache/commons/fileuplo
 import { FileItemUtil } from '../../../../../../../org/apache/commons/fileupload/FileItemUtil.js';
 //not GWT import const FileItemUtil
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -141,7 +147,7 @@ items.add(fileItem);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPERROR))
                         
                                     {
                                     
@@ -186,7 +192,7 @@ this.logUtil!.put(commonStrings!.EXCEPTION, this, "get()", e);
     let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPERROR))
                         
                                     {
                                     this.logUtil!.put(commonStrings!.EXCEPTION, this, "get()", e);

@@ -117,7 +117,7 @@ public constructor (text: string, fontSize: number, animationBehaviorFactory: An
     
 this.text= text;
     
-this.scaleProperties!.scaleHeight= globalThis.Math.trunc(fontSize) -(globalThis.Math.trunc(fontSize /4));
+this.scaleProperties!.scaleHeight= fontSize -((fontSize /4 | 0)) | 0;
     
 this.initScaleHeight= this.scaleProperties!.scaleHeight;
     

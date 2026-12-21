@@ -105,9 +105,9 @@ this.updateMaxHeight= 14;
 
     let font: Font = graphics.getFont()!;;
     
-this.updateMaxWidth= font.getSize() *5;
+this.updateMaxWidth= font.getSize() *5 | 0;
     
-this.offset= font.stringWidth(this.TIME_STRING) +MyFontProcessor.defaultStringWidth(font, 3);
+this.offset= font.stringWidth(this.TIME_STRING) +MyFontProcessor.defaultStringWidth(font, 3) | 0;
     
 super.updateMeasurement(graphics);
     

@@ -125,7 +125,7 @@ this.gl= gl;
 
 
                         for (
-    let index: number = this.list.size() -1;index >= 0; index--)
+    let index: number = this.list.size() -1 | 0;index >= 0; index--)
         {
 
     let openGLESImage: OpenGLESImage = (this.list.objectArray[index]! as OpenGLESImage);;
@@ -164,7 +164,7 @@ this.gl= gl;
 
         while((textureSize % 4) != 0)
         {
-textureSize++;
+textureSize= textureSize +1 | 0;
     
 }
 

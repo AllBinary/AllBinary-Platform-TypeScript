@@ -118,9 +118,9 @@ this.updateMaxHeight= 14;
 
     let font: Font = graphics.getFont()!;;
     
-this.updateMaxWidth= font.getSize() *4;
+this.updateMaxWidth= font.getSize() *4 | 0;
     
-this.offset= font.charsWidth(this.levelString, 0, this.levelString!.length) +font.getSize();
+this.offset= font.charsWidth(this.levelString, 0, this.levelString!.length) +font.getSize() | 0;
     
 super.updateMeasurement(graphics);
     
@@ -144,7 +144,7 @@ this.update();
 
 
     public nextLevel(){
-this.level++;
+this.level= this.level +1 | 0;
     
 this.update();
     
@@ -152,7 +152,7 @@ this.update();
 
 
     public previousLevel(){
-this.level--;
+this.level= this.level -1 | 0;
     
 
                         if(this.level < 0)

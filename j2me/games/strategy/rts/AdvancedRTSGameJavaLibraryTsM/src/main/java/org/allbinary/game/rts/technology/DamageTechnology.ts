@@ -44,6 +44,8 @@ import { RTSInterface } from '../../../../../org/allbinary/game/layer/RTSInterfa
         import { UnitTechnologySingletonFactory } from './UnitTechnologySingletonFactory.js';
 //sameFolderImports - not GWT import - same folder const UnitTechnologySingletonFactory
 
+const jr$imul = globalThis.Math.imul;
+
 export class DamageTechnology
             extends Object
          implements RTSInterface {
@@ -140,7 +142,7 @@ public constructor (maxLevel: number){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (this.getLevel() *this.getLevel()) *1000;
+                        return (jr$imul(this.getLevel(), this.getLevel())) *1000 | 0;
     
 }
 
@@ -173,12 +175,12 @@ public constructor (maxLevel: number){
 
 
     public upgrade(){
-this.level++;
+this.level= this.level +1 | 0;
     
 
     let unitTechnologySingletonFactory: UnitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()!;;
     
-unitTechnologySingletonFactory!.setDamage(unitTechnologySingletonFactory!.getDamage() +(this.getLevel() *100));
+unitTechnologySingletonFactory!.setDamage((unitTechnologySingletonFactory!.getDamage() +(this.getLevel() *100) | 0));
     
 }
 

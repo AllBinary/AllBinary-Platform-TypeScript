@@ -90,6 +90,12 @@ import { Document } from '../../../org/w3c/dom/Document.js';
 import { Node } from '../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -129,9 +135,9 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 isValid(...args: any[]): any {
    
    
-    if (args.length === 0) return this.isValid$overload1();
-   
     if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'number') return this.isValid$overload2(args[0], args[1]);
+   
+    if (args.length === 0) return this.isValid$overload1();
    
    throw new TypeError('No matching overload: isValid'); }
   
@@ -147,7 +153,7 @@ isValid(...args: any[]): any {
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Invalid AdminCommand=" +command, this, this.commonStrings!.IS_VALID);
@@ -169,7 +175,7 @@ isValid(...args: any[]): any {
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("BasicItem is not valid", this, this.commonStrings!.IS_VALID);
@@ -209,7 +215,7 @@ stringBuffer!.append(this.itemInterface!.getCategory());
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Category Does Not Exist: " +fullCategory, this, this.commonStrings!.IS_VALID);
@@ -245,7 +251,7 @@ stringBuffer!.append(this.itemInterface!.getCategory());
                                     }
                                 
 
-    let anyType: any = this.getRequestHashMap()!.get(basicItemData!.IMAGE)!;;
+    let anyType: any = this.getRequestHashMap()!.get(this.basicItemData!.IMAGE)!;;
     
 
                         if(HttpFileUploadUtil.getInstance()!.isValid(anyType))
@@ -290,7 +296,7 @@ HttpFileUploadUtil.log(fileItem);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.put("Exception in validation", this, this.commonStrings!.IS_VALID, e);
@@ -333,9 +339,9 @@ HttpFileUploadUtil.log(fileItem);
 validationInfo(...args: any[]): any {
    
    
-    if (args.length === 0) return this.validationInfo$overload1();
-   
     if (args.length === 4 && typeof args[1] === 'string' && typeof args[2] === 'string' && typeof args[3] === 'number') return this.validationInfo$overload2(args[0], args[1], args[2], args[3]);
+   
+    if (args.length === 0) return this.validationInfo$overload1();
    
    throw new TypeError('No matching overload: validationInfo'); }
   
@@ -372,7 +378,7 @@ stringBuffer!.append(new BasicItemValidation(this.itemInterface).validationInfo(
     let fullCategory: string = URLGLOBALS.getWebappPath() as string +storeFrontInterface!.getCurrentHostNamePath() +this.itemInterface!.getCategory();;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Category: " +fullCategory, this, "validationInfo()");
@@ -398,7 +404,7 @@ stringBuffer!.append(new BasicItemValidation(this.itemInterface).validationInfo(
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Existing Item With MoneyException", this, "validationInfo()");
@@ -411,7 +417,7 @@ stringBuffer!.append(new BasicItemValidation(this.itemInterface).validationInfo(
   else { throw caught; } }
  
 
-    let anyType: any = this.getRequestHashMap()!.get(basicItemData!.IMAGE)!;;
+    let anyType: any = this.getRequestHashMap()!.get(this.basicItemData!.IMAGE)!;;
     
 
                         if(HttpFileUploadUtil.getInstance()!.isValid(anyType))
@@ -475,7 +481,7 @@ this.validationInfo(stringBuffer, fileName, fileItemFieldName, size);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -526,7 +532,7 @@ this.processImageFiles();
                         
                                     {
                                     
-                        if(fileItemFieldName!.compareTo(basicItemData!.IMAGE) == 0)
+                        if(fileItemFieldName!.compareTo(this.basicItemData!.IMAGE) == 0)
                         
                                     {
                                     

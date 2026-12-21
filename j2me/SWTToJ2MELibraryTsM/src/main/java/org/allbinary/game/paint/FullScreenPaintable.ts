@@ -96,7 +96,7 @@ private constructor (){
 
     let font: Font = graphics.getFont()!;;
     
-this.Y= 4 *font.getHeight();
+this.Y= 4 *font.getHeight() | 0;
     
 this.beginWidth= (font.stringWidth(this.FULLSCREEN_TEXT)>>1);
     
@@ -114,7 +114,7 @@ this.myFontProcessor!.process(graphics);
 
     let height: number = this.displayInfo!.getLastHeight()!;;
     
-graphics.drawString(this.FULLSCREEN_TEXT, halfWidth -this.beginWidth, height -this.Y, this.anchor);
+graphics.drawString(this.FULLSCREEN_TEXT, (halfWidth -this.beginWidth | 0), (height -this.Y | 0), this.anchor);
     
 }
 

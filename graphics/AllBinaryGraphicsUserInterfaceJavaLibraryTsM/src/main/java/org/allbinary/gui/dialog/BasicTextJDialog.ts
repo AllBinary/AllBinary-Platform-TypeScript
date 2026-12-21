@@ -18,11 +18,39 @@
         
 
 
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
 //not plain js import { ARunnable } 
 const ARunnable = globalThis.org.allbinary.thread.ARunnable;
 type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ARunnable;
+
+import { EventQueue } from '../../../../java/awt/EventQueue.js';
+//not GWT import const EventQueue
+
+import { Frame } from '../../../../java/awt/Frame.js';
+//not GWT import const Frame
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { GroupLayout } from '../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JDialog } from '../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
+import { JFrame } from '../../../../javax/swing/JFrame.js';
+//not GWT import const JFrame
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { WindowConstants } from '../../../../javax/swing/WindowConstants.js';
+//not GWT import const WindowConstants
 
 
 
@@ -42,36 +70,18 @@ type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...arg
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JDialog } from './JDialog.js';
-//sameFolderImports - not GWT import - same folder const JDialog
-import { CloseJDialogListenerInterface } from './CloseJDialogListenerInterface.js';
+        import { CloseJDialogListenerInterface } from './CloseJDialogListenerInterface.js';
 //sameFolderImports - not GWT import - same folder const CloseJDialogListenerInterface
-import { Frame } from './Frame.js';
-//sameFolderImports - not GWT import - same folder const Frame
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-import { EventQueue } from './EventQueue.js';
-//sameFolderImports - not GWT import - same folder const EventQueue
-import { JFrame } from './JFrame.js';
-//sameFolderImports - not GWT import - same folder const JFrame
 
-export class BasicTextJDialog extends javax.swing.JDialog {
+export class BasicTextJDialog extends JDialog {
         
 
     public static main(args: string[]){
-java.awt.EventQueue.invokeLater(new class extends ARunnable
+EventQueue.invokeLater(new class extends ARunnable
                                 {
                                 
     public run(){
-new BasicTextJDialog(new javax.swing.JFrame(), true, "Test").setVisible(true);
+new BasicTextJDialog(new JFrame(), true, "Test").setVisible(true);
     
 }
 
@@ -100,7 +110,7 @@ new BasicTextJDialog(new javax.swing.JFrame(), true, "Test").setVisible(true);
         
     }
     
-    private constructor$0(parent: java.awt.Frame, modal: boolean, text: string): void {
+    private constructor$0(parent: Frame, modal: boolean, text: string): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -133,18 +143,18 @@ this.textJLabel!.setText(text);
     }
     
     initComponents(){
-this.jButton1= new javax.swing.JButton();
+this.jButton1= new JButton();
     
-this.textJLabel= new javax.swing.JLabel();
+this.textJLabel= new JLabel();
     
-setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     
 this.jButton1!.setText("OK");
     
-this.jButton1!.addActionListener(new class extends java.awt.event.ActionListener
+this.jButton1!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 jButton1ActionPerformed(evt);
     
 }
@@ -154,20 +164,20 @@ jButton1ActionPerformed(evt);
 this.textJLabel!.setText("No Text Set");
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(getContentPane());;
+    let layout: GroupLayout = new GroupLayout(getContentPane());;
     
 getContentPane()!.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(80, 80, 80)!.addComponent(this.jButton1))!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.textJLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)))!.addContainerGap()));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(80, 80, 80)!.addComponent(this.jButton1))!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addComponent(this.textJLabel, GroupLayout.DEFAULT_SIZE, 184, 32767)))!.addContainerGap()));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(20, 20, 20)!.addComponent(this.textJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)!.addGap(30, 30, 30)!.addComponent(this.jButton1)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGap(20, 20, 20)!.addComponent(this.textJLabel, GroupLayout.PREFERRED_SIZE, 20, GroupLayout.PREFERRED_SIZE)!.addGap(30, 30, 30)!.addComponent(this.jButton1)));
     
 pack();
     
 }
 
 
-    jButton1ActionPerformed(evt: java.awt.event.ActionEvent){
+    jButton1ActionPerformed(evt: ActionEvent){
 this.setVisible(false);
     
 
@@ -184,9 +194,9 @@ this.setVisible(false);
 }
 
 
-    private jButton1: javax.swing.JButton;
+    private jButton1: JButton;
 
-    private textJLabel: javax.swing.JLabel;
+    private textJLabel: JLabel;
 
 }
 

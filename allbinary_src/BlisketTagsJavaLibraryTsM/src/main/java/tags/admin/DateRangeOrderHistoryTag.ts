@@ -33,6 +33,15 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 import { StoreValidationTransformTag } from '../../tags/StoreValidationTransformTag.js';
 //not GWT import const StoreValidationTransformTag
 
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -79,10 +88,10 @@ this.status= value;
     public doStartTag(): number{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
-                                    this.logUtil!.putF("Tag Start", this, tagStrings!.DO_START_TAG);
+                                    this.logUtil!.putF("Tag Start", this, this.tagStrings!.DO_START_TAG);
     
 
                                     }
@@ -98,7 +107,7 @@ this.setObjectFile("views.admin.orderhistory.DateRangeOrderHistoryView");
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
                         
                                     {
                                     

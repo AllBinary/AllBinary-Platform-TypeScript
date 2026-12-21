@@ -82,6 +82,10 @@ import { TimeUtil } from '../../../../../../../../org/allbinary/time/TimeUtil.js
         import { DownloadItemData } from './DownloadItemData.js';
 //sameFolderImports - not GWT import - same folder const DownloadItemData
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class DownloadableItem
             extends Object
          {
@@ -194,7 +198,7 @@ this.file= hashMap!.get(DownloadItemData.FILE) as string;
                                     }
                                 
                         else {
-                            this.size= new Long(0);
+                            this.size= (0);
     
 
                         }
@@ -233,7 +237,7 @@ this.file= hashMap!.get(DownloadItemData.FILE) as string;
 
     let totalTime: number = TimeUtil.getInstance()!.getTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds)!;;
     
-this.validTime= new Long(totalTime);
+this.validTime= (totalTime);
     
 
                         }
@@ -248,12 +252,12 @@ this.retries= hashMap!.get(DownloadItemData.RETRIES) as string;
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString()!;;
+    let time: string = jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null);;
     
 
     let values: BasicArrayList = new BasicArrayListD();;
     
-values.add(getId());
+values.add(this.getId());
     
 values.add(this.basicItemId);
     
@@ -273,9 +277,9 @@ values.add(this.getLicenseFile());
     
 values.add(this.getFile());
     
-values.add(this.getSize()!.toString());
+values.add(jr$btext(jr$num(this.getSize()), jr$num, null));
     
-values.add(this.getValidTime()!.toString());
+values.add(jr$btext(jr$num(this.getValidTime()), jr$num, null));
     
 values.add(this.getRetries());
     
@@ -316,9 +320,9 @@ values.put(DownloadItemData.LICENSE_FILE, this.getLicenseFile());
     
 values.put(DownloadItemData.FILE, this.getFile());
     
-values.put(DownloadItemData.SIZE, this.getSize()!.toString());
+values.put(DownloadItemData.SIZE, jr$btext(jr$num(this.getSize()), jr$num, null));
     
-values.put(DownloadItemData.VALID_TIME, this.getValidTime()!.toString());
+values.put(DownloadItemData.VALID_TIME, jr$btext(jr$num(this.getValidTime()), jr$num, null));
     
 values.put(DownloadItemData.RETRIES, this.getRetries());
     
@@ -326,7 +330,7 @@ values.put(DownloadItemData.RETRIES, this.getRetries());
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 values.put(EntryData.getInstance()!.LASTMODIFIED, time);
     

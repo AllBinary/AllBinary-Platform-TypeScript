@@ -103,7 +103,7 @@ export class CanvasTrimUtil
         {
 bufferedImage= bufferedImageArray[index]!;
     
-subBufferedImageArray[index]= bufferedImage!.getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, bufferedImage!.getWidth() -cutCanvasFromLeftReduction -cutCanvasFromRightReduction, bufferedImage!.getHeight() -cutCanvasFromTopReduction -cutCanvasFromBottomReduction);
+subBufferedImageArray[index]= bufferedImage!.getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, (bufferedImage!.getWidth() -cutCanvasFromLeftReduction -cutCanvasFromRightReduction | 0), (bufferedImage!.getHeight() -cutCanvasFromTopReduction -cutCanvasFromBottomReduction | 0));
     
 visitor.visit(subBufferedImageArray[index]!, this.stringUtil!.EMPTY_STRING, index);
     

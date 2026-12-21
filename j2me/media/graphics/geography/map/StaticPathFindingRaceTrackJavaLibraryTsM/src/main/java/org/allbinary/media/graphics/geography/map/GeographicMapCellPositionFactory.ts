@@ -68,6 +68,9 @@ import { BasicGeographicMapCellPositionFactory } from './BasicGeographicMapCellP
 import { BasicGeographicMap } from './BasicGeographicMap.js';
 //sameFolderImports - not GWT import - same folder const BasicGeographicMap
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GeographicMapCellPositionFactory extends GeographicMapCellPositionBaseFactory {
         
 
@@ -103,7 +106,7 @@ export class GeographicMapCellPositionFactory extends GeographicMapCellPositionB
                                 )
                         
                                     {
-                                    this.logUtil!.putF(new StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ")!.appendint(allBinaryTiledLayer!.getDataId()!.intValue())!.toString(), this, commonStrings!.GET_INSTANCE);
+                                    this.logUtil!.putF(new StringMaker().append("Creating GeographicMapCellPositionFactory for TileLayer: ")!.appendint(jr$int(allBinaryTiledLayer!.getDataId()))!.toString(), this, commonStrings!.GET_INSTANCE);
     
 geographicMapCellPositionFactoryCanBeNull= new BasicGeographicMapCellPositionFactory(geographicMapInterface);
     
@@ -119,7 +122,7 @@ GeographicMapCellPositionFactory.hashtable.put(allBinaryTiledLayer!.getDataId(),
                                     }
                                 
                         else {
-                            this.logUtil!.putF(new StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ")!.appendint(allBinaryTiledLayer!.getDataId()!.intValue())!.toString(), this, commonStrings!.GET_INSTANCE);
+                            this.logUtil!.putF(new StringMaker().append("Reusing GeographicMapCellPositionFactory for TileLayer: ")!.appendint(jr$int(allBinaryTiledLayer!.getDataId()))!.toString(), this, commonStrings!.GET_INSTANCE);
     
 
 

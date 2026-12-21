@@ -144,6 +144,8 @@ type ABSystemWrapper<T = any, U = any> = typeof ABSystemWrapper extends abstract
 //sameFolderImports - not GWT import - same folder const HTMLEndProcessor
 import { ImageFactory } from './ImageFactory.js';
 //sameFolderImports - not GWT import - same folder const ImageFactory
+
+const jr$imul = globalThis.Math.imul;
 type NotHTMLProcessor = InstanceType<ImageCache['NotHTMLProcessor']>;
 type NotHTMLEndProcessor = InstanceType<ImageCache['NotHTMLEndProcessor']>;
 type HTMLEndProcessor = InstanceType<ImageCache['HTMLEndProcessor']>;
@@ -193,9 +195,7 @@ HTMLEndProcessor = (() => { const outer$ImageCache = this; return class extends 
 
     let size: number = gdResources!.currentLayoutRequiredTotal;;
     
-
-                    //Otherwise - statement - EmptyStmt
-
+;
 
                         if(size == 0)
                         
@@ -209,7 +209,7 @@ progressCanvas!.endIfPaintedSinceStart();
                                     }
                                 
                              else 
-                        if(totalLoaded > globalThis.Math.trunc(size /12))
+                        if(totalLoaded > (size /12 | 0))
                         
                                     {
                                     
@@ -342,7 +342,7 @@ logUtil!.putF(this.commonStrings!.EXCEPTION, this, this.commonStrings!.END_METHO
     let abCanvas: AllBinaryGameCanvas = abToGBUtil!.abCanvas as AllBinaryGameCanvas;;
     
 
-        while(this.loadNowList!.isEmpty() && (!abCanvas!.isInitialized() || (abCanvas!.isInitialized() && this.hasAnyLazyAnimationFactories)) && !this.progressEnded)
+        while(this.loadNowList!.isEmpty() && (!abCanvas!.isInitialized() || (abCanvas!.isInitialized() && this.hasAnyLazyAnimationFactories)) &&  !this.progressEnded)
         {
 Thread.sleep(120);
     
@@ -546,7 +546,7 @@ this.loadNowList!.remove(lazyImageRotationAnimation);
             
     public loadImages(){
 
-        while(!this.loadList!.isEmpty() || !this.loadNowList!.isEmpty())
+        while(!this.loadList!.isEmpty() ||  !this.loadNowList!.isEmpty())
         {
 this.loadImageForAnimations();
     
@@ -574,7 +574,7 @@ this.loadImageForAnimation();
             
     public loadRemainingAnimations(){
 
-        while(!this.loadAfterList!.isEmpty() || !this.loadNowList!.isEmpty())
+        while(!this.loadAfterList!.isEmpty() ||  !this.loadNowList!.isEmpty())
         {
 
         while(!this.loadNowList!.isEmpty())
@@ -714,7 +714,7 @@ this.loadImage(image);
                         if(image.isReady())
                         
                                     {
-                                    this.totalLoaded++;
+                                    this.totalLoaded= this.totalLoaded +1 | 0;
     
 
 
@@ -815,7 +815,7 @@ image.setName(key);
                         if(image == NullImage.NULL_IMAGE)
                         
                                     {
-                                    this.volume += width *height;
+                                    this.volume= this.volume +jr$imul(width, height) | 0;
     
 
                         if(this.volume > 32000)
@@ -835,7 +835,7 @@ image= this.createImage(caller, width, height);
                         
                                     {
                                     
-                        if(foundIndex ==  -1)
+                        if(foundIndex ==   -1)
                         
                                     {
                                     foundIndex= this.nextIndex;
@@ -844,7 +844,7 @@ this.widths[this.nextIndex]= width;
     
 this.heights[this.nextIndex]= height;
     
-this.nextIndex++;
+this.nextIndex= this.nextIndex +1 | 0;
     
 
                                     }

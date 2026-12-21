@@ -239,9 +239,9 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.ADD, 
 startIndex= index;
     
 
-        while(index < size -1 && byteArray[index] != (('\n'.charCodeAt(0)) << 24 >> 24))
+        while(index < (size -1 | 0) && byteArray[index] != 10)
         {
-index++;
+index= index +1 | 0;
     
 }
 
@@ -250,7 +250,7 @@ index++;
                         
                                     {
                                     
-                        if(index > 0 && byteArray[index -1] == (('\r'.charCodeAt(0)) << 24 >> 24))
+                        if(index > 0 && byteArray[index -1] == 13)
                         
                                     {
                                     returnLine= 1;
@@ -268,11 +268,11 @@ index++;
                                     }
                                 
 
-    let s: string = ((data: any[], offset: number, count: number) => data.slice(offset, offset + count).map(value => typeof value === 'number' ? String.fromCharCode(value & 255) : value).join(''))(byteArray, startIndex, (index +includeReturnLine -returnLine -startIndex));;
+    let s: string = ((data: any[], offset: number, count: number) => data.slice(offset, offset + count).map(value => typeof value === 'number' ? String.fromCharCode(value & 255) : value).join(''))(byteArray, startIndex, (index +includeReturnLine -returnLine -startIndex | 0));;
     
 stringList!.add(s);
     
-index++;
+index= index +1 | 0;
     
 }
 

@@ -31,6 +31,21 @@ import { GenericProfileActionJPanel } from '../../../../../../../../../../org/al
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
 
+import { GridLayout } from '../../../../../../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { Panel } from '../../../../../../../../../../java/awt/Panel.js';
+//not GWT import const Panel
+
+import { ActionEvent } from '../../../../../../../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../../../../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { JButton } from '../../../../../../../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
 
 
 
@@ -49,18 +64,8 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { Panel } from './Panel.js';
-//sameFolderImports - not GWT import - same folder const Panel
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-
-export class RemoveActionScriptItemJPanel extends java.awt.Panel {
+        
+export class RemoveActionScriptItemJPanel extends Panel {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -82,28 +87,28 @@ this.profileActionScriptConditionInterface= profileActionScriptConditionInterfac
 
 
     initComponents(){
-this.removeJButton= new javax.swing.JButton();
+this.removeJButton= new JButton();
     
-setLayout(new java.awt.GridLayout());
+this.setLayout(new GridLayout());
     
 this.removeJButton!.setText("Remove");
     
-this.removeJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.removeJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 removeJButtonActionPerformed(evt);
     
 }
 
                                 }());
     
-add(this.removeJButton);
+this.add(this.removeJButton);
     
 }
 
 
-    removeJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    removeJButtonActionPerformed(evt: ActionEvent){
 
     let genericProfileAction: GenericProfileAction = this.genericProfileActionJPanel!.getGenericProfileAction()!;;
     
@@ -131,7 +136,7 @@ this.genericProfileActionJPanel!.updateProfileActionUI();
 }
 
 
-    private removeJButton: javax.swing.JButton;
+    private removeJButton: JButton;
 
 }
 

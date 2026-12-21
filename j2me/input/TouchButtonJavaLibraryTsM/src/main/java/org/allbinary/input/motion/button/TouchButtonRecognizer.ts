@@ -182,7 +182,7 @@ this.processRelease(touchButtonInput, deviceId);
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 touchButton= list.objectArray[index]! as TouchButton;
     
@@ -248,7 +248,7 @@ this.processRelease(touchButtonInput, deviceId);
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 touchButton= list.objectArray[index]! as TouchButton;
     

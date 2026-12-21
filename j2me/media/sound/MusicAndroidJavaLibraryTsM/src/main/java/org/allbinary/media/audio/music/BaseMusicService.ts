@@ -72,6 +72,8 @@ type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...arg
 //import { MusicRunnable } from './MusicRunnable.js';
 //sameFolderImports - not GWT import - same folder const MusicRunnable
 
+const jr$fround = globalThis.Math.fround;
+
 export class BaseMusicService extends Service {
         
 //A member class instead of a local class using the method's player and intent since most of the converted languages do not have local classes.
@@ -210,7 +212,7 @@ this.player.pause();
 
     public resume(){
 
-                        if(this.player != NullAndroidCanvas.NULL_MEDIA_PLAYER && !this.player.isPlaying())
+                        if(this.player != NullAndroidCanvas.NULL_MEDIA_PLAYER &&  !this.player.isPlaying())
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, this.commonStateStrings!.RESUME);
@@ -226,7 +228,7 @@ this.player.start();
     public start(){
 this.player= MediaPlayer.create(this, this.songId);
     
-this.player.setVolume((this.leftVolume) /100.0, (this.rightVolume) /100.0);
+this.player.setVolume(jr$fround((jr$fround(this.leftVolume)) /100.0), jr$fround((jr$fround(this.rightVolume)) /100.0));
     
 this.player.setLooping(false);
     
@@ -325,7 +327,7 @@ this.rightVolume= intent.getIntExtra(musicStrings!.RIGHT_VOLUME,  -1);
                         }
                             
 
-                        if(this.songId !=  -1)
+                        if(this.songId !=   -1)
                         
                                     {
                                     System.gc();

@@ -79,7 +79,7 @@ public constructor (name: string, version: string, specialName: string, shortNam
     let string: string = this.getSpecialName()!;;
     
 
-    let number: string = string.substring(string.length -1)!;;
+    let number: string = string.substring((string.length -1 | 0))!;;
     
 
                         if(Integer.getInteger(number) == 

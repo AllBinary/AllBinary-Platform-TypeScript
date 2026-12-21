@@ -50,6 +50,8 @@ import { BasicDecimal } from '../../../../org/allbinary/logic/math/BasicDecimal.
         import { BasicConstantVelocityMovement } from './BasicConstantVelocityMovement.js';
 //sameFolderImports - not GWT import - same folder const BasicConstantVelocityMovement
 
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+
 export class OscillateVelocityMovement extends BasicConstantVelocityMovement {
         
 
@@ -62,7 +64,7 @@ export class OscillateVelocityMovement extends BasicConstantVelocityMovement {
     private oscillatePositive: boolean= false;
 
 public constructor (speedBasicDecimal: BasicDecimal, oscillateMin: number, oscillateMax: number){
-            super(speedBasicDecimal, new VelocityProperties(globalThis.Math.trunc(speedBasicDecimal!.getUnscaled()), globalThis.Math.trunc(speedBasicDecimal!.getUnscaled())));
+            super(speedBasicDecimal, new VelocityProperties(jr$l2i(speedBasicDecimal!.getUnscaled()), jr$l2i(speedBasicDecimal!.getUnscaled())));
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -101,7 +103,7 @@ super.process(layer);
                         if(this.oscillatePositive)
                         
                                     {
-                                    this.oscillate++;
+                                    this.oscillate= this.oscillate +1 | 0;
     
 this.getVelocityProperties()!.getVelocityXBasicDecimalP()!.addint(2000);
     
@@ -109,7 +111,7 @@ this.getVelocityProperties()!.getVelocityXBasicDecimalP()!.addint(2000);
                                     }
                                 
                         else {
-                            this.oscillate--;
+                            this.oscillate= this.oscillate -1 | 0;
     
 this.getVelocityProperties()!.getVelocityXBasicDecimalP()!.subtractint(2000);
     

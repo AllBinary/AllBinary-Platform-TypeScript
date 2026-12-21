@@ -56,6 +56,8 @@ import { UpdateMyFontProcessor } from '../../../../org/allbinary/graphics/font/U
         import { DrawStringUtil } from './DrawStringUtil.js';
 //sameFolderImports - not GWT import - same folder const DrawStringUtil
 
+const jr$imul = globalThis.Math.imul;
+
 export class CanvasDrawLineString
             extends Object
          implements UpdateMyFontInterface {
@@ -97,7 +99,7 @@ this.myFontProcessor= MyFontProcessor.getInstance();
     public paint(graphics: Graphics, string: string, line: number){
 this.myFontProcessor!.process(graphics);
     
-this.drawStringUtil!.drawCenterString(graphics, string, 0, string.length, this.x, this.y +(line *this.fontHeight));
+this.drawStringUtil!.drawCenterString(graphics, string, 0, string.length, this.x, (this.y +(jr$imul(line, this.fontHeight)) | 0));
     
 }
 

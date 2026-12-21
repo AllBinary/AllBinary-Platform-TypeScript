@@ -199,7 +199,7 @@ export class LinuxHardware
     }
     
     private constructor$1(): void {
-        this.init(PCIFILE);
+        this.init(LinuxHardware.PCIFILE);
     
 
                         if(this.componentInterfaceVector!.size() < this.MINHARDWARE)
@@ -480,7 +480,7 @@ lineNumberReader!.close();
                         if(lineNumberReader != 
                                     null
                                 )
-                        lineNumberReader!.close()
+                        lineNumberReader!.close();
  }
 }
 

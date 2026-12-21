@@ -107,6 +107,11 @@ import { KeyboardActionScriptInputData } from './KeyboardActionScriptInputData.j
 import { KeyboardInputAutomationProcessor } from './KeyboardInputAutomationProcessor.js';
 //sameFolderImports - not GWT import - same folder const KeyboardInputAutomationProcessor
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements KeyboardActionScriptInputInterface {
         
 
@@ -132,21 +137,21 @@ static getText(...args: any[]): any {
     let nextInteger: Integer = integerArray[index]!;;
     
 
-                        if(KeyUtil.isNormallyDisplayed(nextInteger))
+                        if(KeyUtil.isNormallyDisplayed(jr$int(nextInteger)))
                         
                                     {
-                                    stringBuffer!.append(KeyEvent.getKeyText(nextInteger));
+                                    stringBuffer!.append(KeyEvent.getKeyText(jr$int(nextInteger)));
     
 
                                     }
                                 
                         else {
-                            stringBuffer!.append("&#" +nextInteger +";");
+                            stringBuffer!.append("&#" +jr$btext(nextInteger, jr$int, null) +";");
     
 
                         }
                             
-index++;
+index= index +1 | 0;
     
 }
 
@@ -175,7 +180,7 @@ index++;
     private delayBetweenKeys: number= 0;
 
 public constructor (node: Node){
-            super(NAME, node);
+            super(KeyboardActionScriptInput.NAME, node);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -226,7 +231,7 @@ vector.add(keyString.valueOf());
                                     
     let time: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.setDelayBetweenKeys(Integer.valueOf(time)!.intValue());
+this.setDelayBetweenKeys(jr$int(Integer.valueOf(time)));
     
 
                                     }
@@ -238,7 +243,7 @@ this.setDelayBetweenKeys(Integer.valueOf(time)!.intValue());
                                     
     let value: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.setPress(value.slice(, ).join(''));
+this.setPress(jr$bool(value.slice(, ).join('')));
     
 
                                     }
@@ -250,7 +255,7 @@ this.setPress(value.slice(, ).join(''));
                                     
     let value: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.setRelease(value.slice(, ).join(''));
+this.setRelease(jr$bool(value.slice(, ).join('')));
     
 
                                     }
@@ -283,7 +288,7 @@ this.setKeyArray(vector.toArrayType(new Array(vector.size())) as Integer[]);
 this.setAllowsChildren(false);
     
 
-                        if(!this.isPress() && !this.isRelease())
+                        if(!this.isPress() &&  !this.isRelease())
                         
                                     {
                                     this.setNormal();
@@ -297,13 +302,13 @@ this.keyboardActionScriptInputJPanel= new KeyboardActionScriptInputJPanel(this);
 
 
 public constructor (){
-            super(NAME);
+            super(KeyboardActionScriptInput.NAME);
                     
 
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(!this.isPress() && !this.isRelease())
+                        if(!this.isPress() &&  !this.isRelease())
                         
                                     {
                                     this.setNormal();
@@ -401,7 +406,7 @@ this.setRelease(true);
                         if(keyArray != 
                                     null
                                 )
-                        this.logUtil!.putF(CommonLabels.getInstance()!.START +keyArray!.length, this, "setKeyArray")
+                        this.logUtil!.putF(CommonLabels.getInstance()!.START +keyArray!.length, this, "setKeyArray");
 this.keyArray= keyArray;
     
 }
@@ -456,28 +461,28 @@ this.logUtil!.putF(CommonLabels.getInstance()!.START +text, this, "integerArrayV
     let aChar: string = text[index]!;;
     
 
-                        if(aChar == '&'.charCodeAt(0))
+                        if(aChar == '&')
                         
                                     {
                                     
-                        if(text[index +1] == '#')
+                        if(text[(index +1 | 0)] == '#')
                         
                                     {
                                     
-    let endIndex: number = text.indexOf(';', index +1)!;;
+    let endIndex: number = text.indexOf(';', (index +1 | 0))!;;
     
 
-                        if(endIndex !=  -1)
+                        if(endIndex !=   -1)
                         
                                     {
                                     
-    let nextCharString: string = text.substring(index +2, endIndex)!;;
+    let nextCharString: string = text.substring((index +2 | 0), endIndex)!;;
     
 this.logUtil!.putF(CommonLabels.getInstance()!.NEXT +" Char String: " +nextCharString, this, "integerArrayValue");
     
 vector.add(substring.valueOf());
     
-index= index +nextCharString!.length +3;
+index= index +nextCharString!.length +3 | 0;
     
 
 
@@ -493,7 +498,7 @@ index= index +nextCharString!.length +3;
                                 
 vector.add(KeySingletonFactory.getHashtable()!.get(aChar.slice(, ).join('')));
     
-index++;
+index= index +1 | 0;
     
 }
 
@@ -520,7 +525,7 @@ index++;
                         for (
     let index: number = 0;index < this.getKeyArray()!.length; index++)
         {
-hashMap!.put(KeyboardActionScriptInputData.KEY +index, Integer.toString(this.getKeyArray()[index]!));
+hashMap!.put(KeyboardActionScriptInputData.KEY +index, Integer.toString(jr$int(this.getKeyArray()[index])));
     
 }
 

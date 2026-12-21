@@ -72,6 +72,12 @@ import { Document } from '../../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -94,6 +100,10 @@ import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 //sameFolderImports - not GWT import - same folder const CssPropertyValueData
 import { CssPropertyData } from './CssPropertyData.js';
 //sameFolderImports - not GWT import - same folder const CssPropertyData
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class CssPropertyValues
             extends Object
@@ -134,7 +144,7 @@ this.propertyValueVector= new BasicArrayListD();
     let cssPropertyNodeVector: BasicArrayList = DomSearchHelper.getAllNodes(CssPropertyValueData.getInstance()!.NAME, node.getChildNodes())!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.STYLE))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.STYLE))
                         
                                     {
                                     this.logUtil!.putF("Number Of Properties: " +cssPropertyNodeVector!.size(), this, "CssProperties()");
@@ -162,7 +172,7 @@ this.propertyValueVector= new BasicArrayListD();
     let propertyValue: string = DomNodeHelper.getTextNodeValue(valueNode)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.STYLE))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.STYLE))
                         
                                     {
                                     this.logUtil!.putF("Property Value: " +propertyValue, this, "CssProperties()");
@@ -194,7 +204,7 @@ indexPropertyValueHashMap!.put(indexValue, propertyValue);
     let indexInt: Integer = new Integer(index);;
     
 
-    let propertyValue: string = indexPropertyValueHashMap!.get(indexInt!.toString()) as string;;
+    let propertyValue: string = indexPropertyValueHashMap!.get(jr$btext(jr$int(indexInt), jr$int, null)) as string;;
     
 this.propertyValueVector!.add(propertyValue);
     
@@ -241,7 +251,7 @@ stringBuffer!.append(commonSeps!.BRACKET_CLOSE);
     
 hashMap!.put(stringBuffer!.toString(), value);
     
-index++;
+index= index +1 | 0;
     
 }
 
@@ -258,7 +268,7 @@ index++;
             
     public toXmlNode(document: Document): Node{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     

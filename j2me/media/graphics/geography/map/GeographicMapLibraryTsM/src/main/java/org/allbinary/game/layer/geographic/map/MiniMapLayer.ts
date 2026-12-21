@@ -238,7 +238,7 @@ break;
     let point: GPoint = geographicMapCellPosition!.getPoint()!;;
     
 
-                        if(layerIndex ==  -1)
+                        if(layerIndex ==   -1)
                         
                                     {
                                     this.list.add(colorCompositeInterface);
@@ -250,7 +250,7 @@ this.basicColorList!.add(basicColor);
     
 this.positionList!.add(point);
     
-layerIndex= this.basicColorList!.size() -1;
+layerIndex= this.basicColorList!.size() -1 | 0;
     
 
                                     }
@@ -295,7 +295,7 @@ graphics.setColor(basicColor!.intValue());
     
 this.animationInterface!.setBasicColorP(basicColor);
     
-this.animationInterface!.paintXY(graphics, point.getX() +this.x, point.getY() +this.y);
+this.animationInterface!.paintXY(graphics, (point.getX() +this.x | 0), (point.getY() +this.y | 0));
     
 }
 

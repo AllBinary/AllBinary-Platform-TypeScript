@@ -65,6 +65,10 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
         import { GameConfigurationSingleton } from './GameConfigurationSingleton.js';
 //sameFolderImports - not GWT import - same folder const GameConfigurationSingleton
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class GameConfiguration
             extends Object
          {
@@ -114,7 +118,7 @@ GameConfigurationSingleton.getInstance()!.getHashtable()!.put(this.getName(), th
     
 this.value= value;
     
-GameFeatureEventHandler.getInstance()!.fireEvent(new GameFeatureEvent(this, new StringMaker().append(this.name)!.append(" value: from: ")!.appendint(oldValue!.intValue())!.append(" to ")!.appendint(this.value.intValue())!.toString()));
+GameFeatureEventHandler.getInstance()!.fireEvent(new GameFeatureEvent(this, new StringMaker().append(this.name)!.append(" value: from: ")!.appendint(jr$int(oldValue))!.append(" to ")!.appendint(jr$int(this.value))!.toString()));
     
 
                                     }
@@ -214,23 +218,23 @@ stringBuffer!.append(this.name);
     
 stringBuffer!.append(" Min: ");
     
-stringBuffer!.appendint(this.getMinValue()!.intValue());
+stringBuffer!.appendint(jr$int(this.getMinValue()));
     
 stringBuffer!.append(" Max: ");
     
-stringBuffer!.appendint(this.getMaxValue()!.intValue());
+stringBuffer!.appendint(jr$int(this.getMaxValue()));
     
 stringBuffer!.append(" Value: ");
     
-stringBuffer!.appendint(this.getValue()!.intValue());
+stringBuffer!.appendint(jr$int(this.getValue()));
     
 stringBuffer!.append(" Default: ");
     
-stringBuffer!.appendint(this.getDefaultValue()!.intValue());
+stringBuffer!.appendint(jr$int(this.getDefaultValue()));
     
 stringBuffer!.append(" Modifiable: ");
     
-stringBuffer!.appendboolean(this.isModifiable().valueOf());
+stringBuffer!.appendboolean(jr$bool(this.isModifiable()));
     
 
 

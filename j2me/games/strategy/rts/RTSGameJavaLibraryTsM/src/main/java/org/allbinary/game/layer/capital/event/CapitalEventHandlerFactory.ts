@@ -72,7 +72,7 @@ CapitalEventHandlerFactory.capitalEventHandlerArray[index]= new CapitalEventHand
             
     public static getInstance(groupInterface: Group): CapitalEventHandler{
 
-    let groupId: number = globalThis.Math.trunc(groupInterface!.getGroupId());;
+    let groupId: number = groupInterface!.getGroupId()!;;
     
 
 

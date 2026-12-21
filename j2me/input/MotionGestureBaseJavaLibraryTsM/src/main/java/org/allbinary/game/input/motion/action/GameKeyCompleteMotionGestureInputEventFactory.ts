@@ -96,7 +96,7 @@ this.logUtil!.putF(new StringMaker().append(CommonLabels.getInstance()!.START_LA
 
 
                         for (
-    let index: number = this.eventList!.size() -1;index >= 0; index--)
+    let index: number = this.eventList!.size() -1 | 0;index >= 0; index--)
         {
 
     let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent = this.eventList!.objectArray[index]! as GameKeyCompleteMotionGestureInputEvent;;

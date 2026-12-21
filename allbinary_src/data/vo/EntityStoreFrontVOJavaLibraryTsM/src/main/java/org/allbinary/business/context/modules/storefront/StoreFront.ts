@@ -22,8 +22,6 @@
         
             import { Exception } from '../../../../../../java/lang/Exception.js';
         
-            import { Long } from '../../../../../../java/lang/Long.js';
-        
 import { Calendar } from '../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -140,6 +138,12 @@ import { StringEscapeUtils } from '../../../../../../org/apache/commons/lang3/St
 import { Document } from '../../../../../../org/w3c/dom/Document.js';
 //not GWT import const Document
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -162,6 +166,11 @@ import { Document } from '../../../../../../org/w3c/dom/Document.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontInterface
 import { StoreFrontData } from './StoreFrontData.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontData
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class StoreFront
             extends Object
@@ -275,7 +284,7 @@ export class StoreFront
         this.getFormData(new RequestParams(request).toHashMap());
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
                                     {
                                     this.logUtil!.putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", this, "StoreFront");
@@ -340,9 +349,9 @@ this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getIn
 createPath(...args: any[]): any {
    
    
-    if (args.length === 2 && typeof args[0] === 'string') return this.createPath$overload1(args[0], args[1]);
-   
     if (args.length === 3 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.createPath$overload2(args[0], args[1], args[2]);
+   
+    if (args.length === 2 && typeof args[0] === 'string') return this.createPath$overload1(args[0], args[1]);
    
    throw new TypeError('No matching overload: createPath'); }
   
@@ -789,7 +798,7 @@ valid= this.isNameValid();
                                     }
                                 
 
-                        if(valid.valueOf() == true)
+                        if(jr$bool(valid) == true)
                         
                                     {
                                     
@@ -1107,7 +1116,7 @@ stringBuffer!.append(" and > 0 characters.<br>");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);
@@ -1133,7 +1142,7 @@ stringBuffer!.append(" and > 0 characters.<br>");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return org.allbinary.globals.URLGLOBALS.getTestHtmlPath() +this.getCurrentHostNamePath();
+                        return URLGLOBALS.getTestHtmlPath() +this.getCurrentHostNamePath();
     
 }
 
@@ -1143,7 +1152,7 @@ stringBuffer!.append(" and > 0 characters.<br>");
     let location: string = this.EMPTY_STRING;;
     
 
-                        if(org.allbinary.globals.URLGLOBALS.isTestingMode())
+                        if(URLGLOBALS.isTestingMode())
                         
                                     {
                                     location= this.getTestHostName();
@@ -1171,7 +1180,7 @@ stringBuffer!.append(" and > 0 characters.<br>");
     let location: string = this.EMPTY_STRING;;
     
 
-                        if(org.allbinary.globals.URLGLOBALS.isTestingMode())
+                        if(URLGLOBALS.isTestingMode())
                         
                                     {
                                     location= this.getTestHostNamePath();
@@ -1199,7 +1208,7 @@ stringBuffer!.append(" and > 0 characters.<br>");
     let location: string = this.EMPTY_STRING;;
     
 
-                        if(org.allbinary.globals.URLGLOBALS.isTestingMode())
+                        if(URLGLOBALS.isTestingMode())
                         
                                     {
                                     location= this.getTestHomeHostName();
@@ -1227,7 +1236,7 @@ stringBuffer!.append(" and > 0 characters.<br>");
     let location: string = this.EMPTY_STRING;;
     
 
-                        if(org.allbinary.globals.URLGLOBALS.isTestingMode())
+                        if(URLGLOBALS.isTestingMode())
                         
                                     {
                                     location= this.getTestHomeHostNamePath();
@@ -1425,9 +1434,9 @@ stringBuffer!.append(" and > 0 characters.<br>");
 getPackageLocation(...args: any[]): any {
    
    
-    if (args.length === 0) return this.getPackageLocation$overload1();
-   
     if (args.length === 1 && typeof args[0] === 'string') return this.getPackageLocation$overload2(args[0]);
+   
+    if (args.length === 0) return this.getPackageLocation$overload1();
    
    throw new TypeError('No matching overload: getPackageLocation'); }
   
@@ -1860,10 +1869,10 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
                                     }
                                 
 
-    let viewTotal: number = globalThis.Math.trunc((total *85) /100);;
+    let viewTotal: number = ((total *85 | 0) /100 | 0);;
     
 
-    let installTotal: number = globalThis.Math.trunc((total *93) /100);;
+    let installTotal: number = ((total *93 | 0) /100 | 0);;
     
 
                         if(current < viewTotal)
@@ -1877,7 +1886,7 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
                         
                                     {
                                     
-    let halfViewTotal: number = globalThis.Math.trunc(viewTotal /2);;
+    let halfViewTotal: number = (viewTotal /2 | 0);;
     
 
                         if(current < halfViewTotal)
@@ -1892,7 +1901,7 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
                         if(current < viewTotal)
                         
                                     {
-                                    this.installViews(fromDirectoryAbPath, toDirectoryAbPath, current -halfViewTotal, viewTotal -halfViewTotal);
+                                    this.installViews(fromDirectoryAbPath, toDirectoryAbPath, (current -halfViewTotal | 0), (viewTotal -halfViewTotal | 0));
     
 
                                     }
@@ -1913,13 +1922,13 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
                         if(current < installTotal)
                         
                                     {
-                                    this.installResources(fromDirectoryAbPath, current -viewTotal, installTotal -viewTotal);
+                                    this.installResources(fromDirectoryAbPath, (current -viewTotal | 0), (installTotal -viewTotal | 0));
     
 
                                     }
                                 
                         else {
-                            this.installMedia(fromDirectoryAbPath, current -installTotal, total -installTotal);
+                            this.installMedia(fromDirectoryAbPath, (current -installTotal | 0), (total -installTotal | 0));
     
 
                         }
@@ -1930,7 +1939,7 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "install()", e);
@@ -2083,7 +2092,7 @@ dataVector!.add(this.testFtpPassword);
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 dataVector!.add(time);
     
@@ -2164,7 +2173,7 @@ dataHashMap!.put(storeFrontData!.TESTFTPPASSWORD, this.testFtpPassword);
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 dataHashMap!.put(EntryData.getInstance()!.LASTMODIFIED, time);
     

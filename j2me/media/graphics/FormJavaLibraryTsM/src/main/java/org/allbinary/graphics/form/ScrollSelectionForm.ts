@@ -330,7 +330,7 @@ this.formTypeItemIndexDx= new ScrollSelectionFormTempHorizontalDx(this);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return x +width +this.border;
+                        return x +width +this.border | 0;
     
 }
 
@@ -343,7 +343,7 @@ this.formTypeItemIndexDx= new ScrollSelectionFormTempHorizontalDx(this);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return y +height +this.border;
+                        return y +height +this.border | 0;
     
 }
 
@@ -363,7 +363,7 @@ this.formTypeItemIndexDx= new ScrollSelectionFormTempHorizontalDx(this);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return dx -this.halfBorder;
+                        return dx -this.halfBorder | 0;
     
 }
 
@@ -373,7 +373,7 @@ this.formTypeItemIndexDx= new ScrollSelectionFormTempHorizontalDx(this);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return dx +this.getDiffX(item);
+                        return dx +this.getDiffX(item) | 0;
     
 }
 
@@ -383,7 +383,7 @@ this.formTypeItemIndexDx= new ScrollSelectionFormTempHorizontalDx(this);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return dx +this.getDiffX(item);
+                        return dx +this.getDiffX(item) | 0;
     
 }
 
@@ -405,7 +405,7 @@ this.formTypeItemIndexDx= new ScrollSelectionFormTempHorizontalDx(this);
     let index: number = this.getSelectedIndexForPoint(point)!;;
     
 
-                        if(index !=  -1)
+                        if(index !=   -1)
                         
                                     {
                                     
@@ -546,7 +546,7 @@ height= item.getMinimumHeight();
 diffX= this.formTypeItemIndexDx!.getDx(index, item, dx, dy);
     
 
-                        if(this.rectangleCollisionUtil!.isInside(diffX, dy -this.halfBorder, diffX +width +this.border, dy +height +this.halfBorder +1, point.getX(), point.getY()))
+                        if(this.rectangleCollisionUtil!.isInside(diffX, (dy -this.halfBorder | 0), (diffX +width +this.border | 0), (dy +height +this.halfBorder +1 | 0), point.getX(), point.getY()))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -576,7 +576,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, ScrollSelectionForm.GET_SELEC
                         if(this.formType == formTypeFactory!.HORIZONTAL_FORM)
                         
                                     {
-                                    dx= dx +width +this.border;
+                                    dx= dx +width +this.border | 0;
     
 
                         if(dx > this.rectangle.getMaxX())
@@ -595,7 +595,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, ScrollSelectionForm.GET_SELEC
                         if(this.formType == formTypeFactory!.VERTICAL_CENTER_FORM)
                         
                                     {
-                                    dy= dy +height +this.border;
+                                    dy= dy +height +this.border | 0;
     
 
                         if(dy > this.rectangle.getMaxY())
@@ -667,7 +667,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, ScrollSelectionForm.GET_SELEC
                         if(gameKeyCode == Canvas.RIGHT)
                         
                                     {
-                                    index++;
+                                    index= index +1 | 0;
     
 
                                     }
@@ -676,7 +676,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, ScrollSelectionForm.GET_SELEC
                         if(gameKeyCode == Canvas.LEFT)
                         
                                     {
-                                    index--;
+                                    index= index -1 | 0;
     
 
                                     }
@@ -692,7 +692,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, ScrollSelectionForm.GET_SELEC
                         if(gameKeyCode == Canvas.DOWN)
                         
                                     {
-                                    index++;
+                                    index= index +1 | 0;
     
 
                                     }
@@ -701,7 +701,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, ScrollSelectionForm.GET_SELEC
                         if(gameKeyCode == Canvas.UP)
                         
                                     {
-                                    index--;
+                                    index= index -1 | 0;
     
 
                                     }
@@ -726,7 +726,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, ScrollSelectionForm.GET_SELEC
                         }
                             
 
-    let max: number = this.size() -1;;
+    let max: number = this.size() -1 | 0;;
     
 
                         if(index < 0)
@@ -763,7 +763,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, ScrollSelectionForm.GET_SELEC
 
     public isInForm(point: GPoint): boolean{
 
-                        if(this.rectangleCollisionUtil!.isInside(this.x, this.y -this.halfBorder, this.rectangle.getMaxX() +this.border, this.rectangle.getMaxY() +this.border, point.getX(), point.getY()))
+                        if(this.rectangleCollisionUtil!.isInside(this.x, (this.y -this.halfBorder | 0), (this.rectangle.getMaxX() +this.border | 0), (this.rectangle.getMaxY() +this.border | 0), point.getX(), point.getY()))
                         
                                     {
                                     this.logUtil!.putF(new StringMaker().append(StringUtil.getInstance()!.toString(point))!.append(ScrollSelectionForm.INSIDE_FORM)!.toString(), this, ScrollSelectionForm.IS_IN_FORM);
@@ -802,7 +802,7 @@ graphics.setColor(this.getButtonBasicColor()!.intValue());
 
     let adjustedBorder: number = 3;;
     
-graphics.drawRect(x -this.halfBorder -adjustedBorder, y -this.halfBorder -adjustedBorder, width +this.border +this.adjustedExtraBorder, height +this.border +this.adjustedExtraBorder);
+graphics.drawRect((x -this.halfBorder -adjustedBorder | 0), (y -this.halfBorder -adjustedBorder | 0), (width +this.border +this.adjustedExtraBorder | 0), (height +this.border +this.adjustedExtraBorder | 0));
     
 
 

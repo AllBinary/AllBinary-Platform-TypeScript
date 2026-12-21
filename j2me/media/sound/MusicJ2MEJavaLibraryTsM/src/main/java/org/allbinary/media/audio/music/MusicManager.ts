@@ -98,6 +98,8 @@ type BasicArrayListUtil<T = any, U = any> = typeof BasicArrayListUtil extends ab
         //Current folder imports from return types, extended types, and scope (deduplicated)
         //import { MusicManagerPlayerListener } from './MusicManagerPlayerListener.js';
 //sameFolderImports - not GWT import - same folder const MusicManagerPlayerListener
+
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
 type MusicManagerPlayerListener = InstanceType<MusicManager['MusicManagerPlayerListener']>;
 
 export class MusicManager
@@ -252,7 +254,7 @@ this.reset= true;
                                     }
                                 
 
-                        if((this.timeDelayHelper!.isTime(this.gameTickTimeDelayHelper!.startTime) && !this.noDuration) || this.reset)
+                        if((this.timeDelayHelper!.isTime(this.gameTickTimeDelayHelper!.startTime) &&  !this.noDuration) || this.reset)
                         
                                     {
                                     this.reset= false;
@@ -286,9 +288,9 @@ this.nextSongSound= NoSound.getInstance();
     let startingCurrentSongSound: Sound = this.currentSongSound;;
     
 
-    let duration: number = this.currentSongSound!.getDuration();;
+    let duration: number = this.currentSongSound!.getDuration()!;;
     
-this.timeDelayHelper!.delay= globalThis.Math.trunc(duration);
+this.timeDelayHelper!.delay= jr$l2i(duration);
     
 
                         if(duration <= 0)

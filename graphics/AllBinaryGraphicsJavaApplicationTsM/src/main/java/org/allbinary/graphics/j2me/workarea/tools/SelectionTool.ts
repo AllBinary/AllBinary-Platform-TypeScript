@@ -68,6 +68,12 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { Node } from '../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { KeyEvent } from '../../../../../../java/awt/event/KeyEvent.js';
+//not GWT import const KeyEvent
+
+import { MouseEvent } from '../../../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
 
 
 
@@ -96,12 +102,8 @@ import { LinesGraphicItem } from './LinesGraphicItem.js';
 //sameFolderImports - not GWT import - same folder const LinesGraphicItem
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { MouseEvent } from './MouseEvent.js';
-//sameFolderImports - not GWT import - same folder const MouseEvent
 import { MouseStrings } from './MouseStrings.js';
 //sameFolderImports - not GWT import - same folder const MouseStrings
-import { KeyEvent } from './KeyEvent.js';
-//sameFolderImports - not GWT import - same folder const KeyEvent
 
 export class SelectionTool
             extends Object
@@ -235,13 +237,13 @@ public constructor (canvasJPanel: CanvasJPanel){
     let xRect: number = this.getXRect()!;;
     
 
-    let xRect2: number = Math.abs(this.endPoint!.getX() -this.startPoint!.getX()) +xRect;;
+    let xRect2: number = Math.abs((this.endPoint!.getX() -this.startPoint!.getX() | 0)) +xRect | 0;;
     
 
     let yRect: number = this.getYRect()!;;
     
 
-    let yRect2: number = Math.abs(this.endPoint!.getY() -this.startPoint!.getY()) +yRect;;
+    let yRect2: number = Math.abs((this.endPoint!.getY() -this.startPoint!.getY() | 0)) +yRect | 0;;
     
 
     let hashMap: HashMap<any, any> = this.canvasJPanel!.getGraphicItemHashMap()!;;
@@ -301,7 +303,7 @@ item.deactivate();
 
     public getXRect(): number{
 
-    let xDiff: number = this.endPoint!.getX() -this.startPoint!.getX();;
+    let xDiff: number = this.endPoint!.getX() -this.startPoint!.getX() | 0;;
     
 
     let xRect: number = this.startPoint!.getX()!;;
@@ -326,7 +328,7 @@ item.deactivate();
 
     public getYRect(): number{
 
-    let yDiff: number = this.endPoint!.getY() -this.startPoint!.getY();;
+    let yDiff: number = this.endPoint!.getY() -this.startPoint!.getY() | 0;;
     
 
     let yRect: number = this.startPoint!.getY()!;;
@@ -356,13 +358,13 @@ g.setColor(this.rectColor);
     let xRect: number = this.getXRect()!;;
     
 
-    let width: number = Math.abs(this.endPoint!.getX() -this.startPoint!.getX())!;;
+    let width: number = Math.abs((this.endPoint!.getX() -this.startPoint!.getX() | 0)) | 0;;
     
 
     let yRect: number = this.getYRect()!;;
     
 
-    let height: number = Math.abs(this.endPoint!.getY() -this.startPoint!.getY())!;;
+    let height: number = Math.abs((this.endPoint!.getY() -this.startPoint!.getY() | 0)) | 0;;
     
 g.drawRect(xRect, yRect, width, height);
     
@@ -409,23 +411,23 @@ g.drawRect(xRect, yRect, width, height);
 
     private endPoint: GPoint = this.startPoint;
 
-    public mouseClicked(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
+    public mouseClicked(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
 }
 
 
-    public mouseMoved(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
+    public mouseMoved(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
 }
 
 
-    public mouseEntered(mouseEvent: java.awt.event.MouseEvent){
+    public mouseEntered(mouseEvent: MouseEvent){
 }
 
 
-    public mouseExited(mouseEvent: java.awt.event.MouseEvent){
+    public mouseExited(mouseEvent: MouseEvent){
 }
 
 
-    public mousePressed(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
+    public mousePressed(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
 this.logUtil!.putF(this.commonStrings!.START, this, MouseStrings.getInstance()!.MOUSE_PRESSED);
     
 this.startPoint= PointFactory.getInstance()!.createXY(mouseEvent!.getX(), mouseEvent!.getY());
@@ -435,7 +437,7 @@ this.endPoint= this.startPoint;
 }
 
 
-    public mouseReleased(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
+    public mouseReleased(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
 this.logUtil!.putF(this.commonStrings!.START, this, MouseStrings.getInstance()!.MOUSE_RELEASED);
     
 this.endPoint= PointFactory.getInstance()!.createXY(mouseEvent!.getX(), mouseEvent!.getY());
@@ -447,13 +449,13 @@ this.makeSelection();
 }
 
 
-    public mouseDragged(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
+    public mouseDragged(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
 this.endPoint= PointFactory.getInstance()!.createXY(mouseEvent!.getX(), mouseEvent!.getY());
     
 }
 
 
-    public keyPressed(keyEvent: java.awt.event.KeyEvent){
+    public keyPressed(keyEvent: KeyEvent){
 
                         if(keyEvent!.getKeyCode() == keyEvent!.VK_CONTROL)
                         
@@ -466,7 +468,7 @@ this.endPoint= PointFactory.getInstance()!.createXY(mouseEvent!.getX(), mouseEve
 }
 
 
-    public keyReleased(keyEvent: java.awt.event.KeyEvent){
+    public keyReleased(keyEvent: KeyEvent){
 
                         if(keyEvent!.getKeyCode() == keyEvent!.VK_CONTROL)
                         
@@ -479,7 +481,7 @@ this.endPoint= PointFactory.getInstance()!.createXY(mouseEvent!.getX(), mouseEve
 }
 
 
-    public keyTyped(keyEvent: java.awt.event.KeyEvent){
+    public keyTyped(keyEvent: KeyEvent){
 }
 
 

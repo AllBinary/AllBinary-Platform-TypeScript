@@ -96,21 +96,42 @@ cal.set(Calendar.MILLISECOND, 0);
 
     isNight_returnsTrue_for_hours_less_than_6(){
 
-                    //Otherwise - statement - ForEachStmt
+                        for (const h of [0,1,2,3,4,5])
+        {
+
+    let util: TimeTypeUtil = new this.TestableTimeTypeUtil(h);;
+    
+Assertions.assertTrue(util.isNight(), "Expected night for hour=" +h);
+    
+}
 
 }
 
 
     isNight_returnsTrue_for_hours_greater_than_18(){
 
-                    //Otherwise - statement - ForEachStmt
+                        for (const h of [19,20,21,22,23])
+        {
+
+    let util: TimeTypeUtil = new this.TestableTimeTypeUtil(h);;
+    
+Assertions.assertTrue(util.isNight(), "Expected night for hour=" +h);
+    
+}
 
 }
 
 
     isNight_returnsFalse_for_boundary_hours_6_and_18(){
 
-                    //Otherwise - statement - ForEachStmt
+                        for (const h of [6,18])
+        {
+
+    let util: TimeTypeUtil = new this.TestableTimeTypeUtil(h);;
+    
+Assertions.assertFalse(util.isNight(), "Expected day for boundary hour=" +h);
+    
+}
 
 }
 
@@ -134,7 +155,14 @@ Assertions.assertEquals(dayUtil!.DAY, dayUtil!.getNightOrDay());
     let util: TimeTypeUtil = new TimeTypeUtil();;
     
 
-                    //Otherwise - statement - ForEachStmt
+                        for (const h of [0,6,12,18,23])
+        {
+
+    let millis: number = TimeTypeTest.millisForHourLocal(h)!;;
+    
+Assertions.assertEquals(h, util.getHourOfDay(millis), "Hour mismatch for h=" +h);
+    
+}
 
 }
 
@@ -144,10 +172,24 @@ Assertions.assertEquals(dayUtil!.DAY, dayUtil!.getNightOrDay());
     let util: TimeTypeUtil = new TimeTypeUtil();;
     
 
-                    //Otherwise - statement - ForEachStmt
+                        for (const h of [0,1,2,3,4,5,19,20,21,22,23])
+        {
+
+    let millis: number = TimeTypeTest.millisForHourLocal(h)!;;
+    
+Assertions.assertTrue(util.isNight(millis), "Expected night for hour=" +h);
+    
+}
 
 
-                    //Otherwise - statement - ForEachStmt
+                        for (const h of [6,7,12,18])
+        {
+
+    let millis: number = TimeTypeTest.millisForHourLocal(h)!;;
+    
+Assertions.assertFalse(util.isNight(millis), "Expected day for hour=" +h);
+    
+}
 
 }
 
@@ -174,7 +216,16 @@ Assertions.assertEquals(util.DAY, util.getNightOrDay(dayMillis));
     let util: TimeTypeUtil = new TimeTypeUtil();;
     
 
-                    //Otherwise - statement - ForEachStmt
+                        for (const h of [6,18])
+        {
+
+    let millis: number = TimeTypeTest.millisForHourLocal(h)!;;
+    
+Assertions.assertFalse(util.isNight(millis));
+    
+Assertions.assertEquals(util.DAY, util.getNightOrDay(millis));
+    
+}
 
 }
 

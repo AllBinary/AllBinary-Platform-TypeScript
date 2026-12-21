@@ -71,7 +71,7 @@ this.setTotal(this.initTotal);
     let max: number = Integer.MAX_VALUE;;
     
 
-                        if(this.getTotal() +value > max)
+                        if((this.getTotal() +value | 0) > max)
                         
                                     {
                                     this.setTotal(max);
@@ -80,7 +80,7 @@ this.setTotal(this.initTotal);
                                     }
                                 
                         else {
-                            this.setTotal(this.getTotal() +value);
+                            this.setTotal((this.getTotal() +value | 0));
     
 
                         }
@@ -90,7 +90,7 @@ this.setTotal(this.initTotal);
 
     public remove(value: number){
 
-                        if(this.getTotal() -value < 0)
+                        if((this.getTotal() -value | 0) < 0)
                         
                                     {
                                     this.setTotal(0);
@@ -99,7 +99,7 @@ this.setTotal(this.initTotal);
                                     }
                                 
                         else {
-                            this.setTotal(this.getTotal() -value);
+                            this.setTotal((this.getTotal() -value | 0));
     
 
                         }

@@ -61,6 +61,12 @@ import { Document } from '../../../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -139,7 +145,7 @@ this.title= DomNodeHelper.getTextNodeValue(valueNode);
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Title: " +this.getTitle(), this, "Consructor()");
@@ -152,7 +158,7 @@ this.title= DomNodeHelper.getTextNodeValue(valueNode);
     
     private constructor$2(hashMap: HashMap<any, any>): void {
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, this.commonStrings!.CONSTRUCTOR);
@@ -212,7 +218,7 @@ hashMap!.put(TitleData.getInstance()!.TEXT, this.getTitle());
     let hashMap: HashMap<any, any> = this.toHashMap()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("TitleView HashMap: " +hashMap!.toString(), this, "toXmlNode()");

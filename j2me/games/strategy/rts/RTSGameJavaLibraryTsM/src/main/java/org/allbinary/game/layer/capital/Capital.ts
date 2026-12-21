@@ -63,13 +63,13 @@ public constructor (){
 
 
     public removeMoney(points: number){
-this.value -= points;
+this.value= this.value -points | 0;
     
 }
 
 
     public addMoney(points: number){
-this.value += points;
+this.value= this.value +points | 0;
     
 }
 

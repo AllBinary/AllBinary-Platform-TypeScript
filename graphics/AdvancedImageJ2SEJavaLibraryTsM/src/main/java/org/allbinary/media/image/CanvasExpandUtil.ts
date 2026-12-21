@@ -107,7 +107,7 @@ export class CanvasExpandUtil
         {
 bufferedImage= bufferedImageArray[index]!;
     
-subBufferedImageArray[index]= imageUtil!.createBufferedImage(bufferedImage, bufferedImage!.getWidth() +increaseX, bufferedImage!.getHeight() +increaseY, false);
+subBufferedImageArray[index]= imageUtil!.createBufferedImage(bufferedImage, (bufferedImage!.getWidth() +increaseX | 0), (bufferedImage!.getHeight() +increaseY | 0), false);
     
 visitor.visit(subBufferedImageArray[index]!, this.stringUtil!.EMPTY_STRING, index);
     

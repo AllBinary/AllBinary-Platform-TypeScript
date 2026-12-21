@@ -102,6 +102,9 @@ import { PathCacheFactory } from './PathCacheFactory.js';
 import { PathFindingInfo } from './PathFindingInfo.js';
 //sameFolderImports - not GWT import - same folder const PathFindingInfo
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class StaticPathGenerator
             extends Object
          implements PathGeneratorInterface {
@@ -193,7 +196,7 @@ list.add(geographicMapCellPosition);
     let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory = geographicMapInterface!.getGeographicMapCellPositionFactory()!;;
     
 
-    let id: number = PathData.getInstance()!.OFFSET +mapIdInteger!.intValue();;
+    let id: number = PathData.getInstance()!.OFFSET +jr$int(mapIdInteger) | 0;;
     
 
     let basicList: BasicArrayList = pathCacheFactory!.getOrCreate(smallIntegerSingletonFactory!.getAt(id))!;;

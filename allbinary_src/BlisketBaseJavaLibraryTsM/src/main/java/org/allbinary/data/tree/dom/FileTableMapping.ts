@@ -72,6 +72,10 @@ import { PathUtil } from '../../../../../org/allbinary/logic/io/path/PathUtil.js
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class FileTableMapping
             extends Object
          implements TableMappingInterface {
@@ -144,13 +148,13 @@ filePropertyVector!.add(this.file.getPath());
     
 filePropertyHashMap!.put(fileData!.ROOT_NAME, rootFileName);
     
-filePropertyHashMap!.put(fileData!.ISFILE, Boolean.valueOf(this.file.isFile())!.toString());
+filePropertyHashMap!.put(fileData!.ISFILE, jr$btext(jr$bool(isFile.slice(, ).join('')), jr$bool, null));
     
-filePropertyHashMap!.put(fileData!.ISDIRECTORY, Boolean.valueOf(this.file.isDirectory())!.toString());
+filePropertyHashMap!.put(fileData!.ISDIRECTORY, jr$btext(jr$bool(isDirectory.slice(, ).join('')), jr$bool, null));
     
-filePropertyHashMap!.put(fileData!.ISHIDDEN, Boolean.valueOf(this.file.isHidden())!.toString());
+filePropertyHashMap!.put(fileData!.ISHIDDEN, jr$btext(jr$bool(isHidden.slice(, ).join('')), jr$bool, null));
     
-filePropertyHashMap!.put(fileData!.ISABSOLUTE, Boolean.valueOf(this.file.isAbsolute())!.toString());
+filePropertyHashMap!.put(fileData!.ISABSOLUTE, jr$btext(jr$bool(isAbsolute.slice(, ).join('')), jr$bool, null));
     
 filePropertyHashMap!.put(fileData!.ABSOLUTE_PATH, this.file.getAbsolutePath());
     

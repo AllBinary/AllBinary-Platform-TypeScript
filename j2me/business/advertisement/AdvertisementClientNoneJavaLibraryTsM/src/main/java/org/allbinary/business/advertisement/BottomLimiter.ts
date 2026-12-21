@@ -108,7 +108,7 @@ this.higher= higher;
 
                         }
                             
-this.bottom= displayInfo!.getLastHeight() -this.deltaY;
+this.bottom= displayInfo!.getLastHeight() -this.deltaY | 0;
     
 }
 

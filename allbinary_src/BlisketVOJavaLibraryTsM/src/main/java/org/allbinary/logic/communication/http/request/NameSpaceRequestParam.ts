@@ -53,6 +53,12 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 const BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
 type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract new (...args: any[]) => infer Instance ? Instance : typeof BasicArrayListD;
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -112,7 +118,7 @@ this.value= value;
                                     }
                                 
 
-    let packages: string = nameSpace!.substring(beginIndex +NameSpaceRequestParamData.NAME.length() +NameSpaceRequestParamData.SEP.length())!;;
+    let packages: string = nameSpace!.substring((beginIndex +NameSpaceRequestParamData.NAME.length +NameSpaceRequestParamData.SEP.length | 0))!;;
     
 
     let sepTokenizer: Tokenizer = new Tokenizer(NameSpaceRequestParamData.SEP);;
@@ -121,7 +127,7 @@ this.value= value;
     let nameSpaceWithPropertiesVector: BasicArrayList = sepTokenizer!.getTokensFromString(packages, new BasicArrayListD())!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nSep Tokens: " +nameSpaceWithPropertiesVector!.toString(), this, "NameSpaceRequestParam()");
@@ -148,7 +154,7 @@ this.value= value;
         while(index < size)
         {
 
-    let nameSpaceWithProperties: string = nameSpaceWithPropertiesVector!.get(index++) as string;;
+    let nameSpaceWithProperties: string = nameSpaceWithPropertiesVector!.get(((index= index +1 | 0) - 1 | 0)) as string;;
     
 list.clear();
     
@@ -156,7 +162,7 @@ list.clear();
     let nameSpaceAndPropertiesVector: BasicArrayList = nameSpaceAndPropertiesTokenizer!.getTokensFromString(nameSpaceWithProperties, list)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nPackageName and PackageName Properties Tokens: " +nameSpaceAndPropertiesVector!.toString(), this, "NameSpaceRequestParam()");
@@ -202,7 +208,7 @@ this.nameSpacePropertiesHashMap!.put(packageIndex.toString(), packagePropertiesH
 
                                     }
                                 
-packageIndex++;
+packageIndex= packageIndex +1 | 0;
     
 
                                     }
@@ -210,7 +216,7 @@ packageIndex++;
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("NameSpace: " +this.nameSpaceVector!.toString(), this, "NameSpaceRequestParam()");
@@ -223,7 +229,7 @@ packageIndex++;
 
     public getPackages(): BasicArrayList{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("NameSpace: " +this.nameSpaceVector!.toString(), this, "getPackages()");
@@ -256,7 +262,7 @@ packageIndex++;
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Package Properties: " +packagePropertiesHashMap!.toString(), this, "getPackagesProperties()");
@@ -275,7 +281,7 @@ packageIndex++;
 
     public getValue(): string{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nValue: " +this.value, this, "getValue()");
@@ -334,17 +340,17 @@ list.clear();
         while(index2 < propertyNameValueVector!.size())
         {
 
-    let propertyName: string = propertyNameValueVector!.get(index2++) as string;;
+    let propertyName: string = propertyNameValueVector!.get(((index2= index2 +1 | 0) - 1 | 0)) as string;;
     
 
                         if(propertyNameValueVector!.size() > 1)
                         
                                     {
                                     
-    let propertyValue: string = propertyNameValueVector!.get(index2++) as string;;
+    let propertyValue: string = propertyNameValueVector!.get(((index2= index2 +1 | 0) - 1 | 0)) as string;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nProperty Name: " +propertyName +"\nProperty Value: " +propertyValue, this, "generatePackagePropertiesHashMap()");

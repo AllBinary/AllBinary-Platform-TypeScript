@@ -87,6 +87,12 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
 type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringUtil;
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -107,6 +113,14 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { TagHelper } from './TagHelper.js';
 //sameFolderImports - not GWT import - same folder const TagHelper
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
 
 export class AuthenticationHelper extends TagHelper {
         
@@ -155,7 +169,7 @@ export class AuthenticationHelper extends TagHelper {
 this.getFormData();
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     this.logUtil!.putF(this.outputSessionInfo(), this, this.commonStrings!.CONSTRUCTOR);
@@ -200,7 +214,7 @@ this.timeout= this.weblisketSession!.getTimeout();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "invalidateSession()", e);
@@ -238,14 +252,14 @@ this.timeout= this.weblisketSession!.getTimeout();
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let timeFirst: number = calendar.getTimeInMillis() -sessionTimout;;
+    let timeFirst: number = jr$lsub(calendar.getTimeInMillis(), sessionTimout);;
     
 
                         if(timeFirst > timeCreated)
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     
@@ -282,7 +296,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isSessionOld()");
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     this.logUtil!.putF("Role Is Not In Session", this, "isSessionOld()");
@@ -322,10 +336,10 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isSessionOld()");
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let timeFirst: number = calendar.getTimeInMillis() -lastAccess;;
+    let timeFirst: number = jr$lsub(calendar.getTimeInMillis(), lastAccess);;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     
@@ -353,7 +367,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isRarelyUsedSession()");
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     this.logUtil!.putF("Role Is Not In Session", this, "isRarelyUsedSession()");
@@ -395,7 +409,7 @@ stringBuffer!.append("Trying New login<p/>");
     let error: string = "Failed to set valid role";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "validRole()", e);
@@ -442,7 +456,7 @@ stringBuffer!.append("Trying New login<p/>");
     let error: string = "Failed to set role invalid";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "invalidRole()", e);
@@ -545,7 +559,7 @@ stringBuffer!.append("Trying New login<p/>");
     let userInterface: UserInterface = userEntityInterface!.getUser(this.sessionUserName)!;;
     
 
-                        if(!userInterface!.isSessionValid().valueOf())
+                        if(!jr$bool(userInterface!.isSessionValid()))
                         
                                     {
                                     
@@ -588,7 +602,7 @@ stringBuffer!.append("Trying New login<p/>");
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATION))
                         
                                     {
                                     this.logUtil!.putF("Role Is Not In Session", this, "isAuthenticationSessionValid()");
@@ -611,7 +625,7 @@ stringBuffer!.append("Trying New login<p/>");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "isAuthenticatedSessionValid()", e);
@@ -636,10 +650,10 @@ stringBuffer!.append("Trying New login<p/>");
 
                         if(this.attemptsInteger != 
                                     null
-                                 && this.attemptsInteger!.intValue() > 0)
+                                 && jr$int(this.attemptsInteger) > 0)
                         
                                     {
-                                    this.weblisketSession!.setAttempts(new Integer(this.attemptsInteger!.intValue() +1));
+                                    this.weblisketSession!.setAttempts(new Integer((jr$int(this.attemptsInteger) +1 | 0)));
     
 
                                     }
@@ -656,7 +670,7 @@ stringBuffer!.append("Trying New login<p/>");
     public processIfNewLogin(userName: string, password: string): Boolean{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
                         
                                     {
                                     this.logUtil!.putF("Starting: " +userName, this, "processIfNewLogin()");
@@ -688,7 +702,7 @@ login= userEntityInterface!.login(userName, password);
     let userInterface: UserInterface = userEntityInterface!.getUser(userName)!;;
     
 
-                        if(userInterface!.isSessionValid().valueOf())
+                        if(jr$bool(userInterface!.isSessionValid()))
                         
                                     {
                                     this.weblisketSession!.setAttempts(new Integer(0));
@@ -730,7 +744,7 @@ this.nextAttempt();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "processIfNewLogin()", e);
@@ -788,7 +802,7 @@ this.nextAttempt();
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.AUTHENTICATIONERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "processInvalidation()", e);
@@ -823,7 +837,7 @@ this.nextAttempt();
 
     let lastAccess: number = this.weblisketSession!.getLastAccessedTime()!;;
     
-stringBuffer!.append("Time Since Last Access: " +(calendar.getTimeInMillis() -lastAccess) +"<br/>\n");
+stringBuffer!.append("Time Since Last Access: " +(jr$lsub(calendar.getTimeInMillis(), lastAccess)) +"<br/>\n");
     
 
                         if(this.role != 
@@ -847,7 +861,7 @@ stringBuffer!.append("<br/>\n");
     
 stringBuffer!.append("Time Left: ");
     
-stringBuffer!.appendlong((this.role.getSessionTimeout() -(calendar.getTimeInMillis() -timeCreated)));
+stringBuffer!.appendlong((jr$lsub(this.role.getSessionTimeout(), (jr$lsub(calendar.getTimeInMillis(), timeCreated)))));
     
 stringBuffer!.append("<br/>\n");
     

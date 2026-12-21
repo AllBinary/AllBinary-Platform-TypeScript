@@ -168,7 +168,7 @@ this.vector= new BasicArrayListD();
     public add(genericProfileDataWorkerType: GenericProfileDataWorkerType){
 
                         if(!this.vector.contains(genericProfileDataWorkerType))
-                        this.vector.add(genericProfileDataWorkerType)
+                        this.vector.add(genericProfileDataWorkerType);
 }
 
 

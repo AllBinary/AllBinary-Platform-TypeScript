@@ -284,7 +284,7 @@ mappedToInput= this.enumerationUtil!.nextElement(enumeration)! as Input;
     
 gameActionInput= hashtable.get(mappedToInput) as Input;
     
-totalMappedTo++;
+totalMappedTo= totalMappedTo +1 | 0;
     
 this.getInputMapping()!.add(gameActionInput, mappedToInput);
     

@@ -64,7 +64,7 @@ export class TestModuleFactory extends AbstractInputAutomationFactory {
     private blankModuleConfigurationJPanel: BlankModuleConfigurationJPanel;
 
 public constructor (){
-            super(NAME, new BlankModuleConfigurationJPanel());
+            super(TestModuleFactory.NAME, new BlankModuleConfigurationJPanel());
                     
 
                             //For kotlin this is before the body of the constructor.

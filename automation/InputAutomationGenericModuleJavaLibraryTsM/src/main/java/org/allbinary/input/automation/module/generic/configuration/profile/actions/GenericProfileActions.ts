@@ -192,7 +192,7 @@ this.setHashMap(new HashMap<any, any>());
             
     public save(){
 
-    let idFile: FileOutputStream = new FileOutputStream(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH +getName() +this.commonFileStrings!._XML);;
+    let idFile: FileOutputStream = new FileOutputStream(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH +this.getName() +this.commonFileStrings!._XML);;
     
 
     let idOutData: DataOutputStream = new DataOutputStream(idFile);;
@@ -204,7 +204,7 @@ idOutData!.writeBytes(XmlDocumentHelper.toString(this.toXmlDoc()));
 
     public getFile(name: string): File{
 
-    let fileName: string = DEFAULT_PROFILE_ACTIONS_PATH +name +this.commonFileStrings!._XML;;
+    let fileName: string = GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH +name +this.commonFileStrings!._XML;;
     
 
 
@@ -219,7 +219,7 @@ idOutData!.writeBytes(XmlDocumentHelper.toString(this.toXmlDoc()));
             
     load(){
 
-    let file: File = this.getFile(getName())!;;
+    let file: File = this.getFile(this.getName())!;;
     
 
                         if(file.isFile())
@@ -258,7 +258,7 @@ this.fileInit(idFile);
     let endIndex: number = data.lastIndexOf('>')!;;
     
 
-    let document: Document = DomDocumentHelper.create(data.substring(0, endIndex +1))!;;
+    let document: Document = DomDocumentHelper.create(data.substring(0, (endIndex +1 | 0)))!;;
     
 
     let nameNodeList: NodeList = document.getElementsByTagName(GenericProfileActionsData.NAME)!;;

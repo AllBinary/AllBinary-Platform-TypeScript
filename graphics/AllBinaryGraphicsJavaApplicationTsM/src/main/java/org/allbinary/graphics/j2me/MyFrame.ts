@@ -106,6 +106,72 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { Document } from '../../../../org/w3c/dom/Document.js';
 //not GWT import const Document
 
+import { BorderLayout } from '../../../../java/awt/BorderLayout.js';
+//not GWT import const BorderLayout
+
+import { Dimension } from '../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { GridLayout } from '../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { KeyEvent } from '../../../../java/awt/event/KeyEvent.js';
+//not GWT import const KeyEvent
+
+import { KeyListener } from '../../../../java/awt/event/KeyListener.js';
+//not GWT import const KeyListener
+
+import { MouseAdapter } from '../../../../java/awt/event/MouseAdapter.js';
+//not GWT import const MouseAdapter
+
+import { MouseEvent } from '../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
+import { WindowAdapter } from '../../../../java/awt/event/WindowAdapter.js';
+//not GWT import const WindowAdapter
+
+import { WindowEvent } from '../../../../java/awt/event/WindowEvent.js';
+//not GWT import const WindowEvent
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JFrame } from '../../../../javax/swing/JFrame.js';
+//not GWT import const JFrame
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JMenu } from '../../../../javax/swing/JMenu.js';
+//not GWT import const JMenu
+
+import { JMenuBar } from '../../../../javax/swing/JMenuBar.js';
+//not GWT import const JMenuBar
+
+import { JMenuItem } from '../../../../javax/swing/JMenuItem.js';
+//not GWT import const JMenuItem
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JTabbedPane } from '../../../../javax/swing/JTabbedPane.js';
+//not GWT import const JTabbedPane
+
+import { JToolBar } from '../../../../javax/swing/JToolBar.js';
+//not GWT import const JToolBar
+
+import { ChangeEvent } from '../../../../javax/swing/event/ChangeEvent.js';
+//not GWT import const ChangeEvent
+
+import { ChangeListener } from '../../../../javax/swing/event/ChangeListener.js';
+//not GWT import const ChangeListener
+
 
 
 
@@ -124,50 +190,11 @@ import { Document } from '../../../../org/w3c/dom/Document.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JFrame } from './JFrame.js';
-//sameFolderImports - not GWT import - same folder const JFrame
-import { KeyListener } from './KeyListener.js';
-//sameFolderImports - not GWT import - same folder const KeyListener
-import { Dimension } from './Dimension.js';
-//sameFolderImports - not GWT import - same folder const Dimension
-import { JToolBar } from './JToolBar.js';
-//sameFolderImports - not GWT import - same folder const JToolBar
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JTabbedPane } from './JTabbedPane.js';
-//sameFolderImports - not GWT import - same folder const JTabbedPane
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { JMenuBar } from './JMenuBar.js';
-//sameFolderImports - not GWT import - same folder const JMenuBar
-import { JMenu } from './JMenu.js';
-//sameFolderImports - not GWT import - same folder const JMenu
-import { JMenuItem } from './JMenuItem.js';
-//sameFolderImports - not GWT import - same folder const JMenuItem
-import { WindowAdapter } from './WindowAdapter.js';
-//sameFolderImports - not GWT import - same folder const WindowAdapter
-import { WindowEvent } from './WindowEvent.js';
-//sameFolderImports - not GWT import - same folder const WindowEvent
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { MouseAdapter } from './MouseAdapter.js';
-//sameFolderImports - not GWT import - same folder const MouseAdapter
-import { MouseEvent } from './MouseEvent.js';
-//sameFolderImports - not GWT import - same folder const MouseEvent
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
-import { ChangeListener } from './ChangeListener.js';
-//sameFolderImports - not GWT import - same folder const ChangeListener
-import { ChangeEvent } from './ChangeEvent.js';
-//sameFolderImports - not GWT import - same folder const ChangeEvent
-import { KeyEvent } from './KeyEvent.js';
-//sameFolderImports - not GWT import - same folder const KeyEvent
+        
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
-export class MyFrame extends javax.swing.JFrame implements FileJDialogListenerInterface, HashMapJDialogListenerInterface, java.awt.event.KeyListener {
+export class MyFrame extends JFrame implements FileJDialogListenerInterface, HashMapJDialogListenerInterface, KeyListener {
         
 
     private static readonly MAXWORKAREAS: number = 10;
@@ -206,7 +233,7 @@ logUtil!.put(CommonStrings.getInstance()!.EXCEPTION,
 }
 
 
-    static statusJLabel: javax.swing.JLabel;
+    static statusJLabel: JLabel;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
@@ -247,104 +274,104 @@ this.rotateJDialog= new RotateJDialog(this, false);
 
 
     initComponents(){
-this.jToolBar1= new javax.swing.JToolBar();
+this.jToolBar1= new JToolBar();
     
-this.jButton2= new javax.swing.JButton();
+this.jButton2= new JButton();
     
-this.saveJButton= new javax.swing.JButton();
+this.saveJButton= new JButton();
     
-this.jButton1= new javax.swing.JButton();
+this.jButton1= new JButton();
     
-this.openJButton= new javax.swing.JButton();
+this.openJButton= new JButton();
     
-this.jButton3= new javax.swing.JButton();
+this.jButton3= new JButton();
     
-this.jButton4= new javax.swing.JButton();
+this.jButton4= new JButton();
     
-this.jButton41= new javax.swing.JButton();
+this.jButton41= new JButton();
     
-this.jButton5= new javax.swing.JButton();
+this.jButton5= new JButton();
     
-this.animateJButton= new javax.swing.JButton();
+this.animateJButton= new JButton();
     
-this.playJButton= new javax.swing.JButton();
+this.playJButton= new JButton();
     
-this.stopJjButton= new javax.swing.JButton();
+this.stopJjButton= new JButton();
     
-this.jPanel1= new javax.swing.JPanel();
+this.jPanel1= new JPanel();
     
-this.mainJPanel= new javax.swing.JPanel();
+this.mainJPanel= new JPanel();
     
-this.jTabbedPane= new javax.swing.JTabbedPane();
+this.jTabbedPane= new JTabbedPane();
     
-this.statusJPanel= new javax.swing.JPanel();
+this.statusJPanel= new JPanel();
     
-MyFrame.statusJLabel= new javax.swing.JLabel();
+MyFrame.statusJLabel= new JLabel();
     
-this.menuJMenuBar= new javax.swing.JMenuBar();
+this.menuJMenuBar= new JMenuBar();
     
-this.fileJMenu= new javax.swing.JMenu();
+this.fileJMenu= new JMenu();
     
-this.newJMenuItem= new javax.swing.JMenuItem();
+this.newJMenuItem= new JMenuItem();
     
-this.openJMenuItem= new javax.swing.JMenuItem();
+this.openJMenuItem= new JMenuItem();
     
-this.saveJMenuItem= new javax.swing.JMenuItem();
+this.saveJMenuItem= new JMenuItem();
     
-this.saveAsJMenuItem= new javax.swing.JMenuItem();
+this.saveAsJMenuItem= new JMenuItem();
     
-this.exportJMenuItem1= new javax.swing.JMenuItem();
+this.exportJMenuItem1= new JMenuItem();
     
-this.exitJMenuItem= new javax.swing.JMenuItem();
+this.exitJMenuItem= new JMenuItem();
     
-this.viewJMenu= new javax.swing.JMenu();
+this.viewJMenu= new JMenu();
     
-this.zoomInJMenuItem= new javax.swing.JMenuItem();
+this.zoomInJMenuItem= new JMenuItem();
     
-this.zoomOutJMenuItem= new javax.swing.JMenuItem();
+this.zoomOutJMenuItem= new JMenuItem();
     
-this.objectJMenu= new javax.swing.JMenu();
+this.objectJMenu= new JMenu();
     
-this.explodeAllJMenuItem= new javax.swing.JMenuItem();
+this.explodeAllJMenuItem= new JMenuItem();
     
-this.frameJMenu= new javax.swing.JMenu();
+this.frameJMenu= new JMenu();
     
-this.previousFrameJMenuItem= new javax.swing.JMenuItem();
+this.previousFrameJMenuItem= new JMenuItem();
     
-this.nextFrameJMenuItem= new javax.swing.JMenuItem();
+this.nextFrameJMenuItem= new JMenuItem();
     
-this.removeJMenuItem= new javax.swing.JMenuItem();
+this.removeJMenuItem= new JMenuItem();
     
-this.copyJMenuItem1= new javax.swing.JMenuItem();
+this.copyJMenuItem1= new JMenuItem();
     
-this.insertAfterJMenuItem= new javax.swing.JMenuItem();
+this.insertAfterJMenuItem= new JMenuItem();
     
-this.insertBeforeJMenuItem= new javax.swing.JMenuItem();
+this.insertBeforeJMenuItem= new JMenuItem();
     
-this.generateJMenu= new javax.swing.JMenu();
+this.generateJMenu= new JMenu();
     
-this.centerJMenuItem= new javax.swing.JMenuItem();
+this.centerJMenuItem= new JMenuItem();
     
-this.autoDamageJMenuItem= new javax.swing.JMenuItem();
+this.autoDamageJMenuItem= new JMenuItem();
     
-this.autoExplodeJMenuItem= new javax.swing.JMenuItem();
+this.autoExplodeJMenuItem= new JMenuItem();
     
-this.autoGrowJMenuItem= new javax.swing.JMenuItem();
+this.autoGrowJMenuItem= new JMenuItem();
     
-this.jMenuItem1= new javax.swing.JMenuItem();
+this.jMenuItem1= new JMenuItem();
     
-this.autoRotateGenerationJMenuItem= new javax.swing.JMenuItem();
+this.autoRotateGenerationJMenuItem= new JMenuItem();
     
-this.autoSheildMenuItem= new javax.swing.JMenuItem();
+this.autoSheildMenuItem= new JMenuItem();
     
-this.autoShrinkJMenuItem= new javax.swing.JMenuItem();
+this.autoShrinkJMenuItem= new JMenuItem();
     
-this.jMenu1= new javax.swing.JMenu();
+this.jMenu1= new JMenu();
     
-addWindowListener(new class extends java.awt.event.WindowAdapter
+addWindowListener(new class extends WindowAdapter
                                 {
                                 
-    public windowClosing(evt: java.awt.event.WindowEvent){
+    public windowClosing(evt: WindowEvent){
 exitForm(evt);
     
 }
@@ -353,10 +380,10 @@ exitForm(evt);
     
 this.jButton2!.setText("New");
     
-this.jButton2!.addActionListener(new class extends java.awt.event.ActionListener
+this.jButton2!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 jButton2ActionPerformed(evt);
     
 }
@@ -367,10 +394,10 @@ this.jToolBar1!.add(this.jButton2);
     
 this.saveJButton!.setText("Save");
     
-this.saveJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.saveJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 saveJButtonActionPerformed(evt);
     
 }
@@ -381,10 +408,10 @@ this.jToolBar1!.add(this.saveJButton);
     
 this.jButton1!.setText("Export");
     
-this.jButton1!.addActionListener(new class extends java.awt.event.ActionListener
+this.jButton1!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 jButton1ActionPerformed(evt);
     
 }
@@ -395,10 +422,10 @@ this.jToolBar1!.add(this.jButton1);
     
 this.openJButton!.setText("Open");
     
-this.openJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.openJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 openJButtonActionPerformed(evt);
     
 }
@@ -429,10 +456,10 @@ this.jToolBar1!.add(this.animateJButton);
     
 this.playJButton!.setText("Play");
     
-this.playJButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.playJButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 playJButtonMousePressed(evt);
     
 }
@@ -443,10 +470,10 @@ this.jToolBar1!.add(this.playJButton);
     
 this.stopJjButton!.setText("Stop");
     
-this.stopJjButton!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.stopJjButton!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 stopJjButtonMousePressed(evt);
     
 }
@@ -455,18 +482,18 @@ stopJjButtonMousePressed(evt);
     
 this.jToolBar1!.add(this.stopJjButton);
     
-getContentPane()!.add(this.jToolBar1, java.awt.BorderLayout.NORTH);
+getContentPane()!.add(this.jToolBar1, BorderLayout.NORTH);
     
-this.jPanel1!.setLayout(new java.awt.GridLayout(1, 0));
+this.jPanel1!.setLayout(new GridLayout(1, 0));
     
-this.mainJPanel!.setLayout(new java.awt.GridLayout(1, 0));
+this.mainJPanel!.setLayout(new GridLayout(1, 0));
     
-this.jTabbedPane!.setMinimumSize(new java.awt.Dimension(550, 400));
+this.jTabbedPane!.setMinimumSize(new Dimension(550, 400));
     
-this.jTabbedPane!.addChangeListener(new class extends javax.swing.event.ChangeListener
+this.jTabbedPane!.addChangeListener(new class extends ChangeListener
                                 {
                                 
-    public stateChanged(evt: javax.swing.event.ChangeEvent){
+    public stateChanged(evt: ChangeEvent){
 jTabbedPaneStateChanged(evt);
     
 }
@@ -477,22 +504,22 @@ this.mainJPanel!.add(this.jTabbedPane);
     
 this.jPanel1!.add(this.mainJPanel);
     
-getContentPane()!.add(this.jPanel1, java.awt.BorderLayout.CENTER);
+getContentPane()!.add(this.jPanel1, BorderLayout.CENTER);
     
-this.statusJPanel!.setLayout(new java.awt.GridLayout(1, 0));
+this.statusJPanel!.setLayout(new GridLayout(1, 0));
     
 MyFrame.statusJLabel!.setText("Status Bar");
     
 this.statusJPanel!.add(MyFrame.statusJLabel);
     
-getContentPane()!.add(this.statusJPanel, java.awt.BorderLayout.SOUTH);
+getContentPane()!.add(this.statusJPanel, BorderLayout.SOUTH);
     
 this.fileJMenu!.setText("File");
     
-this.fileJMenu!.addActionListener(new class extends java.awt.event.ActionListener
+this.fileJMenu!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 fileJMenuActionPerformed(evt);
     
 }
@@ -501,10 +528,10 @@ fileJMenuActionPerformed(evt);
     
 this.newJMenuItem!.setText("New");
     
-this.newJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.newJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 newJMenuItemActionPerformed(evt);
     
 }
@@ -515,10 +542,10 @@ this.fileJMenu!.add(this.newJMenuItem);
     
 this.openJMenuItem!.setText("Open");
     
-this.openJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.openJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 openJMenuItemActionPerformed(evt);
     
 }
@@ -529,10 +556,10 @@ this.fileJMenu!.add(this.openJMenuItem);
     
 this.saveJMenuItem!.setText("Save");
     
-this.saveJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.saveJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 saveJMenuItemMousePressed(evt);
     
 }
@@ -547,10 +574,10 @@ this.fileJMenu!.add(this.saveAsJMenuItem);
     
 this.exportJMenuItem1!.setText("Export");
     
-this.exportJMenuItem1!.addActionListener(new class extends java.awt.event.ActionListener
+this.exportJMenuItem1!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 exportJMenuItem1ActionPerformed(evt);
     
 }
@@ -561,10 +588,10 @@ this.fileJMenu!.add(this.exportJMenuItem1);
     
 this.exitJMenuItem!.setText("Exit");
     
-this.exitJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.exitJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 exitJMenuItemActionPerformed(evt);
     
 }
@@ -579,10 +606,10 @@ this.viewJMenu!.setText("View");
     
 this.zoomInJMenuItem!.setText("Zoom In");
     
-this.zoomInJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.zoomInJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 zoomInJMenuItemMousePressed(evt);
     
 }
@@ -593,10 +620,10 @@ this.viewJMenu!.add(this.zoomInJMenuItem);
     
 this.zoomOutJMenuItem!.setText("Zoom Out");
     
-this.zoomOutJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.zoomOutJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 zoomOutJMenuItemMousePressed(evt);
     
 }
@@ -611,10 +638,10 @@ this.objectJMenu!.setText("Objects");
     
 this.explodeAllJMenuItem!.setText("Explode All");
     
-this.explodeAllJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.explodeAllJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 explodeAllJMenuItemMousePressed(evt);
     
 }
@@ -627,10 +654,10 @@ this.menuJMenuBar!.add(this.objectJMenu);
     
 this.frameJMenu!.setText("Frame");
     
-this.frameJMenu!.addActionListener(new class extends java.awt.event.ActionListener
+this.frameJMenu!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 frameJMenuActionPerformed(evt);
     
 }
@@ -667,10 +694,10 @@ this.generateJMenu!.setText("Generate");
     
 this.centerJMenuItem!.setText("Center");
     
-this.centerJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.centerJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 centerJMenuItemActionPerformed(evt);
     
 }
@@ -685,10 +712,10 @@ this.generateJMenu!.add(this.autoDamageJMenuItem);
     
 this.autoExplodeJMenuItem!.setText("Explode");
     
-this.autoExplodeJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.autoExplodeJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 autoExplodeJMenuItemMousePressed(evt);
     
 }
@@ -703,10 +730,10 @@ this.generateJMenu!.add(this.autoGrowJMenuItem);
     
 this.jMenuItem1!.setText("Mirror");
     
-this.jMenuItem1!.addActionListener(new class extends java.awt.event.ActionListener
+this.jMenuItem1!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 jMenuItem1ActionPerformed(evt);
     
 }
@@ -717,10 +744,10 @@ this.generateJMenu!.add(this.jMenuItem1);
     
 this.autoRotateGenerationJMenuItem!.setText("Rotate");
     
-this.autoRotateGenerationJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.autoRotateGenerationJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 autoRotateGenerationJMenuItemMousePressed(evt);
     
 }
@@ -750,7 +777,7 @@ pack();
 }
 
 
-    explodeAllJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    explodeAllJMenuItemMousePressed(evt: MouseEvent){
 
  try { MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.EXPLODE, 
                             null)));
@@ -769,7 +796,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "explodeAllJMenuItemMouse
 }
 
 
-    autoExplodeJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    autoExplodeJMenuItemMousePressed(evt: MouseEvent){
 
  try { MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.AUTOEXPLODE, 
                             null)));
@@ -788,99 +815,99 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "autoExplodeJMenuItemMous
 }
 
 
-    stopJjButtonMousePressed(evt: java.awt.event.MouseEvent){
+    stopJjButtonMousePressed(evt: MouseEvent){
 this.getSelectedWorkArea()!.stop();
     
 }
 
 
-    playJButtonMousePressed(evt: java.awt.event.MouseEvent){
+    playJButtonMousePressed(evt: MouseEvent){
 this.getSelectedWorkArea()!.play();
     
 }
 
 
-    autoRotateGenerationJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    autoRotateGenerationJMenuItemMousePressed(evt: MouseEvent){
 this.rotateJDialog!.setVisible(true);
     
 }
 
 
-    zoomOutJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    zoomOutJMenuItemMousePressed(evt: MouseEvent){
 this.getSelectedWorkArea()!.changeZoom( -1);
     
 }
 
 
-    zoomInJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    zoomInJMenuItemMousePressed(evt: MouseEvent){
 this.getSelectedWorkArea()!.changeZoom(1);
     
 }
 
 
-    openJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    openJMenuItemActionPerformed(evt: ActionEvent){
 this.openGraphics();
     
 }
 
 
-    exportJMenuItem1ActionPerformed(evt: java.awt.event.ActionEvent){
+    exportJMenuItem1ActionPerformed(evt: ActionEvent){
 this.export();
     
 }
 
 
-    saveJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    saveJMenuItemMousePressed(evt: MouseEvent){
 this.save();
     
 }
 
 
-    jTabbedPaneStateChanged(evt: javax.swing.event.ChangeEvent){
+    jTabbedPaneStateChanged(evt: ChangeEvent){
 this.updateSelectedWorkArea();
     
 }
 
 
-    frameJMenuActionPerformed(evt: java.awt.event.ActionEvent){
+    frameJMenuActionPerformed(evt: ActionEvent){
 }
 
 
-    exitJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    exitJMenuItemActionPerformed(evt: ActionEvent){
 System.exit(0);
     
 }
 
 
-    newJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    newJMenuItemActionPerformed(evt: ActionEvent){
 this.newGraphics();
     
 }
 
 
-    fileJMenuActionPerformed(evt: java.awt.event.ActionEvent){
+    fileJMenuActionPerformed(evt: ActionEvent){
 }
 
 
-    exitForm(evt: java.awt.event.WindowEvent){
+    exitForm(evt: WindowEvent){
 System.exit(0);
     
 }
 
 
-    openJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    openJButtonActionPerformed(evt: ActionEvent){
 this.openGraphics();
     
 }
 
 
-    jButton2ActionPerformed(evt: java.awt.event.ActionEvent){
+    jButton2ActionPerformed(evt: ActionEvent){
 this.newGraphics();
     
 }
 
 
-    centerJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    centerJMenuItemActionPerformed(evt: ActionEvent){
 
  try { MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEventService.CENTER, 
                             null)));
@@ -899,19 +926,19 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "centerJMenuItemActionPer
 }
 
 
-    saveJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    saveJButtonActionPerformed(evt: ActionEvent){
 this.save();
     
 }
 
 
-    jButton1ActionPerformed(evt: java.awt.event.ActionEvent){
+    jButton1ActionPerformed(evt: ActionEvent){
 this.export();
     
 }
 
 
-    jMenuItem1ActionPerformed(evt: java.awt.event.ActionEvent){
+    jMenuItem1ActionPerformed(evt: ActionEvent){
 
  try { this.getSelectedWorkArea()!.autoMirror();
     
@@ -1100,7 +1127,7 @@ DomHelper.getInstance()!.save(new File(this.SAVE_PATH +"/" +workAreaJPanel!.getN
 
     let totalRotationInteger: Integer = hashMap!.get(Integer.valueOf(1)) as Integer;;
     
-this.getSelectedWorkArea()!.autoRotate(angleIncrementInteger!.intValue(), totalRotationInteger!.intValue());
+this.getSelectedWorkArea()!.autoRotate(jr$int(angleIncrementInteger), jr$int(totalRotationInteger));
     
 }
 
@@ -1154,7 +1181,7 @@ workAreaJPanel!.deselect();
             
     public add(newCanvasInterface: WorkAreaJPanelInterface){
 
- try { this.numberOfWorkAreas++;
+ try { this.numberOfWorkAreas= this.numberOfWorkAreas +1 | 0;
     
 
                         if(this.numberOfWorkAreas == MyFrame.MAXWORKAREAS)
@@ -1200,111 +1227,111 @@ this.updateSelectedWorkArea();
 }
 
 
-    public keyPressed(keyEvent: java.awt.event.KeyEvent){
+    public keyPressed(keyEvent: KeyEvent){
 this.getSelectedWorkArea()!.keyPressed(keyEvent);
     
 }
 
 
-    public keyReleased(keyEvent: java.awt.event.KeyEvent){
+    public keyReleased(keyEvent: KeyEvent){
 }
 
 
-    public keyTyped(keyEvent: java.awt.event.KeyEvent){
+    public keyTyped(keyEvent: KeyEvent){
 }
 
 
-    private animateJButton: javax.swing.JButton;
+    private animateJButton: JButton;
 
-    private autoDamageJMenuItem: javax.swing.JMenuItem;
+    private autoDamageJMenuItem: JMenuItem;
 
-    private autoExplodeJMenuItem: javax.swing.JMenuItem;
+    private autoExplodeJMenuItem: JMenuItem;
 
-    private autoGrowJMenuItem: javax.swing.JMenuItem;
+    private autoGrowJMenuItem: JMenuItem;
 
-    private autoRotateGenerationJMenuItem: javax.swing.JMenuItem;
+    private autoRotateGenerationJMenuItem: JMenuItem;
 
-    private autoSheildMenuItem: javax.swing.JMenuItem;
+    private autoSheildMenuItem: JMenuItem;
 
-    private autoShrinkJMenuItem: javax.swing.JMenuItem;
+    private autoShrinkJMenuItem: JMenuItem;
 
-    private centerJMenuItem: javax.swing.JMenuItem;
+    private centerJMenuItem: JMenuItem;
 
-    private copyJMenuItem1: javax.swing.JMenuItem;
+    private copyJMenuItem1: JMenuItem;
 
-    private exitJMenuItem: javax.swing.JMenuItem;
+    private exitJMenuItem: JMenuItem;
 
-    private explodeAllJMenuItem: javax.swing.JMenuItem;
+    private explodeAllJMenuItem: JMenuItem;
 
-    private exportJMenuItem1: javax.swing.JMenuItem;
+    private exportJMenuItem1: JMenuItem;
 
-    private fileJMenu: javax.swing.JMenu;
+    private fileJMenu: JMenu;
 
-    private frameJMenu: javax.swing.JMenu;
+    private frameJMenu: JMenu;
 
-    private generateJMenu: javax.swing.JMenu;
+    private generateJMenu: JMenu;
 
-    private insertAfterJMenuItem: javax.swing.JMenuItem;
+    private insertAfterJMenuItem: JMenuItem;
 
-    private insertBeforeJMenuItem: javax.swing.JMenuItem;
+    private insertBeforeJMenuItem: JMenuItem;
 
-    private jButton1: javax.swing.JButton;
+    private jButton1: JButton;
 
-    private jButton2: javax.swing.JButton;
+    private jButton2: JButton;
 
-    private jButton3: javax.swing.JButton;
+    private jButton3: JButton;
 
-    private jButton4: javax.swing.JButton;
+    private jButton4: JButton;
 
-    private jButton41: javax.swing.JButton;
+    private jButton41: JButton;
 
-    private jButton5: javax.swing.JButton;
+    private jButton5: JButton;
 
-    private jMenu1: javax.swing.JMenu;
+    private jMenu1: JMenu;
 
-    private jMenuItem1: javax.swing.JMenuItem;
+    private jMenuItem1: JMenuItem;
 
-    private jPanel1: javax.swing.JPanel;
+    private jPanel1: JPanel;
 
-    private jTabbedPane: javax.swing.JTabbedPane;
+    private jTabbedPane: JTabbedPane;
 
-    private jToolBar1: javax.swing.JToolBar;
+    private jToolBar1: JToolBar;
 
-    private mainJPanel: javax.swing.JPanel;
+    private mainJPanel: JPanel;
 
-    private menuJMenuBar: javax.swing.JMenuBar;
+    private menuJMenuBar: JMenuBar;
 
-    private newJMenuItem: javax.swing.JMenuItem;
+    private newJMenuItem: JMenuItem;
 
-    private nextFrameJMenuItem: javax.swing.JMenuItem;
+    private nextFrameJMenuItem: JMenuItem;
 
-    private objectJMenu: javax.swing.JMenu;
+    private objectJMenu: JMenu;
 
-    private openJButton: javax.swing.JButton;
+    private openJButton: JButton;
 
-    private openJMenuItem: javax.swing.JMenuItem;
+    private openJMenuItem: JMenuItem;
 
-    private playJButton: javax.swing.JButton;
+    private playJButton: JButton;
 
-    private previousFrameJMenuItem: javax.swing.JMenuItem;
+    private previousFrameJMenuItem: JMenuItem;
 
-    private removeJMenuItem: javax.swing.JMenuItem;
+    private removeJMenuItem: JMenuItem;
 
-    private saveAsJMenuItem: javax.swing.JMenuItem;
+    private saveAsJMenuItem: JMenuItem;
 
-    private saveJButton: javax.swing.JButton;
+    private saveJButton: JButton;
 
-    private saveJMenuItem: javax.swing.JMenuItem;
+    private saveJMenuItem: JMenuItem;
 
-    private statusJPanel: javax.swing.JPanel;
+    private statusJPanel: JPanel;
 
-    private stopJjButton: javax.swing.JButton;
+    private stopJjButton: JButton;
 
-    private viewJMenu: javax.swing.JMenu;
+    private viewJMenu: JMenu;
 
-    private zoomInJMenuItem: javax.swing.JMenuItem;
+    private zoomInJMenuItem: JMenuItem;
 
-    private zoomOutJMenuItem: javax.swing.JMenuItem;
+    private zoomOutJMenuItem: JMenuItem;
 
 }
 

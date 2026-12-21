@@ -61,6 +61,10 @@ import { ImageProcessorInput } from './ImageProcessorInput.js';
 import { ImageProcessedVisitor } from './ImageProcessedVisitor.js';
 //sameFolderImports - not GWT import - same folder const ImageProcessedVisitor
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ImageArrayRotationUtil
             extends Object
          {
@@ -127,9 +131,9 @@ export class ImageArrayRotationUtil
                         for (
     let index: number = 0;index < bufferedImageArray!.length; index++)
         {
-this.logUtil!.putF(this.TOTAL_ANGLE +totalAngle, this, this.commonStrings!.RUN);
+this.logUtil!.putF(this.TOTAL_ANGLE +jr$btext(totalAngle, jr$int, null), this, this.commonStrings!.RUN);
     
-generatedBufferedImage= ImageJ2SERotationUtil.getInstance()!.getRotatedImage(bufferedImageArray[index]!, totalAngle!.intValue());
+generatedBufferedImage= ImageJ2SERotationUtil.getInstance()!.getRotatedImage(bufferedImageArray[index]!, jr$int(totalAngle));
     
 visitor.visit(generatedBufferedImage, input, index);
     

@@ -122,11 +122,11 @@ super.update();
 
     let commonButtons: CommonButtons = CommonButtons.getInstance()!;;
     
-this.costY= (this.y +commonButtons!.STANDARD_BUTTON_SIZE);
+this.costY= (this.y +commonButtons!.STANDARD_BUTTON_SIZE) | 0;
     
-this.costY1= (this.y +commonButtons!.STANDARD_BUTTON_SIZE -this.charHeight);
+this.costY1= (this.y +commonButtons!.STANDARD_BUTTON_SIZE -this.charHeight) | 0;
     
-this.percentCompleteX2= this.imageX +commonButtons!.STANDARD_BUTTON_SIZE -this.charWidth;
+this.percentCompleteX2= this.imageX +commonButtons!.STANDARD_BUTTON_SIZE -this.charWidth | 0;
     
 
     let displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
@@ -212,7 +212,7 @@ super.paint(graphics);
     
 this.rtsLayerCompositePaintableLateInit!.paint(graphics);
     
-graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX +this.percentCompleteX, this.costY, 0);
+graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, (this.imageX +this.percentCompleteX | 0), this.costY, 0);
     
 graphics.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0);
     

@@ -60,7 +60,7 @@ export class StringUtil
 }
 
 
-    public readonly INIT_STRING: string = "";
+    public readonly INIT_STRING: string = ("");
 
     public readonly NULL_STRING: string = "null";
 
@@ -120,7 +120,7 @@ private constructor (){
                         if(string[index] == aChar)
                         
                                     {
-                                    count++;
+                                    count= count +1 | 0;
     
 
                                     }

@@ -22,8 +22,6 @@
         
             import { Exception } from '../../../../../../java/lang/Exception.js';
         
-            import { Long } from '../../../../../../java/lang/Long.js';
-        
 import { Calendar } from '../../../../../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -94,6 +92,12 @@ import { Document } from '../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -113,6 +117,10 @@ import { Node } from '../../../../../../org/w3c/dom/Node.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class BasicWorkFlow
             extends Object
          {
@@ -171,7 +179,7 @@ this.storeName= weblisketSession!.getStoreName();
     
 this.workFlowName= requestHashMap!.get(WorkFlowData.getInstance()!.NAME) as string;
     
-this.workFlowDoc= DomDocumentHelper.create(requestHashMap!.get(WorkFlowData.getInstance()!.DATA) as string);
+this.workFlowDoc= DomDocumentHelper.create$overload3(requestHashMap!.get(WorkFlowData.getInstance()!.DATA) as string);
     
 
     }
@@ -181,7 +189,7 @@ this.workFlowDoc= DomDocumentHelper.create(requestHashMap!.get(WorkFlowData.getI
     
 this.storeName= hashMap!.get(StoreFrontData.getInstance()!.NAME) as string;
     
-this.workFlowDoc= DomDocumentHelper.create(hashMap!.get(WorkFlowData.getInstance()!.DATA) as string);
+this.workFlowDoc= DomDocumentHelper.create$overload3(hashMap!.get(WorkFlowData.getInstance()!.DATA) as string);
     
 
     }
@@ -232,7 +240,7 @@ values.add(XmlDocumentHelper.toString(this.workFlowDoc));
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 values.add(time);
     
@@ -263,7 +271,7 @@ hashMap!.put(WorkFlowData.getInstance()!.DATA, XmlDocumentHelper.toString(this.w
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 hashMap!.put(EntryData.getInstance()!.LASTMODIFIED, time);
     
@@ -323,7 +331,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toXmlNode()", e);
@@ -358,7 +366,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toXmlDoc()", e);
@@ -407,7 +415,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate", this, this.commonStrings!.IS_VALID, e);
@@ -437,7 +445,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
                         if(this.workFlowName == 
                                     null
                                 )
-                        stringBuffer!.append("No WorkFlow name specified.")
+                        stringBuffer!.append("No WorkFlow name specified.");
 
 
 
@@ -450,7 +458,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

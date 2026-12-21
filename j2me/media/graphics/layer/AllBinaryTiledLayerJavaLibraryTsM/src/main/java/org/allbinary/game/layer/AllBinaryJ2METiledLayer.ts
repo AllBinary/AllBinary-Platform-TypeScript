@@ -137,7 +137,7 @@ graphics.setColor(this.debugColor);
 
 
                         for (
-    let rowIndex: number = firstRow;rowIndex < totalRows; rowIndex++, y += tileHeight)
+    let rowIndex: number = firstRow;rowIndex < totalRows; rowIndex++, y= y +tileHeight | 0)
         {
 x= x0;
     
@@ -146,7 +146,7 @@ x= x0;
 
 
                         for (
-    let columnIndex: number = firstColumn;columnIndex < totalColumns; columnIndex++, x += tileWidth)
+    let columnIndex: number = firstColumn;columnIndex < totalColumns; columnIndex++, x= x +tileWidth | 0)
         {
 tile= this.tiledLayerP!.getCell(columnIndex, rowIndex);
     
@@ -169,11 +169,11 @@ tile= this.tiledLayerP!.getCell(columnIndex, rowIndex);
 
                                     }
                                 
-tile--;
+tile= tile -1 | 0;
     
 stringMaker!.delete(0, stringMaker!.length());
     
-graphics.drawString(stringMaker!.appendint(columnIndex)!.append(commonSeps!.COMMA)!.appendint(rowIndex)!.append(commonSeps!.COLON)!.appendint(tile)!.toString(), x +5, y +10, 0);
+graphics.drawString(stringMaker!.appendint(columnIndex)!.append(commonSeps!.COMMA)!.appendint(rowIndex)!.append(commonSeps!.COLON)!.appendint(tile)!.toString(), (x +5 | 0), (y +10 | 0), 0);
     
 }
 
@@ -187,7 +187,7 @@ graphics.setFont(font);
     public moveDXY(dx: number, dy: number){
 this.tiledLayerP!.move(dx, dy);
     
-super.moveDXY( -dx,  -dy);
+super.moveDXY(( -dx | 0), ( -dy | 0));
     
 }
 
@@ -195,7 +195,7 @@ super.moveDXY( -dx,  -dy);
     public setPosition(x: number, y: number, z: number){
 this.tiledLayerP!.setPosition(x, y);
     
-super.setPosition( -x,  -y, z);
+super.setPosition(( -x | 0), ( -y | 0), z);
     
 }
 

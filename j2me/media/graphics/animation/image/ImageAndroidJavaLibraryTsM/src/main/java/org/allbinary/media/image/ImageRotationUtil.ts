@@ -61,6 +61,8 @@ import { AndroidImageInterface } from '../../../../org/microemu/android/device/A
         import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
 
+const jr$fround = globalThis.Math.fround;
+
 export class ImageRotationUtil
             extends Object
          {
@@ -107,7 +109,7 @@ private constructor (){
 
     let height: number = bitmap.getHeight()!;;
     
-this.matrix.setRotate(rotationInDegrees, (width>>1), (height>>1));
+this.matrix.setRotate(jr$fround(rotationInDegrees), jr$fround(width>>1), jr$fround(height>>1));
     
 
     let canvas: Canvas = (image as AndroidImageInterface).getCanvas()!;;

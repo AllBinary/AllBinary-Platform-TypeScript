@@ -72,6 +72,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class AnimationFactoryImageScaleUtil
             extends Object
          {
@@ -102,10 +105,10 @@ export class AnimationFactoryImageScaleUtil
                         
                                     {
                                     
-    let scaleX: number = (scaleWidth) /(width);;
+    let scaleX: number = jr$fround((jr$fround(scaleWidth)) /(jr$fround(width)));;
     
 
-    let scaleY: number = (scaleHeight) /(height);;
+    let scaleY: number = jr$fround((jr$fround(scaleHeight)) /(jr$fround(height)));;
     
 
                         if((scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0))
@@ -118,10 +121,10 @@ export class AnimationFactoryImageScaleUtil
                                 
                         else {
                             
-    let scaledWidth: number = globalThis.Math.trunc((scaleX *width));;
+    let scaledWidth: number = jr$d2i(jr$fround(scaleX *width));;
     
 
-    let scaledHeight: number = globalThis.Math.trunc((scaleY *height));;
+    let scaledHeight: number = jr$d2i(jr$fround(scaleY *height));;
     
 scaledImage= this.imageScaleUtil!.scale(image, scaledWidth, scaledHeight);
     
@@ -160,10 +163,10 @@ scaledImage= this.imageScaleUtil!.scale(image, scaledWidth, scaledHeight);
     let animationFactoryInitializationVisitor: AnimationFactoryInitializationVisitor = baseImageAnimationFactory!.getAnimationFactoryInitializationVisitorP()!;;
     
 
-    let scaleX: number = (scaleProperties!.scaleWidth) /(animationFactoryInitializationVisitor!.width);;
+    let scaleX: number = jr$fround((jr$fround(scaleProperties!.scaleWidth)) /(jr$fround(animationFactoryInitializationVisitor!.width)));;
     
 
-    let scaleY: number = (scaleProperties!.scaleHeight) /(animationFactoryInitializationVisitor!.height);;
+    let scaleY: number = jr$fround((jr$fround(scaleProperties!.scaleHeight)) /(jr$fround(animationFactoryInitializationVisitor!.height)));;
     
 
                         if((scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0))
@@ -173,9 +176,9 @@ scaledImage= this.imageScaleUtil!.scale(image, scaledWidth, scaledHeight);
                                     }
                                 
                         else {
-                            animationFactoryInitializationVisitor!.dx= globalThis.Math.trunc((animationFactoryInitializationVisitor!.originalDx *scaleX));
+                            animationFactoryInitializationVisitor!.dx= jr$d2i(jr$fround(animationFactoryInitializationVisitor!.originalDx *scaleX));
     
-animationFactoryInitializationVisitor!.dy= globalThis.Math.trunc((animationFactoryInitializationVisitor!.originalDy *scaleY));
+animationFactoryInitializationVisitor!.dy= jr$d2i(jr$fround(animationFactoryInitializationVisitor!.originalDy *scaleY));
     
 
                         }

@@ -397,10 +397,10 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PR
     let allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
     
 
-    let x: number = point.getX() +allBinaryTiledLayer!.getXP();;
+    let x: number = point.getX() +allBinaryTiledLayer!.getXP() | 0;;
     
 
-    let y: number = point.getY() +allBinaryTiledLayer!.getYP();;
+    let y: number = point.getY() +allBinaryTiledLayer!.getYP() | 0;;
     
 
     let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXYNoThrow(x, y)!;;
@@ -490,7 +490,7 @@ graphics.setColor(BasicColorFactory.getInstance()!.GREEN.intValue());
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 
     let rtsLayer: RTSLayer = list.get(index) as RTSLayer;;
@@ -499,7 +499,7 @@ width= rtsLayer!.getWidth();
     
 height= rtsLayer!.getHeight();
     
-graphics.drawRect(rtsLayer!.getXP() -allBinaryTiledLayer!.getXP(), rtsLayer!.getYP() -allBinaryTiledLayer!.getYP(), width, height);
+graphics.drawRect((rtsLayer!.getXP() -allBinaryTiledLayer!.getXP() | 0), (rtsLayer!.getYP() -allBinaryTiledLayer!.getYP() | 0), width, height);
     
 }
 
@@ -517,7 +517,7 @@ width= allBinaryTiledLayer!.getCellWidth();
     
 height= allBinaryTiledLayer!.getCellHeight();
     
-graphics.drawRect(point.getX() -allBinaryTiledLayer!.getXP(), point.getY() -allBinaryTiledLayer!.getYP(), width, height);
+graphics.drawRect((point.getX() -allBinaryTiledLayer!.getXP() | 0), (point.getY() -allBinaryTiledLayer!.getYP() | 0), width, height);
     
 
                                     }

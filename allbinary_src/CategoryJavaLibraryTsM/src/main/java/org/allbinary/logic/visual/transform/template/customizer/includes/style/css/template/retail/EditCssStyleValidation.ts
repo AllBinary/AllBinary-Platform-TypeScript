@@ -173,7 +173,7 @@ styleNode!.appendChild(new ColorsView().toXmlNode(document));
     let i: number = 0;i < size; i++)
         {
 
-    let styleDomNodeInterface: DomNodeInterface = cssStyleElementVector!.get(i) as DomNodeInterface;;
+    let styleDomNodeInterface: DomNodeInterface = this.cssStyleElementVector!.get(i) as DomNodeInterface;;
     
 styleNode!.appendChild(styleDomNodeInterface!.toXmlNode(document));
     

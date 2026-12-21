@@ -48,6 +48,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 import { LicensingException } from '../../org/allbinary/logic/system/security/licensing/LicensingException.js';
 //not GWT import const LicensingException
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -68,6 +74,9 @@ import { LicensingException } from '../../org/allbinary/logic/system/security/li
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { TableTag } from './TableTag.js';
 //sameFolderImports - not GWT import - same folder const TableTag
+
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class StoreFrontsTag extends TableTag {
         
@@ -124,7 +133,7 @@ this.setTagRequestHelperFactory(new StoreFrontsRequestHelperFactory());
     let error: string = "Failed to generate storefronts select";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "generateSelect()", e);
@@ -185,7 +194,7 @@ this.setTagRequestHelperFactory(new StoreFrontsRequestHelperFactory());
     let error: string = "Failed to generate storefronts select";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "generateSelect()", e);
@@ -246,7 +255,7 @@ this.setTagRequestHelperFactory(new StoreFrontsRequestHelperFactory());
     let error: string = "Failed to send email";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "sendStoreCreatedEmails()", e);
@@ -302,7 +311,7 @@ this.setTagRequestHelperFactory(new StoreFrontsRequestHelperFactory());
 this.getPropertiesHashMap()!.put("total", this.getTotal());
     
 
-                        if(this.getCurrent()!.intValue() == this.getTotal()!.intValue())
+                        if(jr$int(this.getCurrent()) == jr$int(this.getTotal()))
                         
                                     {
                                     

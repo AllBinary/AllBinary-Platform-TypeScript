@@ -69,6 +69,33 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 const BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
 type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract new (...args: any[]) => infer Instance ? Instance : typeof BasicArrayListD;
 
+import { GridLayout } from '../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { MouseAdapter } from '../../../../../java/awt/event/MouseAdapter.js';
+//not GWT import const MouseAdapter
+
+import { MouseEvent } from '../../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
+import { JMenuItem } from '../../../../../javax/swing/JMenuItem.js';
+//not GWT import const JMenuItem
+
+import { JPanel } from '../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JPopupMenu } from '../../../../../javax/swing/JPopupMenu.js';
+//not GWT import const JPopupMenu
+
+import { JScrollPane } from '../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { PopupMenuEvent } from '../../../../../javax/swing/event/PopupMenuEvent.js';
+//not GWT import const PopupMenuEvent
+
+import { PopupMenuListener } from '../../../../../javax/swing/event/PopupMenuListener.js';
+//not GWT import const PopupMenuListener
+
 
 
 
@@ -87,28 +114,10 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JTree } from './JTree.js';
+        import { JTree } from './JTree.js';
 //sameFolderImports - not GWT import - same folder const JTree
-import { MouseAdapter } from './MouseAdapter.js';
-//sameFolderImports - not GWT import - same folder const MouseAdapter
-import { MouseEvent } from './MouseEvent.js';
-//sameFolderImports - not GWT import - same folder const MouseEvent
-import { JPopupMenu } from './JPopupMenu.js';
-//sameFolderImports - not GWT import - same folder const JPopupMenu
-import { JMenuItem } from './JMenuItem.js';
-//sameFolderImports - not GWT import - same folder const JMenuItem
-import { JScrollPane } from './JScrollPane.js';
-//sameFolderImports - not GWT import - same folder const JScrollPane
-import { PopupMenuListener } from './PopupMenuListener.js';
-//sameFolderImports - not GWT import - same folder const PopupMenuListener
-import { PopupMenuEvent } from './PopupMenuEvent.js';
-//sameFolderImports - not GWT import - same folder const PopupMenuEvent
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
 
-export class WorkAreaJTreeJPanel extends javax.swing.JPanel {
+export class WorkAreaJTreeJPanel extends JPanel {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -146,10 +155,10 @@ this.rootTreeNode!.add(treeNode);
     public updateTree(){
 this.workAreaJTree= new JTree(this.rootTreeNode);
     
-this.workAreaJTree!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.workAreaJTree!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 workAreaJTreeMousePressed(evt);
     
 }
@@ -459,30 +468,30 @@ this.workAreaJTree!.expandPath(treePath);
 
 
     initComponents(){
-this.itemJPopupMenu= new javax.swing.JPopupMenu();
+this.itemJPopupMenu= new JPopupMenu();
     
-this.deleteJMenuItem= new javax.swing.JMenuItem();
+this.deleteJMenuItem= new JMenuItem();
     
-this.copyJMenuItem= new javax.swing.JMenuItem();
+this.copyJMenuItem= new JMenuItem();
     
-this.rotateJMenuItem= new javax.swing.JMenuItem();
+this.rotateJMenuItem= new JMenuItem();
     
-this.itemJScrollPane1= new javax.swing.JScrollPane();
+this.itemJScrollPane1= new JScrollPane();
     
-this.workAreaPropertiesJPanel= new javax.swing.JPanel();
+this.workAreaPropertiesJPanel= new JPanel();
     
-this.itemJPopupMenu!.addPopupMenuListener(new class extends javax.swing.event.PopupMenuListener
+this.itemJPopupMenu!.addPopupMenuListener(new class extends PopupMenuListener
                                 {
                                 
-    public popupMenuCanceled(evt: javax.swing.event.PopupMenuEvent){
+    public popupMenuCanceled(evt: PopupMenuEvent){
 }
 
-    public popupMenuWillBecomeInvisible(evt: javax.swing.event.PopupMenuEvent){
+    public popupMenuWillBecomeInvisible(evt: PopupMenuEvent){
 itemJPopupMenuPopupMenuWillBecomeInvisible(evt);
     
 }
 
-    public popupMenuWillBecomeVisible(evt: javax.swing.event.PopupMenuEvent){
+    public popupMenuWillBecomeVisible(evt: PopupMenuEvent){
 itemJPopupMenuPopupMenuWillBecomeVisible(evt);
     
 }
@@ -491,10 +500,10 @@ itemJPopupMenuPopupMenuWillBecomeVisible(evt);
     
 this.deleteJMenuItem!.setText("Delete");
     
-this.deleteJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.deleteJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 deleteJMenuItemMousePressed(evt);
     
 }
@@ -505,10 +514,10 @@ this.itemJPopupMenu!.add(this.deleteJMenuItem);
     
 this.copyJMenuItem!.setText("Copy");
     
-this.copyJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.copyJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 copyJMenuItemMousePressed(evt);
     
 }
@@ -519,10 +528,10 @@ this.itemJPopupMenu!.add(this.copyJMenuItem);
     
 this.rotateJMenuItem!.setText("Rotate 45*");
     
-this.rotateJMenuItem!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.rotateJMenuItem!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 rotateJMenuItemMousePressed(evt);
     
 }
@@ -531,28 +540,28 @@ rotateJMenuItemMousePressed(evt);
     
 this.itemJPopupMenu!.add(this.rotateJMenuItem);
     
-setLayout(new java.awt.GridLayout(1, 1));
+setLayout(new GridLayout(1, 1));
     
-this.workAreaPropertiesJPanel!.addMouseListener(new class extends java.awt.event.MouseAdapter
+this.workAreaPropertiesJPanel!.addMouseListener(new class extends MouseAdapter
                                 {
                                 
-    public mousePressed(evt: java.awt.event.MouseEvent){
+    public mousePressed(evt: MouseEvent){
 workAreaPropertiesJPanelMousePressed(evt);
     
 }
 
                                 }());
     
-this.workAreaPropertiesJPanel!.setLayout(new java.awt.GridLayout(1, 0));
+this.workAreaPropertiesJPanel!.setLayout(new GridLayout(1, 0));
     
 this.itemJScrollPane1!.setViewportView(this.workAreaPropertiesJPanel);
     
-add(this.itemJScrollPane1);
+this.add(this.itemJScrollPane1);
     
 }
 
 
-    rotateJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    rotateJMenuItemMousePressed(evt: MouseEvent){
 
  try { 
     let treePath: TreePath = this.workAreaJTree!.getSelectionPath()!;;
@@ -579,7 +588,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "rotateJMenuItemMousePres
 }
 
 
-    workAreaJTreeMousePressed(evt: java.awt.event.MouseEvent){
+    workAreaJTreeMousePressed(evt: MouseEvent){
 
  try { 
     let selectedTreePathArray: TreePath[] = this.workAreaJTree!.getSelectionPaths()!;;
@@ -678,15 +687,15 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "workAreaJTreeMousePresse
 }
 
 
-    itemJPopupMenuPopupMenuWillBecomeInvisible(evt: javax.swing.event.PopupMenuEvent){
+    itemJPopupMenuPopupMenuWillBecomeInvisible(evt: PopupMenuEvent){
 }
 
 
-    itemJPopupMenuPopupMenuWillBecomeVisible(evt: javax.swing.event.PopupMenuEvent){
+    itemJPopupMenuPopupMenuWillBecomeVisible(evt: PopupMenuEvent){
 }
 
 
-    copyJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    copyJMenuItemMousePressed(evt: MouseEvent){
 
  try { this.copy();
     
@@ -704,7 +713,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "copyJMenuItemMousePresse
 }
 
 
-    deleteJMenuItemMousePressed(evt: java.awt.event.MouseEvent){
+    deleteJMenuItemMousePressed(evt: MouseEvent){
 
  try { 
     let selectedTreePathArray: TreePath[] = this.workAreaJTree!.getSelectionPaths()!;;
@@ -743,21 +752,21 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "deleteJMenuItemMousePres
 }
 
 
-    workAreaPropertiesJPanelMousePressed(evt: java.awt.event.MouseEvent){
+    workAreaPropertiesJPanelMousePressed(evt: MouseEvent){
 }
 
 
-    private copyJMenuItem: javax.swing.JMenuItem;
+    private copyJMenuItem: JMenuItem;
 
-    private deleteJMenuItem: javax.swing.JMenuItem;
+    private deleteJMenuItem: JMenuItem;
 
-    private itemJPopupMenu: javax.swing.JPopupMenu;
+    private itemJPopupMenu: JPopupMenu;
 
-    private itemJScrollPane1: javax.swing.JScrollPane;
+    private itemJScrollPane1: JScrollPane;
 
-    private rotateJMenuItem: javax.swing.JMenuItem;
+    private rotateJMenuItem: JMenuItem;
 
-    private workAreaPropertiesJPanel: javax.swing.JPanel;
+    private workAreaPropertiesJPanel: JPanel;
 
 }
 

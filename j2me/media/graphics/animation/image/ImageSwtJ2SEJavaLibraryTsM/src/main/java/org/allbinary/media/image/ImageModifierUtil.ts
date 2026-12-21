@@ -84,6 +84,10 @@ import { SwtMutableImage } from '../../../../org/microemu/device/swt/SwtMutableI
 import { SwtOpenGLESImageBridge } from './SwtOpenGLESImageBridge.js';
 //sameFolderImports - not GWT import - same folder const SwtOpenGLESImageBridge
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+const jr$imul = globalThis.Math.imul;
+
 export class ImageModifierUtil
             extends Object
          {
@@ -184,7 +188,7 @@ newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
                         for (
     let index2: number = 0;index2 < height; index2++)
         {
-index3= (index2 *imageData!.bytesPerLine) +(index *4);
+index3= (jr$imul(index2, imageData!.bytesPerLine)) +(index *4) | 0;
     
 rx= (imageData!.data[index3]&0xFF)<<16;
     
@@ -196,11 +200,11 @@ bx= (imageData!.data[index3 +2]&0xFF);
                         if(rx != 0 || gx != 0 || bx != 0)
                         
                                     {
-                                    imageData!.data[index3]= ((r) << 24 >> 24);
+                                    imageData!.data[index3]= (r << 24 >> 24);
     
-imageData!.data[index3 +1]= ((g) << 24 >> 24);
+imageData!.data[index3 +1]= (g << 24 >> 24);
     
-imageData!.data[index3 +2]= ((b) << 24 >> 24);
+imageData!.data[index3 +2]= (b << 24 >> 24);
     
 
                                     }
@@ -275,13 +279,13 @@ newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
     let MAX: number = 255;;
     
 
-    let r: number = (basicColor!.red) /MAX;;
+    let r: number = jr$fround((basicColor!.red) /MAX);;
     
 
-    let g: number = (basicColor!.green) /MAX;;
+    let g: number = jr$fround((basicColor!.green) /MAX);;
     
 
-    let b: number = (basicColor!.blue) /MAX;;
+    let b: number = jr$fround((basicColor!.blue) /MAX);;
     
 
     let rx: number= 0;;
@@ -307,7 +311,7 @@ newBufferedImage= swtImage!.getImage() as org.eclipse.swt.graphics.Image;
 
 
                         for (
-    let index: number = 0;index < size; index += 4)
+    let index: number = 0;index < size; index= index +4 | 0)
         {
 rx= (imageData!.data[index]&0xFF)<<16;
     
@@ -315,17 +319,17 @@ gx= (imageData!.data[index +1]&0xFF)<<8;
     
 bx= (imageData!.data[index +2]&0xFF);
     
-rx *= r;
+rx= jr$d2i(jr$fround(rx *r));
     
-gx *= g;
+gx= jr$d2i(jr$fround(gx *g));
     
-bx *= b;
+bx= jr$d2i(jr$fround(bx *b));
     
-imageData!.data[index]= ((rx) << 24 >> 24);
+imageData!.data[index]= (rx << 24 >> 24);
     
-imageData!.data[index +1]= ((gx) << 24 >> 24);
+imageData!.data[index +1]= (gx << 24 >> 24);
     
-imageData!.data[index +2]= ((bx) << 24 >> 24);
+imageData!.data[index +2]= (bx << 24 >> 24);
     
 }
 
@@ -349,7 +353,7 @@ imageData!.data[index +2]= ((bx) << 24 >> 24);
     
 openGLESImage!.imageProcessor= ModifierOpenGLESImageProcessor.getInstance();
     
-openGLESImage!.openGLESImageProperties!.alphaf= (alphaInt) /255;
+openGLESImage!.openGLESImageProperties!.alphaf= jr$fround((jr$fround(alphaInt)) /255);
     
 
 
@@ -370,7 +374,7 @@ this.setAlphaSWT(image, alphaInt);
 
     public setAlphaSWT(image: Image, alphaInt: number){
 
-    let alpha: number = ((alphaInt) << 24 >> 24);;
+    let alpha: number = (alphaInt << 24 >> 24);;
     
 
     let newBufferedImage: org.eclipse.swt.graphics.Image;;

@@ -107,7 +107,7 @@ this.getFormData();
             
     public getFormData(){
 
-    let hashMap: HashMap<any, any> = new RequestParams(request).toHashMap()!;;
+    let hashMap: HashMap<any, any> = new RequestParams(this.request).toHashMap()!;;
     
 
                         if(hashMap == 
@@ -116,7 +116,7 @@ this.getFormData();
                         
                                     throw new Exception("No Request Params Found");
                                 
-this.id= hashMap!.get(basicItemData!.ID) as string;
+this.id= hashMap!.get(this.basicItemData!.ID) as string;
     
 }
 
@@ -127,7 +127,7 @@ this.id= hashMap!.get(basicItemData!.ID) as string;
 
                         if(this.id == 
                                     null
-                                 || !StringValidationUtil.getInstance()!.isNumber(this.id))
+                                 ||  !StringValidationUtil.getInstance()!.isNumber(this.id))
                         
                                     {
                                     
@@ -209,7 +209,7 @@ this.downloadableItemVector= downloadItemsEntity!.getForItem(this.itemInterface!
 
                         if(this.id == 
                                     null
-                                 || !StringValidationUtil.getInstance()!.isNumber(this.id))
+                                 ||  !StringValidationUtil.getInstance()!.isNumber(this.id))
                         
                                     {
                                     stringBuffer!.append("Id is not valid.<br />");

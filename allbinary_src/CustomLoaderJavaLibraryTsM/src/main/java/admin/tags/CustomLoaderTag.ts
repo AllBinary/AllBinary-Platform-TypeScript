@@ -53,6 +53,15 @@ import { LicensingException } from '../../org/allbinary/logic/system/security/li
 import { CustomTagSupport } from '../../tags/CustomTagSupport.js';
 //not GWT import const CustomTagSupport
 
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -144,7 +153,7 @@ setMethod!.invoke(anyType, methodArgs);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "setCustomLoaderWebappPath()", e);
@@ -164,10 +173,10 @@ setMethod!.invoke(anyType, methodArgs);
     public doStartTag(): number{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
-                                    this.logUtil!.putF(this.commonStrings!.START, this, tagStrings!.DO_START_TAG);
+                                    this.logUtil!.putF(this.commonStrings!.START, this, this.tagStrings!.DO_START_TAG);
     
 
                                     }
@@ -181,7 +190,7 @@ setMethod!.invoke(anyType, methodArgs);
                                     this.propertiesHashMap= StdUtil.getInstance()!.createHashMap();
     
 
-                        if(this.command.compareTo(org.allbinary.globals.GLOBALS2.SET) == 0)
+                        if(this.command.compareTo(GLOBALS2.SET) == 0)
                         
                                     {
                                     this.setCustomLoaderWebappPath();

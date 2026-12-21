@@ -79,7 +79,7 @@ public constructor (touchButtonRecognizer: TouchButtonRecognizer){
 
 
                         for (
-    let index: number = this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.size() -1;index >= 0; index--)
+    let index: number = this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.size() -1 | 0;index >= 0; index--)
         {
 nextTouchButtonInput= this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.get(index);
     

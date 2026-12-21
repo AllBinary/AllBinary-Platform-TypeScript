@@ -135,7 +135,7 @@ public constructor (){
     
 this.beginWidth= (graphics.getFont()!.stringWidth(this.startString)>>1);
     
-this.line= (4 *MyFontProcessor.defaultCharWidth(font)) +(font.getHeight()>>1);
+this.line= (4 *MyFontProcessor.defaultCharWidth(font)) +(font.getHeight()>>1) | 0;
     
 this.myFontProcessor= MyFontProcessor.getInstance();
     
@@ -171,7 +171,7 @@ this.myFontProcessor= MyFontProcessor.getInstance();
                                     {
                                     this.myFontProcessor!.process(graphics);
     
-graphics.drawString(this.startString, this.displayInfo!.getLastHalfWidth() -this.beginWidth, this.displayInfo!.getLastHeight() -this.line, this.anchor);
+graphics.drawString(this.startString, (this.displayInfo!.getLastHalfWidth() -this.beginWidth | 0), (this.displayInfo!.getLastHeight() -this.line | 0), this.anchor);
     
 
                                     }

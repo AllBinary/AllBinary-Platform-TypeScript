@@ -297,7 +297,7 @@ super.initRange(weaponRange);
     
 this.closeRange= weaponRange;
     
-this.sensorRange= weaponRange *4;
+this.sensorRange= weaponRange *4 | 0;
     
 this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.initRange(this.associatedAdvancedRTSGameLayer, this.closeRange, this.sensorRange);
     
@@ -540,7 +540,7 @@ this.setTarget(layerInterface, anotherTargetDistance);
                         
                                     {
                                     
-    let geographicMapCellPosition: GeographicMapCellPosition = this.currentGeographicMapCellHistoryP!.getTracked()!.get(this.currentGeographicMapCellHistoryP!.getSize() -1) as GeographicMapCellPosition;;
+    let geographicMapCellPosition: GeographicMapCellPosition = this.currentGeographicMapCellHistoryP!.getTracked()!.get((this.currentGeographicMapCellHistoryP!.getSize() -1 | 0)) as GeographicMapCellPosition;;
     
 this.associatedAdvancedRTSGameLayer!.teleportTo(geographicMapCellPosition);
     
@@ -839,7 +839,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
                         
                                     {
                                     
-                        if(unitLayer!.getXP() +unitLayer!.getHalfWidth() < point.getX())
+                        if((unitLayer!.getXP() +unitLayer!.getHalfWidth() | 0) < point.getX())
                         
                                     {
                                     beyondMidPoint= false;
@@ -852,7 +852,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
                                 
                         else {
                             
-                        if(unitLayer!.getXP() +unitLayer!.getHalfWidth() > point.getX())
+                        if((unitLayer!.getXP() +unitLayer!.getHalfWidth() | 0) > point.getX())
                         
                                     {
                                     beyondMidPoint= false;
@@ -875,7 +875,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
                         
                                     {
                                     
-                        if(unitLayer!.getYP() +unitLayer!.getHalfHeight() < point.getY())
+                        if((unitLayer!.getYP() +unitLayer!.getHalfHeight() | 0) < point.getY())
                         
                                     {
                                     beyondMidPoint= false;
@@ -888,7 +888,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
                                 
                         else {
                             
-                        if(unitLayer!.getYP() +unitLayer!.getHalfHeight() > point.getY())
+                        if((unitLayer!.getYP() +unitLayer!.getHalfHeight() | 0) > point.getY())
                         
                                     {
                                     beyondMidPoint= false;
@@ -934,7 +934,7 @@ this.targetWithoutCachedPathLayerInterface= CollidableDestroyableDamageableLayer
 
 
                         for (
-    let index: number = this.getPossibleTargetList()!.size() -1;index >= 0; index--)
+    let index: number = this.getPossibleTargetList()!.size() -1 | 0;index >= 0; index--)
         {
 
     let layerInterface: AdvancedRTSGameLayer = this.getPossibleTargetList()!.get(index) as AdvancedRTSGameLayer;;
@@ -1015,9 +1015,9 @@ this.clearTarget();
 
     let point: GPoint = this.nextUnvisitedPathGeographicMapCellPosition!.getMidPoint()!;;
     
-dx= this.associatedAdvancedRTSGameLayer!.getXP() +this.associatedAdvancedRTSGameLayer!.getHalfWidth() -point.getX();
+dx= this.associatedAdvancedRTSGameLayer!.getXP() +this.associatedAdvancedRTSGameLayer!.getHalfWidth() -point.getX() | 0;
     
-dy= this.associatedAdvancedRTSGameLayer!.getYP() +this.associatedAdvancedRTSGameLayer!.getHalfHeight() -point.getY();
+dy= this.associatedAdvancedRTSGameLayer!.getYP() +this.associatedAdvancedRTSGameLayer!.getHalfHeight() -point.getY() | 0;
     
 this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processTargeting(this.associatedAdvancedRTSGameLayer, dx, dy);
     
@@ -1027,9 +1027,9 @@ this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processTargeting(this.
                         else {
                             this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processTargetingNonWayPoint(this.associatedAdvancedRTSGameLayer, dx, dy);
     
-dx= (this.associatedAdvancedRTSGameLayer!.getXP() +this.associatedAdvancedRTSGameLayer!.getHalfWidth()) -(this.currentTargetLayerInterfaceP!.getXP() +this.currentTargetLayerInterfaceP!.getHalfWidth());
+dx= (this.associatedAdvancedRTSGameLayer!.getXP() +this.associatedAdvancedRTSGameLayer!.getHalfWidth()) -(this.currentTargetLayerInterfaceP!.getXP() +this.currentTargetLayerInterfaceP!.getHalfWidth()) | 0;
     
-dy= (this.associatedAdvancedRTSGameLayer!.getYP() +this.associatedAdvancedRTSGameLayer!.getHalfHeight()) -(this.currentTargetLayerInterfaceP!.getYP() +this.currentTargetLayerInterfaceP!.getHalfHeight());
+dy= (this.associatedAdvancedRTSGameLayer!.getYP() +this.associatedAdvancedRTSGameLayer!.getHalfHeight()) -(this.currentTargetLayerInterfaceP!.getYP() +this.currentTargetLayerInterfaceP!.getHalfHeight()) | 0;
     
 
                         }
@@ -1215,7 +1215,7 @@ TrackingEventHandler.getInstance()!.fireEvent(this.associatedAdvancedRTSGameLaye
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 
     let layerInterface: AdvancedRTSGameLayer = list.get(index) as AdvancedRTSGameLayer;;
@@ -1249,7 +1249,7 @@ TrackingEventHandler.getInstance()!.fireEvent(this.associatedAdvancedRTSGameLaye
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return targetDistance < this.closeRange +layerInterface!.getHalfHeight();
+                        return targetDistance < (this.closeRange +layerInterface!.getHalfHeight() | 0);
     
 }
 
@@ -1259,7 +1259,7 @@ TrackingEventHandler.getInstance()!.fireEvent(this.associatedAdvancedRTSGameLaye
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return targetDistance < this.sensorRange +layerInterface!.getHalfHeight();
+                        return targetDistance < (this.sensorRange +layerInterface!.getHalfHeight() | 0);
     
 }
 

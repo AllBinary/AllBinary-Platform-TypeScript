@@ -116,16 +116,16 @@ public constructor (jarURL: URL){
     let i: number = 0;;
     
 
-        while((i= jis.read(cache, offset, cache.length -offset)) !=  -1)
+        while((i= jis.read(cache, offset, (cache.length -offset | 0))) !=   -1)
         {
-offset += i;
+offset= offset +i | 0;
     
 
                         if(offset >= cache.length)
                         
                                     {
                                     
-    let newcache: number[] = new Array(cache.length +1024).fill(0);;
+    let newcache: number[] = new Array((cache.length +1024 | 0)).fill(0);;
     
 System.arraycopy(cache, 0, newcache, 0, cache.length);
     

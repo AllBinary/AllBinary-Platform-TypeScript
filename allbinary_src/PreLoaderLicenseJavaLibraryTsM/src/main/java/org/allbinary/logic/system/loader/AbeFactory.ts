@@ -55,6 +55,12 @@ import { LicensingException } from '../../../../../org/allbinary/logic/system/se
 const CommonSeps = globalThis.org.allbinary.string.CommonSeps;
 type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonSeps;
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -136,7 +142,7 @@ getInstance(...args: any[]): any {
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     this.logUtil!.put("Failure for: " +className, this, "getInstance(classname)", e);
@@ -155,7 +161,7 @@ getInstance(...args: any[]): any {
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     this.logUtil!.put("Failure for: " +className, this, "getInstance(classname)", e);
@@ -231,7 +237,7 @@ constructor= myClass!.getConstructor(classes);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     
@@ -261,7 +267,7 @@ this.logUtil!.put(stringBuffer!.toString(), this, "getInstance(className,params)
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     
@@ -339,7 +345,7 @@ this.logUtil!.put(stringBuffer!.toString(), this, "getInstance(className,params)
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     this.logUtil!.put("Failure for: " +className, this, "getClass(className)", e);
@@ -358,7 +364,7 @@ this.logUtil!.put(stringBuffer!.toString(), this, "getInstance(className,params)
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR))
                         
                                     {
                                     this.logUtil!.put("Failure for: " +className, this, "getClass(className)", e);

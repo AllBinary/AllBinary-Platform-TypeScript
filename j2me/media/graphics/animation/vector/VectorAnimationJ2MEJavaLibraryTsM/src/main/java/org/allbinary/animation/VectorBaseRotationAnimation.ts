@@ -65,13 +65,16 @@ import { VectorAnimationInterface } from './VectorAnimationInterface.js';
 import { AnimationBehavior } from './AnimationBehavior.js';
 //sameFolderImports - not GWT import - same folder const AnimationBehavior
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class VectorBaseRotationAnimation extends RotationAnimation implements VectorAnimationInterface {
         
 
     private currentPoints: number[][][] = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY_ARRAY;
 
 public constructor (angleInfo: AngleInfo, currentPoints: number[][][], basicColor: BasicColor, animationBehavior: AnimationBehavior){
-            super(angleInfo, CircularIndexUtil.createInstance(360 /angleInfo!.getAngleIncrementInfo()!.getAngleIncrement()), animationBehavior);
+            super(angleInfo, CircularIndexUtil.createInstance(jr$div(360, angleInfo!.getAngleIncrementInfo()!.getAngleIncrement())), animationBehavior);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -171,7 +174,7 @@ this.basicSetColorUtil!.setBasicColorP(graphics, this.basicColor);
                 ;;
     
 
-    let index: number = size -2;;
+    let index: number = size -2 | 0;;
     
 
         while(--index >= 0)
@@ -188,13 +191,13 @@ nextPointY= nextPoint[1]!;
                         if(nextPointX != 1000)
                         
                                     {
-                                    graphics.drawLine(point[0] +x, point[1] +y, nextPointX +x, nextPointY +y);
+                                    graphics.drawLine((point[0] +x | 0), (point[1] +y | 0), (nextPointX +x | 0), (nextPointY +y | 0));
     
 
                                     }
                                 
                         else {
-                            index--;
+                            index= index -1 | 0;
     
 
                         }

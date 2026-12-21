@@ -70,17 +70,17 @@ export class HtmlCell extends HtmlTag {
 public constructor (before: string, width: string, height: string, after: string){
 
             super();
-        this.before= before.toCharArray().slice(0, ).join('');
+        this.before= (before);
     
-this.after= after.toCharArray().slice(0, ).join('');
+this.after= (after);
     
-this.height= height.toCharArray().slice(0, ).join('');
+this.height= (height);
     
-this.width= width.toCharArray().slice(0, ).join('');
+this.width= (width);
     
-addAttribute(this.HEIGHT, this.height);
+this.addAttribute(this.HEIGHT, this.height);
     
-addAttribute(this.WIDTH, this.width);
+this.addAttribute(this.WIDTH, this.width);
     
 }
 
@@ -122,7 +122,7 @@ result += " ";
     let key: string = attributeKeys[i]! as string;;
     
 
-    let value: string = otherAttributes!.get(key) as string;;
+    let value: string = this.otherAttributes!.get(key) as string;;
     
 
                         if(value != 

@@ -124,6 +124,12 @@ import { Document } from '../../../org/w3c/dom/Document.js';
 import { Node } from '../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -144,6 +150,12 @@ import { Node } from '../../../org/w3c/dom/Node.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { InventoryColumnUtil } from './InventoryColumnUtil.js';
 //sameFolderImports - not GWT import - same folder const InventoryColumnUtil
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 
 export class InventorySearchUtil
             extends Object
@@ -186,7 +198,7 @@ export class InventorySearchUtil
     let column: BasicArrayList = inventorySearchUtil!.getColumnWhereLike(inventoryEntityInterface, storeFrontInterface!.getCategoryPath(), this.basicItemData!.ID)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Number Of Items Found: " +column.size(), this, "search");
@@ -218,7 +230,7 @@ column.addAllList(substoreIdColumn);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Number Of Items Found Including SubStores: " +column.size(), this, "search");
@@ -246,7 +258,7 @@ inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterfa
     let success: string = XmlDocumentHelper.toString(viewDocumentInterface!.getDoc())!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.putF("No Results Xml: " +success, this, "search");
@@ -272,13 +284,13 @@ inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterfa
     let searchParams: SearchParams = searchRequest!.getParams()!;;
     
 
-    let startPage: number = searchParams!.getStartPageInt()!.intValue()!;;
+    let startPage: number = jr$int(searchParams!.getStartPageInt());;
     
 
-    let endPage: number = searchParams!.getEndPageInt()!.intValue()!;;
+    let endPage: number = jr$int(searchParams!.getEndPageInt());;
     
 
-    let pageLength: number = searchParams!.getLengthInt()!.intValue()!;;
+    let pageLength: number = jr$int(searchParams!.getLengthInt());;
     
 
     let savedPagesInRange: number = 0;;
@@ -349,7 +361,7 @@ keyword= keyword.toUpperCase();
     
 viewDocumentInterface!.getBaseNode()!.appendChild(inventoryNode);
     
-inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.PAGE, new Integer(startPage).toString()));
+inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.PAGE, jr$btext(jr$int(new Integer(startPage)), jr$int, null)));
     
 
                         if(searchRequest!.getFileBaseName() != 
@@ -376,7 +388,7 @@ inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterfa
     let index: number = 0;index < size; index++)
         {
 
-    let product: string = .toCharArray();;
+    let product: string = (column.get(index) as string);;
     
 
     let itemInterface: ItemInterface = inventoryEntityInterface!.getItem(product)!;;
@@ -387,11 +399,11 @@ inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterfa
 keywords= keywords.toUpperCase();
     
 
-                        if(keywords.indexOf(keyword) !=  -1)
+                        if(keywords.indexOf(keyword) !=   -1)
                         
                                     {
                                     
-                        if(currentPage +1 >= startPage && currentPage +1 <= endPage)
+                        if((currentPage +1 | 0) >= startPage && (currentPage +1 | 0) <= endPage)
                         
                                     {
                                     
@@ -404,9 +416,9 @@ inventoryNode!.appendChild(itemNode!.cloneNode(true));
 
                                     }
                                 
-currentPage= (globalThis.Math.trunc((numberOfResults +1) /pageLength)) -1;
+currentPage= (jr$div((numberOfResults +1) | 0, pageLength)) -1 | 0;
     
-numberOfResultsOnCurrentPage++;
+numberOfResultsOnCurrentPage= numberOfResultsOnCurrentPage +1 | 0;
     
 
                         if(lastPage < currentPage)
@@ -416,13 +428,13 @@ numberOfResultsOnCurrentPage++;
                         if(currentPage >= startPage && currentPage <= endPage)
                         
                                     {
-                                    inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, new Integer(numberOfResultsOnCurrentPage).toString()));
+                                    inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(new Integer(numberOfResultsOnCurrentPage)), jr$int, null)));
     
 documents[currentPage]= viewDocumentInterface!.getDoc();
     
 inventoryNodes[currentPage]= inventoryNode;
     
-savedPagesInRange++;
+savedPagesInRange= savedPagesInRange +1 | 0;
     
 viewDocumentInterface= TransformStoreDocumentFactory.getInstance(searchRequest);
     
@@ -430,7 +442,7 @@ inventoryNode= viewDocumentInterface!.getDoc()!.createElement(InventoryData.INVE
     
 viewDocumentInterface!.getBaseNode()!.appendChild(inventoryNode);
     
-inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.PAGE, new Integer(currentPage +1).toString()));
+inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.PAGE, jr$btext(jr$int(new Integer((currentPage +1 | 0))), jr$int, null)));
     
 
                         if(searchRequest!.getFileBaseName() != 
@@ -453,7 +465,7 @@ numberOfResultsOnCurrentPage= 0;
 
                                     }
                                 
-numberOfResults++;
+numberOfResults= numberOfResults +1 | 0;
     
 
                         if(lastPage >= MAXPAGES -1)
@@ -471,16 +483,16 @@ numberOfResults++;
 }
 
 
-                        if(numberOfResultsOnCurrentPage > 0 && (currentPage +1 >= startPage && currentPage +1 <= endPage))
+                        if(numberOfResultsOnCurrentPage > 0 && ((currentPage +1 | 0) >= startPage && (currentPage +1 | 0) <= endPage))
                         
                                     {
-                                    inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, new Integer(numberOfResultsOnCurrentPage -1).toString()));
+                                    inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(viewDocumentInterface!.getDoc(), SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(new Integer((numberOfResultsOnCurrentPage -1 | 0))), jr$int, null)));
     
 documents[lastPage +1]= viewDocumentInterface!.getDoc();
     
 inventoryNodes[lastPage +1]= inventoryNode;
     
-savedPagesInRange++;
+savedPagesInRange= savedPagesInRange +1 | 0;
     
 
                                     }
@@ -489,7 +501,7 @@ savedPagesInRange++;
                         if(numberOfResultsOnCurrentPage > 0)
                         
                                     {
-                                    lastPage++;
+                                    lastPage= lastPage +1 | 0;
     
 
                                     }
@@ -508,7 +520,7 @@ savedPagesInRange++;
 
 
                         for (
-    let index: number = startPage;index <= endPage; index++)
+    let index: number = startPage;index <= endPage; index= index +1 | 0)
         {
 
                         if(index <= lastPage)
@@ -517,16 +529,16 @@ savedPagesInRange++;
                                     
     let tempDocument: Document = documents[index]!;;
     
-inventoryNodes[index]!.appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_PAGES, new Integer(lastPage +1).toString()));
+inventoryNodes[index]!.appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_PAGES, jr$btext(jr$int(new Integer((lastPage +1 | 0))), jr$int, null)));
     
-inventoryNodes[index]!.appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_ITEMS, new Integer(numberOfResults).toString()));
+inventoryNodes[index]!.appendChild(ModDomHelper.createNameValueNodes(tempDocument, SearchData.TOTAL_NUMBER_ITEMS, jr$btext(jr$int(new Integer(numberOfResults)), jr$int, null)));
     
 
 
 
 
                         for (
-    let pageIndex: number = 0;pageIndex <= lastPage; pageIndex++)
+    let pageIndex: number = 0;pageIndex <= lastPage; pageIndex= pageIndex +1 | 0)
         {
 stringBuffer!.delete(0, stringBuffer!.length());
     
@@ -605,7 +617,7 @@ productListingPages[0]= new StoreTransformer(abeClientInformation, new Transform
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "search", e);

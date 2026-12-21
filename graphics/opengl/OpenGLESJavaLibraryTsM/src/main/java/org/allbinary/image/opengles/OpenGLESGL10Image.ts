@@ -78,6 +78,8 @@ import { OpenGLESImageProperties } from './OpenGLESImageProperties.js';
 import { OpenGLESImageProcessor } from './OpenGLESImageProcessor.js';
 //sameFolderImports - not GWT import - same folder const OpenGLESImageProcessor
 
+const jr$fround = globalThis.Math.fround;
+
 export class OpenGLESGL10Image extends OpenGLESImage {
         
 
@@ -91,31 +93,7 @@ export class OpenGLESGL10Image extends OpenGLESImage {
     private readonly textureVertexFloatBuffer: FloatBuffer = outer$OpenGLESGL10Image.textureVertexFloatBuffer;
     private readonly regionTextureRectangleFloatArray: number[] = new Array(8).fill(0);
     private readonly regionTextureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 *4 *2)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
-    private readonly regionRectangleFloatArray: number[] = [
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-];
+    private readonly regionRectangleFloatArray: number[] = [0,0,0,0,0,0,0,0,0,0,0,0];
     readonly regionRectangleVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 *4 *3)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
     readonly openGLESImageProperties: OpenGLESImageProperties = outer$OpenGLESGL10Image.openGLESImageProperties;
     public drawRegion(gl: GL10, viewHeight: number, x_src: number, y_src: number, width: number, height: number, x: number, y: number, z: number){
@@ -125,9 +103,9 @@ export class OpenGLESGL10Image extends OpenGLESImage {
 
     let imageHeight: number = outer$OpenGLESGL10Image.getHeight()!;;
     
-this.regionRectangleFloatArray[7]= viewHeight;
+this.regionRectangleFloatArray[7]= jr$fround(viewHeight);
     
-this.regionRectangleFloatArray[1]= this.regionRectangleFloatArray[7] -height;
+this.regionRectangleFloatArray[1]= jr$fround(this.regionRectangleFloatArray[7] -height);
     
 this.regionRectangleFloatArray[3]= width;
     
@@ -137,36 +115,36 @@ this.regionRectangleFloatArray[9]= this.regionRectangleFloatArray[3]!;
     
 this.regionRectangleFloatArray[10]= this.regionRectangleFloatArray[7]!;
     
-this.regionTextureRectangleFloatArray[0]= x_src /imageWidth;
+this.regionTextureRectangleFloatArray[0]= jr$fround(x_src /imageWidth);
     
-this.regionTextureRectangleFloatArray[1]= (y_src +height) /imageHeight;
+this.regionTextureRectangleFloatArray[1]= jr$fround((jr$fround(y_src +height)) /imageHeight);
     
-this.regionTextureRectangleFloatArray[2]= (x_src +width) /imageWidth;
+this.regionTextureRectangleFloatArray[2]= jr$fround((jr$fround(x_src +width)) /imageWidth);
     
 this.regionTextureRectangleFloatArray[3]= this.regionTextureRectangleFloatArray[1]!;
     
 this.regionTextureRectangleFloatArray[4]= this.regionTextureRectangleFloatArray[0]!;
     
-this.regionTextureRectangleFloatArray[5]= y_src /imageHeight;
+this.regionTextureRectangleFloatArray[5]= jr$fround(y_src /imageHeight);
     
 this.regionTextureRectangleFloatArray[6]= this.regionTextureRectangleFloatArray[2]!;
     
 this.regionTextureRectangleFloatArray[7]= this.regionTextureRectangleFloatArray[5]!;
     
 
-    let u_center: number = (this.regionTextureRectangleFloatArray[0] +this.regionTextureRectangleFloatArray[2]) /2.0;;
+    let u_center: number = (jr$fround(this.regionTextureRectangleFloatArray[0] +this.regionTextureRectangleFloatArray[2])) /2.0;;
     
 
-    let v_center: number = (this.regionTextureRectangleFloatArray[5] +this.regionTextureRectangleFloatArray[1]) /2.0;;
+    let v_center: number = (jr$fround(this.regionTextureRectangleFloatArray[5] +this.regionTextureRectangleFloatArray[1])) /2.0;;
     
-this.glUtil!.rotateUVs(this.regionTextureRectangleFloatArray,  -this.openGLESImageProperties!.angle, u_center, v_center);
+this.glUtil!.rotateUVs(this.regionTextureRectangleFloatArray, jr$fround( -this.openGLESImageProperties!.angle | 0), u_center, v_center);
     
 gl.glPushMatrix();
     
 
     let imageProcessor: OpenGLESImageProcessor = outer$OpenGLESGL10Image.imageProcessor;;
     
-outer$OpenGLESGL10Image.openGLESImageTranslate!.translate(gl, outer$OpenGLESGL10Image, x,  -y);
+outer$OpenGLESGL10Image.openGLESImageTranslate!.translate(gl, outer$OpenGLESGL10Image, jr$fround(x), jr$fround( -y | 0));
     
 imageProcessor!.scale(gl, this.openGLESImageProperties!.scaleX, this.openGLESImageProperties!.scaleY);
     
@@ -213,11 +191,11 @@ gl.glPopMatrix();
 
     let height: number = outer$OpenGLESGL10Image.getHeight()!;;
     
-this.regionRectangleFloatArray[7]= this.displayInfoSingleton!.getLastHeight();
+this.regionRectangleFloatArray[7]= jr$fround(this.displayInfoSingleton!.getLastHeight());
     
-this.regionRectangleFloatArray[1]= this.regionRectangleFloatArray[7] -height;
+this.regionRectangleFloatArray[1]= jr$fround(this.regionRectangleFloatArray[7] -height);
     
-this.regionRectangleFloatArray[3]= width;
+this.regionRectangleFloatArray[3]= jr$fround(width);
     
 this.regionRectangleFloatArray[4]= this.regionRectangleFloatArray[1]!;
     
@@ -243,7 +221,7 @@ this.regionTextureRectangleFloatArray[7]= 0;
     
 gl.glPushMatrix();
     
-outer$OpenGLESGL10Image.openGLESImageTranslate!.translate(gl, outer$OpenGLESGL10Image, x,  -y);
+outer$OpenGLESGL10Image.openGLESImageTranslate!.translate(gl, outer$OpenGLESGL10Image, jr$fround(x), jr$fround( -y | 0));
     
 
     let imageProcessor: OpenGLESImageProcessor = outer$OpenGLESGL10Image.imageProcessor;;
@@ -268,7 +246,7 @@ gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties!.textureID);
     
 gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
     
-this.glUtil!.rotateUVs(this.regionTextureRectangleFloatArray,  -this.openGLESImageProperties!.angle, 0.5, 0.5);
+this.glUtil!.rotateUVs(this.regionTextureRectangleFloatArray, jr$fround( -this.openGLESImageProperties!.angle | 0), 0.5, 0.5);
     
 this.glUtil!.position(this.textureVertexFloatBuffer, 0);
     

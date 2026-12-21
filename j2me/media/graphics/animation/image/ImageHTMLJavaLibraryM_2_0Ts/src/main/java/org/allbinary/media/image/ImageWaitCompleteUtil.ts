@@ -73,6 +73,8 @@ type CoreImage<T = any, U = any> = typeof CoreImage extends abstract new (...arg
         import { ImageCompleteUtil } from './ImageCompleteUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCompleteUtil
 
+const jr$fround = globalThis.Math.fround;
+
 export class ImageWaitCompleteUtil extends ImageCompleteUtil {
         
 
@@ -126,7 +128,7 @@ this.waitForATime(image, name, this.timeDelayHelper);
     let playnCoreImage: CoreImage = playnImage!.getImage() as CoreImage;;
     
 
-        while(!playnCoreImage!.isReady() || playnCoreImage!.width() +playnCoreImage!.height() <= 0)
+        while(!playnCoreImage!.isReady() || jr$fround(playnCoreImage!.width() +playnCoreImage!.height()) <= 0)
         {
 
                         if(timeDelayHelper!.isTimeTNT())

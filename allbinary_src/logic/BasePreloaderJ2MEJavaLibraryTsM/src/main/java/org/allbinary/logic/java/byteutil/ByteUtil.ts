@@ -81,9 +81,9 @@ private constructor (){
         {
 currentByte= array[index]!;
     
-bytes[index]= (((currentByte ^ mask)) << 24 >> 24);
+bytes[index]= ((currentByte ^ mask) << 24 >> 24);
     
-index++;
+index= index +1 | 0;
     
 }
 
@@ -110,9 +110,9 @@ index++;
 
         while(index < size)
         {
-bytes[index]= ((~array[index]) << 24 >> 24);
+bytes[index]= ((~array[index]!) << 24 >> 24);
     
-index++;
+index= index +1 | 0;
     
 }
 
@@ -266,7 +266,7 @@ stats[1]= 0;
 
                                     }
                                 
-stats[1]++;
+stats[1]= stats[1] +1 | 0;
     
 }
 

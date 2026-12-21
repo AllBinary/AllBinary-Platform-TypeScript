@@ -61,6 +61,8 @@ import { Node } from '../../../org/w3c/dom/Node.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { UrlGlobalsData } from './UrlGlobalsData.js';
 //sameFolderImports - not GWT import - same folder const UrlGlobalsData
+import { URLGLOBALS } from './URLGLOBALS.js';
+//sameFolderImports - not GWT import - same folder const URLGLOBALS
 
 export class UrlGlobalsView
             extends Object
@@ -79,7 +81,7 @@ public constructor (){
 
     let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
     
-hashMap!.put(UrlGlobalsData.WEBAPPPATH, org.allbinary.globals.URLGLOBALS.getWebappPath());
+hashMap!.put(UrlGlobalsData.WEBAPPPATH, URLGLOBALS.getWebappPath());
     
 
     let node: Node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap)!;;

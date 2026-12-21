@@ -240,7 +240,7 @@ this.sprite.setFrame(frame);
 
     public isLastFrame(): boolean{
 
-                        if(this.sprite.getFrame() == this.getSize() -1)
+                        if(this.sprite.getFrame() == (this.getSize() -1 | 0))
                         
                                     {
                                     

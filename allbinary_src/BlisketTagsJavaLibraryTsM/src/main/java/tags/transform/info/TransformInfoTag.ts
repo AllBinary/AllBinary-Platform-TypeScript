@@ -48,6 +48,12 @@ import { TransformInfoRequestHelperFactory } from '../../../taghelpers/transform
 import { ModifyTag } from '../../../tags/ModifyTag.js';
 //not GWT import const ModifyTag
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -198,7 +204,7 @@ this.type= value;
 this.getPropertiesHashMap()!.put(OutputTypeData.getInstance()!.NAME, this.type);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.JSPTAG))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
                                     this.logUtil!.putF("TransformInfoTag type set: " +this.type, this, "setType");

@@ -68,7 +68,7 @@ public constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.getX() -this.tiledLayer!.getXP();
+                        return super.getX() -this.tiledLayer!.getXP() | 0;
     
 }
 
@@ -78,7 +78,7 @@ public constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.getY() -this.tiledLayer!.getYP();
+                        return super.getY() -this.tiledLayer!.getYP() | 0;
     
 }
 
@@ -88,7 +88,7 @@ public constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.getZ() -this.tiledLayer!.getZP();
+                        return super.getZ() -this.tiledLayer!.getZP() | 0;
     
 }
 

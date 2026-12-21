@@ -163,11 +163,11 @@ point= this.enumerationUtil!.nextElement(enumeration)! as GPoint;
     
 layerHashtable= hashtable.get(point) as ABHashtable<any, any>;
     
-x= point.getX() +relativePoint!.getX();
+x= point.getX() +relativePoint!.getX() | 0;
     
-y= point.getY() +relativePoint!.getY();
+y= point.getY() +relativePoint!.getY() | 0;
     
-z= point.getZ() +relativePoint!.getZ();
+z= point.getZ() +relativePoint!.getZ() | 0;
     
 layerInterface= layerInterfaceFactory!.getNexInstance(layerHashtable, x, y, z);
     
@@ -198,10 +198,10 @@ this.layerInterfaceVisitor!.visit(layerInterface);
     let height: number = layerPlacementInterface!.getHeight()!;;
     
 
-    let x: number = ((this.dimension.getX() -width) /2);;
+    let x: number = (((this.dimension.getX() -width | 0) /2 | 0));;
     
 
-    let y: number = ((this.dimension.getY() -height) /2);;
+    let y: number = (((this.dimension.getY() -height | 0) /2 | 0));;
     
 
 
@@ -223,10 +223,10 @@ this.layerInterfaceVisitor!.visit(layerInterface);
     let height: number = layerPlacementInterface!.getHeight()!;;
     
 
-    let x: number = ((this.dimension.getX() -width) /2);;
+    let x: number = (((this.dimension.getX() -width | 0) /2 | 0));;
     
 
-    let y: number =  -height;;
+    let y: number =  -height | 0;;
     
 
 

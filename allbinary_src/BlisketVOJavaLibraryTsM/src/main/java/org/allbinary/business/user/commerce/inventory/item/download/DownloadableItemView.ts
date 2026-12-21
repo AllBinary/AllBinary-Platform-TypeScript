@@ -57,6 +57,12 @@ import { Document } from '../../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -79,6 +85,13 @@ import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 //sameFolderImports - not GWT import - same folder const DownloadableItem
 import { DownloadItemData } from './DownloadItemData.js';
 //sameFolderImports - not GWT import - same folder const DownloadItemData
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
 
 export class DownloadableItemView
             extends Object
@@ -103,7 +116,7 @@ public constructor (downloadableItem: DownloadableItem){
             
     public toXmlNode(document: Document): Node{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, "toXmlNode");
@@ -115,7 +128,7 @@ public constructor (downloadableItem: DownloadableItem){
     let hashMap: HashMap<any, any> = this.downloadableItem!.toHashMap()!;;
     
 
-    let totalTime: number = this.downloadableItem!.getValidTime()!.longValue()!;;
+    let totalTime: number = jr$num(this.downloadableItem!.getValidTime());;
     
 
     let calendar: Calendar = Calendar.getInstance()!;;
@@ -138,7 +151,7 @@ public constructor (downloadableItem: DownloadableItem){
 
     let second: number = calendar.get(Calendar.SECOND)!;;
     
-calendar.setTimeInMillis(calendar.getTimeInMillis() +totalTime);
+calendar.setTimeInMillis(Number(jr$ladd(calendar.getTimeInMillis(), totalTime)));
     
 
     let yearDelta: number = calendar.get(Calendar.YEAR)!;;
@@ -158,17 +171,17 @@ calendar.setTimeInMillis(calendar.getTimeInMillis() +totalTime);
 
     let secondDelta: number = calendar.get(Calendar.SECOND)!;;
     
-hashMap!.put(DownloadItemData.VALID_TIME_YEARS, Integer.valueOf(yearDelta -year));
+hashMap!.put(DownloadItemData.VALID_TIME_YEARS, Integer.valueOf((yearDelta -year | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_MONTHS, Integer.valueOf(monthDelta -month));
+hashMap!.put(DownloadItemData.VALID_TIME_MONTHS, Integer.valueOf((monthDelta -month | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_DAYS, Integer.valueOf(dayDelta -day));
+hashMap!.put(DownloadItemData.VALID_TIME_DAYS, Integer.valueOf((dayDelta -day | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_HOURS, Integer.valueOf(hourDelta -hour));
+hashMap!.put(DownloadItemData.VALID_TIME_HOURS, Integer.valueOf((hourDelta -hour | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_MINUTES, Integer.valueOf(minuteDelta -minute));
+hashMap!.put(DownloadItemData.VALID_TIME_MINUTES, Integer.valueOf((minuteDelta -minute | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_SECONDS, Integer.valueOf(secondDelta -second));
+hashMap!.put(DownloadItemData.VALID_TIME_SECONDS, Integer.valueOf((secondDelta -second | 0)));
     
 
     let keySet: Set = hashMap!.keys()!;;

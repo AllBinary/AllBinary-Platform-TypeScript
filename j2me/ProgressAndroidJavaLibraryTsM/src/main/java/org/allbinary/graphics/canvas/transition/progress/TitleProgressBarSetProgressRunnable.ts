@@ -54,6 +54,8 @@ import { Activity } from '../../../../../../android/app/Activity.js';
 import { ProgressCanvas } from './ProgressCanvas.js';
 //sameFolderImports - not GWT import - same folder const ProgressCanvas
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+
 export class TitleProgressBarSetProgressRunnable extends ProgressRunnable {
         
 
@@ -70,7 +72,7 @@ public constructor (midletActivity: Activity, progressCanvas: ProgressCanvas){
 
     public run(){
 
- try { this.midletActivity!.onSetProgress(globalThis.Math.trunc(this.progressCanvas!.getValue()), this.progressCanvas!.getText());
+ try { this.midletActivity!.onSetProgress(jr$d2i(this.progressCanvas!.getValue()), this.progressCanvas!.getText());
     
  }
  catch (caught: any) {

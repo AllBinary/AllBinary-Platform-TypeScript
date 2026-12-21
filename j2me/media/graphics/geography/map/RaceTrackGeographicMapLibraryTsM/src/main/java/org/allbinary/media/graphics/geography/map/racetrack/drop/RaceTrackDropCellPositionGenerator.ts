@@ -180,7 +180,7 @@ this.raceTrackGeographicMapCellTypeFactory= baseRaceTrackGeographicMap!.getGeogr
     let geographicMapCellPosition: GeographicMapCellPosition;;
     
 
-    let lastIndex: number = trackedList!.size() -1;;
+    let lastIndex: number = trackedList!.size() -1 | 0;;
     
 
     let total: number= 0;;
@@ -204,7 +204,7 @@ ahead= index;
 
         while(this.isDropAllowedAt(trackedList!.get(ahead) as GeographicMapCellPosition))
         {
-total++;
+total= total +1 | 0;
     
 
                         if(total > this.STRAIGHTAWAY)
@@ -218,7 +218,7 @@ break;
 
                                     }
                                 
-ahead++;
+ahead= ahead +1 | 0;
     
 
                         if(ahead > lastIndex)
@@ -242,7 +242,7 @@ ahead++;
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 this.drop(allBinaryGameLayerManager, index);
     

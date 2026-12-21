@@ -20,8 +20,6 @@
 
             import { Exception } from '../../java/lang/Exception.js';
         
-            import { Long } from '../../java/lang/Long.js';
-        
 import { Calendar } from '../../java/util/Calendar.js';
 //not GWT import const Calendar
 
@@ -73,6 +71,12 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 const CommonSeps = globalThis.org.allbinary.string.CommonSeps;
 type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonSeps;
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -93,6 +97,10 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ModifyTable } from './ModifyTable.js';
 //sameFolderImports - not GWT import - same folder const ModifyTable
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class CustomItemsRequestHelper extends ModifyTable {
         
@@ -151,7 +159,7 @@ values.put(CustomItemData.PACKAGE, this.packageName);
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 values.put(EntryData.getInstance()!.LASTMODIFIED, time);
     
@@ -170,7 +178,7 @@ values.put(EntryData.getInstance()!.LASTMODIFIED, time);
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 
     let values: BasicArrayList = new BasicArrayListD();;
@@ -191,7 +199,7 @@ CustomItemsEntityFactory.getInstance()!.getCustomItemsEntityInstance()!.insert(v
     let success: string = "Successfully inserted " +this.id +" into items table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF(success, this, "insert()");
@@ -214,7 +222,7 @@ CustomItemsEntityFactory.getInstance()!.getCustomItemsEntityInstance()!.insert(v
     let error: string = "Failed to insert " +this.id +" into items table";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "inserts()", e);
@@ -243,7 +251,7 @@ CustomItemsEntityFactory.getInstance()!.getCustomItemsEntityInstance()!.insert(v
     let success: string = "Successfully deleted";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF(success, this, "delete()");
@@ -266,7 +274,7 @@ CustomItemsEntityFactory.getInstance()!.getCustomItemsEntityInstance()!.insert(v
     let error: string = "Failed to delete";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "delete()", e);
@@ -298,7 +306,7 @@ CustomItemsEntityFactory.getInstance()!.getCustomItemsEntityInstance()!.insert(v
 CustomItemsEntityFactory.getInstance()!.getCustomItemsEntityInstance()!.update(values);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGS))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
                         
                                     {
                                     this.logUtil!.putF(new StringMaker().append(this.id)!.append(CommonSeps.getInstance()!.SPACE)!.append(success)!.toString(), this, "update()");
@@ -321,7 +329,7 @@ CustomItemsEntityFactory.getInstance()!.getCustomItemsEntityInstance()!.update(v
     let error: string = "Failed to update: " +this.id;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "update()", e);

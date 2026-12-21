@@ -52,6 +52,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
 type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringMaker;
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -135,7 +141,7 @@ private constructor (){
                                     this.connectionHashMap= this.stdUtil!.createHashMap();
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
                         
                                     {
                                     this.logUtil!.putF(this.FIRST_NEW_CONNECTION_CREATED +url, this, this.METHOD_GET);
@@ -165,7 +171,7 @@ private constructor (){
                                     connectionVector= new BasicArrayListD();
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
                         
                                     {
                                     
@@ -198,7 +204,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_GET);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
                         
                                     {
                                     this.logUtil!.putF(new StringMaker().append(this.NEW_CONNECTION_FOR)!.append(url)!.append(this.CREATED)!.toString(), this, this.METHOD_GET);
@@ -241,7 +247,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_GET);
 this.connectionHashMap!.put(url, connectionVector);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -279,7 +285,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_GET);
                         }
                             
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
                         
                                     {
                                     
@@ -353,7 +359,7 @@ this.connectionHashMap!.put(url, connectionVector);
                         }
                             
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
                         
                                     {
                                     
@@ -378,7 +384,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_ADD);
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGPOOL))
                         
                                     {
                                     this.logUtil!.putF(this.CONNECTION_ALLREADY_CLOSED, this, this.METHOD_ADD);

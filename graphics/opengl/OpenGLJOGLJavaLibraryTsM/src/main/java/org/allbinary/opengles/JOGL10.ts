@@ -23,6 +23,24 @@
 import { GLU } from '../../../com/jogamp/opengl/glu/GLU.js';
 //not GWT import const GLU
 
+import { GL } from '../../../com/jogamp/opengl/GL.js';
+//not GWT import const GL
+
+import { GL2 } from '../../../com/jogamp/opengl/GL2.js';
+//not GWT import const GL2
+
+import { Buffer } from '../../../java/nio/Buffer.js';
+//not GWT import const Buffer
+
+import { FloatBuffer } from '../../../java/nio/FloatBuffer.js';
+//not GWT import const FloatBuffer
+
+import { IntBuffer } from '../../../java/nio/IntBuffer.js';
+//not GWT import const IntBuffer
+
+import { GL10 } from '../../../javax/microedition/khronos/opengles/GL10.js';
+//not GWT import const GL10
+
 
 
 
@@ -41,22 +59,10 @@ import { GLU } from '../../../com/jogamp/opengl/glu/GLU.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { GL10 } from './GL10.js';
-//sameFolderImports - not GWT import - same folder const GL10
-import { GL2 } from './GL2.js';
-//sameFolderImports - not GWT import - same folder const GL2
-import { GL } from './GL.js';
-//sameFolderImports - not GWT import - same folder const GL
-import { Buffer } from './Buffer.js';
-//sameFolderImports - not GWT import - same folder const Buffer
-import { IntBuffer } from './IntBuffer.js';
-//sameFolderImports - not GWT import - same folder const IntBuffer
-import { FloatBuffer } from './FloatBuffer.js';
-//sameFolderImports - not GWT import - same folder const FloatBuffer
-//JOGLEToKhronosGL10
+        //JOGLEToKhronosGL10
 export class JOGL10
             extends Object
-         implements javax.microedition.khronos.opengles.GL10 {
+         implements GL10 {
         
 
     readonly RED: string = "red: ";
@@ -81,7 +87,7 @@ export class JOGL10
 
     readonly TARGET: string = "target: ";
 
-    private readonly gl10: com.jogamp.opengl.GL2;
+    private readonly gl10: GL2;
 
     public readonly glu: GLU;
 
@@ -89,21 +95,21 @@ export class JOGL10
 
     public readonly GL_QUAD_STRIP: number;
 
-public constructor (gl: com.jogamp.opengl.GL, gl2: com.jogamp.opengl.GL2){
+public constructor (gl: GL, gl2: GL2){
 
             super();
         this.gl10= gl2;
     
 this.glu= GLU.createGLU(this.gl10);
     
-this.GL_LINE= com.jogamp.opengl.GL2.GL_LINE;
+this.GL_LINE= GL2.GL_LINE;
     
-this.GL_QUAD_STRIP= com.jogamp.opengl.GL2.GL_QUAD_STRIP;
+this.GL_QUAD_STRIP= GL2.GL_QUAD_STRIP;
     
 }
 
 
-    public getJOGLGL(): com.jogamp.opengl.GL2{
+    public getJOGLGL(): GL2{
 
 
 
@@ -179,19 +185,19 @@ this.gl10.glColorMask(red, green, blue, alpha);
 }
 
 
-    public glColorPointer(size: number, type: number, stride: number, pointer: java.nio.Buffer){
+    public glColorPointer(size: number, type: number, stride: number, pointer: Buffer){
 this.gl10.glColorPointer(size, type, stride, pointer);
     
 }
 
 
-    public glCompressedTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, imageSize: number, data: java.nio.Buffer){
+    public glCompressedTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, imageSize: number, data: Buffer){
 this.gl10.glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data);
     
 }
 
 
-    public glCompressedTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, imageSize: number, data: java.nio.Buffer){
+    public glCompressedTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, imageSize: number, data: Buffer){
 this.gl10.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data);
     
 }
@@ -229,7 +235,7 @@ this.gl10.glDeleteTextures(n, textures, offset);
 }
 
 
-    public glDeleteTextures$overload2(n: number, textures: java.nio.IntBuffer){
+    public glDeleteTextures$overload2(n: number, textures: IntBuffer){
 this.gl10.glDeleteTextures(n, textures);
     
 }
@@ -271,7 +277,7 @@ this.gl10.glDrawArrays(mode, first, count);
 }
 
 
-    public glDrawElements(mode: number, count: number, type: number, indices: java.nio.Buffer){
+    public glDrawElements(mode: number, count: number, type: number, indices: Buffer){
 this.gl10.glDrawElements(mode, count, type, indices);
     
 }
@@ -321,7 +327,7 @@ this.gl10.glFogfv(pname, params, offset);
 }
 
 
-    public glFogfv$overload2(pname: number, params: java.nio.FloatBuffer){
+    public glFogfv$overload2(pname: number, params: FloatBuffer){
 this.gl10.glFogfv(pname, params);
     
 }
@@ -353,7 +359,7 @@ this.gl10.glGenTextures(n, textures, offset);
 }
 
 
-    public glGenTextures$overload2(n: number, textures: java.nio.IntBuffer){
+    public glGenTextures$overload2(n: number, textures: IntBuffer){
 this.gl10.glGenTextures(n, textures);
     
 }
@@ -383,7 +389,7 @@ this.gl10.glGetIntegerv(pname, params, offset);
 }
 
 
-    public glGetIntegerv$overload2(pname: number, params: java.nio.IntBuffer){
+    public glGetIntegerv$overload2(pname: number, params: IntBuffer){
 this.gl10.glGetIntegerv(pname, params);
     
 }
@@ -425,7 +431,7 @@ this.gl10.glLightModelfv(pname, params, offset);
 }
 
 
-    public glLightModelfv$overload2(pname: number, params: java.nio.FloatBuffer){
+    public glLightModelfv$overload2(pname: number, params: FloatBuffer){
 this.gl10.glLightModelfv(pname, params);
     
 }
@@ -451,7 +457,7 @@ this.gl10.glLightfv(light, pname, params, offset);
 }
 
 
-    public glLightfv$overload2(light: number, pname: number, params: java.nio.FloatBuffer){
+    public glLightfv$overload2(light: number, pname: number, params: FloatBuffer){
 this.gl10.glLightfv(light, pname, params);
     
 }
@@ -483,7 +489,7 @@ this.gl10.glLoadMatrixf(m, offset);
 }
 
 
-    public glLoadMatrixf$overload2(m: java.nio.FloatBuffer){
+    public glLoadMatrixf$overload2(m: FloatBuffer){
 this.gl10.glLoadMatrixf(m);
     
 }
@@ -515,7 +521,7 @@ this.gl10.glMaterialfv(face, pname, params, offset);
 }
 
 
-    public glMaterialfv$overload2(face: number, pname: number, params: java.nio.FloatBuffer){
+    public glMaterialfv$overload2(face: number, pname: number, params: FloatBuffer){
 this.gl10.glMaterialfv(face, pname, params);
     
 }
@@ -541,7 +547,7 @@ this.gl10.glMultMatrixf(m, offset);
 }
 
 
-    public glMultMatrixf$overload2(m: java.nio.FloatBuffer){
+    public glMultMatrixf$overload2(m: FloatBuffer){
 this.gl10.glMultMatrixf(m);
     
 }
@@ -559,7 +565,7 @@ this.gl10.glNormal3f(nx, ny, nz);
 }
 
 
-    public glNormalPointer(type: number, stride: number, pointer: java.nio.Buffer){
+    public glNormalPointer(type: number, stride: number, pointer: Buffer){
 this.gl10.glNormalPointer(type, stride, pointer);
     
 }
@@ -601,7 +607,7 @@ this.gl10.glPushMatrix();
 }
 
 
-    public glReadPixels(x: number, y: number, width: number, height: number, format: number, type: number, pixels: java.nio.Buffer){
+    public glReadPixels(x: number, y: number, width: number, height: number, format: number, type: number, pixels: Buffer){
 this.gl10.glReadPixels(x, y, width, height, format, type, pixels);
     
 }
@@ -667,7 +673,7 @@ this.gl10.glStencilOp(fail, zfail, zpass);
 }
 
 
-    public glTexCoordPointer(size: number, type: number, stride: number, pointer: java.nio.Buffer){
+    public glTexCoordPointer(size: number, type: number, stride: number, pointer: Buffer){
 this.gl10.glTexCoordPointer(size, type, stride, pointer);
     
 }
@@ -693,13 +699,13 @@ this.gl10.glTexEnvfv(target, pname, params, offset);
 }
 
 
-    public glTexEnvfv$overload2(target: number, pname: number, params: java.nio.FloatBuffer){
+    public glTexEnvfv$overload2(target: number, pname: number, params: FloatBuffer){
 this.gl10.glTexEnvfv(target, pname, params);
     
 }
 
 
-    public glTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, format: number, type: number, pixels: java.nio.Buffer){
+    public glTexImage2D(target: number, level: number, internalformat: number, width: number, height: number, border: number, format: number, type: number, pixels: Buffer){
 this.gl10.glTexImage2D(target, level, internalformat, width, height, border, format, type, pixels);
     
 }
@@ -717,7 +723,7 @@ this.gl10.glTexParameteri(target, pname, param);
 }
 
 
-    public glTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, type: number, pixels: java.nio.Buffer){
+    public glTexSubImage2D(target: number, level: number, xoffset: number, yoffset: number, width: number, height: number, format: number, type: number, pixels: Buffer){
 this.gl10.glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels);
     
 }
@@ -729,7 +735,7 @@ this.gl10.glTranslatef(x, y, z);
 }
 
 
-    public glVertexPointer(size: number, type: number, stride: number, pointer: java.nio.Buffer){
+    public glVertexPointer(size: number, type: number, stride: number, pointer: Buffer){
 this.gl10.glVertexPointer(size, type, stride, pointer);
     
 }

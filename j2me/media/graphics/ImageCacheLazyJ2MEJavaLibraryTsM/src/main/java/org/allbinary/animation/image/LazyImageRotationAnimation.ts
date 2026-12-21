@@ -219,9 +219,7 @@ logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e
 
 
 }
-
-                    //Otherwise - statement - EmptyStmt
-
+;
 this.animation= new ActualRotationAnimation(this);
     
 }

@@ -72,7 +72,7 @@ export class ConsolidateMotionRectangles extends MotionRectangles {
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
 public constructor (motionRectangles: MotionRectangles){
-            super(NAME, motionRectangles!.getImageComparisonResult());
+            super(ConsolidateMotionRectangles.NAME, motionRectangles!.getImageComparisonResult());
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -129,7 +129,7 @@ this.logUtil!.putF("Start - Size Before: " +vector.size(), this, "consolidateMot
 
 
                         for (
-    let i: number = index +1;i < vector.size(); i++)
+    let i: number = index +1 | 0;i < vector.size(); i++)
         {
 
     let motionRectangle2: MotionRectangle = vector.get(i) as MotionRectangle;;
@@ -141,16 +141,16 @@ this.logUtil!.putF("Start - Size Before: " +vector.size(), this, "consolidateMot
     let rectangle2: Rectangle = motionRectangle2!.getRectangle()!;;
     
 
-    let x2: number = rectangle.x +rectangle.width;;
+    let x2: number = rectangle.x +rectangle.width | 0;;
     
 
-    let y2: number = rectangle.y +rectangle.height;;
+    let y2: number = rectangle.y +rectangle.height | 0;;
     
 
-    let rightX: number = rectangle2.x +rectangle2.width;;
+    let rightX: number = rectangle2.x +rectangle2.width | 0;;
     
 
-    let bottomY: number = rectangle2.y +rectangle2.height;;
+    let bottomY: number = rectangle2.y +rectangle2.height | 0;;
     
 
                         if(rectangle.x <= rectangle2.x && rectangle.y <= rectangle2.y && x2 >= rightX && y2 >= bottomY)

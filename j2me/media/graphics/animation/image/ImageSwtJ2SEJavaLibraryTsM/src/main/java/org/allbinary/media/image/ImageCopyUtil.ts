@@ -99,6 +99,10 @@ import { SwtMutableImage } from '../../../../org/microemu/device/swt/SwtMutableI
         import { SwtOpenGLESImageBridge } from './SwtOpenGLESImageBridge.js';
 //sameFolderImports - not GWT import - same folder const SwtOpenGLESImageBridge
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+const jr$imul = globalThis.Math.imul;
+
 export class ImageCopyUtil
             extends Object
          {
@@ -451,21 +455,21 @@ image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
 
     let openGLHeight: number = openGLESImage!.openGLBitmap!.getHeight()!;;
     
-openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX2= ((width) /openGLWidth);
+openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX2= (jr$fround((jr$fround(width)) /openGLWidth));
     
-openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY2= ((height) /openGLHeight);
+openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY2= (jr$fround((jr$fround(height)) /openGLHeight));
     
-openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX *0.75;
+openGLESImageProperties!.scaleX= jr$fround(openGLESImageProperties!.scaleX *0.75);
     
-openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY *0.75;
+openGLESImageProperties!.scaleY= jr$fround(openGLESImageProperties!.scaleY *0.75);
     
 
                         if(originalImage!.getHeight() % 2 != 0)
                         
                                     {
-                                    openGLESImageProperties!.scaleX2 += 1.0 /openGLWidth;
+                                    openGLESImageProperties!.scaleX2= jr$fround(openGLESImageProperties!.scaleX2 +jr$fround(1.0 /openGLWidth));
     
-openGLESImageProperties!.scaleY2 += 1.0 /openGLHeight;
+openGLESImageProperties!.scaleY2= jr$fround(openGLESImageProperties!.scaleY2 +jr$fround(1.0 /openGLHeight));
     
 
                                     }
@@ -484,9 +488,9 @@ image= SwtOpenGLESImageBridge.asImage(openGLESImage);
 
     let openGLESImageProperties: OpenGLESImageProperties = openGLESImage!.openGLESImageProperties;;
     
-openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX2= ((width) /openGLESImage!.getWidth());
+openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX2= ((jr$fround(width)) /openGLESImage!.getWidth());
     
-openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY2= ((height) /openGLESImage!.getHeight());
+openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY2= ((jr$fround(height)) /openGLESImage!.getHeight());
     
 
                         if(image.getName()!.startsWith(this.INFORMATION))
@@ -497,9 +501,9 @@ openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY2= ((height) /op
 
     let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage!.openGLESImageTranslate as OpenGLESDeviceImageTranslate;;
     
-openGLESDeviceImageTranslate!.translateX= displayInfoSingleton!.getLastWidth() /1.4 /openGLESImageProperties!.scaleX;
+openGLESDeviceImageTranslate!.translateX= jr$fround(jr$fround(displayInfoSingleton!.getLastWidth() /1.399999976158142) /openGLESImageProperties!.scaleX);
     
-openGLESDeviceImageTranslate!.translateY= displayInfoSingleton!.getLastHeight() /4 /openGLESImageProperties!.scaleY;
+openGLESDeviceImageTranslate!.translateY= jr$fround((displayInfoSingleton!.getLastHeight() /4 | 0) /openGLESImageProperties!.scaleY);
     
 openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX *0.25;
     
@@ -509,9 +513,9 @@ openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY *0.25;
                                     }
                                 
                         else {
-                            openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX *0.75;
+                            openGLESImageProperties!.scaleX= jr$fround(openGLESImageProperties!.scaleX *0.75);
     
-openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY *0.75;
+openGLESImageProperties!.scaleY= jr$fround(openGLESImageProperties!.scaleY *0.75);
     
 
                         if(image.getName()!.startsWith(this.LEADERBOARD))
@@ -522,7 +526,7 @@ openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY *0.75;
 
     let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage!.openGLESImageTranslate as OpenGLESDeviceImageTranslate;;
     
-openGLESDeviceImageTranslate!.translateX=  -displayInfoSingleton!.getLastWidth() /40 /openGLESImageProperties!.scaleX;
+openGLESDeviceImageTranslate!.translateX= jr$fround((( -displayInfoSingleton!.getLastWidth() | 0) /40 | 0) /openGLESImageProperties!.scaleX);
     
 
                                     }
@@ -650,10 +654,10 @@ image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
                                     }
                                 
 
-    let newWidth: number = globalThis.Math.trunc((originalImage!.getWidth() *canvasScale));;
+    let newWidth: number = jr$d2i(jr$fround(originalImage!.getWidth() *canvasScale));;
     
 
-    let newHeight: number = globalThis.Math.trunc((originalImage!.getHeight() *canvasScale));;
+    let newHeight: number = jr$d2i(jr$fround(originalImage!.getHeight() *canvasScale));;
     
 
                         if(resize)
@@ -694,16 +698,16 @@ image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
     let mutableImage2: SwtMutableImage = image as SwtMutableImage;;
     
 
-    let halfWidthDelta: number = (newWidth -originalImage!.getWidth()) /2;;
+    let halfWidthDelta: number = ((newWidth -originalImage!.getWidth() | 0) /2 | 0);;
     
 
-    let halfHeightDelta: number = (newHeight -originalImage!.getHeight()) /2;;
+    let halfHeightDelta: number = ((newHeight -originalImage!.getHeight() | 0) /2 | 0);;
     
 
-    let originalPixelArray: number[] = new Array(originalImage!.getWidth() *originalImage!.getHeight()).fill(0);;
+    let originalPixelArray: number[] = new Array(jr$imul(originalImage!.getWidth(), originalImage!.getHeight())).fill(0);;
     
 
-    let newPixelArray: number[] = new Array(image.getWidth() *image.getHeight()).fill(0);;
+    let newPixelArray: number[] = new Array(jr$imul(image.getWidth(), image.getHeight())).fill(0);;
     
 
     let width: number = originalImage!.getWidth()!;;
@@ -718,7 +722,7 @@ image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
                         for (
     let i: number = 0;i < height; i++)
         {
-originalImageData!.getPixels(0, i, width, originalPixelArray, (i *width));
+originalImageData!.getPixels(0, i, width, originalPixelArray, (jr$imul(i, width)));
     
 }
 
@@ -736,7 +740,7 @@ originalImageData!.getPixels(0, i, width, originalPixelArray, (i *width));
                         for (
     let index2: number = halfHeightDelta;index2 < height; index2++)
         {
-newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta) +((index2 -halfHeightDelta) *width)]!;
+newPixelArray[index +(jr$imul(index2, width))]= originalPixelArray[(index -halfWidthDelta) +(jr$imul((index2 -halfHeightDelta), width))]!;
     
 }
 
@@ -761,16 +765,16 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
     let originalImageData: ImageData = (originalImage!.getImage() as org.eclipse.swt.graphics.Image).getImageData()!;;
     
 
-    let halfWidthDelta: number = (newWidth -originalImage!.getWidth()) /2;;
+    let halfWidthDelta: number = ((newWidth -originalImage!.getWidth() | 0) /2 | 0);;
     
 
-    let halfHeightDelta: number = (newHeight -originalImage!.getHeight()) /2;;
+    let halfHeightDelta: number = ((newHeight -originalImage!.getHeight() | 0) /2 | 0);;
     
 
-    let originalPixelArray: number[] = new Array(originalImage!.getWidth() *originalImage!.getHeight()).fill(0);;
+    let originalPixelArray: number[] = new Array(jr$imul(originalImage!.getWidth(), originalImage!.getHeight())).fill(0);;
     
 
-    let newPixelArray: number[] = new Array(image.getWidth() *image.getHeight()).fill(0);;
+    let newPixelArray: number[] = new Array(jr$imul(image.getWidth(), image.getHeight())).fill(0);;
     
 
     let width: number = originalImage!.getWidth()!;;
@@ -785,7 +789,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
                         for (
     let i: number = 0;i < height; i++)
         {
-originalImageData!.getPixels(0, i, width, originalPixelArray, (i *width));
+originalImageData!.getPixels(0, i, width, originalPixelArray, (jr$imul(i, width)));
     
 }
 
@@ -803,7 +807,7 @@ originalImageData!.getPixels(0, i, width, originalPixelArray, (i *width));
                         for (
     let index2: number = halfHeightDelta;index2 < height; index2++)
         {
-newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta) +((index2 -halfHeightDelta) *width)]!;
+newPixelArray[index +(jr$imul(index2, width))]= originalPixelArray[(index -halfWidthDelta) +(jr$imul((index2 -halfHeightDelta), width))]!;
     
 }
 

@@ -56,6 +56,11 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 import { FrameUtil } from './FrameUtil.js';
 //sameFolderImports - not GWT import - same folder const FrameUtil
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class AngleIncrementInfo
             extends Object
          {
@@ -84,13 +89,13 @@ public constructor (angleIncrement: number){
 
     let smallIntegerSingletonFactory: SmallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()!;;
     
-this.DOWN_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.DOWN.getValue() /this.angleIncrement);
+this.DOWN_FRAME= smallIntegerSingletonFactory!.getAt(jr$div(angleFactory!.DOWN.getValue(), this.angleIncrement));
     
-this.UP_FRAME= smallIntegerSingletonFactory!.getAt(globalThis.Math.trunc(angleFactory!.UP.getValue()));
+this.UP_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.UP.getValue());
     
-this.LEFT_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.LEFT.getValue() /this.angleIncrement);
+this.LEFT_FRAME= smallIntegerSingletonFactory!.getAt(jr$div(angleFactory!.LEFT.getValue(), this.angleIncrement));
     
-this.RIGHT_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.RIGHT.getValue() /this.angleIncrement);
+this.RIGHT_FRAME= smallIntegerSingletonFactory!.getAt(jr$div(angleFactory!.RIGHT.getValue(), this.angleIncrement));
     
 }
 
@@ -102,7 +107,7 @@ this.RIGHT_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.RIGHT.getVal
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.frameUtil!.getFrameAngle(frame, globalThis.Math.trunc(this.angleIncrement));;
+                        return this.frameUtil!.getFrameAngle(frame, this.angleIncrement);;
     
 }
 
@@ -132,7 +137,7 @@ this.RIGHT_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.RIGHT.getVal
     let closestDirection: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(360)!;;
     
 
-                        if(this.UP_FRAME.intValue() -angle < closestDirection!.intValue() -angle)
+                        if((jr$int(this.UP_FRAME) -angle | 0) < (jr$int(closestDirection) -angle | 0))
                         
                                     {
                                     closestDirection= this.UP_FRAME;
@@ -141,7 +146,7 @@ this.RIGHT_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.RIGHT.getVal
                                     }
                                 
 
-                        if(this.DOWN_FRAME.intValue() -angle < closestDirection!.intValue() -angle)
+                        if((jr$int(this.DOWN_FRAME) -angle | 0) < (jr$int(closestDirection) -angle | 0))
                         
                                     {
                                     closestDirection= this.DOWN_FRAME;
@@ -150,7 +155,7 @@ this.RIGHT_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.RIGHT.getVal
                                     }
                                 
 
-                        if(this.LEFT_FRAME.intValue() -angle < closestDirection!.intValue() -angle)
+                        if((jr$int(this.LEFT_FRAME) -angle | 0) < (jr$int(closestDirection) -angle | 0))
                         
                                     {
                                     closestDirection= this.LEFT_FRAME;
@@ -159,7 +164,7 @@ this.RIGHT_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.RIGHT.getVal
                                     }
                                 
 
-                        if(this.RIGHT_FRAME.intValue() -angle < closestDirection!.intValue() -angle)
+                        if((jr$int(this.RIGHT_FRAME) -angle | 0) < (jr$int(closestDirection) -angle | 0))
                         
                                     {
                                     closestDirection= this.RIGHT_FRAME;
@@ -171,7 +176,7 @@ this.RIGHT_FRAME= smallIntegerSingletonFactory!.getAt(angleFactory!.RIGHT.getVal
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return closestDirection!.intValue();;
+                        return jr$int(closestDirection);
     
 }
 

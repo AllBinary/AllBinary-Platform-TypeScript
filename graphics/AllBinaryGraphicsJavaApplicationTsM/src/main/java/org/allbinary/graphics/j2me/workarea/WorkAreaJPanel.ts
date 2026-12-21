@@ -92,6 +92,21 @@ import { Document } from '../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { GridBagConstraints } from '../../../../../java/awt/GridBagConstraints.js';
+//not GWT import const GridBagConstraints
+
+import { GridLayout } from '../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { KeyAdapter } from '../../../../../java/awt/event/KeyAdapter.js';
+//not GWT import const KeyAdapter
+
+import { KeyEvent } from '../../../../../java/awt/event/KeyEvent.js';
+//not GWT import const KeyEvent
+
+import { JPanel } from '../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
 
 
 
@@ -110,9 +125,7 @@ import { Node } from '../../../../../org/w3c/dom/Node.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { WorkAreaJPanelInterface } from './WorkAreaJPanelInterface.js';
+        import { WorkAreaJPanelInterface } from './WorkAreaJPanelInterface.js';
 //sameFolderImports - not GWT import - same folder const WorkAreaJPanelInterface
 import { WorkAreaJTreeJPanel } from './WorkAreaJTreeJPanel.js';
 //sameFolderImports - not GWT import - same folder const WorkAreaJTreeJPanel
@@ -122,21 +135,19 @@ import { Dimension } from './Dimension.js';
 //sameFolderImports - not GWT import - same folder const Dimension
 import { WorkAreaDom } from './WorkAreaDom.js';
 //sameFolderImports - not GWT import - same folder const WorkAreaDom
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
 import { GridBagLayout } from './GridBagLayout.js';
 //sameFolderImports - not GWT import - same folder const GridBagLayout
-import { GridBagConstraints } from './GridBagConstraints.js';
-//sameFolderImports - not GWT import - same folder const GridBagConstraints
-import { KeyAdapter } from './KeyAdapter.js';
-//sameFolderImports - not GWT import - same folder const KeyAdapter
-import { KeyEvent } from './KeyEvent.js';
-//sameFolderImports - not GWT import - same folder const KeyEvent
+
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 
 export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, MyCanvasEventListener, EventListener, Runnable {
         
 
-    private static document: org.w3c.dom.Document;
+    private static document: Document;
 
     public static getDocument(): Document{
 
@@ -306,7 +317,7 @@ gridBagConstraints!.gridy= 0;
     
 gridBagConstraints!.gridwidth= 1;
     
-gridBagConstraints!.fill= java.awt.GridBagConstraints.BOTH;
+gridBagConstraints!.fill= GridBagConstraints.BOTH;
     
 gridBagConstraints!.weightx= .05;
     
@@ -327,7 +338,7 @@ gridBagConstraints!.gridy= 0;
     
 gridBagConstraints!.gridwidth= 6;
     
-gridBagConstraints!.fill= java.awt.GridBagConstraints.BOTH;
+gridBagConstraints!.fill= GridBagConstraints.BOTH;
     
 gridBagConstraints!.weightx= 1;
     
@@ -343,9 +354,9 @@ gridBagConstraints!.gridx= 8;
     
 gridBagConstraints!.gridy= 0;
     
-gridBagConstraints!.gridwidth= java.awt.GridBagConstraints.REMAINDER;
+gridBagConstraints!.gridwidth= GridBagConstraints.REMAINDER;
     
-gridBagConstraints!.fill= java.awt.GridBagConstraints.BOTH;
+gridBagConstraints!.fill= GridBagConstraints.BOTH;
     
 gridBagConstraints!.weightx= .1;
     
@@ -455,9 +466,9 @@ select(...args: any[]): any {
    
     if (args.length === 1 && args[0] instanceof MyCanvasEvent) return this.select$overload4(args[0]);
     
-    if (args.length === 0) return this.select$overload1();
-   
     if (args.length === 1 && typeof args[0] === 'number') return this.select$overload2(args[0]);
+   
+    if (args.length === 0) return this.select$overload1();
    
     if (args.length === 1) return this.select$overload3(args[0]);
    
@@ -508,7 +519,7 @@ super.setVisible(true);
 
     let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(index) as CanvasJPanel;;
     
-canvasJPanel!.getGrid()!.setZoom(canvasJPanel!.getGrid()!.getZoom() +factor);
+canvasJPanel!.getGrid()!.setZoom((canvasJPanel!.getGrid()!.getZoom() +factor | 0));
     
 }
 
@@ -534,7 +545,7 @@ canvasJPanel!.getGrid()!.setZoom(canvasJPanel!.getGrid()!.getZoom() +factor);
                                     {
                                     this.canvasJPanelList!.add(newCanvasJPanel);
     
-this.select(this.canvasJPanelList!.size() -1);
+this.select((this.canvasJPanelList!.size() -1 | 0));
     
 
                                     }
@@ -568,7 +579,7 @@ duplicate(...args: any[]): any {
     let frameInteger: Integer = canvasJPanelHashMap!.get(treeNode) as Integer;;
     
 
-    let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(frameInteger!.intValue()) as CanvasJPanel;;
+    let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(jr$int(frameInteger)) as CanvasJPanel;;
     
 this.initDuplicate(canvasJPanel!.duplicate());
     
@@ -582,7 +593,7 @@ this.initDuplicate(canvasJPanel!.duplicate());
             
     public autoRotate(increments: number, totalAngle: number){
 
-    let incrementAngle: number = globalThis.Math.trunc((globalThis.Math.trunc(totalAngle /increments)));;
+    let incrementAngle: number = (jr$div(totalAngle, increments));;
     
 
 
@@ -597,7 +608,7 @@ this.initDuplicate(canvasJPanel!.duplicate());
 
     let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
     
-newCanvasJPanel!.setAngle(incrementAngle *index);
+newCanvasJPanel!.setAngle(jr$imul(incrementAngle, index));
     
 this.initDuplicate(newCanvasJPanel);
     
@@ -639,7 +650,7 @@ autoExplode(...args: any[]): any {
 
     let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
     
-newCanvasJPanel!.explode(index +1, explodeType);
+newCanvasJPanel!.explode((index +1 | 0), explodeType);
     
 this.initDuplicate(newCanvasJPanel);
     
@@ -713,7 +724,7 @@ canvasJPanel!.repaint();
                                 )
                         
                                     {
-                                    this.select(frameInteger!.intValue());
+                                    this.select(jr$int(frameInteger));
     
 
                                     }
@@ -767,30 +778,30 @@ WorkAreaJPanel.document.appendChild(workAreaNode);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return document;
+                        return WorkAreaJPanel.document;
     
 }
 
 
     initComponents(){
-this.innerJPanel= new javax.swing.JPanel();
+this.innerJPanel= new JPanel();
     
-setLayout(new java.awt.GridLayout(1, 1));
+setLayout(new GridLayout(1, 1));
     
-this.innerJPanel!.addKeyListener(new class extends java.awt.event.KeyAdapter
+this.innerJPanel!.addKeyListener(new class extends KeyAdapter
                                 {
                                 
-    public keyTyped(evt: java.awt.event.KeyEvent){
+    public keyTyped(evt: KeyEvent){
 innerJPanelKeyTyped(evt);
     
 }
 
-    public keyPressed(evt: java.awt.event.KeyEvent){
+    public keyPressed(evt: KeyEvent){
 innerJPanelKeyPressed(evt);
     
 }
 
-    public keyReleased(evt: java.awt.event.KeyEvent){
+    public keyReleased(evt: KeyEvent){
 innerJPanelKeyReleased(evt);
     
 }
@@ -802,35 +813,35 @@ add(this.innerJPanel);
 }
 
 
-    innerJPanelKeyReleased(evt: java.awt.event.KeyEvent){
+    innerJPanelKeyReleased(evt: KeyEvent){
 StatusFactory.getInstance()!.setStatus("Key Pressed1");
     
 }
 
 
-    innerJPanelKeyPressed(evt: java.awt.event.KeyEvent){
+    innerJPanelKeyPressed(evt: KeyEvent){
 StatusFactory.getInstance()!.setStatus("Key Pressed2");
     
 }
 
 
-    innerJPanelKeyTyped(evt: java.awt.event.KeyEvent){
+    innerJPanelKeyTyped(evt: KeyEvent){
 StatusFactory.getInstance()!.setStatus("Key Pressed3");
     
 }
 
 
-    public keyPressed(keyEvent: java.awt.event.KeyEvent){
+    public keyPressed(keyEvent: KeyEvent){
 this.getCurrentFrame()!.keyPressed(keyEvent);
     
 }
 
 
-    public keyReleased(keyEvent: java.awt.event.KeyEvent){
+    public keyReleased(keyEvent: KeyEvent){
 }
 
 
-    public keyTyped(keyEvent: java.awt.event.KeyEvent){
+    public keyTyped(keyEvent: KeyEvent){
 }
 
 
@@ -847,9 +858,9 @@ this.getCurrentFrame()!.keyPressed(keyEvent);
 
     let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as Integer;;
     
-this.canvasJPanelList!.remove(frameInt!.intValue());
+this.canvasJPanelList!.remove(jr$int(frameInt));
     
-this.select(frameInt!.intValue());
+this.select(jr$int(frameInt));
     
 
                                     }
@@ -884,7 +895,7 @@ StatusFactory.getInstance()!.setStatus("Frame Selected");
     let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as Integer;;
     
 
-    let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(frameInt!.intValue()) as CanvasJPanel;;
+    let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(jr$int(frameInt)) as CanvasJPanel;;
     
 
                         if(canvasJPanel != 
@@ -894,7 +905,7 @@ StatusFactory.getInstance()!.setStatus("Frame Selected");
                                     {
                                     canvasJPanel!.addAngle(evt.getAngle());
     
-this.select(frameInt!.intValue());
+this.select(jr$int(frameInt));
     
 
                                     }
@@ -1005,7 +1016,7 @@ Thread.sleep(250);
 }
 
 
-    private innerJPanel: javax.swing.JPanel;
+    private innerJPanel: JPanel;
 
 }
 

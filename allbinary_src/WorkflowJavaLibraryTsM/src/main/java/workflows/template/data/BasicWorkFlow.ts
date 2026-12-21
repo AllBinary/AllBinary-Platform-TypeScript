@@ -59,6 +59,12 @@ import { TransformFactory } from '../../../org/allbinary/logic/visual/transform/
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -78,6 +84,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicWorkFlow
             extends Object
          implements WorkFlowInterface {
@@ -99,7 +108,7 @@ public constructor (propertiesHashMap: HashMap<any, any>, pageContext: PageConte
 
             super();
         
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.WORKFLOW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.WORKFLOW))
                         
                                     {
                                     this.logUtil!.putF("Properties: " +propertiesHashMap!.toString(), this, "BasicWorkFlow()");
@@ -152,7 +161,7 @@ this.validationDomNodeInterface= TransformFactory.getInstance()!.getInstance(thi
             
     public process(): Integer{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.WORKFLOW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.WORKFLOW))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.PROCESS);
@@ -161,7 +170,7 @@ this.validationDomNodeInterface= TransformFactory.getInstance()!.getInstance(thi
                                     }
                                 
 
-                        if(this.validationDomNodeInterface!.isValid().valueOf())
+                        if(jr$bool(this.validationDomNodeInterface!.isValid()))
                         
                                     {
                                     this.pageContext!.getOut()!.print(this.validationDomNodeInterface!.view());

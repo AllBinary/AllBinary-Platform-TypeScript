@@ -67,6 +67,11 @@ import { TimeDelayHelper } from '../../../../../../org/allbinary/time/TimeDelayH
         import { TimeFiredInterface } from './TimeFiredInterface.js';
 //sameFolderImports - not GWT import - same folder const TimeFiredInterface
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class TimedFireAI extends BasicAI {
         
 
@@ -94,7 +99,7 @@ this.delay= delay;
     let timeFiredInterface: TimeFiredInterface = this.getOwnerLayerInterface() as TimeFiredInterface;;
     
 
-                        if(this.maxFireDelayTimeHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime) && timeFiredInterface!.getLastFireTime() +this.maxFireDelayTimeHelper!.delay < this.maxFireDelayTimeHelper!.getStartTime())
+                        if(this.maxFireDelayTimeHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime) && jr$ladd(timeFiredInterface!.getLastFireTime(), this.maxFireDelayTimeHelper!.delay) < this.maxFireDelayTimeHelper!.getStartTime())
                         
                                     {
                                     super.processKeyAI(Canvas.KEY_NUM1);

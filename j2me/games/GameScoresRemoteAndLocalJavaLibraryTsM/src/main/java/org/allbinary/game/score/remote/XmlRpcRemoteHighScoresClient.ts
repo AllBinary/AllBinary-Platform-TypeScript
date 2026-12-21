@@ -113,21 +113,21 @@ this.setServer(0);
     let param: BasicArrayList = new BasicArrayListD();;
     
 
-    let serverUrl: string = getClientInfo()!.getLicenseServer(this.getServer())!;;
+    let serverUrl: string = this.getClientInfo()!.getLicenseServer(this.getServer())!;;
     
 
     let index: number = serverUrl!.lastIndexOf('/')!;;
     
-serverUrl= serverUrl!.substring(0, index +1) +this.page;
+serverUrl= serverUrl!.substring(0, (index +1 | 0)) +this.page;
     
 
     let stringBuffer: StringMaker = new StringMaker();;
     
-stringBuffer!.append(TRYING);
+stringBuffer!.append(this.TRYING);
     
 stringBuffer!.appendint(this.getServer());
     
-stringBuffer!.append(SEP);
+stringBuffer!.append(this.SEP);
     
 stringBuffer!.append(serverUrl);
     
@@ -143,14 +143,14 @@ xmlRpcClient!.setBasicAuthentication(StringUtil.getInstance()!.EMPTY_STRING, Str
 
     let hashtable: ABHashtable<any, any> = anyType as ABHashtable<any, any>;;
     
-this.logUtil!.putF(CLIENT_INFO +hashtable.toString(), this, this.commonStrings!.GET);
+this.logUtil!.putF(this.CLIENT_INFO +hashtable.toString(), this, this.commonStrings!.GET);
     
 param.add(hashtable);
     
 
     let result: any = xmlRpcClient!.executeWithCrypt(this.getRemoteMethod(), param, cryptInterface)!;;
     
-this.logUtil!.putF(RESULT +result.toString(), this, this.commonStrings!.GET);
+this.logUtil!.putF(this.RESULT +result.toString(), this, this.commonStrings!.GET);
     
 isOnline= true;
     
@@ -165,10 +165,10 @@ isOnline= true;
  if (caught instanceof IOException) {
   const e = caught;
   
-this.logUtil!.put(TRYING_OTHER_SERVERS +ExceptionUtil.getInstance()!.getStackTrace(e), this, this.commonStrings!.GET, e);
+this.logUtil!.put(this.TRYING_OTHER_SERVERS +ExceptionUtil.getInstance()!.getStackTrace(e), this, this.commonStrings!.GET, e);
     
 
-                        if(!e.getMessage()!.startsWith(HOST_NOT_RESOLVED))
+                        if(!e.getMessage()!.startsWith(this.HOST_NOT_RESOLVED))
                         
                                     {
                                     
@@ -184,7 +184,7 @@ this.logUtil!.put(TRYING_OTHER_SERVERS +ExceptionUtil.getInstance()!.getStackTra
                             
 
 
-                            throw new Exception(HOST_NOT_RESOLVED_MSG);
+                            throw new Exception(this.HOST_NOT_RESOLVED_MSG);
                     
 
                         }
@@ -194,7 +194,7 @@ this.logUtil!.put(TRYING_OTHER_SERVERS +ExceptionUtil.getInstance()!.getStackTra
   else if (caught instanceof XmlRpcException) {
   const e = caught;
   
-this.logUtil!.put(SERVER_REPORTED_ERROR, this, this.commonStrings!.GET, e);
+this.logUtil!.put(this.SERVER_REPORTED_ERROR, this, this.commonStrings!.GET, e);
     
 
 
@@ -207,7 +207,7 @@ this.logUtil!.put(SERVER_REPORTED_ERROR, this, this.commonStrings!.GET, e);
   else {
   const e = caught;
   
-this.logUtil!.put(UNKNOWN_ERROR, this, this.commonStrings!.GET, e);
+this.logUtil!.put(this.UNKNOWN_ERROR, this, this.commonStrings!.GET, e);
     
 
 

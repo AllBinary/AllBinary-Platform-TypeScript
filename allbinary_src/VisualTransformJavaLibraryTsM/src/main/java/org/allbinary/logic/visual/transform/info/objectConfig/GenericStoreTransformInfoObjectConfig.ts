@@ -82,6 +82,12 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
 import { Document } from '../../../../../../../org/w3c/dom/Document.js';
 //not GWT import const Document
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -151,9 +157,9 @@ this.setDocument(this.generate(this.toXmlDoc()));
 generate(...args: any[]): any {
    
    
-    if (args.length === 1) return this.generate$overload1(args[0]);
-   
     if (args.length === 2 && typeof args[0] === 'string') return this.generate$overload2(args[0], args[1]);
+   
+    if (args.length === 1) return this.generate$overload1(args[0]);
    
    throw new TypeError('No matching overload: generate'); }
   
@@ -161,7 +167,7 @@ generate(...args: any[]): any {
             
     generate$overload1(objectConfigDocument: Document): Document{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     
@@ -253,7 +259,7 @@ hashMap!.put(transformInfoObjectConfigData!.VARKEY +TransformInfoData.getInstanc
     let templateNameOverride: string = StringUtil.getInstance()!.getNonNull(propertiesHashMap!.get(TransformInfoData.getInstance()!.PARTIAL) as string)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("TemplateNameOverride: " +templateNameOverride, this, "generate()");
@@ -276,7 +282,7 @@ templateNameStringBuffer!.append(RootTransformInfoData.NAME);
     let templateNameKey: string = TransformInfoObjectConfigData.getInstance()!.VARKEY +TransformInfoData.getInstance()!.OWNER;;
     
 
-                        if(objectConfigDocumentString!.indexOf(templateNameKey) !=  -1)
+                        if(objectConfigDocumentString!.indexOf(templateNameKey) !=   -1)
                         
                                     {
                                     
@@ -309,7 +315,7 @@ hashMap!.put(templateNameKey, selectedTemplate);
     let newObjectConfigDocument: Document = DomDocumentHelper.create(replace.all(objectConfigDocumentString))!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF("Final ObjectConfig: " +XmlDocumentHelper.toString(newObjectConfigDocument), this, "generate()");

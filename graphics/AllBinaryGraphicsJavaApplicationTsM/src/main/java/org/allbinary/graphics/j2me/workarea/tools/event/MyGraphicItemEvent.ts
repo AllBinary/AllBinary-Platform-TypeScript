@@ -21,6 +21,9 @@
 import { MutableTreeNode } from '../../../../../../../javax/swing/tree/MutableTreeNode.js';
 //not GWT import const MutableTreeNode
 
+import { EventObject } from '../../../../../../../java/util/EventObject.js';
+//not GWT import const EventObject
+
 
 
 
@@ -39,12 +42,10 @@ import { MutableTreeNode } from '../../../../../../../javax/swing/tree/MutableTr
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { EventObject } from './EventObject.js';
-//sameFolderImports - not GWT import - same folder const EventObject
-import { MyGraphicItemEventSource } from './MyGraphicItemEventSource.js';
+        import { MyGraphicItemEventSource } from './MyGraphicItemEventSource.js';
 //sameFolderImports - not GWT import - same folder const MyGraphicItemEventSource
 
-export class MyGraphicItemEvent extends java.util.EventObject {
+export class MyGraphicItemEvent extends EventObject {
         
 
 public constructor (source: any){

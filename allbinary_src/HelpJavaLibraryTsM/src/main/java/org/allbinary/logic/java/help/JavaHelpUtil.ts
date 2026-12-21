@@ -165,7 +165,7 @@ getHelpSet(...args: any[]): any {
  {
   const e = caught;
   
-this.logUtil!.put(this.commonStrings!.EXCEPTION, getInstance(), "set", e);
+this.logUtil!.put(this.commonStrings!.EXCEPTION, JavaHelpUtil.getInstance(), "set", e);
     
 
 
@@ -194,7 +194,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, getInstance(), "set", e);
  {
   const e = caught;
   
-this.logUtil!.put(this.commonStrings!.EXCEPTION, getInstance(), "set", e);
+this.logUtil!.put(this.commonStrings!.EXCEPTION, JavaHelpUtil.getInstance(), "set", e);
     
 
 
@@ -220,14 +220,14 @@ helpBroker!.setSize(this.dimension);
     
 new CSH.DisplayHelpFromSource(helpBroker).actionPerformed(this.contextSensitiveHelpActionEvent);
     
-this.logUtil!.putF("CSH Action", getInstance(), "show");
+this.logUtil!.putF("CSH Action", JavaHelpUtil.getInstance(), "show");
     
  }
  catch (caught: any) {
  {
   const e = caught;
   
-this.logUtil!.put(this.commonStrings!.EXCEPTION, getInstance(), "show", e);
+this.logUtil!.put(this.commonStrings!.EXCEPTION, JavaHelpUtil.getInstance(), "show", e);
     
 
  }

@@ -62,6 +62,8 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
+
 export class BasePathFinderGraphVisitor extends PathFinderGraphVisitorBase {
         
 
@@ -101,7 +103,7 @@ this.maxPathWeight= maxPathWeight;
 
 
                         for (
-    let index: number = startPathFindingNodeList!.size() -1;index >= 0; index--)
+    let index: number = startPathFindingNodeList!.size() -1 | 0;index >= 0; index--)
         {
 
     let startPathFindingNode: PathFindingNode = startPathFindingNodeList!.get(index) as PathFindingNode;;
@@ -159,7 +161,7 @@ pathList!.addAt(0, startPathFindingNode!.geographicMapCellPosition);
                         if(graphPath!.getWeight() <= this.minPathWeight)
                         
                                     {
-                                    stringBuffer!.append(" Low Weighted Path: " +graphPath!.getWeight());
+                                    stringBuffer!.append(" Low Weighted Path: " +jr$d2s(graphPath!.getWeight()));
     
 
                                     }
@@ -168,7 +170,7 @@ pathList!.addAt(0, startPathFindingNode!.geographicMapCellPosition);
                         if(graphPath!.getWeight() >= this.maxPathWeight)
                         
                                     {
-                                    stringBuffer!.append(" To High Weighted Path: " +graphPath!.getWeight());
+                                    stringBuffer!.append(" To High Weighted Path: " +jr$d2s(graphPath!.getWeight()));
     
 
                                     }

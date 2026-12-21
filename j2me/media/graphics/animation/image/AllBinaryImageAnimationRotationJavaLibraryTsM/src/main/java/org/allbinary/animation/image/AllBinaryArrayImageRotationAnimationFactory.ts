@@ -72,6 +72,9 @@ import { ImageArrayRotationAnimation } from './ImageArrayRotationAnimation.js';
 import { AdjustedImageArrayRotationAnimation } from './AdjustedImageArrayRotationAnimation.js';
 //sameFolderImports - not GWT import - same folder const AdjustedImageArrayRotationAnimation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class AllBinaryArrayImageRotationAnimationFactory extends BaseImageAnimationFactory {
         
 
@@ -79,7 +82,7 @@ export class AllBinaryArrayImageRotationAnimationFactory extends BaseImageAnimat
             
     public static createFactory(image: Image, dx: number, dy: number): AllBinaryArrayImageRotationAnimationFactory{
 
-    let arrayImageRotationAnimationFactory: AllBinaryArrayImageRotationAnimationFactory = new AllBinaryArrayImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), AngleFactory.getInstance()!.TOTAL_ANGLE /GameConfigurationCentral.getInstance()!.getGameControlFidelity(), AnimationBehaviorFactory.getInstance());;
+    let arrayImageRotationAnimationFactory: AllBinaryArrayImageRotationAnimationFactory = new AllBinaryArrayImageRotationAnimationFactory(image, image.getWidth(), image.getHeight(), jr$div(AngleFactory.getInstance()!.TOTAL_ANGLE, GameConfigurationCentral.getInstance()!.getGameControlFidelity()), AnimationBehaviorFactory.getInstance());;
     
 arrayImageRotationAnimationFactory!.initDXY(dx, dy);
     
@@ -129,7 +132,7 @@ this.init();
                 //@Throws(Exception.constructor)
             
     init(){
-this.setImageArray(ImageToRotationImageArrayUtil.getInstance()!.generate(this.getImage(), this.getAngleIncrement(), globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE)));
+this.setImageArray(ImageToRotationImageArrayUtil.getInstance()!.generate(this.getImage(), this.getAngleIncrement(), AngleFactory.getInstance()!.TOTAL_ANGLE));
     
 }
 
@@ -180,7 +183,7 @@ scaledImageArray[index]= this.animationFactoryImageScaleUtil!.createImage(image,
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(this.getAngleIncrement()), globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE), this.animationFactoryInitializationVisitor!.dx, this.animationFactoryInitializationVisitor!.dy, this.animationBehaviorFactory!.getOrCreateInstance());
+                        return new AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance((this.getAngleIncrement() << 16 >> 16)), AngleFactory.getInstance()!.TOTAL_ANGLE, this.animationFactoryInitializationVisitor!.dx, this.animationFactoryInitializationVisitor!.dy, this.animationBehaviorFactory!.getOrCreateInstance());
     
 
                                     }
@@ -190,7 +193,7 @@ scaledImageArray[index]= this.animationFactoryImageScaleUtil!.createImage(image,
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new ImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance(this.getAngleIncrement()), globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE), this.animationBehaviorFactory!.getOrCreateInstance());
+                        return new ImageArrayRotationAnimation(scaledImageArray, AngleInfo.getInstance((this.getAngleIncrement() << 16 >> 16)), AngleFactory.getInstance()!.TOTAL_ANGLE, this.animationBehaviorFactory!.getOrCreateInstance());
     
 
                         }

@@ -56,6 +56,12 @@ import { AbFile } from '../../../../org/allbinary/logic/io/file/AbFile.js';
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -76,6 +82,14 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { IdGeneratorInterface } from './IdGeneratorInterface.js';
 //sameFolderImports - not GWT import - same folder const IdGeneratorInterface
+
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
 
 export class UniqueIdGenerator
             extends Object
@@ -111,7 +125,7 @@ idData!.writeLong(value);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.IDLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.IDLOGGING))
                         
                                     {
                                     
@@ -165,16 +179,16 @@ this.id= idData!.readLong();
     
 idOutData= new AbDataOutputStream(idOutFile);
     
-idOutData!.writeLong(this.id +1);
+idOutData!.writeLong(jr$ladd(this.id, 1));
     
 
-    let idLong: Long = new Long(this.id);;
+    let idLong: Long = (this.id);;
     
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return idLong!.toString();;
+                        return jr$btext(jr$num(idLong), jr$num, null);
     
  }
  catch (caught: any) {
@@ -182,7 +196,7 @@ idOutData!.writeLong(this.id +1);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.IDLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.IDLOGGING))
                         
                                     {
                                     

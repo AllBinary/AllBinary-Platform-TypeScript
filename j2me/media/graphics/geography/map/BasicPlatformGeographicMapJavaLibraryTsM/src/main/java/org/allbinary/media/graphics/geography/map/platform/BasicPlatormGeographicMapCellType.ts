@@ -55,6 +55,9 @@ type BasicArrayListS<T = any, U = any> = typeof BasicArrayListS extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicPlatormGeographicMapCellType
             extends Object
          {
@@ -104,7 +107,7 @@ public constructor (types: BasicArrayList){
         {
 typeAsInteger= (types.get(index) as Integer);
     
-type= typeAsInteger!.intValue();
+type= jr$int(typeAsInteger);
     
 new GeographicMapCellType(type, 0);
     

@@ -20,6 +20,9 @@
 
             import { Exception } from '../../../../../../../../../java/lang/Exception.js';
         
+import { CssProperty } from '../../../../../../../../../org/allbinary/logic/visual/dhtml/style/css/property/CssProperty.js';
+//not GWT import const CssProperty
+
 import { CssPropertyView } from '../../../../../../../../../org/allbinary/logic/visual/dhtml/style/css/property/CssPropertyView.js';
 //not GWT import const CssPropertyView
 
@@ -52,13 +55,13 @@ export class FontFamilyView extends CssPropertyView {
 
     public constructor(...args: any[]) {
         if(args.length === 0) {
-            super(FontFamilyData.getInstance()!.VALUE);
+            super(new CssProperty(FontFamilyData.getInstance()!.VALUE));
             this.constructor$0();
             
         }
         else if(args.length === 1) {
             const node = args[0];
-            super(node);
+            super(new CssProperty(node));
             this.constructor$1(node);
             
         }

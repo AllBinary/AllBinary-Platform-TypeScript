@@ -96,6 +96,19 @@ import { FakeLayerManager } from './FakeLayerManager.js';
 import { AllBinaryGameLayerManager } from './AllBinaryGameLayerManager.js';
 //sameFolderImports - not GWT import - same folder const AllBinaryGameLayerManager
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; } return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lshr(a: any, b: any): any { const shift = Number(b) & 63; return typeof a === 'number' ? globalThis.Math.floor(a / globalThis.Math.pow(2, shift)) : jr$long(a >> jr$big(shift)); }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class RTSLayerUtil
             extends Object
          {
@@ -125,7 +138,7 @@ export class RTSLayerUtil
                         if(lastLevel > currentLevel)
                         
                                     {
-                                    reloadTime= reloadTime +50;
+                                    reloadTime= jr$ladd(reloadTime, 50);
     
 
                                     }
@@ -134,13 +147,13 @@ export class RTSLayerUtil
                         if(lastLevel < currentLevel)
                         
                                     {
-                                    reloadTime= reloadTime -50;
+                                    reloadTime= jr$lsub(reloadTime, 50);
     
 
                                     }
                                 
 
-    let newWeaponProperties: WeaponProperties = new WeaponProperties(reloadTime, weaponProperties!.getTargetingTime(), weaponProperties!.getSpeed()!.getUnscaled(), weaponProperties!.getDamage() /lastLevel *currentLevel, weaponProperties!.getDissipation());;
+    let newWeaponProperties: WeaponProperties = new WeaponProperties(reloadTime, weaponProperties!.getTargetingTime(), weaponProperties!.getSpeed()!.getUnscaled(), jr$imul(jr$div(weaponProperties!.getDamage(), lastLevel), currentLevel), weaponProperties!.getDissipation());;
     
 
 
@@ -152,7 +165,7 @@ export class RTSLayerUtil
 
 
     public downgrade(rtsLayer: RTSLayer){
-rtsLayer!.setLevel(rtsLayer!.getLevel() -1);
+rtsLayer!.setLevel((rtsLayer!.getLevel() -1 | 0));
     
 
     let partInterfaceArray: PartInterface[] = rtsLayer!.getPartInterfaceArray()!;;
@@ -173,7 +186,7 @@ rtsLayer!.setLevel(rtsLayer!.getLevel() -1);
         {
 partInterface= partInterfaceArray[index]! as BasicWeaponPart;
     
-partInterface!.setWeaponProperties(this.createWeaponProperties(partInterface!.getWeaponProperties(), rtsLayer!.getLevel(), rtsLayer!.getLevel() +1));
+partInterface!.setWeaponProperties(this.createWeaponProperties(partInterface!.getWeaponProperties(), rtsLayer!.getLevel(), (rtsLayer!.getLevel() +1 | 0)));
     
 }
 
@@ -183,7 +196,7 @@ rtsLayer!.select();
 
 
     public upgrade(rtsLayer: RTSLayer){
-rtsLayer!.setLevel(rtsLayer!.getLevel() +1);
+rtsLayer!.setLevel((rtsLayer!.getLevel() +1 | 0));
     
 
     let partInterfaceArray: PartInterface[] = rtsLayer!.getPartInterfaceArray()!;;
@@ -204,7 +217,7 @@ rtsLayer!.setLevel(rtsLayer!.getLevel() +1);
         {
 partInterface= partInterfaceArray[index]! as BasicWeaponPart;
     
-partInterface!.setWeaponProperties(this.createWeaponProperties(partInterface!.getWeaponProperties(), rtsLayer!.getLevel(), rtsLayer!.getLevel() -1));
+partInterface!.setWeaponProperties(this.createWeaponProperties(partInterface!.getWeaponProperties(), rtsLayer!.getLevel(), (rtsLayer!.getLevel() -1 | 0)));
     
 }
 
@@ -213,21 +226,21 @@ rtsLayer!.select();
 }
 
 
-    private readonly MAX_RELOAD_TIME: number = globalThis.Math.trunc(Integer.MAX_VALUE /100000);
+    private readonly MAX_RELOAD_TIME: number = jr$ldiv(Integer.MAX_VALUE, 100000);
 
     public getCostExponential(cost: number): number{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (globalThis.Math.trunc((cost *cost *cost) /(cost *1000)));
+                        return (jr$ldiv((jr$lmul(jr$lmul(cost, cost), cost)), (jr$lmul(cost, 1000))));
     
 }
 
 
     getWeaponPropertiesCost(weaponProperties: WeaponProperties): number{
 
-    let cost: number = (weaponProperties!.getDamage() +weaponProperties!.getRange() +((this.MAX_RELOAD_TIME /weaponProperties!.getReloadTime())>>1));;
+    let cost: number = (jr$ladd(weaponProperties!.getDamage() +weaponProperties!.getRange() | 0, (jr$lshr((jr$ldiv(this.MAX_RELOAD_TIME, weaponProperties!.getReloadTime())), 1))));;
     
 cost= this.getCostExponential(cost);
     
@@ -235,7 +248,7 @@ cost= this.getCostExponential(cost);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc(cost);
+                        return jr$l2i(cost);
     
 }
 
@@ -262,13 +275,13 @@ cost= this.getCostExponential(cost);
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 partInterface= partInterfaceArray[index]! as BasicWeaponPart;
     
 weaponProperties= partInterface!.getWeaponProperties();
     
-total += this.getWeaponPropertiesCost(weaponProperties);
+total= total +this.getWeaponPropertiesCost(weaponProperties) | 0;
     
 }
 
@@ -309,21 +322,21 @@ total += this.getWeaponPropertiesCost(weaponProperties);
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 partInterface= partInterfaceArray[index]! as BasicWeaponPart;
     
 weaponProperties= partInterface!.getWeaponProperties();
     
-downgradeWeaponCost= this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer!.getLevel() -1, rtsLayer!.getLevel()));
+downgradeWeaponCost= this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, (rtsLayer!.getLevel() -1 | 0), rtsLayer!.getLevel()));
     
 currentWeaponCost= this.getWeaponPropertiesCost(weaponProperties);
     
-downgradeCost += (currentWeaponCost -downgradeWeaponCost);
+downgradeCost= downgradeCost +(currentWeaponCost -downgradeWeaponCost) | 0;
     
 }
 
-downgradeCost= globalThis.Math.trunc(downgradeCost *9 /10);
+downgradeCost= ((downgradeCost *9 | 0) /10 | 0);
     
 this.logUtil!.putF(new StringMaker().append("Total Cost: ")!.appendint(downgradeCost)!.toString(), this, "getDowngradeCost");
     
@@ -364,17 +377,17 @@ this.logUtil!.putF(new StringMaker().append("Total Cost: ")!.appendint(downgrade
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 partInterface= partInterfaceArray[index]! as BasicWeaponPart;
     
 weaponProperties= partInterface!.getWeaponProperties();
     
-upgradedWeaponCost= this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer!.getLevel() +1, rtsLayer!.getLevel()));
+upgradedWeaponCost= this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, (rtsLayer!.getLevel() +1 | 0), rtsLayer!.getLevel()));
     
 currentWeaponCost= this.getWeaponPropertiesCost(weaponProperties);
     
-upgradeCost += (upgradedWeaponCost -currentWeaponCost);
+upgradeCost= upgradeCost +(upgradedWeaponCost -currentWeaponCost) | 0;
     
 }
 
@@ -400,7 +413,7 @@ this.logUtil!.putF(new StringMaker().append("Total Cost: ")!.appendint(upgradeCo
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 rtsLayer= list.get(index) as RTSLayer;
     

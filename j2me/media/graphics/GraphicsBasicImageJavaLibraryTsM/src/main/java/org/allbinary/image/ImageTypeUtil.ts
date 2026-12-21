@@ -92,7 +92,7 @@ mediaFileType= mediaFileType!.toLowerCase();
 
 
                         for (
-    let index: number = this.list.size() -1;index >= 0; index--)
+    let index: number = this.list.size() -1 | 0;index >= 0; index--)
         {
 
     let name: string = this.list.get(index) as string;;

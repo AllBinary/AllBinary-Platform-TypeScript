@@ -22,8 +22,6 @@
         
             import { System } from '../../../java/lang/System.js';
         
-            import { Long } from '../../../java/lang/Long.js';
-        
 import { Debug } from '../../../android/os/Debug.js';
 //not GWT import const Debug
 
@@ -48,12 +46,14 @@ import { Debug } from '../../../android/os/Debug.js';
         import { DebugInterface } from './DebugInterface.js';
 //sameFolderImports - not GWT import - same folder const DebugInterface
 
+function jr$lit(a: string): any { return (globalThis as any).BigInt(a); }
+
 export class AndroidDebug
             extends Object
          implements DebugInterface {
         
 
-    private startTime: number = Long.MAX_VALUE;
+    private startTime: number = jr$lit('9223372036854775807');
 
     private running: boolean = false;
 
@@ -70,7 +70,7 @@ this.setRunning(true);
 
 
     public stop(){
-this.startTime= Long.MAX_VALUE;
+this.startTime= jr$lit('9223372036854775807');
     
 Debug.stopMethodTracing();
     

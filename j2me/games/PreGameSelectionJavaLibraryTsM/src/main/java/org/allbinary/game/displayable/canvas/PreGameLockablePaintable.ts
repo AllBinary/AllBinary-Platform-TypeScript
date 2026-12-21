@@ -72,7 +72,7 @@ public constructor (paintableForm: ScrollCurrentSelectionForm, lockedIndex: numb
                     
 this.paintableForm= paintableForm;
     
-this.halfWidth= GameFeatureImageCacheFactory.getInstance()!.getWithKey(LockedResources.getInstance()!.LOCKED_DEMO_GAME_FEATURE_RESOURCE)!.getWidth() /2;
+this.halfWidth= (GameFeatureImageCacheFactory.getInstance()!.getWithKey(LockedResources.getInstance()!.LOCKED_DEMO_GAME_FEATURE_RESOURCE)!.getWidth() /2 | 0);
     
 }
 
@@ -82,7 +82,7 @@ this.halfWidth= GameFeatureImageCacheFactory.getInstance()!.getWithKey(LockedRes
                         if(LockedUtil.getInstance()!.isLocked() && this.getPaintableForm()!.getSelectedIndex() >= this.getLockedIndex())
                         
                                     {
-                                    this.getAnimation()!.paintXY(graphics, this.getPaintableForm()!.getDx() -this.halfWidth, this.getPaintableForm()!.getDy() +34);
+                                    this.getAnimation()!.paintXY(graphics, (this.getPaintableForm()!.getDx() -this.halfWidth | 0), (this.getPaintableForm()!.getDy() +34 | 0));
     
 
                                     }

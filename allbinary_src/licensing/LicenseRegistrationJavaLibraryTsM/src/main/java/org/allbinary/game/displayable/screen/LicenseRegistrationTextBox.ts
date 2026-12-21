@@ -99,7 +99,7 @@ export class LicenseRegistrationTextBox extends CustomTextBox {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly pleaseWaitPaintable: Paintable = new SimpleTextPaintable(commonStrings!.PLEASE_WAIT, BasicColorFactory.getInstance()!.WHITE);
+    private readonly pleaseWaitPaintable: Paintable = new SimpleTextPaintable(this.commonStrings!.PLEASE_WAIT, BasicColorFactory.getInstance()!.WHITE);
 
     private paintable: Paintable = NullPaintable.getInstance()!;
 
@@ -119,7 +119,7 @@ this.addCommand(GameCommandsFactory.getInstance()!.CLOSE_AND_SHOW_GAME_CANVAS);
     
 this.addCommand(GameCommandsFactory.getInstance()!.TOGGLE_KEYBOARD);
     
-this.addCommand(SUBMIT_COMMAND);
+this.addCommand(LicenseRegistrationTextBox.SUBMIT_COMMAND);
     
 this.setCommandListener(cmdListener);
     
@@ -138,7 +138,7 @@ virtualKeyboardEventHandler!.fireEvent(virtualKeyboardEventHandler!.SHOW_EVENT);
  {
   const e = caught;
   
-this.logUtil!.put(commonStrings!.EXCEPTION, this, "open", e);
+this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "open", e);
     
 
  }
@@ -165,7 +165,7 @@ virtualKeyboardEventHandler!.fireEvent(virtualKeyboardEventHandler!.HIDE_EVENT);
  {
   const e = caught;
   
-this.logUtil!.put(commonStrings!.EXCEPTION, this, "open", e);
+this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "open", e);
     
 
  }
@@ -192,7 +192,7 @@ this.paintable.paint(graphics);
 
     let commandListener: CommandListener = this.getCustomCommandListener()!;;
     
-commandListener!.commandAction(SUBMIT_COMMAND, this);
+commandListener!.commandAction(LicenseRegistrationTextBox.SUBMIT_COMMAND, this);
     
 }
 

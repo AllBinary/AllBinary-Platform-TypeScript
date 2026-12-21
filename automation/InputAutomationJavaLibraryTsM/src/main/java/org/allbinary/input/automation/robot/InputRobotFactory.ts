@@ -362,9 +362,9 @@ securedNativeLibraryInterface!.unload();
 get(...args: any[]): any {
    
    
-    if (args.length === 0) return this.get$overload1();
-   
     if (args.length === 1 && typeof args[0] === 'string') return this.get$overload2(args[0]);
+   
+    if (args.length === 0) return this.get$overload1();
    
    throw new TypeError('No matching overload: get'); }
   

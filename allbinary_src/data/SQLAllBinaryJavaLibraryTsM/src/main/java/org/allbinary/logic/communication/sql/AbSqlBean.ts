@@ -40,6 +40,15 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
 type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringMaker;
 
+import { GLOBALS2 } from '../../../../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -117,7 +126,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let field: string = this.stringUtil!.EMPTY_STRING;;
     
 
-    let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+    let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
     
 
         while(rset.next())
@@ -125,7 +134,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 field= rset.getString(requestedField);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -163,7 +172,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_GET_FIELD);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +sqlStatement, this, this.METHOD_GET_FIELD, e);
@@ -227,7 +236,7 @@ stringBuffer!.append(this.sqlStrings!.WHERE);
         {
 key= keyArray[i]! as string;
     
-value= .toCharArray();
+value= (keysAndValues!.get(key) as string);
     
 stringBuffer!.append(key);
     
@@ -238,7 +247,7 @@ stringBuffer!.append(value);
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(i < size -1)
+                        if(i < (size -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.sqlStrings!.AND);
@@ -252,7 +261,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let sqlStatement: string = stringBuffer!.toString()!;;
     
 
-    let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+    let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
     
 
         while(rset.next())
@@ -260,7 +269,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 field= rset.getString(requestedField);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -301,7 +310,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_GET_FIELD);
     let sqlStatement: string = stringBuffer!.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +sqlStatement, this, this.METHOD_GET_FIELD, e);
@@ -371,7 +380,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let sqlStatement: string = stringBuffer!.toString()!;;
     
 
-    let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+    let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
     
 
     let columnName: string;;
@@ -408,7 +417,7 @@ field= rset.getObject(columnName)!.toString();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return org.allbinary.globals.GLOBALS2.NOTASUBSET;
+                        return GLOBALS2.NOTASUBSET;
     
 
                                     }
@@ -425,7 +434,7 @@ field= rset.getObject(columnName)!.toString();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return org.allbinary.globals.GLOBALS2.NOTASUBSET;
+                        return GLOBALS2.NOTASUBSET;
     
 
                                     }
@@ -435,7 +444,7 @@ field= rset.getObject(columnName)!.toString();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return org.allbinary.globals.GLOBALS2.ISASUBSET;
+                        return GLOBALS2.ISASUBSET;
     
 
                         }
@@ -449,7 +458,7 @@ field= rset.getObject(columnName)!.toString();
     let sqlStatement: string = stringBuffer!.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +sqlStatement, this, this.METHOD_IS_SUBSET_OF_ENTRY, e);

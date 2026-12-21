@@ -77,7 +77,7 @@ this.setBasicColorP(basicColor);
     public paintXY(graphics: Graphics, x: number, y: number){
 this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
     
-super.paintXY(graphics, x +this.offsetX, y +this.offsetY);
+super.paintXY(graphics, (x +this.offsetX | 0), (y +this.offsetY | 0));
     
 }
 

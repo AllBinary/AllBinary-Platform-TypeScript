@@ -76,6 +76,10 @@ import { SimpleGeographicMapCellPositionFactory } from './SimpleGeographicMapCel
 import { GeographicMapCellType } from './GeographicMapCellType.js';
 //sameFolderImports - not GWT import - same folder const GeographicMapCellType
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInterface {
         
 
@@ -115,28 +119,28 @@ this.geographicMapCellTypeFactory= geographicMapCellTypeFactory;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn() -1, oldGeographicMapCellPosition!.getRow());;
+                        return this.geographicMapCellPositionFactory!.getAt((oldGeographicMapCellPosition!.getColumn() -1 | 0), oldGeographicMapCellPosition!.getRow());;
     
 }
 case 1: {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn() +1, oldGeographicMapCellPosition!.getRow());;
+                        return this.geographicMapCellPositionFactory!.getAt((oldGeographicMapCellPosition!.getColumn() +1 | 0), oldGeographicMapCellPosition!.getRow());;
     
 }
 case 2: {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn(), oldGeographicMapCellPosition!.getRow() -1);;
+                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn(), (oldGeographicMapCellPosition!.getRow() -1 | 0));;
     
 }
 case 3: {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn(), oldGeographicMapCellPosition!.getRow() +1);;
+                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn(), (oldGeographicMapCellPosition!.getRow() +1 | 0));;
     
 }
 default: {
@@ -160,14 +164,14 @@ default: {
 
         switch (direction) {
             case 0: {
-                        if(oldGeographicMapCellPosition!.getColumn() -1 >= 0)
+                        if((oldGeographicMapCellPosition!.getColumn() -1 | 0) >= 0)
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn() -1, oldGeographicMapCellPosition!.getRow());;
+                        return this.geographicMapCellPositionFactory!.getAt((oldGeographicMapCellPosition!.getColumn() -1 | 0), oldGeographicMapCellPosition!.getRow());;
     
 
                                     }
@@ -184,14 +188,14 @@ default: {
                             
 }
 case 1: {
-                        if(oldGeographicMapCellPosition!.getColumn() +1 < this.getAllBinaryTiledLayer()!.getColumns())
+                        if((oldGeographicMapCellPosition!.getColumn() +1 | 0) < this.getAllBinaryTiledLayer()!.getColumns())
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn() +1, oldGeographicMapCellPosition!.getRow());;
+                        return this.geographicMapCellPositionFactory!.getAt((oldGeographicMapCellPosition!.getColumn() +1 | 0), oldGeographicMapCellPosition!.getRow());;
     
 
                                     }
@@ -208,14 +212,14 @@ case 1: {
                             
 }
 case 2: {
-                        if(oldGeographicMapCellPosition!.getRow() -1 >= 0)
+                        if((oldGeographicMapCellPosition!.getRow() -1 | 0) >= 0)
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn(), oldGeographicMapCellPosition!.getRow() -1);;
+                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn(), (oldGeographicMapCellPosition!.getRow() -1 | 0));;
     
 
                                     }
@@ -232,14 +236,14 @@ case 2: {
                             
 }
 case 3: {
-                        if(oldGeographicMapCellPosition!.getRow() +1 < this.getAllBinaryTiledLayer()!.getRows())
+                        if((oldGeographicMapCellPosition!.getRow() +1 | 0) < this.getAllBinaryTiledLayer()!.getRows())
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn(), oldGeographicMapCellPosition!.getRow() +1);;
+                        return this.geographicMapCellPositionFactory!.getAt(oldGeographicMapCellPosition!.getColumn(), (oldGeographicMapCellPosition!.getRow() +1 | 0));;
     
 
                                     }
@@ -310,10 +314,10 @@ default: {
     let allBinaryTiledLayer: AllBinaryTiledLayer = this.getAllBinaryTiledLayer()!;;
     
 
-    let i_column: number = this.mathUtil!.abs(x /allBinaryTiledLayer!.getCellHeight())!;;
+    let i_column: number = this.mathUtil!.abs(jr$div(x, allBinaryTiledLayer!.getCellHeight()))!;;
     
 
-    let i_row: number = this.mathUtil!.abs(y /allBinaryTiledLayer!.getCellWidth())!;;
+    let i_row: number = this.mathUtil!.abs(jr$div(y, allBinaryTiledLayer!.getCellWidth()))!;;
     
 
 
@@ -329,10 +333,10 @@ default: {
     let allBinaryTiledLayer: AllBinaryTiledLayer = this.getAllBinaryTiledLayer()!;;
     
 
-    let i_column: number = this.mathUtil!.abs(x /allBinaryTiledLayer!.getCellHeight())!;;
+    let i_column: number = this.mathUtil!.abs(jr$div(x, allBinaryTiledLayer!.getCellHeight()))!;;
     
 
-    let i_row: number = this.mathUtil!.abs(y /allBinaryTiledLayer!.getCellWidth())!;;
+    let i_row: number = this.mathUtil!.abs(jr$div(y, allBinaryTiledLayer!.getCellWidth()))!;;
     
 
                         if(allBinaryTiledLayer!.getColumns() > i_column && allBinaryTiledLayer!.getRows() > i_row)
@@ -423,16 +427,16 @@ geographicMapCellPositionList!.clear();
     let allBinaryTiledLayer: AllBinaryTiledLayer = this.getAllBinaryTiledLayer()!;;
     
 
-    let i_columnMin: number = this.mathUtil!.abs(x /allBinaryTiledLayer!.getCellHeight())!;;
+    let i_columnMin: number = this.mathUtil!.abs(jr$div(x, allBinaryTiledLayer!.getCellHeight()))!;;
     
 
-    let i_rowMin: number = this.mathUtil!.abs(y /allBinaryTiledLayer!.getCellWidth())!;;
+    let i_rowMin: number = this.mathUtil!.abs(jr$div(y, allBinaryTiledLayer!.getCellWidth()))!;;
     
 
-    let i_columnMax: number = this.mathUtil!.abs(x2 /allBinaryTiledLayer!.getCellHeight()) +1;;
+    let i_columnMax: number = this.mathUtil!.abs(jr$div(x2, allBinaryTiledLayer!.getCellHeight())) +1 | 0;;
     
 
-    let i_rowMax: number = this.mathUtil!.abs(y2 /allBinaryTiledLayer!.getCellWidth()) +1;;
+    let i_rowMax: number = this.mathUtil!.abs(jr$div(y2, allBinaryTiledLayer!.getCellWidth())) +1 | 0;;
     
 
 
@@ -485,10 +489,10 @@ geographicMapCellPositionList!.clear();
                 ;;
     
 
-    let xPortion: number = layer.getXP() /(size -1);;
+    let xPortion: number = jr$div(layer.getXP(), (size -1) | 0);;
     
 
-    let yPortion: number = layer.getYP() /(size -1);;
+    let yPortion: number = jr$div(layer.getYP(), (size -1) | 0);;
     
 
 
@@ -505,10 +509,10 @@ geographicMapCellPositionList!.clear();
     let index2: number = 0;index2 < size2; index2++)
         {
 
-    let x: number = xPortion *index;;
+    let x: number = jr$imul(xPortion, index);;
     
 
-    let y: number = yPortion *index;;
+    let y: number = jr$imul(yPortion, index);;
     
 cellPositionArray[index]![index2]= this.getCellPositionAtXY(x, y);
     

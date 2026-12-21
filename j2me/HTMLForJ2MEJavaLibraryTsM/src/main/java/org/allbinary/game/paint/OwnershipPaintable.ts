@@ -110,7 +110,7 @@ private constructor (){
 
     let font: Font = graphics.getFont()!;;
     
-this.COPYRIGHT_Y= 2 *font.getHeight();
+this.COPYRIGHT_Y= 2 *font.getHeight() | 0;
     
 this.beginWidth= (font.stringWidth(this.COPYRIGHT)>>1);
     
@@ -148,7 +148,7 @@ graphics.setColor(this.color);
 
     let height: number = this.displayInfo!.getLastHeight()!;;
     
-graphics.drawString(this.COPYRIGHT, halfWidth -this.beginWidth, height -this.COPYRIGHT_Y, this.anchor);
+graphics.drawString(this.COPYRIGHT, (halfWidth -this.beginWidth | 0), (height -this.COPYRIGHT_Y | 0), this.anchor);
     
 }
 

@@ -122,7 +122,7 @@ this.fixOverPassEdges(graph);
 
 
                         for (
-    let index: number = startPathFindingNodeList!.size() -1;index >= 0; index--)
+    let index: number = startPathFindingNodeList!.size() -1 | 0;index >= 0; index--)
         {
 
     let startPathFindingNode: PathFindingNode = startPathFindingNodeList!.get(index) as PathFindingNode;;
@@ -137,7 +137,7 @@ this.fixOverPassEdges(graph);
     let row: number = geographicMapCellPosition!.getRow()!;;
     
 
-    let nextRow: number = row +1;;
+    let nextRow: number = row +1 | 0;;
     
 
                         if(tiledLayer!.isOnTileLayer(column, nextRow))
@@ -170,7 +170,7 @@ graph.removeEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor);
 
 
                         for (
-    let index: number = endPathFindingNodeList!.size() -1;index >= 0; index--)
+    let index: number = endPathFindingNodeList!.size() -1 | 0;index >= 0; index--)
         {
 
     let endPathFindingNode: PathFindingNode = endPathFindingNodeList!.get(index) as PathFindingNode;;
@@ -187,7 +187,7 @@ graph.addVertex(geographicMapCellPosition);
     let row: number = geographicMapCellPosition!.getRow()!;;
     
 
-    let nextRow: number = row +1;;
+    let nextRow: number = row +1 | 0;;
     
 
                         if(tiledLayer!.isOnTileLayer(column, nextRow))
@@ -234,10 +234,10 @@ this.logUtil!.putF("Fixing Over Pass: " +overPassGeographicMapCellPosition!.getC
     let underPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory!.getAt(overPassGeographicMapCellPosition!.getColumn(), overPassGeographicMapCellPosition!.getRow())!;;
     
 
-    let rightUnderPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory!.getAt(overPassGeographicMapCellPosition!.getColumn() +1, overPassGeographicMapCellPosition!.getRow())!;;
+    let rightUnderPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory!.getAt((overPassGeographicMapCellPosition!.getColumn() +1 | 0), overPassGeographicMapCellPosition!.getRow())!;;
     
 
-    let leftUnderPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory!.getAt(overPassGeographicMapCellPosition!.getColumn() -1, overPassGeographicMapCellPosition!.getRow())!;;
+    let leftUnderPassGeographicMapCellPosition: GeographicMapCellPosition = geographicMapCellPositionFactory!.getAt((overPassGeographicMapCellPosition!.getColumn() -1 | 0), overPassGeographicMapCellPosition!.getRow())!;;
     
 graph.removeEdge(underPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition);
     
@@ -262,7 +262,7 @@ graph.addEdge(overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellP
 
 
                         for (
-    let index: number = startPathFindingNodeList!.size() -1;index >= 0; index--)
+    let index: number = startPathFindingNodeList!.size() -1 | 0;index >= 0; index--)
         {
 
     let endPathFindingNode: PathFindingNode = endPathFindingNodeList!.get(index) as PathFindingNode;;
@@ -324,7 +324,7 @@ this.removeOverPassEdges(pathList);
     let indexOf: number = pathList!.indexOf(overPassGeographicMapCellPosition)!;;
     
 
-                        if(indexOf !=  -1)
+                        if(indexOf !=   -1)
                         
                                     {
                                     pathList!.set(indexOf, underPassGeographicMapCellPosition);
@@ -339,7 +339,7 @@ this.removeOverPassEdges(pathList);
 
     public isValid(graphPath: GraphPath): boolean{
 
-                        if(graphPath!.getEdgeList()!.size() > edgeMinimum && graphPath!.getWeight() < maxPathWeight && graphPath!.getWeight() > minPathWeight)
+                        if(graphPath!.getEdgeList()!.size() > this.edgeMinimum && graphPath!.getWeight() < this.maxPathWeight && graphPath!.getWeight() > this.minPathWeight)
                         
                                     {
                                     

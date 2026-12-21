@@ -63,10 +63,10 @@ export class TiledLayerUtil
     let newX: number = x;;
     
 
-    let maxRight: number = terrainTiledLayer!.getWidth() -width -mapBorderBufferWidth;;
+    let maxRight: number = terrainTiledLayer!.getWidth() -width -mapBorderBufferWidth | 0;;
     
 
-                        if(x +width > maxRight)
+                        if((x +width | 0) > maxRight)
                         
                                     {
                                     newX= maxRight;
@@ -97,10 +97,10 @@ export class TiledLayerUtil
     let newY: number = y;;
     
 
-    let maxBottom: number = terrainTiledLayer!.getHeight() -height -mapBorderBufferHeight;;
+    let maxBottom: number = terrainTiledLayer!.getHeight() -height -mapBorderBufferHeight | 0;;
     
 
-                        if(y +height > maxBottom)
+                        if((y +height | 0) > maxBottom)
                         
                                     {
                                     newY= maxBottom;
@@ -131,7 +131,7 @@ export class TiledLayerUtil
     let newX: number = x;;
     
 
-    let maxRight: number = terrainTiledLayer!.getWidth() -width;;
+    let maxRight: number = terrainTiledLayer!.getWidth() -width | 0;;
     
 
                         if(x >= maxRight)
@@ -165,7 +165,7 @@ export class TiledLayerUtil
     let newY: number = y;;
     
 
-    let maxBottom: number = terrainTiledLayer!.getHeight() -height;;
+    let maxBottom: number = terrainTiledLayer!.getHeight() -height | 0;;
     
 
                         if(y >= maxBottom)

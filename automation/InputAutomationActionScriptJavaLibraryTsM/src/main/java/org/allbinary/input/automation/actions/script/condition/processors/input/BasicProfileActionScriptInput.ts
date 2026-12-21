@@ -98,6 +98,9 @@ import { Node } from '../../../../../../../../../org/w3c/dom/Node.js';
 import { GenericProfileActionScriptInputData } from './GenericProfileActionScriptInputData.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileActionScriptInputData
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicProfileActionScriptInput extends BasicProfileActionScriptProcessor implements ProfileActionScriptInputInterface {
         
 
@@ -133,7 +136,7 @@ this.logUtil!.putF(this.commonStrings!.START +label, this, this.commonStrings!.C
                                     
     let delayString: string = DomNodeHelper.getTextNodeValue(timeNode)!;;
     
-this.setTime(Integer.valueOf(delayString)!.intValue());
+this.setTime(jr$int(Integer.valueOf(delayString)));
     
 
                                     }

@@ -35,6 +35,9 @@ import { SqlStrings } from '../../org/allbinary/logic/communication/sql/SqlStrin
 import { StoreValidationTransformTag } from '../../tags/StoreValidationTransformTag.js';
 //not GWT import const StoreValidationTransformTag
 
+import { GLOBALS2 } from '../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
 
 
 
@@ -84,7 +87,7 @@ this.getPropertiesHashMap()!.put(UserRoleData.NAME, this.role);
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.NEW) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.NEW) == 0)
                         
                                     {
                                     this.setName("New User View");
@@ -106,7 +109,7 @@ this.setObjectFile("views.admin.user.AddValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
                         
                                     {
                                     this.setName("Validation User View");
@@ -117,7 +120,7 @@ this.setObjectFile("views.admin.user.ViewValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.EDIT) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.EDIT) == 0)
                         
                                     {
                                     this.setName("Validation User View");
@@ -150,7 +153,7 @@ this.setObjectFile("views.admin.user.DeleteValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.BACKUP) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.BACKUP) == 0)
                         
                                     {
                                     
@@ -162,7 +165,7 @@ this.setObjectFile("views.admin.user.DeleteValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.RESTORE) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.RESTORE) == 0)
                         
                                     {
                                     

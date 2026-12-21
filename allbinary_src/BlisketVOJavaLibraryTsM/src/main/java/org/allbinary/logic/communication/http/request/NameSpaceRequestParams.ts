@@ -84,6 +84,12 @@ import { Document } from '../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -121,7 +127,7 @@ public constructor (){
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Constructing empty", this, this.commonStrings!.CONSTRUCTOR);
@@ -139,7 +145,7 @@ public constructor (httpServletRequest: HttpServletRequest){
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Constructing from HttpServletRequest", this, this.commonStrings!.CONSTRUCTOR);
@@ -157,7 +163,7 @@ public constructor (pageContext: PageContext){
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Constructing from PageContext", this, this.commonStrings!.CONSTRUCTOR);
@@ -220,7 +226,7 @@ node.appendChild(propertyNode);
     let beginIndex: number = packageName!.indexOf('[')!;;
     
 
-    let indexValue: string = packageName!.substring(beginIndex +1, packageName!.length -1)!;;
+    let indexValue: string = packageName!.substring((beginIndex +1 | 0), (packageName!.length -1 | 0))!;;
     
 
     let multiElementPackage: string = packageName!.substring(0, beginIndex)!;;
@@ -241,7 +247,7 @@ node.appendChild(propertyNode);
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nAppending Multinode Element: " +multiElementPackage +"[" +indexValue +"] " +selectedValue, this, "createPackageMultiNode");
@@ -279,7 +285,7 @@ nextNode!.appendChild(indexNode);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nAppending Document Root: " +"\nElementName: " +rootElementPackage +"\nProperties: " +packagePropertiesHashMap!.toString(), this, "getRootNode");
@@ -293,7 +299,7 @@ nextNode!.appendChild(indexNode);
 document.appendChild(node);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nAppended Document Created: " +XmlDocumentHelper.toString(document), this, "getRootNode");
@@ -312,7 +318,7 @@ document.appendChild(node);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nUsing Existing Root Node", this, "getRootNode");
@@ -336,7 +342,7 @@ document.appendChild(node);
             
     addNewProperties(document: Document, node: Node, nextPackagePropertiesHashMap: HashMap<any, any>): Node{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF(new StringMaker().append("\nAdding Any New Properties: ")!.append(nextPackagePropertiesHashMap!.toString())!.append("\nto node: ")!.append(node.getNodeName())!.toString(), this, "addNewProperties");
@@ -380,7 +386,7 @@ document.appendChild(node);
     let existingElementNodeTextNodeValue: string = DomNodeHelper.getTextNodeValue(valueNode)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nIf property: \"" +nextPropertyName +" is the same as:\n" +"Node: " +node.getNodeName() +" then: " +propertyValue +"==" +existingElementNodeTextNodeValue, this, "addNewProperties");
@@ -393,7 +399,7 @@ document.appendChild(node);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("At least one Property from NameSpaceRequest Package was different from Node", this, "addNewProperties");
@@ -414,7 +420,7 @@ document.appendChild(node);
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Adding a new Property: " +nextPropertyName +"=" +propertyValue, this, "addNewProperties");
@@ -445,7 +451,7 @@ node.appendChild(newPropertyNode);
             
     isElementValueTextNodeEqual(nextPackagePropertiesHashMap: HashMap<any, any>, node: Node): boolean{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nComparing the value property in: " +nextPackagePropertiesHashMap!.toString() +"\nto node child leaves of node: " +node.getNodeName(), this, "isElementValueTextNodeEqual");
@@ -473,7 +479,7 @@ node.appendChild(newPropertyNode);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Value Node is the same", this, "isElementValueTextNodeEqual");
@@ -516,7 +522,7 @@ node.appendChild(newPropertyNode);
             
     isElementValueTextNodeUnique(nextPackagePropertiesHashMap: HashMap<any, any>, elementNodeVector: BasicArrayList): number{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nComparing Properties of: " +elementNodeVector!.size() +" Nodes", this, "isElementValueTextNodeUnique");
@@ -584,7 +590,7 @@ node.appendChild(newPropertyNode);
     let nextPackageName: string = packageVector!.get(index) as string;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF(new StringMaker().append("\nTrying to Add Child to Node: ")!.append(node.getNodeName())!.append("\nwith new PackageName: ")!.append(nextPackageName)!.toString(), this, "addChildren");
@@ -599,7 +605,7 @@ node.appendChild(newPropertyNode);
     let elementNodeVector: BasicArrayList = DomSearchHelper.getAllNodesNoThrow(nextPackageName, node.getChildNodes())!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nDocument Contains " +elementNodeVector!.size() +" Node(s) With Same Name", this, "addChildren");
@@ -611,7 +617,7 @@ node.appendChild(newPropertyNode);
     let isElementValueTextNodeUniqueIndex: number = this.isElementValueTextNodeUnique(nextPackagePropertiesHashMap, elementNodeVector)!;;
     
 
-                        if((elementNodeVector!.size() == 0 || isElementValueTextNodeUniqueIndex ==  -1) && !nextPackageName!.endsWith(CommonSeps.getInstance()!.BRACKET_CLOSE))
+                        if((elementNodeVector!.size() == 0 || isElementValueTextNodeUniqueIndex ==   -1) &&  !nextPackageName!.endsWith(CommonSeps.getInstance()!.BRACKET_CLOSE))
                         
                                     {
                                     
@@ -622,7 +628,7 @@ node.appendChild(nextNode);
 node= nextNode;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nAppended Package: " +node.getNodeName(), this, "addChildren");
@@ -640,7 +646,7 @@ this.logUtil!.putF("\nAppended Document Created: " +XmlDocumentHelper.toString(d
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Package is MultiNode: just append", this, "addChildren");
@@ -656,7 +662,7 @@ node.appendChild(nextNode);
 node= nextNode;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nAppended Multinode Element: " +XmlDocumentHelper.toString(document), this, "addChildren");
@@ -669,7 +675,7 @@ node= nextNode;
                                 
                         else {
                             
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Value Node already exists: Now compare (properties to leaf nodes)", this, "addChildren");
@@ -683,7 +689,7 @@ node= nextNode;
 node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackagePropertiesHashMap);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("\nDuplicate Node Found: Moving to next child ^", this, "addChildre");
@@ -709,7 +715,7 @@ node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackageProperti
             
     addNameSpace(key: string, value: string, document: Document): Document{
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF(new StringMaker().append("NameSpace key: ")!.append(key)!.append(" Value: ")!.append(value)!.toString(), this, "addNameSpace");
@@ -743,7 +749,7 @@ node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackageProperti
     let rootNode: Node = this.getRootNode(packageName, packagePropertiesHashMap, document)!;;
     
 
-                        if(index < size -1)
+                        if(index < (size -1 | 0))
                         
                                     {
                                     
@@ -786,7 +792,7 @@ node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackageProperti
                 ;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("NameSpace Request Size: " +keys.size(), this, "toHashMap");
@@ -811,7 +817,7 @@ node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackageProperti
     let className: string = anyType!.constructor.name.toString()! as string;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Request Param Class: " +className, this, "toHashMap");
@@ -831,7 +837,7 @@ node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackageProperti
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Not NameSpace key: " +key +" Value: " +value, this, "toHashMap()");
@@ -839,13 +845,13 @@ node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackageProperti
 
                                     }
                                 
-hashMap!.put(key.toCharArray().slice(0, ).join(''), value.toCharArray().slice(0, ).join(''));
+hashMap!.put((key), (value));
     
 
                                     }
                                 
                         else {
-                            document= this.addNameSpace(key.toCharArray().slice(0, ).join(''), value.toCharArray().slice(0, ).join(''), document);
+                            document= this.addNameSpace((key), (value), document);
     
 
                         }
@@ -865,7 +871,7 @@ hashMap!.put(key.toCharArray().slice(0, ).join(''), value.toCharArray().slice(0,
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("Not NameSpace key: " +key +" Value: " +values[0], this, "toHashMap()");
@@ -873,13 +879,13 @@ hashMap!.put(key.toCharArray().slice(0, ).join(''), value.toCharArray().slice(0,
 
                                     }
                                 
-hashMap!.put(key.toCharArray().slice(0, ).join(''), .toCharArray());
+hashMap!.put((key), (values[0]));
     
 
                                     }
                                 
                         else {
-                            document= this.addNameSpace(key.toCharArray().slice(0, ).join(''), .toCharArray(), document);
+                            document= this.addNameSpace((key), (values[0]), document);
     
 
                         }
@@ -890,7 +896,7 @@ hashMap!.put(key.toCharArray().slice(0, ).join(''), .toCharArray());
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
                                     this.logUtil!.putF("NameSpaceRequestParams: " +this.getMap()!.toString() +"\ntoHashMap(): " +hashMap!.toString() +"\nDocument Created: " +XmlDocumentHelper.toString(document), this, "toHashMap()");

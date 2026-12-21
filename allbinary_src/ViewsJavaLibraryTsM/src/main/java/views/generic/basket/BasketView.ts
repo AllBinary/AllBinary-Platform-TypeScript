@@ -83,6 +83,12 @@ import { Node } from '../../../org/w3c/dom/Node.js';
 import { HttpStoreComponentView } from '../../../views/business/context/modules/storefront/HttpStoreComponentView.js';
 //not GWT import const HttpStoreComponentView
 
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -102,6 +108,10 @@ import { HttpStoreComponentView } from '../../../views/business/context/modules/
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasketView extends HttpStoreComponentView implements DomNodeInterface {
         
 
@@ -157,7 +167,7 @@ this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
     let index: number = 0;index < size; index++)
         {
 
-    let product: string = .toCharArray();;
+    let product: string = (productArray[index]! as string);;
     
 
     let itemInterface: ItemInterface = inventoryEntity!.getItem(product)!;;
@@ -175,7 +185,7 @@ this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
     let node: Node = basicItemView!.toXmlNode(document)!;;
     
 
-    let numberInBasket: string = basketInterface!.getNumberOf(product)!.toString()!;;
+    let numberInBasket: string = jr$btext(jr$int(basketInterface!.getNumberOf(product)), jr$int, null);;
     
 node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTALINBASKET, numberInBasket));
     
@@ -185,7 +195,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTA
 
     let itemTotal: Money = new Money(itemPrice);;
     
-itemTotal!.multiply(basketInterface!.getNumberOf(product)!.intValue());
+itemTotal!.multiply(jr$int(basketInterface!.getNumberOf(product)));
     
 node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTAL, itemTotal!.toString()));
     
@@ -200,7 +210,7 @@ basketNode!.appendChild(node);
 
                         }
                             
-numberOfResults++;
+numberOfResults= numberOfResults +1 | 0;
     
 }
 
@@ -208,7 +218,7 @@ numberOfResults++;
     let totalNumberNode: Node = document.createElement(SearchData.TOTAL_NUMBER_ITEMS)!;;
     
 
-    let totalNumberTextNode: Node = document.createTextNode(basketInterface!.getNumberOfItems()!.toString())!;;
+    let totalNumberTextNode: Node = document.createTextNode(jr$btext(jr$int(basketInterface!.getNumberOfItems()), jr$int, null))!;;
     
 totalNumberNode!.appendChild(totalNumberTextNode);
     
@@ -246,7 +256,7 @@ basketNode!.appendChild(subTotalNode);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.XSLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.XSLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "toXmlNode", e);
@@ -290,7 +300,7 @@ this.addDomNodeInterface(this as DomNodeInterface);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "view()", e);

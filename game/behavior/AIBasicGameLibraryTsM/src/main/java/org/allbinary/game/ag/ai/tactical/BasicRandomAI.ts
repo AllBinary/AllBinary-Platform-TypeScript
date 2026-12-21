@@ -69,6 +69,9 @@ import { GameTickTimeDelayHelperFactory } from '../../../../../../org/allbinary/
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicRandomAI extends BasicAI {
         
 
@@ -111,7 +114,7 @@ this.visitor= visitor;
     let repeatLikelyhoodIntegerArray: Integer[] = this.inputProbability!.getRepeatLikelyhoodIntegerArray()!;;
     
 
-                        if(this.getLastKey() !=  -1 && repeatLikelyhoodIntegerArray[this.getLastKey()]!.intValue() >= this.i_random)
+                        if(this.getLastKey() !=   -1 && jr$int(repeatLikelyhoodIntegerArray[this.getLastKey()]) >= this.i_random)
                         
                                     {
                                     repeat= true;
@@ -154,7 +157,7 @@ likelyhoodIntegerKeyArray= likelyhoodIntegerArray[key]!;
                         
                                     {
                                     
-                        if(this.i_random >= likelyhoodIntegerKeyArray[0]!.intValue() && this.i_random < likelyhoodIntegerKeyArray[1]!.intValue())
+                        if(this.i_random >= jr$int(likelyhoodIntegerKeyArray[0]) && this.i_random < jr$int(likelyhoodIntegerKeyArray[1]))
                         
                                     {
                                     this.setLastKey(key);

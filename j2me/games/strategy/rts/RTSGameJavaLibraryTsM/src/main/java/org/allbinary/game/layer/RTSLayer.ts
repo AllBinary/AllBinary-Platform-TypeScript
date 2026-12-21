@@ -641,12 +641,12 @@ this.rtsLayerUtil!.upgrade(this);
     
 this.verticleBuildAnimationInterface!.nextFrame();
     
-this.hackVerticleBuild++;
+this.hackVerticleBuild= this.hackVerticleBuild +1 | 0;
     
 
                                     }
                                 
-this.percentCompleteP= globalThis.Math.trunc(100 *this.hackVerticleBuild /this.BUILD_VALUE);
+this.percentCompleteP= ((100 *this.hackVerticleBuild | 0) /this.BUILD_VALUE | 0);
     
 this.getHudPaintable()!.updateInfo();
     

@@ -198,8 +198,17 @@ this.logUtil!.putF("File Found", this, this.commonStrings!.CONSTRUCTOR);
         {
 nextLine= lineNumberReader!.readLine();
     
-this.componentInterfaceVector!.add(new UnknownHardware(nextLine));
+
+                        if(nextLine != 
+                                    null
+                                )
+                        
+                                    {
+                                    this.componentInterfaceVector!.add(new UnknownHardware(nextLine));
     
+
+                                    }
+                                
 }
 
 

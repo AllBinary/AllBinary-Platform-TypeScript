@@ -99,7 +99,7 @@ export class PartnerIdentifierFileUtil
 
     let chars: string[] = 
                                                         
-                                                        new Array(30)
+                                                        new Array(30).fill('\0')
                                                     ;;
     
 

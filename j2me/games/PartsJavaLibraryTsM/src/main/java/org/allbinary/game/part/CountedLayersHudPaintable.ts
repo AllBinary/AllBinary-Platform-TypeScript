@@ -70,6 +70,8 @@ import { AllBinaryLayer } from '../../../../org/allbinary/layer/AllBinaryLayer.j
 import { CountedLayerInterfaceFactoryPart } from './CountedLayerInterfaceFactoryPart.js';
 //sameFolderImports - not GWT import - same folder const CountedLayerInterfaceFactoryPart
 
+const jr$imul = globalThis.Math.imul;
+
 export class CountedLayersHudPaintable
             extends Object
          implements PaintableInterface, UpdateMyFontInterface {
@@ -148,7 +150,7 @@ this.myFontProcessor!.process(graphics);
     let lastWidth: number = this.displayInfoSingleton!.getLastWidth()!;;
     
 
-    let widthEdge: number = lastWidth -this.dropSize;;
+    let widthEdge: number = lastWidth -this.dropSize | 0;;
     
 
     let size: number = this.partInterfaceArray!.length
@@ -189,7 +191,7 @@ countedLayerInterfaceFactory= this.partInterfaceArray[index]! as CountedLayerInt
     
 layerInterface= pickedUpLayerInterfaceFactoryInterface!.getIconLayer();
     
-y= 40 +(count *this.height);
+y= 40 +(jr$imul(count, this.height)) | 0;
     
 layerInterface!.setPosition(widthEdge, y, layerInterface!.getZP());
     
@@ -201,9 +203,9 @@ countedLayerInterfaceFactory!.paint(graphics);
     
 charArray= countedLayerInterfaceFactory!.getTotalString();
     
-graphics.drawChars(charArray, 0, charArray!.length, widthEdge -countedLayerInterfaceFactory!.getXOffset(), y, 0);
+graphics.drawChars(charArray, 0, charArray!.length, (widthEdge -countedLayerInterfaceFactory!.getXOffset() | 0), y, 0);
     
-count++;
+count= count +1 | 0;
     
 
                                     }
@@ -216,7 +218,7 @@ count++;
                                     {
                                     graphics.setColor(this.countedPartsBorder);
     
-graphics.drawRect(lastWidth -(CountedLayersHudPaintable.XXStringWidth +this.dropSize), 40, CountedLayersHudPaintable.XXStringWidth +this.dropSize, (count *this.height) +3);
+graphics.drawRect((lastWidth -(CountedLayersHudPaintable.XXStringWidth +this.dropSize) | 0), 40, (CountedLayersHudPaintable.XXStringWidth +this.dropSize | 0), ((jr$imul(count, this.height)) +3 | 0));
     
 
                                     }

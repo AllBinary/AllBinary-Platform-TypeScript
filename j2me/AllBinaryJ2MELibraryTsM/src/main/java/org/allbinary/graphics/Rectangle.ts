@@ -97,7 +97,7 @@ this.point= point;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.point.getX() +this.width;
+                        return this.point.getX() +this.width | 0;
     
 }
 
@@ -107,7 +107,7 @@ this.point= point;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.point.getY() +this.height;
+                        return this.point.getY() +this.height | 0;
     
 }
 

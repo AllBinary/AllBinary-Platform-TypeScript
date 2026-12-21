@@ -32,6 +32,9 @@ import { LicensingException } from '../../../../org/allbinary/logic/system/secur
 import { StoreValidationTransformTag } from '../../../../tags/StoreValidationTransformTag.js';
 //not GWT import const StoreValidationTransformTag
 
+import { GLOBALS2 } from '../../../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
 
 
 
@@ -71,7 +74,7 @@ public constructor (){
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
                         
                                     {
                                     this.setName("Validation StoreFrontStatistics View");

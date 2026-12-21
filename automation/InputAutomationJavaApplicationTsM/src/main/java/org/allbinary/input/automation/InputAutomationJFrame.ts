@@ -20,8 +20,6 @@
 
             import { Exception } from '../../../../java/lang/Exception.js';
         
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
             import { Thread } from '../../../../java/lang/Thread.js';
         
 //not plain js import { ARunnable } 
@@ -130,6 +128,72 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { RunnableInterface } from '../../../../org/allbinary/thread/RunnableInterface.js';
 //not GWT import const RunnableInterface
 
+import { Dimension } from '../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { EventQueue } from '../../../../java/awt/EventQueue.js';
+//not GWT import const EventQueue
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { FocusAdapter } from '../../../../java/awt/event/FocusAdapter.js';
+//not GWT import const FocusAdapter
+
+import { FocusEvent } from '../../../../java/awt/event/FocusEvent.js';
+//not GWT import const FocusEvent
+
+import { WindowEvent } from '../../../../java/awt/event/WindowEvent.js';
+//not GWT import const WindowEvent
+
+import { WindowFocusListener } from '../../../../java/awt/event/WindowFocusListener.js';
+//not GWT import const WindowFocusListener
+
+import { GroupLayout } from '../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JCheckBoxMenuItem } from '../../../../javax/swing/JCheckBoxMenuItem.js';
+//not GWT import const JCheckBoxMenuItem
+
+import { JFrame } from '../../../../javax/swing/JFrame.js';
+//not GWT import const JFrame
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JList } from '../../../../javax/swing/JList.js';
+//not GWT import const JList
+
+import { JMenu } from '../../../../javax/swing/JMenu.js';
+//not GWT import const JMenu
+
+import { JMenuBar } from '../../../../javax/swing/JMenuBar.js';
+//not GWT import const JMenuBar
+
+import { JMenuItem } from '../../../../javax/swing/JMenuItem.js';
+//not GWT import const JMenuItem
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JScrollPane } from '../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { JTabbedPane } from '../../../../javax/swing/JTabbedPane.js';
+//not GWT import const JTabbedPane
+
+import { WindowConstants } from '../../../../javax/swing/WindowConstants.js';
+//not GWT import const WindowConstants
+
+import { ListSelectionEvent } from '../../../../javax/swing/event/ListSelectionEvent.js';
+//not GWT import const ListSelectionEvent
+
+import { ListSelectionListener } from '../../../../javax/swing/event/ListSelectionListener.js';
+//not GWT import const ListSelectionListener
+
 
 
 
@@ -148,50 +212,8 @@ import { RunnableInterface } from '../../../../org/allbinary/thread/RunnableInte
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JFrame } from './JFrame.js';
-//sameFolderImports - not GWT import - same folder const JFrame
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { JTabbedPane } from './JTabbedPane.js';
-//sameFolderImports - not GWT import - same folder const JTabbedPane
-import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JScrollPane } from './JScrollPane.js';
-//sameFolderImports - not GWT import - same folder const JScrollPane
-import { JList } from './JList.js';
-//sameFolderImports - not GWT import - same folder const JList
-import { JMenuBar } from './JMenuBar.js';
-//sameFolderImports - not GWT import - same folder const JMenuBar
-import { JMenu } from './JMenu.js';
-//sameFolderImports - not GWT import - same folder const JMenu
-import { JMenuItem } from './JMenuItem.js';
-//sameFolderImports - not GWT import - same folder const JMenuItem
-import { JCheckBoxMenuItem } from './JCheckBoxMenuItem.js';
-//sameFolderImports - not GWT import - same folder const JCheckBoxMenuItem
-import { Dimension } from './Dimension.js';
-//sameFolderImports - not GWT import - same folder const Dimension
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-import { WindowFocusListener } from './WindowFocusListener.js';
-//sameFolderImports - not GWT import - same folder const WindowFocusListener
-import { WindowEvent } from './WindowEvent.js';
-//sameFolderImports - not GWT import - same folder const WindowEvent
-import { FocusAdapter } from './FocusAdapter.js';
-//sameFolderImports - not GWT import - same folder const FocusAdapter
-import { FocusEvent } from './FocusEvent.js';
-//sameFolderImports - not GWT import - same folder const FocusEvent
-import { ListSelectionListener } from './ListSelectionListener.js';
-//sameFolderImports - not GWT import - same folder const ListSelectionListener
-import { ListSelectionEvent } from './ListSelectionEvent.js';
-//sameFolderImports - not GWT import - same folder const ListSelectionEvent
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { EventQueue } from './EventQueue.js';
-//sameFolderImports - not GWT import - same folder const EventQueue
-
-export class InputAutomationJFrame extends javax.swing.JFrame implements InputAutomationConfigurationModuleChangeListener, InputAutomationRobotChangeListener, HelpSetListener {
+        
+export class InputAutomationJFrame extends JFrame implements InputAutomationConfigurationModuleChangeListener, InputAutomationRobotChangeListener, HelpSetListener {
         
 
     private static INPUTAUTOMATION_JFRAME: InputAutomationJFrame;
@@ -224,7 +246,7 @@ URLGLOBALS.init(appUrlGlobals);
     
 WebappClassLoaderInfo.setLoader(appUrlGlobals!.constructor.namegetClassLoader());
     
-java.awt.EventQueue.invokeLater(new class extends ARunnable
+EventQueue.invokeLater(new class extends ARunnable
                                 {
                                 
     public run(){
@@ -237,7 +259,7 @@ java.awt.EventQueue.invokeLater(new class extends ARunnable
 
  try { logUtil!.putF("Running", this, commonStrings!.RUN);
     
-INPUTAUTOMATION_JFRAME= new InputAutomationJFrame();
+InputAutomationJFrame.INPUTAUTOMATION_JFRAME= new InputAutomationJFrame();
     
 InputRobotFactory.getInstance()!.addListener(InputAutomationJFrame.getInstance());
     
@@ -254,7 +276,7 @@ inputAutomationBundleActivatorListenerInterface!.useServices();
 
                                     }
                                 
-INPUTAUTOMATION_JFRAME.setVisible(true);
+InputAutomationJFrame.INPUTAUTOMATION_JFRAME.setVisible(true);
     
  }
  catch (caught: any) {
@@ -365,9 +387,7 @@ inputAutomationConfigurationFactory!.init(InputAutomationClientInformationFactor
                             
 this.inputAutomationModuleFactory= new InputAutomationModuleFactoryFactory(this.inputAutomationModuleConfigurations, this);
     
- = 
-.
-                    execute();
+(new JListSwingWorker(this.inputAutomationModuleJList, this.inputAutomationModuleFactory!.getListModel())).execute();
     
 this.gameRobotJTabbedPane!.setEnabledAt(1, false);
     
@@ -377,101 +397,101 @@ this.gameRobotJTabbedPane!.setSelectedIndex(0);
 
 
     initComponents(){
-this.noModuleSelectedJDialog= new javax.swing.JDialog();
+this.noModuleSelectedJDialog= new JDialog();
     
-this.noModuleSelectedJLabel= new javax.swing.JLabel();
+this.noModuleSelectedJLabel= new JLabel();
     
-this.gameRobotJTabbedPane= new javax.swing.JTabbedPane();
+this.gameRobotJTabbedPane= new JTabbedPane();
     
-this.inputAutomationModuleJPanel= new javax.swing.JPanel();
+this.inputAutomationModuleJPanel= new JPanel();
     
-this.jScrollPane1= new javax.swing.JScrollPane();
+this.jScrollPane1= new JScrollPane();
     
-this.inputAutomationModuleJList= new javax.swing.JList();
+this.inputAutomationModuleJList= new JList();
     
-this.automationModuleConfigurationJPanel= new javax.swing.JPanel();
+this.automationModuleConfigurationJPanel= new JPanel();
     
-this.mainJMenuBar= new javax.swing.JMenuBar();
+this.mainJMenuBar= new JMenuBar();
     
-this.processingJMenu= new javax.swing.JMenu();
+this.processingJMenu= new JMenu();
     
-this.startJMenuItem= new javax.swing.JMenuItem();
+this.startJMenuItem= new JMenuItem();
     
-this.stopJMenuItem= new javax.swing.JMenuItem();
+this.stopJMenuItem= new JMenuItem();
     
-this.optionsJMenu= new javax.swing.JMenu();
+this.optionsJMenu= new JMenu();
     
-this.stopOnFocusJCheckBoxMenuItem= new javax.swing.JCheckBoxMenuItem();
+this.stopOnFocusJCheckBoxMenuItem= new JCheckBoxMenuItem();
     
-this.toolsJMenu= new javax.swing.JMenu();
+this.toolsJMenu= new JMenu();
     
-this.helpJMenuItem= new javax.swing.JMenuItem();
+this.helpJMenuItem= new JMenuItem();
     
-this.updatesJMenuItem= new javax.swing.JMenuItem();
+this.updatesJMenuItem= new JMenuItem();
     
-this.subscriptionJMenuItem= new javax.swing.JMenuItem();
+this.subscriptionJMenuItem= new JMenuItem();
     
-this.modulesJMenuItem= new javax.swing.JMenuItem();
+this.modulesJMenuItem= new JMenuItem();
     
-this.aboutJMenuItem= new javax.swing.JMenuItem();
+this.aboutJMenuItem= new JMenuItem();
     
-this.noModuleSelectedJDialog!.setMinimumSize(new java.awt.Dimension(200, 100));
+this.noModuleSelectedJDialog!.setMinimumSize(new Dimension(200, 100));
     
 this.noModuleSelectedJLabel!.setText("Please Select A Module");
     
 
-    let noModuleSelectedJDialogLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.noModuleSelectedJDialog!.getContentPane());;
+    let noModuleSelectedJDialogLayout: GroupLayout = new GroupLayout(this.noModuleSelectedJDialog!.getContentPane());;
     
 this.noModuleSelectedJDialog!.getContentPane()!.setLayout(noModuleSelectedJDialogLayout);
     
-noModuleSelectedJDialogLayout!.setHorizontalGroup(noModuleSelectedJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(noModuleSelectedJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.noModuleSelectedJLabel)!.addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+noModuleSelectedJDialogLayout!.setHorizontalGroup(noModuleSelectedJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(noModuleSelectedJDialogLayout!.createSequentialGroup()!.addContainerGap()!.addComponent(this.noModuleSelectedJLabel)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
     
-noModuleSelectedJDialogLayout!.setVerticalGroup(noModuleSelectedJDialogLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.noModuleSelectedJLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE));
+noModuleSelectedJDialogLayout!.setVerticalGroup(noModuleSelectedJDialogLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.noModuleSelectedJLabel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 48, 32767));
     
-setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
     
-this.setMinimumSize(new java.awt.Dimension(325, 215));
+this.setMinimumSize(new Dimension(325, 215));
     
 setResizable(false);
     
-addWindowFocusListener(new class extends java.awt.event.WindowFocusListener
+addWindowFocusListener(new class extends WindowFocusListener
                                 {
                                 
-    public windowGainedFocus(evt: java.awt.event.WindowEvent){
+    public windowGainedFocus(evt: WindowEvent){
 formWindowGainedFocus(evt);
     
 }
 
-    public windowLostFocus(evt: java.awt.event.WindowEvent){
+    public windowLostFocus(evt: WindowEvent){
 formWindowLostFocus(evt);
     
 }
 
                                 }());
     
-addFocusListener(new class extends java.awt.event.FocusAdapter
+addFocusListener(new class extends FocusAdapter
                                 {
                                 
-    public focusGained(evt: java.awt.event.FocusEvent){
+    public focusGained(evt: FocusEvent){
 formFocusGained(evt);
     
 }
 
-    public focusLost(evt: java.awt.event.FocusEvent){
+    public focusLost(evt: FocusEvent){
 formFocusLost(evt);
     
 }
 
                                 }());
     
-this.gameRobotJTabbedPane!.setMinimumSize(new java.awt.Dimension(320, 200));
+this.gameRobotJTabbedPane!.setMinimumSize(new Dimension(320, 200));
     
-this.inputAutomationModuleJList!.setMinimumSize(new java.awt.Dimension(200, 0));
+this.inputAutomationModuleJList!.setMinimumSize(new Dimension(200, 0));
     
-this.inputAutomationModuleJList!.addListSelectionListener(new class extends javax.swing.event.ListSelectionListener
+this.inputAutomationModuleJList!.addListSelectionListener(new class extends ListSelectionListener
                                 {
                                 
-    public valueChanged(evt: javax.swing.event.ListSelectionEvent){
+    public valueChanged(evt: ListSelectionEvent){
 inputAutomationModuleJListValueChanged(evt);
     
 }
@@ -481,24 +501,24 @@ inputAutomationModuleJListValueChanged(evt);
 this.jScrollPane1!.setViewportView(this.inputAutomationModuleJList);
     
 
-    let inputAutomationModuleJPanelLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.inputAutomationModuleJPanel);;
+    let inputAutomationModuleJPanelLayout: GroupLayout = new GroupLayout(this.inputAutomationModuleJPanel);;
     
 this.inputAutomationModuleJPanel!.setLayout(inputAutomationModuleJPanelLayout);
     
-inputAutomationModuleJPanelLayout!.setHorizontalGroup(inputAutomationModuleJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(inputAutomationModuleJPanelLayout!.createSequentialGroup()!.addComponent(this.jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)!.addContainerGap(367, Short.MAX_VALUE)));
+inputAutomationModuleJPanelLayout!.setHorizontalGroup(inputAutomationModuleJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(inputAutomationModuleJPanelLayout!.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE)!.addContainerGap(367, 32767)));
     
-inputAutomationModuleJPanelLayout!.setVerticalGroup(inputAutomationModuleJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(inputAutomationModuleJPanelLayout!.createSequentialGroup()!.addComponent(this.jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)!.addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+inputAutomationModuleJPanelLayout!.setVerticalGroup(inputAutomationModuleJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(inputAutomationModuleJPanelLayout!.createSequentialGroup()!.addComponent(this.jScrollPane1, GroupLayout.PREFERRED_SIZE, 330, GroupLayout.PREFERRED_SIZE)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
     
 this.gameRobotJTabbedPane!.addTab("Modules", this.inputAutomationModuleJPanel);
     
 
-    let automationModuleConfigurationJPanelLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.automationModuleConfigurationJPanel);;
+    let automationModuleConfigurationJPanelLayout: GroupLayout = new GroupLayout(this.automationModuleConfigurationJPanel);;
     
 this.automationModuleConfigurationJPanel!.setLayout(automationModuleConfigurationJPanelLayout);
     
-automationModuleConfigurationJPanelLayout!.setHorizontalGroup(automationModuleConfigurationJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 566, Short.MAX_VALUE));
+automationModuleConfigurationJPanelLayout!.setHorizontalGroup(automationModuleConfigurationJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 566, 32767));
     
-automationModuleConfigurationJPanelLayout!.setVerticalGroup(automationModuleConfigurationJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 334, Short.MAX_VALUE));
+automationModuleConfigurationJPanelLayout!.setVerticalGroup(automationModuleConfigurationJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 334, 32767));
     
 this.gameRobotJTabbedPane!.addTab("Configuration", this.automationModuleConfigurationJPanel);
     
@@ -508,10 +528,10 @@ this.processingJMenu!.setToolTipText("Set module processing state");
     
 this.startJMenuItem!.setText(this.commonStrings!.START);
     
-this.startJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.startJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 startJMenuItemActionPerformed(evt);
     
 }
@@ -522,10 +542,10 @@ this.processingJMenu!.add(this.startJMenuItem);
     
 this.stopJMenuItem!.setText("Stop");
     
-this.stopJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.stopJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 stopJMenuItemActionPerformed(evt);
     
 }
@@ -538,10 +558,10 @@ this.mainJMenuBar!.add(this.processingJMenu);
     
 this.optionsJMenu!.setText("Options");
     
-this.optionsJMenu!.addActionListener(new class extends java.awt.event.ActionListener
+this.optionsJMenu!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 optionsJMenuActionPerformed(evt);
     
 }
@@ -554,10 +574,10 @@ this.stopOnFocusJCheckBoxMenuItem!.setEnabled(false);
     
 this.stopOnFocusJCheckBoxMenuItem!.setLabel("Stop Module On Focus");
     
-this.stopOnFocusJCheckBoxMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.stopOnFocusJCheckBoxMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 stopOnFocusJCheckBoxMenuItemActionPerformed(evt);
     
 }
@@ -572,10 +592,10 @@ this.toolsJMenu!.setText("Help");
     
 this.helpJMenuItem!.setText("Help");
     
-this.helpJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.helpJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 helpJMenuItemActionPerformed(evt);
     
 }
@@ -586,10 +606,10 @@ this.toolsJMenu!.add(this.helpJMenuItem);
     
 this.updatesJMenuItem!.setText("Updates");
     
-this.updatesJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.updatesJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 updatesJMenuItemActionPerformed(evt);
     
 }
@@ -600,10 +620,10 @@ this.toolsJMenu!.add(this.updatesJMenuItem);
     
 this.subscriptionJMenuItem!.setText("Subscription");
     
-this.subscriptionJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.subscriptionJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 subscriptionJMenuItemActionPerformed(evt);
     
 }
@@ -614,10 +634,10 @@ this.toolsJMenu!.add(this.subscriptionJMenuItem);
     
 this.modulesJMenuItem!.setText("Module Manager");
     
-this.modulesJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.modulesJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 modulesJMenuItemActionPerformed(evt);
     
 }
@@ -628,10 +648,10 @@ this.toolsJMenu!.add(this.modulesJMenuItem);
     
 this.aboutJMenuItem!.setText("About");
     
-this.aboutJMenuItem!.addActionListener(new class extends java.awt.event.ActionListener
+this.aboutJMenuItem!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 aboutJMenuItemActionPerformed(evt);
     
 }
@@ -645,20 +665,20 @@ this.mainJMenuBar!.add(this.toolsJMenu);
 setJMenuBar(this.mainJMenuBar);
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(getContentPane());;
+    let layout: GroupLayout = new GroupLayout(getContentPane());;
     
 getContentPane()!.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.gameRobotJTabbedPane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 571, 32767));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.gameRobotJTabbedPane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 359, Short.MAX_VALUE));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.gameRobotJTabbedPane, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 359, 32767));
     
 pack();
     
 }
 
 
-    subscriptionJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    subscriptionJMenuItemActionPerformed(evt: ActionEvent){
 
  try { Desktop.getDesktop()!.browse(this.uri);
     
@@ -676,7 +696,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "subscriptionJMenuItemAct
 }
 
 
-    updatesJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    updatesJMenuItemActionPerformed(evt: ActionEvent){
 
  try { Desktop.getDesktop()!.browse(this.uri);
     
@@ -694,7 +714,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "updatesJMenuItemActionPe
 }
 
 
-    aboutJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    aboutJMenuItemActionPerformed(evt: ActionEvent){
 
     let textJDialog: JDialog = new BasicTextJDialog("Copyright (c) 2002-2007 AllBinary");;
     
@@ -705,7 +725,7 @@ textJDialog!.setLocationRelativeTo(this);
 }
 
 
-    modulesJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    modulesJMenuItemActionPerformed(evt: ActionEvent){
 
  try { new DesktopBundle().start();
     
@@ -723,27 +743,27 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "modulesJMenuItemActionPe
 }
 
 
-    helpJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    helpJMenuItemActionPerformed(evt: ActionEvent){
 JavaHelpUtil.getInstance()!.show(this.helpSet);
     
 }
 
 
-    stopOnFocusJCheckBoxMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    stopOnFocusJCheckBoxMenuItemActionPerformed(evt: ActionEvent){
 }
 
 
-    optionsJMenuActionPerformed(evt: java.awt.event.ActionEvent){
+    optionsJMenuActionPerformed(evt: ActionEvent){
 }
 
 
-    formWindowLostFocus(evt: java.awt.event.WindowEvent){
+    formWindowLostFocus(evt: WindowEvent){
 this.logUtil!.putF("Nothing", this, "focusLost");
     
 }
 
 
-    formWindowGainedFocus(evt: java.awt.event.WindowEvent){
+    formWindowGainedFocus(evt: WindowEvent){
 
                         if(this.stopOnFocusJCheckBoxMenuItem!.isSelected())
                         
@@ -767,15 +787,15 @@ this.logUtil!.putF("Nothing", this, "focusLost");
 }
 
 
-    formFocusLost(evt: java.awt.event.FocusEvent){
+    formFocusLost(evt: FocusEvent){
 }
 
 
-    formFocusGained(evt: java.awt.event.FocusEvent){
+    formFocusGained(evt: FocusEvent){
 }
 
 
-    inputAutomationModuleJListValueChanged(evt: javax.swing.event.ListSelectionEvent){
+    inputAutomationModuleJListValueChanged(evt: ListSelectionEvent){
 
  try { 
     let gameAutomationRobotModuleNameString: string = this.inputAutomationModuleJList!.getSelectedValue() as string;;
@@ -791,11 +811,11 @@ this.logUtil!.putF("Nothing", this, "focusLost");
 this.getAutomationModuleConfigurationJPanel()!.removeAll();
     
 
-    let layout: javax.swing.GroupLayout = this.getAutomationModuleConfigurationJPanel()!.getLayout() as javax.swing.GroupLayout;;
+    let layout: GroupLayout = this.getAutomationModuleConfigurationJPanel()!.getLayout() as GroupLayout;;
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 395, Short.MAX_VALUE)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 395, 32767)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 256, Short.MAX_VALUE)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 256, 32767)!.addComponent(this.inputAutomationModuleInterface!.getConfigurationJPanel(), GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE));
     
 this.gameRobotJTabbedPane!.setEnabledAt(1, true);
     
@@ -826,7 +846,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "gameAutomationRobotModul
 }
 
 
-    stopJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    stopJMenuItemActionPerformed(evt: ActionEvent){
 
                         if(this.runnableInterface != 
                                     null
@@ -849,7 +869,7 @@ this.noModuleSelectedJDialog!.setLocationRelativeTo(this);
 }
 
 
-    startJMenuItemActionPerformed(evt: java.awt.event.ActionEvent){
+    startJMenuItemActionPerformed(evt: ActionEvent){
 
  try { this.logUtil!.putF("Starting", this, "startJMenuItemActionPerformed");
     
@@ -869,7 +889,7 @@ this.noModuleSelectedJDialog!.setLocationRelativeTo(this);
                                     {
                                     this.thread= new Thread(this.runnableInterface);
     
-this.thread.setPriority(Thread.MIN_PRIORITY +1);
+this.thread.setPriority((Thread.MIN_PRIORITY +1 | 0));
     
 this.thread.start();
     
@@ -913,7 +933,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "startJMenuItemActionPerf
 }
 
 
-    public getAutomationModuleConfigurationJPanel(): javax.swing.JPanel{
+    public getAutomationModuleConfigurationJPanel(): JPanel{
 
 
 
@@ -923,7 +943,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "startJMenuItemActionPerf
 }
 
 
-    public setAutomationModuleConfigurationJPanel(automationModuleConfigurationJPanel: javax.swing.JPanel){
+    public setAutomationModuleConfigurationJPanel(automationModuleConfigurationJPanel: JPanel){
 this.automationModuleConfigurationJPanel= automationModuleConfigurationJPanel;
     
 }
@@ -1031,7 +1051,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "onAdd", e);
     let inputAutomationConfiguration: InputAutomationConfiguration = InputAutomationConfigurationFactory.getInstance()!.inputAutomationConfiguration;;
     
 
-    let inputAutomationModuleConfigurationList: java.util.List<InputAutomationModuleConfiguration> = inputAutomationConfiguration!.getInputAutomationModuleConfigurationList()!;;
+    let inputAutomationModuleConfigurationList: List<InputAutomationModuleConfiguration> = inputAutomationConfiguration!.getInputAutomationModuleConfigurationList()!;;
     
 
                         if(inputAutomationModuleConfigurationList == 
@@ -1076,43 +1096,43 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "onRemove", e);
 }
 
 
-    private aboutJMenuItem: javax.swing.JMenuItem;
+    private aboutJMenuItem: JMenuItem;
 
-    private automationModuleConfigurationJPanel: javax.swing.JPanel;
+    private automationModuleConfigurationJPanel: JPanel;
 
-    private gameRobotJTabbedPane: javax.swing.JTabbedPane;
+    private gameRobotJTabbedPane: JTabbedPane;
 
-    private helpJMenuItem: javax.swing.JMenuItem;
+    private helpJMenuItem: JMenuItem;
 
-    private inputAutomationModuleJList: javax.swing.JList;
+    private inputAutomationModuleJList: JList;
 
-    private inputAutomationModuleJPanel: javax.swing.JPanel;
+    private inputAutomationModuleJPanel: JPanel;
 
-    private jScrollPane1: javax.swing.JScrollPane;
+    private jScrollPane1: JScrollPane;
 
-    private mainJMenuBar: javax.swing.JMenuBar;
+    private mainJMenuBar: JMenuBar;
 
-    private modulesJMenuItem: javax.swing.JMenuItem;
+    private modulesJMenuItem: JMenuItem;
 
-    private noModuleSelectedJDialog: javax.swing.JDialog;
+    private noModuleSelectedJDialog: JDialog;
 
-    private noModuleSelectedJLabel: javax.swing.JLabel;
+    private noModuleSelectedJLabel: JLabel;
 
-    private optionsJMenu: javax.swing.JMenu;
+    private optionsJMenu: JMenu;
 
-    private processingJMenu: javax.swing.JMenu;
+    private processingJMenu: JMenu;
 
-    private startJMenuItem: javax.swing.JMenuItem;
+    private startJMenuItem: JMenuItem;
 
-    private stopJMenuItem: javax.swing.JMenuItem;
+    private stopJMenuItem: JMenuItem;
 
-    private stopOnFocusJCheckBoxMenuItem: javax.swing.JCheckBoxMenuItem;
+    private stopOnFocusJCheckBoxMenuItem: JCheckBoxMenuItem;
 
-    private subscriptionJMenuItem: javax.swing.JMenuItem;
+    private subscriptionJMenuItem: JMenuItem;
 
-    private toolsJMenu: javax.swing.JMenu;
+    private toolsJMenu: JMenu;
 
-    private updatesJMenuItem: javax.swing.JMenuItem;
+    private updatesJMenuItem: JMenuItem;
 
 }
 

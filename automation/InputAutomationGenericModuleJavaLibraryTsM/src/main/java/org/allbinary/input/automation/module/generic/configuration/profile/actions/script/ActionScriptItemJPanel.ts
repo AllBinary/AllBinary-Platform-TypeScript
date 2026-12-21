@@ -18,8 +18,21 @@
         
 
 
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
+import { Dimension } from '../../../../../../../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { GridLayout } from '../../../../../../../../../../java/awt/GridLayout.js';
+//not GWT import const GridLayout
+
+import { GroupLayout } from '../../../../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JPanel } from '../../../../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { LayoutStyle } from '../../../../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -38,16 +51,8 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { GridLayout } from './GridLayout.js';
-//sameFolderImports - not GWT import - same folder const GridLayout
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-import { Dimension } from './Dimension.js';
-//sameFolderImports - not GWT import - same folder const Dimension
-
-export class ActionScriptItemJPanel extends javax.swing.JPanel {
+        
+export class ActionScriptItemJPanel extends JPanel {
         
 
 public constructor (){
@@ -58,7 +63,7 @@ public constructor (){
 }
 
 
-    public getNewActionScriptInputJPanel(): javax.swing.JPanel{
+    public getNewActionScriptInputJPanel(): JPanel{
 
 
 
@@ -68,13 +73,13 @@ public constructor (){
 }
 
 
-    public setNewActionScriptInputJPanel(newActionScriptInputJPanel: javax.swing.JPanel){
+    public setNewActionScriptInputJPanel(newActionScriptInputJPanel: JPanel){
 this.newActionScriptInputJPanel= newActionScriptInputJPanel;
     
 }
 
 
-    public getRemoveJPanel(): javax.swing.JPanel{
+    public getRemoveJPanel(): JPanel{
 
 
 
@@ -84,13 +89,13 @@ this.newActionScriptInputJPanel= newActionScriptInputJPanel;
 }
 
 
-    public setRemoveJPanel(removeJPanel: javax.swing.JPanel){
+    public setRemoveJPanel(removeJPanel: JPanel){
 this.removeJPanel= removeJPanel;
     
 }
 
 
-    public getScriptItemJPanel(): javax.swing.JPanel{
+    public getScriptItemJPanel(): JPanel{
 
 
 
@@ -100,13 +105,13 @@ this.removeJPanel= removeJPanel;
 }
 
 
-    public setScriptItemJPanel(scriptItemJPanel: javax.swing.JPanel){
+    public setScriptItemJPanel(scriptItemJPanel: JPanel){
 this.scriptItemJPanel= scriptItemJPanel;
     
 }
 
 
-    public getNewActionScriptConditionJPanel(): javax.swing.JPanel{
+    public getNewActionScriptConditionJPanel(): JPanel{
 
 
 
@@ -116,13 +121,13 @@ this.scriptItemJPanel= scriptItemJPanel;
 }
 
 
-    public setNewActionScriptConditionJPanel(newActionScriptConditionJPanel: javax.swing.JPanel){
+    public setNewActionScriptConditionJPanel(newActionScriptConditionJPanel: JPanel){
 this.newActionScriptConditionJPanel= newActionScriptConditionJPanel;
     
 }
 
 
-    public getChildActionScriptConditionJPanel(): javax.swing.JPanel{
+    public getChildActionScriptConditionJPanel(): JPanel{
 
 
 
@@ -132,63 +137,63 @@ this.newActionScriptConditionJPanel= newActionScriptConditionJPanel;
 }
 
 
-    public setChildActionScriptConditionJPanel(childActionScriptConditionJPanel: javax.swing.JPanel){
+    public setChildActionScriptConditionJPanel(childActionScriptConditionJPanel: JPanel){
 this.childActionScriptConditionJPanel= childActionScriptConditionJPanel;
     
 }
 
 
     initComponents(){
-this.newActionScriptInputJPanel= new javax.swing.JPanel();
+this.newActionScriptInputJPanel= new JPanel();
     
-this.childActionScriptConditionJPanel= new javax.swing.JPanel();
+this.childActionScriptConditionJPanel= new JPanel();
     
-this.newActionScriptConditionJPanel= new javax.swing.JPanel();
+this.newActionScriptConditionJPanel= new JPanel();
     
-this.scriptItemJPanel= new javax.swing.JPanel();
+this.scriptItemJPanel= new JPanel();
     
-this.removeJPanel= new javax.swing.JPanel();
+this.removeJPanel= new JPanel();
     
-this.newActionScriptInputJPanel!.setLayout(new java.awt.GridLayout(1, 0));
+this.newActionScriptInputJPanel!.setLayout(new GridLayout(1, 0));
     
 
-    let childActionScriptConditionJPanelLayout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this.childActionScriptConditionJPanel);;
+    let childActionScriptConditionJPanelLayout: GroupLayout = new GroupLayout(this.childActionScriptConditionJPanel);;
     
 this.childActionScriptConditionJPanel!.setLayout(childActionScriptConditionJPanelLayout);
     
-childActionScriptConditionJPanelLayout!.setHorizontalGroup(childActionScriptConditionJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 229, Short.MAX_VALUE));
+childActionScriptConditionJPanelLayout!.setHorizontalGroup(childActionScriptConditionJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 229, 32767));
     
-childActionScriptConditionJPanelLayout!.setVerticalGroup(childActionScriptConditionJPanelLayout!.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGap(0, 8, Short.MAX_VALUE));
+childActionScriptConditionJPanelLayout!.setVerticalGroup(childActionScriptConditionJPanelLayout!.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGap(0, 8, 32767));
     
-this.newActionScriptConditionJPanel!.setLayout(new java.awt.GridLayout(1, 0));
+this.newActionScriptConditionJPanel!.setLayout(new GridLayout(1, 0));
     
-this.scriptItemJPanel!.setLayout(new java.awt.GridLayout(1, 1));
+this.scriptItemJPanel!.setLayout(new GridLayout(1, 1));
     
-this.removeJPanel!.setLayout(new java.awt.GridLayout(1, 1));
+this.removeJPanel!.setLayout(new GridLayout(1, 1));
     
-this.removeJPanel!.setMinimumSize(new java.awt.Dimension(30, 20));
+this.removeJPanel!.setMinimumSize(new Dimension(30, 20));
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.scriptItemJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.removeJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE))!.addComponent(this.newActionScriptInputJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)!.addComponent(this.newActionScriptConditionJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)!.addComponent(this.childActionScriptConditionJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.scriptItemJPanel, GroupLayout.PREFERRED_SIZE, 167, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.removeJPanel, GroupLayout.DEFAULT_SIZE, 56, 32767))!.addComponent(this.newActionScriptInputJPanel, GroupLayout.DEFAULT_SIZE, 229, 32767)!.addComponent(this.newActionScriptConditionJPanel, GroupLayout.DEFAULT_SIZE, 229, 32767)!.addComponent(this.childActionScriptConditionJPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.scriptItemJPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)!.addComponent(this.removeJPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.childActionScriptConditionJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newActionScriptConditionJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newActionScriptInputJPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.scriptItemJPanel, GroupLayout.DEFAULT_SIZE, 31, 32767)!.addComponent(this.removeJPanel, GroupLayout.Alignment.TRAILING, GroupLayout.DEFAULT_SIZE, 31, 32767))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.childActionScriptConditionJPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newActionScriptConditionJPanel, GroupLayout.PREFERRED_SIZE, 28, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.newActionScriptInputJPanel, GroupLayout.PREFERRED_SIZE, 30, GroupLayout.PREFERRED_SIZE)));
     
 }
 
 
-    private childActionScriptConditionJPanel: javax.swing.JPanel;
+    private childActionScriptConditionJPanel: JPanel;
 
-    private newActionScriptConditionJPanel: javax.swing.JPanel;
+    private newActionScriptConditionJPanel: JPanel;
 
-    private newActionScriptInputJPanel: javax.swing.JPanel;
+    private newActionScriptInputJPanel: JPanel;
 
-    private removeJPanel: javax.swing.JPanel;
+    private removeJPanel: JPanel;
 
-    private scriptItemJPanel: javax.swing.JPanel;
+    private scriptItemJPanel: JPanel;
 
 }
 

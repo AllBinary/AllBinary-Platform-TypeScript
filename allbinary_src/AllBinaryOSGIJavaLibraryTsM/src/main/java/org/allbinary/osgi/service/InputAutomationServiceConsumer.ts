@@ -71,6 +71,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { OSGIServiceUtil } from './OSGIServiceUtil.js';
 //sameFolderImports - not GWT import - same folder const OSGIServiceUtil
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InputAutomationServiceConsumer
             extends Object
          {
@@ -126,7 +129,7 @@ this.logUtil!.putF("Processing " +vector.size() +" Services", this, this.commonS
 osgiServiceInterface= vector.get(index) as OSGIServiceInterface;
     
 
-                        if(!getOsgiServiceVisitorInterface()!.visit(osgiServiceInterface))
+                        if(!jr$bool(this.getOsgiServiceVisitorInterface()!.visit(osgiServiceInterface)))
                         
                                     {
                                     

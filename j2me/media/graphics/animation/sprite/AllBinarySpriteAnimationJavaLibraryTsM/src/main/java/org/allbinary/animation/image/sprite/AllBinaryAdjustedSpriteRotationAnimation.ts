@@ -72,7 +72,7 @@ this.dy= dy;
 
 
     public paintXY(g: Graphics, x: number, y: number){
-this.sprite.setPosition(x +this.dx, y +this.dy);
+this.sprite.setPosition((x +this.dx | 0), (y +this.dy | 0));
     
 this.paint(g);
     

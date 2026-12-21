@@ -118,6 +118,9 @@ import { ColorAtActionScriptConditionJPanel } from './ColorAtActionScriptConditi
 import { ColorAtActionScriptConditionData } from './ColorAtActionScriptConditionData.js';
 //sameFolderImports - not GWT import - same folder const ColorAtActionScriptConditionData
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondition implements ColorAtActionScriptConditionInterface {
         
 
@@ -168,7 +171,7 @@ this.point= new Point(0, 0);
                                     
     let locationX: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.point.x= Integer.valueOf(locationX);
+this.point.x= jr$int(Integer.valueOf(locationX));
     
 
                                     }
@@ -180,7 +183,7 @@ this.point.x= Integer.valueOf(locationX);
                                     
     let locationY: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.point.y= Integer.valueOf(locationY);
+this.point.y= jr$int(Integer.valueOf(locationY));
     
 
                                     }
@@ -192,7 +195,7 @@ this.point.y= Integer.valueOf(locationY);
                                     
     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.getColorRangeInterface()!.setMinRed(string.valueOf());
+this.getColorRangeInterface()!.setMinRed(jr$int(Integer.valueOf(string)));
     
 
                                     }
@@ -204,7 +207,7 @@ this.getColorRangeInterface()!.setMinRed(string.valueOf());
                                     
     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.getColorRangeInterface()!.setMaxRed(string.valueOf());
+this.getColorRangeInterface()!.setMaxRed(jr$int(Integer.valueOf(string)));
     
 
                                     }
@@ -216,7 +219,7 @@ this.getColorRangeInterface()!.setMaxRed(string.valueOf());
                                     
     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.getColorRangeInterface()!.setMinGreen(string.valueOf());
+this.getColorRangeInterface()!.setMinGreen(jr$int(Integer.valueOf(string)));
     
 
                                     }
@@ -228,7 +231,7 @@ this.getColorRangeInterface()!.setMinGreen(string.valueOf());
                                     
     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.getColorRangeInterface()!.setMaxGreen(string.valueOf());
+this.getColorRangeInterface()!.setMaxGreen(jr$int(Integer.valueOf(string)));
     
 
                                     }
@@ -240,7 +243,7 @@ this.getColorRangeInterface()!.setMaxGreen(string.valueOf());
                                     
     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.getColorRangeInterface()!.setMinBlue(string.valueOf());
+this.getColorRangeInterface()!.setMinBlue(jr$int(Integer.valueOf(string)));
     
 
                                     }
@@ -252,7 +255,7 @@ this.getColorRangeInterface()!.setMinBlue(string.valueOf());
                                     
     let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
     
-this.getColorRangeInterface()!.setMaxBlue(string.valueOf());
+this.getColorRangeInterface()!.setMaxBlue(jr$int(Integer.valueOf(string)));
     
 
                                     }

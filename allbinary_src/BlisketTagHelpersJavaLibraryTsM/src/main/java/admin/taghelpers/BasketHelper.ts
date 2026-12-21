@@ -45,6 +45,12 @@ import { WeblisketSession } from '../../org/allbinary/logic/communication/http/r
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -65,6 +71,9 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { TagHelper } from './TagHelper.js';
 //sameFolderImports - not GWT import - same folder const TagHelper
+
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class BasketHelper extends TagHelper {
         
@@ -113,7 +122,7 @@ this.weblisketSession= new WeblisketSession(hashMap, pageContext);
     let basket: BasketInterface = this.weblisketSession!.getOrder()!.getBasket()!;;
     
 
-                        if(basket.getNumberOfItems()!.intValue() <= 0)
+                        if(jr$int(basket.getNumberOfItems()) <= 0)
                         
                                     {
                                     
@@ -141,7 +150,7 @@ this.weblisketSession= new WeblisketSession(hashMap, pageContext);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "isBasketEmpty()", e);

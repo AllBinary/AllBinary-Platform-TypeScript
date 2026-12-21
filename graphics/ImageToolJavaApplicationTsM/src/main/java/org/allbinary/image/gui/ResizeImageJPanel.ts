@@ -26,8 +26,6 @@
         
             import { Float } from '../../../../java/lang/Float.js';
         
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
             import { Thread } from '../../../../java/lang/Thread.js';
         
 import { BufferedImage } from '../../../../java/awt/image/BufferedImage.js';
@@ -62,6 +60,39 @@ import { ImageUtil } from '../../../../org/allbinary/media/image/ImageUtil.js';
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { Dimension } from '../../../../java/awt/Dimension.js';
+//not GWT import const Dimension
+
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { DefaultComboBoxModel } from '../../../../javax/swing/DefaultComboBoxModel.js';
+//not GWT import const DefaultComboBoxModel
+
+import { GroupLayout } from '../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JComboBox } from '../../../../javax/swing/JComboBox.js';
+//not GWT import const JComboBox
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JTextField } from '../../../../javax/swing/JTextField.js';
+//not GWT import const JTextField
+
+import { LayoutStyle } from '../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -80,28 +111,13 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { DefaultComboBoxModel } from './DefaultComboBoxModel.js';
-//sameFolderImports - not GWT import - same folder const DefaultComboBoxModel
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { JComboBox } from './JComboBox.js';
-//sameFolderImports - not GWT import - same folder const JComboBox
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { JTextField } from './JTextField.js';
-//sameFolderImports - not GWT import - same folder const JTextField
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
-import { Dimension } from './Dimension.js';
-//sameFolderImports - not GWT import - same folder const Dimension
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
+        
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
-export class ResizeImageJPanel extends javax.swing.JPanel implements ImageProcessorInputCompositeInterface {
+export class ResizeImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -116,7 +132,7 @@ public constructor (imageProcessorInput: ImageProcessorInput){
 
                             //For kotlin this is before the body of the constructor.
                     
-initComponents();
+this.initComponents();
     
 this.imageProcessorInput= imageProcessorInput;
     
@@ -136,7 +152,7 @@ numberStringArray[index]= index.toString();
     
 }
 
-this.jComboBox1!.setModel(new javax.swing.DefaultComboBoxModel(numberStringArray));
+this.jComboBox1!.setModel(new DefaultComboBoxModel(numberStringArray));
     
 
     let araster: Raster = this.imageProcessorInput!.getBufferedImageArray()[0]!.getAlphaRaster()!;;
@@ -191,19 +207,19 @@ new class extends Thread
             ;;
     
 
-                        if(percentAsFloat!.intValue() !=  -1)
+                        if(jr$d2i(jr$num(percentAsFloat)) !=   -1)
                         
                                     {
-                                    generatedBufferedImageArray= imageUtil!.createBufferedImage2(imageProcessorInput!.getBufferedImageArray(), percentAsFloat, true);
+                                    generatedBufferedImageArray= imageUtil!.createBufferedImage2(imageProcessorInput!.getBufferedImageArray(), jr$num(percentAsFloat), true);
     
 
                                     }
                                 
                              else 
-                        if(percent.intValue() !=  -1)
+                        if(jr$int(percent) !=   -1)
                         
                                     {
-                                    generatedBufferedImageArray= imageUtil!.createBufferedImageForResize(imageProcessorInput!.getBufferedImageArray(), percent, true);
+                                    generatedBufferedImageArray= imageUtil!.createBufferedImageForResize(imageProcessorInput!.getBufferedImageArray(), jr$int(percent), true);
     
 
                                     }
@@ -215,7 +231,7 @@ new class extends Thread
 
     let height: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField2!.getText() as string)!;;
     
-generatedBufferedImageArray= imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), width, height, true);
+generatedBufferedImageArray= imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), jr$int(width), jr$int(height), true);
     
 
                         }
@@ -360,9 +376,9 @@ new class extends Thread
         {
 bufferedImage= bufferedImageArray[0]!;
     
-outer$ResizeImageJPanel.jTextField1!.setText(bufferedImage!.getWidth() /16 *16.toString());
+outer$ResizeImageJPanel.jTextField1!.setText((bufferedImage!.getWidth() /16 | 0) *16.toString());
     
-outer$ResizeImageJPanel.jTextField2!.setText(bufferedImage!.getHeight() /16 *16.toString());
+outer$ResizeImageJPanel.jTextField2!.setText((bufferedImage!.getHeight() /16 | 0) *16.toString());
     
 }
 
@@ -416,9 +432,9 @@ new class extends Thread
         {
 bufferedImage= bufferedImageArray[0]!;
     
-outer$ResizeImageJPanel.jTextField1!.setText(((bufferedImage!.getWidth() /16) +1) *16.toString());
+outer$ResizeImageJPanel.jTextField1!.setText(((((bufferedImage!.getWidth() /16 | 0)) +1) *16 | 0).toString());
     
-outer$ResizeImageJPanel.jTextField2!.setText(((bufferedImage!.getHeight() /16) +1) *16.toString());
+outer$ResizeImageJPanel.jTextField2!.setText(((((bufferedImage!.getHeight() /16 | 0)) +1) *16 | 0).toString());
     
 }
 
@@ -459,40 +475,40 @@ this.imageProcessorInput= imageProcessorInput;
 
 
     initComponents(){
-this.jLabel1= new javax.swing.JLabel();
+this.jLabel1= new JLabel();
     
-this.jComboBox1= new javax.swing.JComboBox();
+this.jComboBox1= new JComboBox();
     
-this.aboveJButton= new javax.swing.JButton();
+this.aboveJButton= new JButton();
     
-this.jTextField1= new javax.swing.JTextField();
+this.jTextField1= new JTextField();
     
-this.jLabel2= new javax.swing.JLabel();
+this.jLabel2= new JLabel();
     
-this.jLabel3= new javax.swing.JLabel();
+this.jLabel3= new JLabel();
     
-this.jTextField2= new javax.swing.JTextField();
+this.jTextField2= new JTextField();
     
-this.updateJButton= new javax.swing.JButton();
+this.updateJButton= new JButton();
     
-this.floatPercentJTextField= new javax.swing.JTextField();
+this.floatPercentJTextField= new JTextField();
     
-this.adjustFor16AboveJButton= new javax.swing.JButton();
+this.adjustFor16AboveJButton= new JButton();
     
-this.adjustFor16BelowJButton= new javax.swing.JButton();
+this.adjustFor16BelowJButton= new JButton();
     
 this.jLabel1!.setText("Percent:");
     
-this.jComboBox1!.setModel(new javax.swing.DefaultComboBoxModel([
+this.jComboBox1!.setModel(new DefaultComboBoxModel([
 "Item 1","Item 2","Item 3","Item 4"
                                                 ]));
     
 this.aboveJButton!.setText("Process");
     
-this.aboveJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.aboveJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 aboveJButtonActionPerformed(evt);
     
 }
@@ -505,10 +521,10 @@ this.jLabel3!.setText("Height:");
     
 this.updateJButton!.setText("Update");
     
-this.updateJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.updateJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 updateJButtonActionPerformed(evt);
     
 }
@@ -517,14 +533,14 @@ updateJButtonActionPerformed(evt);
     
 this.floatPercentJTextField!.setText("-1.000000");
     
-this.floatPercentJTextField!.setMinimumSize(new java.awt.Dimension(120, 22));
+this.floatPercentJTextField!.setMinimumSize(new Dimension(120, 22));
     
 this.adjustFor16AboveJButton!.setText("Adjust for 16 Above");
     
-this.adjustFor16AboveJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.adjustFor16AboveJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 adjustFor16AboveJButtonActionPerformed(evt);
     
 }
@@ -533,10 +549,10 @@ adjustFor16AboveJButtonActionPerformed(evt);
     
 this.adjustFor16BelowJButton!.setText("Adjust for 16 Below");
     
-this.adjustFor16BelowJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.adjustFor16BelowJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 adjustFor16BelowJButtonActionPerformed(evt);
     
 }
@@ -544,62 +560,62 @@ adjustFor16BelowJButtonActionPerformed(evt);
                                 }());
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel1)!.addComponent(this.jLabel2)!.addComponent(this.jLabel3))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)!.addComponent(this.jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addComponent(this.jTextField1)!.addComponent(this.jTextField2))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addComponent(this.floatPercentJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.adjustFor16AboveJButton)!.addComponent(this.adjustFor16BelowJButton))!.addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))!.addGroup(layout.createSequentialGroup()!.addComponent(this.updateJButton)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.aboveJButton)!.addGap(0, 250, Short.MAX_VALUE)));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.jLabel1)!.addComponent(this.jLabel2)!.addComponent(this.jLabel3))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)!.addComponent(this.jComboBox1, 0, GroupLayout.DEFAULT_SIZE, 32767)!.addComponent(this.jTextField1)!.addComponent(this.jTextField2))!.addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addComponent(this.floatPercentJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.adjustFor16AboveJButton)!.addComponent(this.adjustFor16BelowJButton))!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767))!.addGroup(layout.createSequentialGroup()!.addComponent(this.updateJButton)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.aboveJButton)!.addGap(0, 250, 32767)));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.floatPercentJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2)!.addComponent(this.adjustFor16AboveJButton))!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel3)!.addComponent(this.jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)!.addComponent(this.adjustFor16BelowJButton))!.addGap(18, 18, 18)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.aboveJButton)!.addComponent(this.updateJButton))!.addContainerGap(175, Short.MAX_VALUE)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addContainerGap()!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.jComboBox1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.floatPercentJTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jTextField1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.jLabel2)!.addComponent(this.adjustFor16AboveJButton))!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel3)!.addComponent(this.jTextField2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addComponent(this.adjustFor16BelowJButton))!.addGap(18, 18, 18)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.aboveJButton)!.addComponent(this.updateJButton))!.addContainerGap(175, 32767)));
     
 }
 
 
-    aboveJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    aboveJButtonActionPerformed(evt: ActionEvent){
 this.process();
     
 }
 
 
-    updateJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    updateJButtonActionPerformed(evt: ActionEvent){
 this.update();
     
 }
 
 
-    adjustFor16AboveJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    adjustFor16AboveJButtonActionPerformed(evt: ActionEvent){
 this.updateFor16Above();
     
 }
 
 
-    adjustFor16BelowJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    adjustFor16BelowJButtonActionPerformed(evt: ActionEvent){
 this.updateFor16Below();
     
 }
 
 
-    private aboveJButton: javax.swing.JButton;
+    private aboveJButton: JButton;
 
-    private adjustFor16AboveJButton: javax.swing.JButton;
+    private adjustFor16AboveJButton: JButton;
 
-    private adjustFor16BelowJButton: javax.swing.JButton;
+    private adjustFor16BelowJButton: JButton;
 
-    private floatPercentJTextField: javax.swing.JTextField;
+    private floatPercentJTextField: JTextField;
 
-    private jComboBox1: javax.swing.JComboBox<string>;
+    private jComboBox1: JComboBox<string>;
 
-    private jLabel1: javax.swing.JLabel;
+    private jLabel1: JLabel;
 
-    private jLabel2: javax.swing.JLabel;
+    private jLabel2: JLabel;
 
-    private jLabel3: javax.swing.JLabel;
+    private jLabel3: JLabel;
 
-    private jTextField1: javax.swing.JTextField;
+    private jTextField1: JTextField;
 
-    private jTextField2: javax.swing.JTextField;
+    private jTextField2: JTextField;
 
-    private updateJButton: javax.swing.JButton;
+    private updateJButton: JButton;
 
 }
 

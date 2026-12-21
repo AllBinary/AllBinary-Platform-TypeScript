@@ -258,10 +258,10 @@ super.process(layerManager);
     let allBinaryTiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
     
 
-    let x: number = point.getX() +allBinaryTiledLayer!.getXP();;
+    let x: number = point.getX() +allBinaryTiledLayer!.getXP() | 0;;
     
 
-    let y: number = point.getY() +allBinaryTiledLayer!.getYP();;
+    let y: number = point.getY() +allBinaryTiledLayer!.getYP() | 0;;
     
 
     let geographicMapCellPosition: GeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXY(x, y)!;;

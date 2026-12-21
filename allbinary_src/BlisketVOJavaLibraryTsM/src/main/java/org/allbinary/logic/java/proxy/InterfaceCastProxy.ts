@@ -28,6 +28,9 @@ import { Method } from '../../../../../java/lang/reflect/Method.js';
 import { Proxy } from '../../../../../java/lang/reflect/Proxy.js';
 //not GWT import const Proxy
 
+import { InvocationHandler } from '../../../../../java/lang/reflect/InvocationHandler.js';
+//not GWT import const InvocationHandler
+
 
 
 
@@ -46,12 +49,10 @@ import { Proxy } from '../../../../../java/lang/reflect/Proxy.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { InvocationHandler } from './InvocationHandler.js';
-//sameFolderImports - not GWT import - same folder const InvocationHandler
-
+        
 export class InterfaceCastProxy
             extends Object
-         implements java.lang.reflect.InvocationHandler {
+         implements InvocationHandler {
         
 
     public static newInstance(anyType: any): any{
@@ -85,7 +86,7 @@ private constructor (anyType: any){
     
 
                         if(!realMethod!.isAccessible())
-                        realMethod!.setAccessible(true)
+                        realMethod!.setAccessible(true);
 
 
 

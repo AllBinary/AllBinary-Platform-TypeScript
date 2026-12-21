@@ -66,6 +66,12 @@ import { StringValidationUtil } from '../../../../../org/allbinary/logic/string/
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -85,6 +91,10 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class Password
             extends Object
          {
@@ -127,7 +137,7 @@ this.password= value;
     let valid: Boolean = Boolean.TRUE;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VALIDATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VALIDATION))
                         
                                     {
                                     this.logUtil!.putF("Password: " +this.password, this, commonStrings!.IS_VALID);
@@ -140,7 +150,7 @@ this.password= value;
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VALIDATION))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VALIDATION))
                         
                                     {
                                     this.logUtil!.putF("Password is invalid", this, commonStrings!.IS_VALID);
@@ -165,7 +175,7 @@ valid= false;
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VALIDATIONERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VALIDATIONERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", "Password", commonStrings!.IS_VALID, e);
@@ -221,7 +231,7 @@ this.password= StringUtil.getInstance()!.getNonNull(this.password);
 
     let vector: BasicArrayList = new BasicArrayListD();;
     
-vector.add(new Integer(random).toString());
+vector.add(jr$btext(jr$int(new Integer(random)), jr$int, null));
     
 vector.add(secret);
     
@@ -245,7 +255,7 @@ this.password= StringUtil.getInstance()!.getNonNull(this.password);
 
     let random: number = new Random().nextInt(SuperCrypt.KEYMAX)!;;
     
-values.put(EntryData.getInstance()!.ENCRYPTION, new Integer(random).toString());
+values.put(EntryData.getInstance()!.ENCRYPTION, jr$btext(jr$int(new Integer(random)), jr$int, null));
     
 values.put(UserData.SECRET, secret);
     

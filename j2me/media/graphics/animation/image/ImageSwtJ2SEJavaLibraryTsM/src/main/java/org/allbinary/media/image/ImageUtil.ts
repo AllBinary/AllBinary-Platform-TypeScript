@@ -94,6 +94,10 @@ import { Image } from '../../../../org/eclipse/swt/graphics/Image.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+const jr$imul = globalThis.Math.imul;
+
 export class ImageUtil
             extends Object
          {
@@ -182,10 +186,10 @@ bufferedImage= bufferedImageArray[index]!;
 imageData= bufferedImage!.getImageData();
     
 
-    let newWidth: number = globalThis.Math.trunc((imageData!.width *percent /100));;
+    let newWidth: number = ((jr$imul(imageData!.width, percent) /100 | 0));;
     
 
-    let newHeight: number = globalThis.Math.trunc((imageData!.height *percent /100));;
+    let newHeight: number = ((jr$imul(imageData!.height, percent) /100 | 0));;
     
 scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
     
@@ -228,10 +232,10 @@ bufferedImage= bufferedImageArray[index]!;
 imageData= bufferedImage!.getImageData();
     
 
-    let newWidth: number = globalThis.Math.trunc((imageData!.width *percent));;
+    let newWidth: number = jr$d2i(jr$fround(imageData!.width *percent));;
     
 
-    let newHeight: number = globalThis.Math.trunc((imageData!.height *percent));;
+    let newHeight: number = jr$d2i(jr$fround(imageData!.height *percent));;
     
 scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
     
@@ -319,10 +323,10 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImageArray[in
     let d_newHeight: number = newHeight;;
     
 
-    let widthRatio: number = d_newWidth /width;;
+    let widthRatio: number = jr$fround(d_newWidth /width);;
     
 
-    let heightRatio: number = d_newHeight /height;;
+    let heightRatio: number = jr$fround(d_newHeight /height);;
     
 
     let ratioX: number = 1.0;;
@@ -353,9 +357,9 @@ this.logUtil!.putF(new StringMaker().appendfloat(width)!.append(this.commonSeps!
                         if(!scale && allowTranslate)
                         
                                     {
-                                    dx= (newWidth -width) /2;
+                                    dx= (jr$fround(newWidth -width)) /2;
     
-dy= (newHeight -height) /2;
+dy= (jr$fround(newHeight -height)) /2;
     
 this.logUtil!.putF(new StringMaker().append("Translate dx: ")!.appendfloat(dx)!.append(" dy: ")!.appendfloat(dy)!.toString(), this, this.CREATE_BUFFERED_IMAGE);
     

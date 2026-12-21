@@ -100,6 +100,12 @@ import { BasicDecimal } from '../../../../../../org/allbinary/logic/math/BasicDe
 import { BasicGeographicMap } from './BasicGeographicMap.js';
 //sameFolderImports - not GWT import - same folder const BasicGeographicMap
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class GeographicMapCellHistory
             extends Object
          implements UpdateMyFontInterface {
@@ -165,7 +171,7 @@ this.myFontProcessor= MyFontProcessor.getInstance();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getSize() -this.totalVisited;
+                        return this.getSize() -this.totalVisited | 0;
     
 }
 
@@ -250,14 +256,14 @@ this.visitedList!.add(this.booleanFactory!.FALSE);
     let index: number = localList!.indexOf(geographicMapCellPosition)!;;
     
 
-                        if(localList!.size() > index +1)
+                        if(localList!.size() > (index +1 | 0))
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return localList!.get(index +1) as GeographicMapCellPosition;
+                        return localList!.get((index +1 | 0)) as GeographicMapCellPosition;
     
 
                                     }
@@ -407,7 +413,7 @@ geographicMapCellPosition= pathList!.get(index) as GeographicMapCellPosition;
     let index: number = this.list.indexOf(geographicMapCellPosition)!;;
     
 
-                        if(index !=  -1)
+                        if(index !=   -1)
                         
                                     {
                                     
@@ -450,7 +456,7 @@ geographicMapCellPosition= pathList!.get(index) as GeographicMapCellPosition;
     let value: Boolean;;
     
 
-                        if(index !=  -1)
+                        if(index !=   -1)
                         
                                     {
                                     value= this.visitedList!.get(index) as Boolean;
@@ -464,7 +470,7 @@ geographicMapCellPosition= pathList!.get(index) as GeographicMapCellPosition;
                                     {
                                     this.visitedList!.set(index, TRUE);
     
-this.totalVisited++;
+this.totalVisited= this.totalVisited +1 | 0;
     
 
 
@@ -495,7 +501,7 @@ this.totalVisited++;
             
     public isAllVisited(): boolean{
 
-                        if(this.totalVisited == this.getSize() -1)
+                        if(this.totalVisited == (this.getSize() -1 | 0))
                         
                                     {
                                     
@@ -556,13 +562,13 @@ this.totalVisited++;
     let size: number = this.getSize()!;;
     
 
-    let numberRequired: number = (size<<basicDecimal!.getScaledFactor()) /globalThis.Math.trunc(basicDecimal!.getUnscaled());;
+    let numberRequired: number = jr$div((size<<basicDecimal!.getScaledFactor()), jr$l2i(basicDecimal!.getUnscaled()));;
     
 
-    let numberNotVisited: number = this.getSize() -1 -this.totalVisited;;
+    let numberNotVisited: number = this.getSize() -1 -this.totalVisited | 0;;
     
 
-                        if(size -numberNotVisited > numberRequired)
+                        if((size -numberNotVisited | 0) > numberRequired)
                         
                                     {
                                     
@@ -604,7 +610,7 @@ this.totalVisited++;
 
 
                         for (
-    let index: number = size -1;index >= 0; index--)
+    let index: number = size -1 | 0;index >= 0; index--)
         {
 localVisitedList!.set(index, localFalseBoolean);
     
@@ -617,10 +623,10 @@ this.totalVisited= 0;
 
     paintNotVisitedRelativeToPoint(graphics: Graphics, tiledLayer: AllBinaryTiledLayer, point: GPoint){
 
-    let x: number = point.getX() -tiledLayer!.getXP();;
+    let x: number = point.getX() -tiledLayer!.getXP() | 0;;
     
 
-    let y: number = point.getY() -tiledLayer!.getYP();;
+    let y: number = point.getY() -tiledLayer!.getYP() | 0;;
     
 
                         if(this.halfWidth == 0)
@@ -632,9 +638,9 @@ this.totalVisited= 0;
                                     }
                                 
 
-    let height: number = 2 *this.fontHeight;;
+    let height: number = 2 *this.fontHeight | 0;;
     
-this.animation.paintXY(graphics, x +this.halfWidth, y +(height));
+this.animation.paintXY(graphics, (x +this.halfWidth | 0), (y +(height) | 0));
     
 }
 
@@ -671,7 +677,7 @@ geographicMapCellPosition= this.list.get(index) as GeographicMapCellPosition;
 isCellVisitedBoolean= localVisitedList!.get(index) as Boolean;
     
 
-                        if(!isCellVisitedBoolean.valueOf())
+                        if(!jr$bool(isCellVisitedBoolean))
                         
                                     {
                                     this.paintNotVisitedRelativeToPoint(graphics, geographicMapInterface!.getAllBinaryTiledLayer(), geographicMapCellPosition!.getPoint());

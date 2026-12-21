@@ -70,6 +70,15 @@ import { TimeDelayHelper } from '../../../org/allbinary/time/TimeDelayHelper.js'
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lshr(a: any, b: any): any { const shift = Number(b) & 63; return typeof a === 'number' ? globalThis.Math.floor(a / globalThis.Math.pow(2, shift)) : jr$long(a >> jr$big(shift)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class BaseGameStatistics
             extends Object
          {
@@ -110,13 +119,13 @@ this.totalFrames= 0;
 
 
     public nextFrame(){
-this.totalFrames++;
+this.totalFrames= jr$ladd(this.totalFrames, 1);
     
 }
 
 
     public nextRefresh(){
-this.totalRefreshes++;
+this.totalRefreshes= jr$ladd(this.totalRefreshes, 1);
     
 }
 
@@ -132,7 +141,7 @@ this.totalRefreshes++;
                         
                                     {
                                     
-    let time: number = (globalThis.Math.trunc(this.totalRefreshes /(elapsed>>this.DEFAULT_SCALE_FACTOR)));;
+    let time: number = (jr$l2i(jr$ldiv(this.totalRefreshes, (jr$lshr(elapsed, this.DEFAULT_SCALE_FACTOR)))) << 16 >> 16);;
     
 
 
@@ -192,14 +201,14 @@ this.totalRefreshes++;
 
     let totalTime: number = this.timeDelayHelper!.getElapsed(this.gameTickTimeDelayHelper!.startTime)!;;
     
-totalTime= (totalTime>>this.DEFAULT_SCALE_FACTOR);
+totalTime= (jr$lshr(totalTime, this.DEFAULT_SCALE_FACTOR));
     
 
                         if(totalTime > 0 && this.updateDelayHelper!.isTime(this.gameTickTimeDelayHelper!.startTime))
                         
                                     {
                                     
-    let framesPerSec: number = globalThis.Math.trunc((globalThis.Math.trunc(this.totalFrames /totalTime)));;
+    let framesPerSec: number = jr$l2i(jr$ldiv(this.totalFrames, totalTime));;
     
 
                         if(framesPerSec < 10)
@@ -217,10 +226,10 @@ this.CHAR_ARRAY[1]![1]= this.primitiveLongSingleton!.NUMBER_CHAR_ARRAY[framesPer
                         
                                     {
                                     
-    let tens: number = globalThis.Math.trunc(framesPerSec /10);;
+    let tens: number = (framesPerSec /10 | 0);;
     
 
-    let removeTens: number = tens *10;;
+    let removeTens: number = tens *10 | 0;;
     
 this.CHAR_ARRAY[1]![0]= this.primitiveLongSingleton!.NUMBER_CHAR_ARRAY[tens]!;
     
@@ -238,7 +247,7 @@ this.CHAR_ARRAY[1]![1]= this.PLUS_CHAR;
                         }
                             
 
-    let refreshesPerSec: number = globalThis.Math.trunc((globalThis.Math.trunc(this.totalRefreshes /totalTime)));;
+    let refreshesPerSec: number = jr$l2i(jr$ldiv(this.totalRefreshes, totalTime));;
     
 
                         if(refreshesPerSec < 10)
@@ -256,12 +265,12 @@ this.CHAR_ARRAY[3]![1]= this.primitiveLongSingleton!.NUMBER_CHAR_ARRAY[refreshes
                         
                                     {
                                     
-    let tens: number = globalThis.Math.trunc(refreshesPerSec /10);;
+    let tens: number = (refreshesPerSec /10 | 0);;
     
 
-    let removeTens: number = tens *10;;
+    let removeTens: number = tens *10 | 0;;
     
-this.CHAR_ARRAY[3]![0]= this.primitiveLongSingleton!.NUMBER_CHAR_ARRAY[globalThis.Math.trunc(refreshesPerSec /10)]!;
+this.CHAR_ARRAY[3]![0]= this.primitiveLongSingleton!.NUMBER_CHAR_ARRAY[(refreshesPerSec /10 | 0)]!;
     
 this.CHAR_ARRAY[3]![1]= this.primitiveLongSingleton!.NUMBER_CHAR_ARRAY[refreshesPerSec -removeTens]!;
     
@@ -292,7 +301,7 @@ this.CHAR_ARRAY[3]![1]= this.PLUS_CHAR;
 
     let totalTime: number = this.timeDelayHelper!.getElapsed(this.gameTickTimeDelayHelper!.startTime)!;;
     
-totalTime= (globalThis.Math.trunc(totalTime /10000));
+totalTime= (jr$ldiv(totalTime, 10000));
     
 
                         if(totalTime > 0)
@@ -302,11 +311,11 @@ totalTime= (globalThis.Math.trunc(totalTime /10000));
     
 this.STRING_ARRAY[3]= (this.totalFrames).toString();
     
-this.STRING_ARRAY[5]= (globalThis.Math.trunc(this.totalFrames /totalTime)).toString();
+this.STRING_ARRAY[5]= (jr$ldiv(this.totalFrames, totalTime)).toString();
     
 this.STRING_ARRAY[7]= (this.totalRefreshes).toString();
     
-this.STRING_ARRAY[9]= (globalThis.Math.trunc(this.totalRefreshes /totalTime)).toString();
+this.STRING_ARRAY[9]= (jr$ldiv(this.totalRefreshes, totalTime)).toString();
     
 
                                     }
@@ -351,7 +360,7 @@ stringBuffer!.appendlong(this.totalFrames);
     
 stringBuffer!.append(this.STRING_ARRAY[4]!);
     
-stringBuffer!.appendlong(globalThis.Math.trunc(this.totalFrames /totalTime));
+stringBuffer!.appendlong(jr$ldiv(this.totalFrames, totalTime));
     
 
                         if(this.totalRefreshes > 0)
@@ -363,7 +372,7 @@ stringBuffer!.appendlong(this.totalRefreshes);
     
 stringBuffer!.append(this.STRING_ARRAY[8]!);
     
-stringBuffer!.appendlong(globalThis.Math.trunc(this.totalRefreshes /totalTime));
+stringBuffer!.appendlong(jr$ldiv(this.totalRefreshes, totalTime));
     
 stringBuffer!.append(CommonSeps.getInstance()!.NEW_LINE);
     
@@ -383,7 +392,7 @@ stringBuffer!.append(CommonSeps.getInstance()!.NEW_LINE);
 
     let totalTime: number = this.timeDelayHelper!.getElapsed(this.gameTickTimeDelayHelper!.startTime)!;;
     
-totalTime= (globalThis.Math.trunc(totalTime /1000));
+totalTime= (jr$ldiv(totalTime, 1000));
     
 
                         if(totalTime > 0)

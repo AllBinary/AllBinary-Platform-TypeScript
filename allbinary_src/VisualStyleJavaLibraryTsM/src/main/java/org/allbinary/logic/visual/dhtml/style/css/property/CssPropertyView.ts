@@ -71,9 +71,14 @@ export class CssPropertyView
             this.constructor$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(args.length === 1 && args[0] instanceof Node) {
             
             this.constructor$1(args[0]);
+            
+        }
+        else if(args.length === 1) {
+            
+            this.constructor$2(args[0]);
             
         }
         
@@ -87,6 +92,12 @@ export class CssPropertyView
     
     private constructor$1(node: Node): void {
         this.cssProperty= new CssProperty(node);
+    
+
+    }
+    
+    private constructor$2(cssProperty: CssProperty): void {
+        this.cssProperty= cssProperty;
     
 
     }

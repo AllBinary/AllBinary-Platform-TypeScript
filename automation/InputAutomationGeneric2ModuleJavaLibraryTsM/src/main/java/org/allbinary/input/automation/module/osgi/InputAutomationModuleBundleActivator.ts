@@ -206,7 +206,7 @@ this.logUtil!.putF(this.commonStrings!.EXCEPTION, this, "addModules");
                 //@Throws(Exception.constructor)
             
     public registerAsService(bundleContext: BundleContext){
-OSGIActivatorUtil.registerAsService(bundleContext, getServiceFactory(), InputAutomationModuleServiceInterface.toString()!);
+OSGIActivatorUtil.registerAsService(bundleContext, this.getServiceFactory(), InputAutomationModuleServiceInterface.toString()!);
     
 }
 

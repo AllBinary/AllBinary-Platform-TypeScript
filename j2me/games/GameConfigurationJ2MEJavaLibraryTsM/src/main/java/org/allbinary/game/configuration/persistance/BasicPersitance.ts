@@ -80,6 +80,9 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
 import { NullRecordStore } from './NullRecordStore.js';
 //sameFolderImports - not GWT import - same folder const NullRecordStore
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class BasicPersitance
             extends Object
          {
@@ -131,7 +134,7 @@ RecordStore.deleteRecordStore(this.getRecordId(abeClientInformation));
 
     let integer: Integer = this.idList!.objectArray[index]! as Integer;;
     
-this.delete(abeClientInformation, integer.intValue());
+this.delete(abeClientInformation, jr$int(integer));
     
 }
 

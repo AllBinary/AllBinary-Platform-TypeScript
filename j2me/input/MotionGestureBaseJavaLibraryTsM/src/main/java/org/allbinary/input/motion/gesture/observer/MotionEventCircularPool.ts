@@ -74,7 +74,7 @@ export class MotionEventCircularPool
 
     private readonly MIN: number = TouchMotionGestureFactory.getInstance()!.LAST_MOTION.getId()!;
 
-    private eventPool: AllBinaryEventCircularPool = new AllBinaryEventCircularPool((InputFactory.getInstance()!.MAX -1) -this.MIN);
+    private eventPool: AllBinaryEventCircularPool = new AllBinaryEventCircularPool(((InputFactory.getInstance()!.MAX -1) -this.MIN | 0));
 
 private constructor (id: number){
 
@@ -92,7 +92,7 @@ private constructor (id: number){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.eventPool!.getInstance(motionGestureInput!.getId() -this.MIN) as MotionGestureEvent;
+                        return this.eventPool!.getInstance((motionGestureInput!.getId() -this.MIN | 0)) as MotionGestureEvent;
     
 }
 

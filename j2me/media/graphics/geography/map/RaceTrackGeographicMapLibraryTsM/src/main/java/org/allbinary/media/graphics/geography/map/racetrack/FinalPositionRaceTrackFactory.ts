@@ -54,7 +54,7 @@ export class FinalPositionRaceTrackFactory
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return FinalPositionRaceTrackFactory.index++;
+                        return ((FinalPositionRaceTrackFactory.index= FinalPositionRaceTrackFactory.index +1 | 0) - 1 | 0);
     
 }
 

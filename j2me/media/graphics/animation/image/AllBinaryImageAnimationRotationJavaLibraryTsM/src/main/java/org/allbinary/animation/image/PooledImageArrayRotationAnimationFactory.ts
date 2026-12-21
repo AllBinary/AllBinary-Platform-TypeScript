@@ -72,6 +72,9 @@ import { ImageToRotationImageArrayUtil } from '../../../../org/allbinary/media/i
 //sameFolderImports - not GWT import - same folder const ImageArrayRotationAnimationInfo
 import { AdjustedImageArrayRotationAnimation } from './AdjustedImageArrayRotationAnimation.js';
 //sameFolderImports - not GWT import - same folder const AdjustedImageArrayRotationAnimation
+
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 //TWB - Adjustments should be done in the resource creation and not at the animation level
 export class PooledImageArrayRotationAnimationFactory
             extends Object
@@ -82,10 +85,10 @@ export class PooledImageArrayRotationAnimationFactory
             
     public static createFactory(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory{
 
-    let totalAngle: number = globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE);;
+    let totalAngle: number = AngleFactory.getInstance()!.TOTAL_ANGLE;;
     
 
-    let angleIncrement: number = (totalAngle /GameConfigurationCentral.getInstance()!.getGameControlFidelity());;
+    let angleIncrement: number = (jr$div(totalAngle, GameConfigurationCentral.getInstance()!.getGameControlFidelity()));;
     
 
 
@@ -100,10 +103,10 @@ export class PooledImageArrayRotationAnimationFactory
             
     public static createDXY(image: Image, dx: number, dy: number, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory{
 
-    let totalAngle: number = globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE);;
+    let totalAngle: number = AngleFactory.getInstance()!.TOTAL_ANGLE;;
     
 
-    let angleIncrement: number = (totalAngle /GameConfigurationCentral.getInstance()!.getGameControlFidelity());;
+    let angleIncrement: number = (jr$div(totalAngle, GameConfigurationCentral.getInstance()!.getGameControlFidelity()));;
     
 
 
@@ -124,7 +127,7 @@ public constructor (image: Image, width: number, height: number, dx: number, dy:
         this.animationBehaviorFactory= animationBehaviorFactory;
     
 
-    let totalAngle: number = globalThis.Math.trunc(AngleFactory.getInstance()!.TOTAL_ANGLE);;
+    let totalAngle: number = AngleFactory.getInstance()!.TOTAL_ANGLE;;
     
 
     let imageArray: Image[] = ImageToRotationImageArrayUtil.getInstance()!.generate(image, angleIncrement, totalAngle)!;;

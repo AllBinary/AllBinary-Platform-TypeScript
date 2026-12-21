@@ -51,6 +51,9 @@ type PreLogUtil<T = any, U = any> = typeof PreLogUtil extends abstract new (...a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { SunJCE } from '../../../../../../../com/sun/crypto/provider/SunJCE.js';
+//not GWT import const SunJCE
+
 
 
 
@@ -69,9 +72,7 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { SunJCE } from './SunJCE.js';
-//sameFolderImports - not GWT import - same folder const SunJCE
-import { KeySpecFactory } from './KeySpecFactory.js';
+        import { KeySpecFactory } from './KeySpecFactory.js';
 //sameFolderImports - not GWT import - same folder const KeySpecFactory
 
 export class AbBasicCrypt
@@ -117,7 +118,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, "AbCrypt(alg,key)", e);
     init(){
 
  try { 
-    let sunJce: Provider = new com.sun.crypto.provider.SunJCE();;
+    let sunJce: Provider = new SunJCE();;
     
 Security.addProvider(sunJce);
     
@@ -159,7 +160,7 @@ PreLogUtil.putOE("init Failed", this, commonStrings!.INIT, e);
     let encrypted: number[] = this.cipher.doFinal(array)!;;
     
 
-    let result: number[] = new Array(ivArray!.length +encrypted.length).fill(0);;
+    let result: number[] = new Array((ivArray!.length +encrypted.length | 0)).fill(0);;
     
 PreLogUtil.put("ivArray Length: " +ivArray!.length, this, "encrypt");
     

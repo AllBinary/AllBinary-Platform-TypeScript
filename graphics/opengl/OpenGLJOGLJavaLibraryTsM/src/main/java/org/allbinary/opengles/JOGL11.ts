@@ -24,6 +24,18 @@ import { GL } from '../../../com/jogamp/opengl/GL.js';
 import { GL2 } from '../../../com/jogamp/opengl/GL2.js';
 //not GWT import const GL2
 
+import { Buffer } from '../../../java/nio/Buffer.js';
+//not GWT import const Buffer
+
+import { FloatBuffer } from '../../../java/nio/FloatBuffer.js';
+//not GWT import const FloatBuffer
+
+import { IntBuffer } from '../../../java/nio/IntBuffer.js';
+//not GWT import const IntBuffer
+
+import { GL11 } from '../../../javax/microedition/khronos/opengles/GL11.js';
+//not GWT import const GL11
+
 
 
 
@@ -44,22 +56,14 @@ import { GL2 } from '../../../com/jogamp/opengl/GL2.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { JOGL10 } from './JOGL10.js';
 //sameFolderImports - not GWT import - same folder const JOGL10
-import { GL11 } from './GL11.js';
-//sameFolderImports - not GWT import - same folder const GL11
-import { Buffer } from './Buffer.js';
-//sameFolderImports - not GWT import - same folder const Buffer
-import { FloatBuffer } from './FloatBuffer.js';
-//sameFolderImports - not GWT import - same folder const FloatBuffer
-import { IntBuffer } from './IntBuffer.js';
-//sameFolderImports - not GWT import - same folder const IntBuffer
 //JOGLEToKhronosGL11
-export class JOGL11 extends JOGL10 implements javax.microedition.khronos.opengles.GL11 {
+export class JOGL11 extends JOGL10 implements GL11 {
         
 
     private readonly gl11: GL2;
 
 public constructor (gl: GL){
-            this(gl, gl as com.jogamp.opengl.GL2);
+            this(gl, gl as GL2);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -67,13 +71,13 @@ public constructor (gl: GL){
 }
 
 
-public constructor (gl: GL, gl2: com.jogamp.opengl.GL2){
+public constructor (gl: GL, gl2: GL2){
             super(gl, gl2);
                     
 
                             //For kotlin this is before the body of the constructor.
                     
-this.gl11= getJOGLGL();
+this.gl11= this.getJOGLGL();
     
 }
 
@@ -84,13 +88,13 @@ this.gl11.glBindBuffer(target, buffer);
 }
 
 
-    public glBufferData(target: number, size: number, data: java.nio.Buffer, usage: number){
+    public glBufferData(target: number, size: number, data: Buffer, usage: number){
 this.gl11.glBufferData(target, size, data, usage);
     
 }
 
 
-    public glBufferSubData(target: number, offset: number, size: number, data: java.nio.Buffer){
+    public glBufferSubData(target: number, offset: number, size: number, data: Buffer){
 this.gl11.glBufferSubData(target, offset, size, data);
     
 }
@@ -110,7 +114,7 @@ this.gl11.glClipPlanef(plane, equation, offset);
 }
 
 
-    public glClipPlanef$overload2(plane: number, equation: java.nio.FloatBuffer){
+    public glClipPlanef$overload2(plane: number, equation: FloatBuffer){
 this.gl11.glClipPlanef(plane, equation);
     
 }
@@ -142,7 +146,7 @@ this.gl11.glDeleteBuffers(n, buffers, offset);
 }
 
 
-    public glDeleteBuffers$overload2(n: number, buffers: java.nio.IntBuffer){
+    public glDeleteBuffers$overload2(n: number, buffers: IntBuffer){
 this.gl11.glDeleteBuffers(n, buffers);
     
 }
@@ -168,7 +172,7 @@ this.gl11.glGenBuffers(n, buffers, offset);
 }
 
 
-    public glGenBuffers$overload2(n: number, buffers: java.nio.IntBuffer){
+    public glGenBuffers$overload2(n: number, buffers: IntBuffer){
 this.gl11.glGenBuffers(n, buffers);
     
 }
@@ -188,7 +192,7 @@ this.gl11.glGetBufferParameteriv(target, pname, params, offset);
 }
 
 
-    public glGetBufferParameteriv$overload2(target: number, pname: number, params: java.nio.IntBuffer){
+    public glGetBufferParameteriv$overload2(target: number, pname: number, params: IntBuffer){
 this.gl11.glGetBufferParameteriv(target, pname, params);
     
 }
@@ -208,7 +212,7 @@ this.gl11.glGetClipPlanef(pname, eqn, offset);
 }
 
 
-    public glGetClipPlanef$overload2(pname: number, eqn: java.nio.FloatBuffer){
+    public glGetClipPlanef$overload2(pname: number, eqn: FloatBuffer){
 this.gl11.glGetClipPlanef(pname, eqn);
     
 }
@@ -228,7 +232,7 @@ this.gl11.glGetFloatv(pname, params, offset);
 }
 
 
-    public glGetFloatv$overload2(pname: number, params: java.nio.FloatBuffer){
+    public glGetFloatv$overload2(pname: number, params: FloatBuffer){
 this.gl11.glGetFloatv(pname, params);
     
 }
@@ -248,7 +252,7 @@ this.gl11.glGetLightfv(light, pname, params, offset);
 }
 
 
-    public glGetLightfv$overload2(light: number, pname: number, params: java.nio.FloatBuffer){
+    public glGetLightfv$overload2(light: number, pname: number, params: FloatBuffer){
 this.gl11.glGetLightfv(light, pname, params);
     
 }
@@ -268,7 +272,7 @@ this.gl11.glGetMaterialfv(face, pname, params, offset);
 }
 
 
-    public glGetMaterialfv$overload2(face: number, pname: number, params: java.nio.FloatBuffer){
+    public glGetMaterialfv$overload2(face: number, pname: number, params: FloatBuffer){
 this.gl11.glGetMaterialfv(face, pname, params);
     
 }
@@ -288,7 +292,7 @@ this.gl11.glGetTexEnviv(env, pname, params, offset);
 }
 
 
-    public glGetTexEnviv$overload2(env: number, pname: number, params: java.nio.IntBuffer){
+    public glGetTexEnviv$overload2(env: number, pname: number, params: IntBuffer){
 this.gl11.glGetTexEnviv(env, pname, params);
     
 }
@@ -308,7 +312,7 @@ this.gl11.glGetTexParameterfv(target, pname, params, offset);
 }
 
 
-    public glGetTexParameterfv$overload2(target: number, pname: number, params: java.nio.FloatBuffer){
+    public glGetTexParameterfv$overload2(target: number, pname: number, params: FloatBuffer){
 this.gl11.glGetTexParameterfv(target, pname, params);
     
 }
@@ -328,7 +332,7 @@ this.gl11.glGetTexParameteriv(target, pname, params, offset);
 }
 
 
-    public glGetTexParameteriv$overload2(target: number, pname: number, params: java.nio.IntBuffer){
+    public glGetTexParameteriv$overload2(target: number, pname: number, params: IntBuffer){
 this.gl11.glGetTexParameteriv(target, pname, params);
     
 }
@@ -390,7 +394,7 @@ this.gl11.glPointParameterfv(pname, params, offset);
 }
 
 
-    public glPointParameterfv$overload2(pname: number, params: java.nio.FloatBuffer){
+    public glPointParameterfv$overload2(pname: number, params: FloatBuffer){
 this.gl11.glPointParameterfv(pname, params);
     
 }
@@ -422,7 +426,7 @@ this.gl11.glTexEnviv(target, pname, params, offset);
 }
 
 
-    public glTexEnviv$overload2(target: number, pname: number, params: java.nio.IntBuffer){
+    public glTexEnviv$overload2(target: number, pname: number, params: IntBuffer){
 this.gl11.glTexEnviv(target, pname, params);
     
 }
@@ -442,7 +446,7 @@ this.gl11.glTexParameterfv(target, pname, params, offset);
 }
 
 
-    public glTexParameterfv$overload2(target: number, pname: number, params: java.nio.FloatBuffer){
+    public glTexParameterfv$overload2(target: number, pname: number, params: FloatBuffer){
 this.gl11.glTexParameterfv(target, pname, params);
     
 }
@@ -468,7 +472,7 @@ this.gl11.glTexParameteriv(target, pname, params, offset);
 }
 
 
-    public glTexParameteriv$overload2(target: number, pname: number, params: java.nio.IntBuffer){
+    public glTexParameteriv$overload2(target: number, pname: number, params: IntBuffer){
 this.gl11.glTexParameteriv(target, pname, params);
     
 }

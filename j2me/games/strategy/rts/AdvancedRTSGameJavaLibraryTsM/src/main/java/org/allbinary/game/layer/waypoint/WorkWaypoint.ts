@@ -140,7 +140,7 @@ geologicalResource= geologicalGeographicMapCellPosition!.getGeologicalResource()
                                     outOfResources= false;
     
 
-    let maxResourceLoad: number = globalThis.Math.trunc(unitLayer!.getMaxResourceLoad());;
+    let maxResourceLoad: number = unitLayer!.getMaxResourceLoad()!;;
     
 geologicalResource!.remove(maxResourceLoad);
     

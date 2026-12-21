@@ -86,7 +86,7 @@ import { PrimitiveLongUtil } from '../../../../org/allbinary/logic/math/Primitiv
 export class SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontInterface {
         
 
-    readonly y: number = CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE +17;
+    readonly y: number = CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE +17 | 0;
 
     private readonly primitiveLongUtil: PrimitiveLongUtil;
 
@@ -131,7 +131,7 @@ this.primitiveLongUtil= PrimitiveLongUtil.createPowerOfTen(10000);
 
     let font: Font = graphics.getFont()!;;
     
-this.setHeight(commonButtons!.STANDARD_BUTTON_SIZE +font.getHeight());
+this.setHeight((commonButtons!.STANDARD_BUTTON_SIZE +font.getHeight() | 0));
     
 this.myFontProcessor= MyFontProcessor.getInstance();
     
@@ -148,13 +148,13 @@ this.myFontProcessor= MyFontProcessor.getInstance();
 
     let displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
     
-this.x= commonButtons!.STANDARD_BUTTON_SIZE +touchButtonLocationHelper!.getColumnsRemainderHalf();
+this.x= commonButtons!.STANDARD_BUTTON_SIZE +touchButtonLocationHelper!.getColumnsRemainderHalf() | 0;
     
-this.textX= this.getX() +4;
+this.textX= this.getX() +4 | 0;
     
-this.width= displayInfoSingleton!.getLastWidth() -this.getX() *2;
+this.width= displayInfoSingleton!.getLastWidth() -this.getX() *2 | 0;
     
-this.imageX= this.getWidth() +touchButtonLocationHelper!.getColumnsRemainderHalf() -10;
+this.imageX= this.getWidth() +touchButtonLocationHelper!.getColumnsRemainderHalf() -10 | 0;
     
 this.myFontProcessor= this.updateMyFontProcessor;
     

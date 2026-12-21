@@ -54,6 +54,12 @@ import { Visitor } from '../../../../../org/allbinary/logic/util/visitor/Visitor
 import { ObjectPermutationVisitor } from './ObjectPermutationVisitor.js';
 //sameFolderImports - not GWT import - same folder const ObjectPermutationVisitor
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; } return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class OrderedObjectArrayPermutationUtil
             extends Object
          {
@@ -122,7 +128,7 @@ private constructor (){
                 ;;
     
 
-    let i: number = length -1;;
+    let i: number = length -1 | 0;;
     
 
     let tsUtil: TsUtil = TsUtil.getInstance()!;;
@@ -130,7 +136,7 @@ private constructor (){
 
         while(tsUtil!.hashCode(data[i -1]!) >= tsUtil!.hashCode(data[i]!))
         {
-i= i -1;
+i= i -1 | 0;
     
 }
 
@@ -140,24 +146,24 @@ i= i -1;
 
         while(tsUtil!.hashCode(data[j -1]!) <= tsUtil!.hashCode(data[i -1]!))
         {
-j= j -1;
+j= j -1 | 0;
     
 }
 
-this.swap(data, i -1, j -1);
+this.swap(data, (i -1 | 0), (j -1 | 0));
     
-i++;
+i= i +1 | 0;
     
 j= length;
     
 
         while(i < j)
         {
-this.swap(data, i -1, j -1);
+this.swap(data, (i -1 | 0), (j -1 | 0));
     
-i++;
+i= i +1 | 0;
     
-j--;
+j= j -1 | 0;
     
 }
 
@@ -188,9 +194,9 @@ data[b]= temp;
 
 
                         for (
-    let i: number = 1;i <= dataLength; i++)
+    let i: number = 1;i <= dataLength; i= i +1 | 0)
         {
-temp *= i;
+temp= jr$lmul(temp, i);
     
 }
 
@@ -219,7 +225,7 @@ console.log(iterations);
 
 
                         for (
-    let count: number = 0;count < iterations -1; count++)
+    let count: number = 0;count < jr$lsub(iterations, 1); count++)
         {
 this.getNext(data);
     

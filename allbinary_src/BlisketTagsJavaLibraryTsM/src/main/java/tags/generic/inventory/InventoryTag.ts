@@ -46,6 +46,15 @@ import { InventoryHelperFactory } from '../../../taghelpers/InventoryHelperFacto
 import { StoreValidationTransformTag } from '../../../tags/StoreValidationTransformTag.js';
 //not GWT import const StoreValidationTransformTag
 
+import { GLOBALS2 } from '../../../org/allbinary/globals/GLOBALS2.js';
+//not GWT import const GLOBALS2
+
+import { LogConfigTypeFactory } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -118,7 +127,7 @@ pageContext!.getOut()!.print(result);
     let error: string = "Failed to search Inventory by keyword";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "search()", e);
@@ -137,7 +146,7 @@ pageContext!.getOut()!.print("Exception: " +e +"<br>");
   const e2 = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LICENSINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LICENSINGERROR))
                         
                                     {
                                     this.logUtil!.put("Exception in Exception Handling", this, "search()", e);
@@ -195,7 +204,7 @@ pageContext!.getOut()!.print(result);
     let error: string = "Failed to View Summary";;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "viewSummary()", e);
@@ -214,7 +223,7 @@ pageContext!.getOut()!.print("Exception: " +e +"<br>");
   const e2 = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.LICENSINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.LICENSINGERROR))
                         
                                     {
                                     this.logUtil!.put("Exception in Exception Handling", this, "viewSummary())", e);
@@ -244,7 +253,7 @@ pageContext!.getOut()!.print("Exception: " +e +"<br>");
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.SEARCH) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.SEARCH) == 0)
                         
                                     {
                                     this.setName("Basic Search Inventory View");
@@ -263,7 +272,7 @@ this.search();
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.VIEWSUMMARY) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.VIEWSUMMARY) == 0)
                         
                                     {
                                     this.setName("Basic Inventory View");
@@ -282,7 +291,7 @@ this.viewSummary();
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0)
+                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
                         
                                     {
                                     this.setName("Basic Inventory View");

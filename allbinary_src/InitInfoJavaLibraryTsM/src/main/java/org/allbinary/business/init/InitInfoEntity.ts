@@ -154,7 +154,7 @@ this.setTable(this.tableName);
 keyAndValue!.put(this.NOTHING, this.NOTHING);
     
 
-    let hashMap: HashMap<any, any> = getRow(keyAndValue)!;;
+    let hashMap: HashMap<any, any> = this.getRow(keyAndValue)!;;
     
 
                         if(hashMap != 
@@ -227,7 +227,7 @@ keyAndValue!.put(this.NOTHING, this.NOTHING);
 keyAndValue!.put(this.NOTHING, this.NOTHING);
     
 
-    let hashMap: HashMap<any, any> = getRow(keyAndValue)!;;
+    let hashMap: HashMap<any, any> = this.getRow(keyAndValue)!;;
     
 
                         if(hashMap != 
@@ -291,7 +291,7 @@ keyAndValue!.put(this.NOTHING, this.NOTHING);
 
 
     public update(){
-updateWhere(this.NOTHING, this.NOTHING, InitInfo.getInstance()!.toHashMap());
+this.updateWhere(this.NOTHING, this.NOTHING, InitInfo.getInstance()!.toHashMap());
     
 }
 
@@ -309,7 +309,7 @@ values.add(InitInfo.getInstance()!.getTestHtmlPath());
     
 values.add(InitInfo.getInstance()!.getMainPath());
     
-insert(values);
+this.insert(values);
     
  }
  catch (caught: any) {

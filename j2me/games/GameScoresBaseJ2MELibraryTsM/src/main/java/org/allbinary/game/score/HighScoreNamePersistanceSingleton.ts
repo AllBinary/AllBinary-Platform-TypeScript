@@ -120,6 +120,9 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class HighScoreNamePersistanceSingleton
             extends Object
          {
@@ -173,7 +176,7 @@ this.name= StringUtil.getInstance()!.EMPTY_STRING;
 
     let integer: Integer = this.nameBasicArrayList!.objectArray[index]! as Integer;;
     
-this.delete(abeClientInformation, gameInfo, integer.intValue());
+this.delete(abeClientInformation, gameInfo, jr$int(integer));
     
 }
 

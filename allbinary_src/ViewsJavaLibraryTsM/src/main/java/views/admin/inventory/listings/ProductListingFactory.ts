@@ -33,6 +33,12 @@ import { SearchRequest } from '../../../../org/allbinary/logic/control/search/Se
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -70,7 +76,7 @@ export class ProductListingFactory
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new views.admin.inventory.listings.ProductListing(searchRequest) as ProductListingInterface;
+                        return new ProductListing(searchRequest) as ProductListingInterface;
     
  }
  catch (caught: any) {
@@ -78,7 +84,7 @@ export class ProductListingFactory
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.FACTORYERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR))
                         
                                     {
                                     

@@ -106,10 +106,10 @@ public constructor (ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
     let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
     
 
-                        if(x2 +velocityProperties!.getVelocityXBasicDecimalP()!.getScaled() > displayInfo!.getLastWidth())
+                        if((x2 +velocityProperties!.getVelocityXBasicDecimalP()!.getScaled() | 0) > displayInfo!.getLastWidth())
                         
                                     {
-                                    ownerLayerInterface!.setPosition(displayInfo!.getLastWidth() -width, y, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition((displayInfo!.getLastWidth() -width | 0), y, ownerLayerInterface!.getZP());
     
 velocityProperties!.getVelocityYBasicDecimalP()!.setint(0);
     
@@ -117,10 +117,10 @@ velocityProperties!.getVelocityYBasicDecimalP()!.setint(0);
                                     }
                                 
 
-                        if(y2 +velocityProperties!.getVelocityYBasicDecimalP()!.getScaled() > displayInfo!.getLastHeight())
+                        if((y2 +velocityProperties!.getVelocityYBasicDecimalP()!.getScaled() | 0) > displayInfo!.getLastHeight())
                         
                                     {
-                                    ownerLayerInterface!.setPosition(x, displayInfo!.getLastHeight() -height, ownerLayerInterface!.getZP());
+                                    ownerLayerInterface!.setPosition(x, (displayInfo!.getLastHeight() -height | 0), ownerLayerInterface!.getZP());
     
 velocityProperties!.getVelocityXBasicDecimalP()!.setint(0);
     
@@ -128,7 +128,7 @@ velocityProperties!.getVelocityXBasicDecimalP()!.setint(0);
                                     }
                                 
 
-                        if(x +velocityProperties!.getVelocityXBasicDecimalP()!.getScaled() < 0)
+                        if((x +velocityProperties!.getVelocityXBasicDecimalP()!.getScaled() | 0) < 0)
                         
                                     {
                                     ownerLayerInterface!.setPosition(0, y, ownerLayerInterface!.getZP());
@@ -139,7 +139,7 @@ velocityProperties!.getVelocityYBasicDecimalP()!.setint(0);
                                     }
                                 
 
-                        if(y +velocityProperties!.getVelocityYBasicDecimalP()!.getScaled() < 0)
+                        if((y +velocityProperties!.getVelocityYBasicDecimalP()!.getScaled() | 0) < 0)
                         
                                     {
                                     ownerLayerInterface!.setPosition(x, 0, ownerLayerInterface!.getZP());

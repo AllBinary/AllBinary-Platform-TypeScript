@@ -103,13 +103,13 @@ this.streetAddressList= billingAddressesEntity!.get();
     let index: number = 0;index < size; index++)
         {
 
-    let streetAddress: StreetAddress = streetAddressList!.get(index) as StreetAddress;;
+    let streetAddress: StreetAddress = this.streetAddressList!.get(index) as StreetAddress;;
     
 
                         if(streetAddress!.isValid() == false)
                         
                                     {
-                                    streetAddressList!.remove(streetAddress);
+                                    this.streetAddressList!.remove(streetAddress);
     
 
                                     }

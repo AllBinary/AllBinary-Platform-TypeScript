@@ -96,6 +96,9 @@ import { ImageComparisonResultCacheSingleton } from './ImageComparisonResultCach
 import { ImageComparisonResultsEvent } from './ImageComparisonResultsEvent.js';
 //sameFolderImports - not GWT import - same folder const ImageComparisonResultsEvent
 
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class ImageComparisonWorker extends BasicEventHandler implements CapturedImageWorkerResultsListener {
         
 
@@ -203,7 +206,7 @@ ImageComparisonResultCacheSingleton.getInstance()!.add(imageComparisonResultFram
     
 this.fireEvent(new ImageComparisonResultsEvent(this, imageComparisonResult));
     
-this.logUtil!.putF(new StringMaker().append("Image Comparison Result: ")!.append(imageComparisonResult!.toString())!.append(" for frame: ")!.appendlong(frame)!.toString(), this, this.commonStrings!.RUN);
+this.logUtil!.putF(new StringMaker().append("Image Comparison Result: ")!.append(imageComparisonResult!.toString())!.append(" for frame: ")!.appendlong(jr$num(frame))!.toString(), this, this.commonStrings!.RUN);
     
 
                                     }
@@ -219,7 +222,7 @@ this.logUtil!.putF(new StringMaker().append("Image Comparison Result: ")!.append
                                 
 this.bufferedImageVector!.remove(0);
     
-this.index2++;
+this.index2= this.index2 +1 | 0;
     
 
     let message: string = new StringMaker().append("Frame: ")!.appendint(this.index2)!.append(CommonLabels.getInstance()!.ELAPSED)!.appendlong(timeHelper!.getElapsedTNT())!.toString()!;;

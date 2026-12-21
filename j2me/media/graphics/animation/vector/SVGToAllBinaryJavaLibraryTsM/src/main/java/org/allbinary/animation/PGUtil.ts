@@ -56,31 +56,31 @@ export class PGUtil
 
 
                         for (
-    let i: number = 1;i <= steps; i++)
+    let i: number = 1;i <= steps; i= i +1 | 0)
         {
 
     let t: number = fixedPoint!.div(fixedPoint!.toFixed(i), fixedPoint!.toFixed(steps))!;;
     
 
-    let mt: number = fixedPoint!.ONE -t;;
+    let mt: number = fixedPoint!.ONE -t | 0;;
     
 
     let mt3: number = fixedPoint!.mul(fixedPoint!.mul(mt, mt), mt)!;;
     
 
-    let mt2t3: number = 3 *fixedPoint!.mul(fixedPoint!.mul(mt, mt), t);;
+    let mt2t3: number = 3 *fixedPoint!.mul(fixedPoint!.mul(mt, mt), t) | 0;;
     
 
-    let mtt23: number = 3 *fixedPoint!.mul(fixedPoint!.mul(mt, t), t);;
+    let mtt23: number = 3 *fixedPoint!.mul(fixedPoint!.mul(mt, t), t) | 0;;
     
 
     let t3: number = fixedPoint!.mul(fixedPoint!.mul(t, t), t)!;;
     
 
-    let x: number = fixedPoint!.mul(mt3, x0) +fixedPoint!.mul(mt2t3, x1) +fixedPoint!.mul(mtt23, x2) +fixedPoint!.mul(t3, x3);;
+    let x: number = fixedPoint!.mul(mt3, x0) +fixedPoint!.mul(mt2t3, x1) +fixedPoint!.mul(mtt23, x2) +fixedPoint!.mul(t3, x3) | 0;;
     
 
-    let y: number = fixedPoint!.mul(mt3, y0) +fixedPoint!.mul(mt2t3, y1) +fixedPoint!.mul(mtt23, y2) +fixedPoint!.mul(t3, y3);;
+    let y: number = fixedPoint!.mul(mt3, y0) +fixedPoint!.mul(mt2t3, y1) +fixedPoint!.mul(mtt23, y2) +fixedPoint!.mul(t3, y3) | 0;;
     
 
                         if(count[0] < maxPoints)
@@ -90,7 +90,7 @@ export class PGUtil
     
 outY[count[0]]= y;
     
-count[0]++;
+count[0]= count[0] +1 | 0;
     
 
                                     }

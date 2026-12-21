@@ -142,6 +142,12 @@ import { InventoryColumnUtil } from '../../../../views/generic/inventory/Invento
 import { InventorySearchUtil } from '../../../../views/generic/inventory/InventorySearchUtil.js';
 //not GWT import const InventorySearchUtil
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -162,6 +168,10 @@ import { InventorySearchUtil } from '../../../../views/generic/inventory/Invento
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ProductListingInterface } from './ProductListingInterface.js';
 //sameFolderImports - not GWT import - same folder const ProductListingInterface
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class ProductListing
             extends Object
@@ -249,7 +259,7 @@ keywords.addAllList(substoreKeywords);
             
     savePage(file: string, data: string){
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.STATICPAGEGENERATIONLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.STATICPAGEGENERATIONLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Creating File: " +file, this, "generateAll()");
@@ -285,7 +295,7 @@ idOutData!.flush();
 StreamUtil.getInstance()!.close(idOutData);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.STATICPAGEGENERATIONLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.STATICPAGEGENERATIONLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Wrote Total Bytes: " +newFile!.length(), this, "generateAll()");
@@ -362,7 +372,7 @@ this.searchRequest!.setFileBaseName(pageName);
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.STATICPAGEGENERATIONLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.STATICPAGEGENERATIONLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Saving Listing: " +index, this, "generateAll()");
@@ -377,7 +387,7 @@ this.searchRequest!.setFileBaseName(pageName);
                         if(index > 0)
                         
                                     {
-                                    indexStr= new Integer(index).toString();
+                                    indexStr= jr$btext(jr$int(new Integer(index)), jr$int, null);
     
 
                                     }
@@ -460,9 +470,9 @@ this.staticPages!.insert(insertVector);
 generateAll(...args: any[]): any {
    
    
-    if (args.length === 0) return this.generateAll$overload1();
-   
     if (args.length === 1 && typeof args[0] === 'string') return this.generateAll$overload2(args[0]);
+   
+    if (args.length === 0) return this.generateAll$overload1();
    
    throw new TypeError('No matching overload: generateAll'); }
   
@@ -488,7 +498,7 @@ stringBuffer!.append(storeFront!.getStaticPath());
     let staticPath: AbPath = new AbPath(stringBuffer!.toString(), StringUtil.getInstance()!.EMPTY_STRING);;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.STATICPAGEGENERATIONLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.STATICPAGEGENERATIONLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Store Static Pages Path: " +staticPath, this, "generateAll()");

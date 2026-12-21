@@ -67,6 +67,11 @@ import { Image } from '../../../../org/eclipse/swt/graphics/Image.js';
         import { ImageUtil } from './ImageUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageUtil
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class ImageSwtRotationUtil
             extends Object
          {
@@ -190,7 +195,7 @@ private constructor (){
                         for (
     let index: number = 0;index < size; index++)
         {
-angle= (globalThis.Math.trunc(totalAngle /size)) *index;
+angle= jr$imul((jr$div(totalAngle, size)), index);
     
 bufferedImageArray[index]= this.getRotatedImage(bufferedImage, angle);
     
@@ -225,13 +230,13 @@ bufferedImageArray[index]= this.getRotatedImage(bufferedImage, angle);
 
                                     }
                                 
-rows= (globalThis.Math.trunc(size /columns));
+rows= (jr$div(size, columns));
     
 
-                        if(size % columns != 0)
+                        if(jr$rem(size, columns) != 0)
                         
                                     {
-                                    rows++;
+                                    rows= rows +1 | 0;
     
 
                                     }
@@ -243,7 +248,7 @@ rows= (globalThis.Math.trunc(size /columns));
     let imageData: ImageData = firstBufferedImage!.getImageData()!;;
     
 
-    let bufferedImage: Image = this.imageUtil!.create(imageData!.width *columns, imageData!.height *rows)!;;
+    let bufferedImage: Image = this.imageUtil!.create(jr$imul(imageData!.width, columns), jr$imul(imageData!.height, rows))!;;
     
 
     let gc: GC = new GC(bufferedImage);;
@@ -269,10 +274,10 @@ gc.setInterpolation(SWT.HIGH);
     let index: number = 0;index < size; index++)
         {
 
-                        if(globalThis.Math.trunc(index /9) != 0 && index % 9 == 0)
+                        if((index /9 | 0) != 0 && index % 9 == 0)
                         
                                     {
-                                    rowIndex++;
+                                    rowIndex= rowIndex +1 | 0;
     
 columnIndex= 0;
     
@@ -283,9 +288,9 @@ nextBufferedImage= bufferedImageArray[index]!;
     
 imageData= nextBufferedImage!.getImageData();
     
-gc.drawImage(bufferedImage, 0, 0, bufferedImage!.getBounds()!.width, bufferedImage!.getBounds()!.height, imageData!.width *columnIndex, imageData!.height *rowIndex, imageData!.width, imageData!.height);
+gc.drawImage(bufferedImage, 0, 0, bufferedImage!.getBounds()!.width, bufferedImage!.getBounds()!.height, jr$imul(imageData!.width, columnIndex), jr$imul(imageData!.height, rowIndex), imageData!.width, imageData!.height);
     
-columnIndex++;
+columnIndex= columnIndex +1 | 0;
     
 }
 

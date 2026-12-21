@@ -79,6 +79,11 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
         import { BasicPlayer } from './BasicPlayer.js';
 //sameFolderImports - not GWT import - same folder const BasicPlayer
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+const jr$fround = globalThis.Math.fround;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class AndroidMediaPlayerWrapper extends BasicPlayer {
         
 
@@ -129,7 +134,7 @@ public constructor (resource: string){
     let resourceUtil: ResourceUtil = ResourceUtil.getInstance()!;;
     
 
-    let mediaPlayer: MediaPlayer = MediaPlayer.create(resourceUtil!.getContext(), resourceUtil!.getResourceId(resource)!.intValue())!;;
+    let mediaPlayer: MediaPlayer = MediaPlayer.create(resourceUtil!.getContext(), jr$int(resourceUtil!.getResourceId(resource)))!;;
     
 
                         if(mediaPlayer == 
@@ -140,7 +145,7 @@ public constructor (resource: string){
                                     
 
 
-                            throw new Exception(new StringMaker().append("Failed to create media player for: ")!.append(resource)!.append(" with id: ")!.append(resourceUtil!.getResourceId(resource)!.toString())!.toString());
+                            throw new Exception(new StringMaker().append("Failed to create media player for: ")!.append(resource)!.append(" with id: ")!.append(jr$btext(jr$int(resourceUtil!.getResourceId(resource)), jr$int, null))!.toString());
                     
 
                                     }
@@ -342,7 +347,7 @@ listener.playerUpdate(this, event, NullUtil.getInstance()!.NULL_OBJECT);
 
 
     public setVolume(leftVolume: number, rightVolume: number){
-this.mediaPlayer!.setVolume((leftVolume) /100.0, (rightVolume) /100.0);
+this.mediaPlayer!.setVolume(jr$fround((jr$fround(leftVolume)) /100.0), jr$fround((jr$fround(rightVolume)) /100.0));
     
 }
 

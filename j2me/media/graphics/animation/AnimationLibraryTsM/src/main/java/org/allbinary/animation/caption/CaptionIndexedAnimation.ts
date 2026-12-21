@@ -69,6 +69,9 @@ import { TimeDelayHelper } from '../../../../org/allbinary/time/TimeDelayHelper.
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class CaptionIndexedAnimation extends IndexedAnimation {
         
 
@@ -115,7 +118,7 @@ this.time= time;
 this.END_EVENT= new AllBinaryEventObject(this);
     
 
-    let timePerFrame: number = this.time /this.getSize();;
+    let timePerFrame: number = jr$div(this.time, this.getSize());;
     
 this.timeDelayHelper= new TimeDelayHelper(timePerFrame);
     
@@ -152,7 +155,7 @@ this.player.start();
 
     public isLastFrame(): boolean{
 
-                        if(this.movieIndexedAnimationInterface!.getFrame() == this.getSize() -1)
+                        if(this.movieIndexedAnimationInterface!.getFrame() == (this.getSize() -1 | 0))
                         
                                     {
                                     
@@ -224,17 +227,17 @@ this.movieIndexedAnimationInterface!.setFrame(index);
 
 
     public paintXY(graphics: Graphics, x: number, y: number){
-this.animationInterface!.paintXY(graphics, x +this.captionDx, y +this.captionDy);
+this.animationInterface!.paintXY(graphics, (x +this.captionDx | 0), (y +this.captionDy | 0));
     
-this.movieIndexedAnimationInterface!.paintXY(graphics, x +this.captionDx +this.dx, y +this.captionDy +this.dy);
+this.movieIndexedAnimationInterface!.paintXY(graphics, (x +this.captionDx +this.dx | 0), (y +this.captionDy +this.dy | 0));
     
 }
 
 
     public paintThreedXYZ(graphics: Graphics, x: number, y: number, z: number){
-this.animationInterface!.paintThreedXYZ(graphics, x +this.captionDx, y +this.captionDy, z);
+this.animationInterface!.paintThreedXYZ(graphics, (x +this.captionDx | 0), (y +this.captionDy | 0), z);
     
-this.movieIndexedAnimationInterface!.paintThreedXYZ(graphics, x +this.captionDx +this.dx, y +this.captionDy +this.dy, z);
+this.movieIndexedAnimationInterface!.paintThreedXYZ(graphics, (x +this.captionDx +this.dx | 0), (y +this.captionDy +this.dy | 0), z);
     
 }
 

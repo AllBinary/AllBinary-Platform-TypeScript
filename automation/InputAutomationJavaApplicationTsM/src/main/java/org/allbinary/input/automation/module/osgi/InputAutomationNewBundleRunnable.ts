@@ -275,7 +275,7 @@ file= jarFileBasicArrayList!.get(index) as File;
                         if(symbolicName != 
                                     null
                                 )
-                        hashMap!.put(symbolicName, new URL(InputAutomationNewBundleRunnable.FILE +file.getAbsolutePath()))
+                        hashMap!.put(symbolicName, new URL(InputAutomationNewBundleRunnable.FILE +file.getAbsolutePath()));
 
                         }
                             
@@ -297,7 +297,7 @@ file= jarFileBasicArrayList!.get(index) as File;
 this.logUtil!.putF(this.commonStrings!.START, this, "getJarModuleFileBasicArrayList");
     
 
-    let baseJarPath: string = System.getProperty(JAR_DIR_PROP)!;;
+    let baseJarPath: string = System.getProperty(InputAutomationNewBundleRunnable.JAR_DIR_PROP)!;;
     
 
                         if(baseJarPath!.startsWith(InputAutomationNewBundleRunnable.FILE))

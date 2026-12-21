@@ -59,6 +59,10 @@ import { PrimitiveIntUtil } from '../../../../org/allbinary/logic/math/Primitive
         import { ImageSegmentAnimation } from './ImageSegmentAnimation.js';
 //sameFolderImports - not GWT import - same folder const ImageSegmentAnimation
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class RightToLeftImageAnimation extends ImageSegmentAnimation {
         
 
@@ -72,7 +76,7 @@ public constructor (image: Image, animationBehavior: AnimationBehavior){
 
                             //For kotlin this is before the body of the constructor.
                     
-this.setFrame(this.getSize() -1);
+this.setFrame((this.getSize() -1 | 0));
     
 }
 
@@ -102,9 +106,9 @@ this.update();
 
 
     update(){
-this.startWidth= this.getDrawWidth() *this.getFrame() /this.getSize();
+this.startWidth= jr$div(jr$imul(this.getDrawWidth(), this.getFrame()), this.getSize());
     
-this.currentWidth= this.getDrawWidth() -this.startWidth;
+this.currentWidth= this.getDrawWidth() -this.startWidth | 0;
     
 }
 
@@ -112,7 +116,7 @@ this.currentWidth= this.getDrawWidth() -this.startWidth;
     private anchor: number = Anchor.TOP_LEFT;
 
     public paintXY(graphics: Graphics, x: number, y: number){
-graphics.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x +this.startWidth, y, this.anchor);
+graphics.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, (x +this.startWidth | 0), y, this.anchor);
     
 }
 

@@ -477,7 +477,7 @@ this.logUtil!.putF(new StringMaker().append("Layer: ")!.append(StringUtil.getIns
 
 
                         for (
-    let index: number = occupyList!.size() -1;index >= 0; index--)
+    let index: number = occupyList!.size() -1 | 0;index >= 0; index--)
         {
 
     let geographicMapCompositeInterface: GeographicMapCompositeInterface = layerManager as GeographicMapCompositeInterface;;

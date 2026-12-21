@@ -84,6 +84,12 @@ import { AbeClientInformationInterface } from '../../org/allbinary/logic/system/
 import { ServiceClientInformationInterfaceFactory } from '../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.js';
 //not GWT import const ServiceClientInformationInterfaceFactory
 
+import { LogConfigTypeFactory } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -104,6 +110,9 @@ import { ServiceClientInformationInterfaceFactory } from '../../org/allbinary/lo
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { TagHelper } from './TagHelper.js';
 //sameFolderImports - not GWT import - same folder const TagHelper
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class AuthenticationRequestHelper extends TagHelper {
         
@@ -158,7 +167,7 @@ this.request= httpServletRequest;
                         
                                     {
                                     
-    let startIndex: number = this.weblisketSession!.getId()!.length()!;;
+    let startIndex: number = this.weblisketSession!.getId()!.length!;;
     
 
                         if(startIndex >= 8)
@@ -168,7 +177,7 @@ this.request= httpServletRequest;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.weblisketSession!.getId()!.substring(startIndex -8);;
+                        return this.weblisketSession!.getId()!.substring((startIndex -8 | 0));;
     
 
                                     }
@@ -206,7 +215,7 @@ this.request= httpServletRequest;
     let email: string = this.request.getParameter(UserData.MAINEMAIL)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("Generating New Password For: " +userName, this, "newPassword()");
@@ -231,7 +240,7 @@ this.request= httpServletRequest;
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("Requested Email Is Not In User Profile", this, "newPassword()");
@@ -264,7 +273,7 @@ UserEntityFactory.getInstance()!.update(userName, newPasswordHashMap);
 new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).process();
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("Generated New Password For: " +userName, this, "newPassword()");
@@ -284,7 +293,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "newPassword()", e);
@@ -320,7 +329,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
     let newReenteredPassword: string = this.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD)!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("Changing Password For User: " +userName, this, "changePassword()");
@@ -332,11 +341,11 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
     let password: Password = new Password(newPassword);;
     
 
-                        if(!password.isValid().valueOf())
+                        if(!jr$bool(password.isValid()))
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("New Password Is Not Valid", this, "changePassword()");
@@ -358,7 +367,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("New Password Fields Do Not Match", this, "changePassword()");
@@ -392,7 +401,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("Authentication Successful", this, "changePassword()");
@@ -418,7 +427,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("Authentication Failed", this, "changePassword()");
@@ -438,7 +447,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
                         
                                     {
                                     this.logUtil!.put("Authentication Failed", this, "changePassword()", e);
@@ -474,7 +483,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     this.logUtil!.putF("Role is null: " +userInterface!.getRole() +" Valid Roles: " +roles.toString(), this, "isRoleValid()");
@@ -530,7 +539,7 @@ this.request.removeAttribute(WeblisketSessionData.REMOVABLEPASSWORD);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPER))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
                         
                                     {
                                     
@@ -561,7 +570,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isRoleValid()");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "isRoleValid()", e);

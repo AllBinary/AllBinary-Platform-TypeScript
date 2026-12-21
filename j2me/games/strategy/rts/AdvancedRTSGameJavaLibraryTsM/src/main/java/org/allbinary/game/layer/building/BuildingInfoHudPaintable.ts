@@ -85,6 +85,8 @@ type MathUtil<T = any, U = any> = typeof MathUtil extends abstract new (...args:
 import { BuildingLayer } from './BuildingLayer.js';
 //sameFolderImports - not GWT import - same folder const BuildingLayer
 
+const jr$imul = globalThis.Math.imul;
+
 export class BuildingInfoHudPaintable extends SelectionHudPaintable {
         
 
@@ -136,9 +138,9 @@ this.positionBeforeMeasurement= positionBeforeMeasurement;
 
     let font: Font = graphics.getFont()!;;
     
-this.updateMaxWidth= this.baseTextX +this.prefixLength *font.getHeight();
+this.updateMaxWidth= this.baseTextX +jr$imul(this.prefixLength, font.getHeight()) | 0;
     
-this.updateMaxHeight= this.baseY +this.row *font.getHeight();
+this.updateMaxHeight= this.baseY +jr$imul(this.row, font.getHeight()) | 0;
     
 
                         if(this.positionBeforeMeasurement)
@@ -218,7 +220,7 @@ efficiencyHud= new this.BuildingNumberHud("Efficiency:", 999, basicHudFactory, b
     
 healthHud= new this.BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
     
-maxHealthHud= new this.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length +1, false);
+maxHealthHud= new this.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, (this.HEALTH.length +1 | 0), false);
     
  }
  catch (caught: any) {
@@ -250,9 +252,9 @@ this.maxHealthHud= maxHealthHud;
     let font: Font = graphics.getFont()!;;
     
 
-    let totalLength: number = this.HEALTH.length +MathUtil.getInstance()!.getTotalDigits(this.currentHealth);;
+    let totalLength: number = this.HEALTH.length +MathUtil.getInstance()!.getTotalDigits(this.currentHealth) | 0;;
     
-this.maxHealthHud!.setX(this.textX +MyFontProcessor.defaultStringWidth(font, totalLength));
+this.maxHealthHud!.setX((this.textX +MyFontProcessor.defaultStringWidth(font, totalLength) | 0));
     
 this.myFontProcessor= MyFontProcessor.getInstance();
     
@@ -301,7 +303,7 @@ this.setAnimationInterface(buildingLayer!.getVerticleBuildAnimationInterface());
     
 this.productivityHud!.set(buildingLayer!.getProductivity());
     
-this.efficiencyHud!.set(buildingLayer!.getEfficiency() /100);
+this.efficiencyHud!.set((buildingLayer!.getEfficiency() /100 | 0));
     
 this.currentHealth= buildingLayer!.getHealthInterface()!.getHealth();
     

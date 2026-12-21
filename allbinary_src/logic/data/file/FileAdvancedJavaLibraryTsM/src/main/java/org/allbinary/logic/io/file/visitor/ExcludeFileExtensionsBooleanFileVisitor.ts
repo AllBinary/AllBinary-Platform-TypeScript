@@ -60,9 +60,9 @@ public constructor (filterStringBasicArrayList: BasicArrayList){
 visit(...args: any[]): any {
    
    
-    if (args.length === 1) return this.visit$overload1(args[0]);
-   
     if (args.length === 2 && typeof args[1] === 'string') return this.visit$overload2(args[0], args[1]);
+   
+    if (args.length === 1) return this.visit$overload1(args[0]);
    
    throw new TypeError('No matching overload: visit'); }
   
@@ -98,7 +98,7 @@ visit(...args: any[]): any {
                         
                                     {
                                     
-    let startIndex: number = fileNameAndExtension!.length -fileNameString!.length;;
+    let startIndex: number = fileNameAndExtension!.length -fileNameString!.length | 0;;
     
 
     let fileName: string = fileNameAndExtension!.substring(startIndex)!;;

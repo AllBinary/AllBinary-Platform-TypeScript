@@ -81,7 +81,7 @@ super.updateMeasurement(graphics);
 
     let font: Font = graphics.getFont()!;;
     
-this.textLine2Y= (this.y +font.getHeight());
+this.textLine2Y= (this.y +font.getHeight()) | 0;
     
 }
 

@@ -113,7 +113,7 @@ public constructor (){
 
     let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface!.getGeographicMapInterface()[0]!;;
     
-this.newGeographicMapCellPosition= geographicMapInterface!.getCellPositionAtXY(layer.getXP() +layer.getHalfWidth(), layer.getYP() +layer.getHalfHeight());
+this.newGeographicMapCellPosition= geographicMapInterface!.getCellPositionAtXY((layer.getXP() +layer.getHalfWidth() | 0), (layer.getYP() +layer.getHalfHeight() | 0));
     
 
                         if(this.newGeographicMapCellPosition != this.currentGeographicMapCellPosition)

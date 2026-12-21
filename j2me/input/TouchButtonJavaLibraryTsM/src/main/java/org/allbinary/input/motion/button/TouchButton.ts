@@ -86,6 +86,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 import { TouchButtonResource } from './TouchButtonResource.js';
 //sameFolderImports - not GWT import - same folder const TouchButtonResource
 
+const jr$imul = globalThis.Math.imul;
+
 export class TouchButton extends Paintable {
         
 
@@ -169,12 +171,12 @@ this.animationInterface!.paintXY(graphics, this.animationX, this.animationY);
     let pointFactory: PointFactory = PointFactory.getInstance()!;;
     
 
-    let x: number = this.rawRectangle!.getWidth() *this.cellPositionP!.getColumn();;
+    let x: number = jr$imul(this.rawRectangle!.getWidth(), this.cellPositionP!.getColumn());;
     
 
-    let y: number = this.rawRectangle!.getHeight() *this.cellPositionP!.getRow();;
+    let y: number = jr$imul(this.rawRectangle!.getHeight(), this.cellPositionP!.getRow());;
     
-this.rectangleP= new Rectangle(pointFactory!.createXY(x +this.xBorder, y +this.yBorder), this.rawRectangle!.getWidth(), this.rawRectangle!.getHeight());
+this.rectangleP= new Rectangle(pointFactory!.createXY((x +this.xBorder | 0), (y +this.yBorder | 0)), this.rawRectangle!.getWidth(), this.rawRectangle!.getHeight());
     
 
     let point: GPoint = this.rectangleP!.getPoint()!;;
@@ -183,7 +185,7 @@ this.animationX= point.getX();
     
 this.animationY= point.getY();
     
-this.hintAnimationY= this.animationY -32;
+this.hintAnimationY= this.animationY -32 | 0;
     
  }
  catch (caught: any) {

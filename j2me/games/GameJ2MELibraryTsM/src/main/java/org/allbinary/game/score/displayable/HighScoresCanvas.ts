@@ -328,7 +328,7 @@ this.logUtil!.putF(new StringMaker().append(this.commonStrings!.START)!.append(t
     let index: number = this.highScoreCommandsFactory!.getIndex(command)!;;
     
 
-    let nextIndex: number = index +1;;
+    let nextIndex: number = index +1 | 0;;
     
 
     let highScoresArray: HighScores[] = this.highScoresHelper!.getHighScoresArray()!;;

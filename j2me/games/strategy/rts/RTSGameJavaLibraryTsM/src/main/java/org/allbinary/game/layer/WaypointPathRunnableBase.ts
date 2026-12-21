@@ -123,7 +123,7 @@ this.setPriority();
     let distance: number = this.layerDistanceUtil!.getDistance(targetLayer, pathFindingLayer)!;;
     
 
-    let distanceCategory: number = globalThis.Math.trunc(distance /70);;
+    let distanceCategory: number = (distance /70 | 0);;
     
 this.priorityP= distanceCategory;
     

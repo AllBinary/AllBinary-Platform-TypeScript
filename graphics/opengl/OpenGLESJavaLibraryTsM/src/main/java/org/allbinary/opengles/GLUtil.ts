@@ -53,6 +53,8 @@ import { FloatBuffer } from '../../../java/nio/FloatBuffer.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$fround = globalThis.Math.fround;
+
 export class GLUtil
             extends Object
          {
@@ -130,7 +132,7 @@ this.position(buffer, 0);
 
     public makeFloatBuffer(byteBuffer: ByteBuffer): FloatBuffer{
 
-    let b: ByteBuffer = ByteBuffer.allocateDirect(byteBuffer!.limit() *this.BYTES_PER_FLOAT)!;;
+    let b: ByteBuffer = ByteBuffer.allocateDirect((byteBuffer!.limit() *this.BYTES_PER_FLOAT | 0))!;;
     
 b.order(ByteOrder.nativeOrder());
     
@@ -146,9 +148,9 @@ b.order(ByteOrder.nativeOrder());
 
         while(byteBuffer!.hasRemaining())
         {
-unsigned= (globalThis.Math.trunc(byteBuffer!.get()))&0xFF;
+unsigned= (byteBuffer!.get())&0xFF;
     
-v= (unsigned) /255;
+v= jr$fround((jr$fround(unsigned)) /255);
     
 buffer.put(v);
     
@@ -190,7 +192,7 @@ this.position(buffer, 0);
 
 
                         for (
-    let i: number = 0;i < uvs.length; i += 2)
+    let i: number = 0;i < uvs.length; i= i +2 | 0)
         {
 
     let u: number = uvs[i]!;;
@@ -199,16 +201,16 @@ this.position(buffer, 0);
     let v: number = uvs[i +1]!;;
     
 
-    let du: number = u -pivotU;;
+    let du: number = jr$fround(u -pivotU);;
     
 
-    let dv: number = v -pivotV;;
+    let dv: number = jr$fround(v -pivotV);;
     
 
-    let ru: number = (du *cosA -dv *sinA) +pivotU;;
+    let ru: number = jr$fround(jr$fround(du *cosA -dv *sinA) +pivotU);;
     
 
-    let rv: number = (du *sinA +dv *cosA) +pivotV;;
+    let rv: number = jr$fround(jr$fround(du *sinA +dv *cosA) +pivotV);;
     
 uvs[i]= ru;
     

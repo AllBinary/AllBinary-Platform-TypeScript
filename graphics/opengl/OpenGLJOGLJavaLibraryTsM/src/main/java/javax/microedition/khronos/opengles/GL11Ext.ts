@@ -4,6 +4,18 @@
         
 
 
+import { Buffer } from '../../../../java/nio/Buffer.js';
+//not GWT import const Buffer
+
+import { FloatBuffer } from '../../../../java/nio/FloatBuffer.js';
+//not GWT import const FloatBuffer
+
+import { IntBuffer } from '../../../../java/nio/IntBuffer.js';
+//not GWT import const IntBuffer
+
+import { ShortBuffer } from '../../../../java/nio/ShortBuffer.js';
+//not GWT import const ShortBuffer
+
 
 
 
@@ -24,14 +36,6 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { GL } from './GL.js';
 //sameFolderImports - not GWT import - same folder const GL
-import { FloatBuffer } from './FloatBuffer.js';
-//sameFolderImports - not GWT import - same folder const FloatBuffer
-import { IntBuffer } from './IntBuffer.js';
-//sameFolderImports - not GWT import - same folder const IntBuffer
-import { ShortBuffer } from './ShortBuffer.js';
-//sameFolderImports - not GWT import - same folder const ShortBuffer
-import { Buffer } from './Buffer.js';
-//sameFolderImports - not GWT import - same folder const Buffer
 
             //Interfaces do not have static fields for typescript so create a class with the static fields
             export class GL11ExtI {
@@ -75,7 +79,7 @@ import { Buffer } from './Buffer.js';
     
             }
         
-export interface GL11Ext extends javax.microedition.khronos.opengles.GL {
+export interface GL11Ext extends GL {
         
 
     //Interfaces do not have static fields - public static readonly GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES: number = 35742;
@@ -118,25 +122,25 @@ export interface GL11Ext extends javax.microedition.khronos.opengles.GL {
 
     glDrawTexfvOES(coords: number[], offset: number): void;
 
-    glDrawTexfvOES(coords: java.nio.FloatBuffer): void;
+    glDrawTexfvOES(coords: FloatBuffer): void;
 
     glDrawTexiOES(x: number, y: number, z: number, width: number, height: number): void;
 
     glDrawTexivOES(coords: number[], offset: number): void;
 
-    glDrawTexivOES(coords: java.nio.IntBuffer): void;
+    glDrawTexivOES(coords: IntBuffer): void;
 
     glDrawTexsOES(x: number, y: number, z: number, width: number, height: number): void;
 
     glDrawTexsvOES(coords: number[], offset: number): void;
 
-    glDrawTexsvOES(coords: java.nio.ShortBuffer): void;
+    glDrawTexsvOES(coords: ShortBuffer): void;
 
     glDrawTexxOES(x: number, y: number, z: number, width: number, height: number): void;
 
     glDrawTexxvOES(coords: number[], offset: number): void;
 
-    glDrawTexxvOES(coords: java.nio.IntBuffer): void;
+    glDrawTexxvOES(coords: IntBuffer): void;
 
     glEnable(cap: number): void;
 
@@ -144,11 +148,11 @@ export interface GL11Ext extends javax.microedition.khronos.opengles.GL {
 
     glLoadPaletteFromModelViewMatrixOES(): void;
 
-    glMatrixIndexPointerOES(size: number, type: number, stride: number, pointer: java.nio.Buffer): void;
+    glMatrixIndexPointerOES(size: number, type: number, stride: number, pointer: Buffer): void;
 
     glMatrixIndexPointerOES(size: number, type: number, stride: number, offset: number): void;
 
-    glWeightPointerOES(size: number, type: number, stride: number, pointer: java.nio.Buffer): void;
+    glWeightPointerOES(size: number, type: number, stride: number, pointer: Buffer): void;
 
     glWeightPointerOES(size: number, type: number, stride: number, offset: number): void;
 

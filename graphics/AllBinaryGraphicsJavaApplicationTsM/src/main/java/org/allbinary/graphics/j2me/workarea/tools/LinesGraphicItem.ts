@@ -99,6 +99,12 @@ import { Node } from '../../../../../../org/w3c/dom/Node.js';
 import { NodeList } from '../../../../../../org/w3c/dom/NodeList.js';
 //not GWT import const NodeList
 
+import { KeyEvent } from '../../../../../../java/awt/event/KeyEvent.js';
+//not GWT import const KeyEvent
+
+import { MouseEvent } from '../../../../../../java/awt/event/MouseEvent.js';
+//not GWT import const MouseEvent
+
 
 
 
@@ -133,10 +139,12 @@ import { PointsUtil } from './PointsUtil.js';
 //sameFolderImports - not GWT import - same folder const PointsUtil
 import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { MouseEvent } from './MouseEvent.js';
-//sameFolderImports - not GWT import - same folder const MouseEvent
-import { KeyEvent } from './KeyEvent.js';
-//sameFolderImports - not GWT import - same folder const KeyEvent
+
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 
 export class LinesGraphicItem
             extends Object
@@ -257,7 +265,7 @@ this.active= false;
 this.addPoint(pointOneNode!.getChildNodes());
     
 
-                        if(index == numberOfLines -1)
+                        if(index == (numberOfLines -1 | 0))
                         
                                     {
                                     
@@ -290,7 +298,7 @@ this.addPoint(pointTwoNode!.getChildNodes());
     public init(){
 this.treeNode= new DefaultMutableTreeNode(PointsDomUtil.getInstance()!.LINES +LinesGraphicItem.item);
     
-LinesGraphicItem.item++;
+LinesGraphicItem.item= LinesGraphicItem.item +1 | 0;
     
 this.points.init();
     
@@ -414,7 +422,7 @@ addPoint(...args: any[]): any {
     let yInteger: Integer = new Integer(yTextNode!.getNodeValue());;
     
 
-    let point: GPoint = PointFactory.getInstance()!.createXY(xInteger!.intValue(), yInteger!.intValue())!;;
+    let point: GPoint = PointFactory.getInstance()!.createXY(jr$int(xInteger), jr$int(yInteger))!;;
     
 this.addPoint(point);
     
@@ -429,7 +437,7 @@ this.logUtil!.putF(point.toString(), this, "addPoint");
     
 this.pointTreeNodeVector!.add(new DefaultMutableTreeNode(point.toString()));
     
-this.treeNode!.add(this.pointTreeNodeVector!.get(this.pointTreeNodeVector!.size() -1) as DefaultMutableTreeNode);
+this.treeNode!.add(this.pointTreeNodeVector!.get((this.pointTreeNodeVector!.size() -1 | 0)) as DefaultMutableTreeNode);
     
 }
 
@@ -446,12 +454,12 @@ this.treeNode!.add(this.pointTreeNodeVector!.get(this.pointTreeNodeVector!.size(
                         
                                     {
                                     
-    let lastPoint: number = this.points.getSize() -1;;
+    let lastPoint: number = this.points.getSize() -1 | 0;;
     
 point= this.points.getPoints()!.removeAt(lastPoint) as GPoint;
     
 
-    let index: number = this.pointTreeNodeVector!.size() -1;;
+    let index: number = this.pointTreeNodeVector!.size() -1 | 0;;
     
 
                         if(index > 0)
@@ -524,7 +532,7 @@ this.active= true;
     
 this.pointTreeNodeVector!.add(new DefaultMutableTreeNode(point.toString()));
     
-this.treeNode!.add(this.pointTreeNodeVector!.get(this.pointTreeNodeVector!.size() -1) as DefaultMutableTreeNode);
+this.treeNode!.add(this.pointTreeNodeVector!.get((this.pointTreeNodeVector!.size() -1 | 0)) as DefaultMutableTreeNode);
     
 
                                     }
@@ -574,7 +582,7 @@ this.fulcrumPoint= point;
  try { 
     let graphics: Graphics2D = g as Graphics2D;;
     
-graphics.setColor(getColor());
+graphics.setColor(this.getColor());
     
 graphics.setStroke(new BasicStroke(x));
     
@@ -598,7 +606,7 @@ graphics.setStroke(new BasicStroke(x));
                                 )
                         
                                     {
-                                    this.currentMousePoint= this.points.getPoints()!.removeAt(this.points.getSize() -1) as GPoint;
+                                    this.currentMousePoint= this.points.getPoints()!.removeAt((this.points.getSize() -1 | 0)) as GPoint;
     
 
                                     }
@@ -630,7 +638,7 @@ graphics.setStroke(new BasicStroke(x));
 
     let secondPoint: GPoint = tempPointVector!.get(index) as GPoint;;
     
-graphics.drawLine((firstPoint!.getX() *x) -(globalThis.Math.trunc(x /4)), (firstPoint!.getY() *y) -(globalThis.Math.trunc(y /4)), (secondPoint!.getX() *x) -(globalThis.Math.trunc(x /4)), (secondPoint!.getY() *y) -(globalThis.Math.trunc(y /4)));
+graphics.drawLine(((jr$imul(firstPoint!.getX(), x)) -((x /4 | 0)) | 0), ((jr$imul(firstPoint!.getY(), y)) -((y /4 | 0)) | 0), ((jr$imul(secondPoint!.getX(), x)) -((x /4 | 0)) | 0), ((jr$imul(secondPoint!.getY(), y)) -((y /4 | 0)) | 0));
     
 firstPoint= secondPoint;
     
@@ -704,7 +712,7 @@ this.color= color;
 }
 
 
-    public mouseClicked(mouseEvent: java.awt.event.MouseEvent, x: number, y: number){
+    public mouseClicked(mouseEvent: MouseEvent, x: number, y: number){
 
  try { 
     let mousePoint: GPoint = PointFactory.getInstance()!.createXY(mouseEvent!.getPoint()!.x, mouseEvent!.getPoint()!.y)!;;
@@ -714,7 +722,7 @@ this.color= color;
                         
                                     {
                                     
-    let point: GPoint = PointFactory.getInstance()!.createXY(mousePoint!.getX() /x, mousePoint!.getY() /y)!;;
+    let point: GPoint = PointFactory.getInstance()!.createXY(jr$div(mousePoint!.getX(), x), jr$div(mousePoint!.getY(), y))!;;
     
 StatusFactory.getInstance()!.setStatus("Line Point Added: " +point.toString());
     
@@ -750,33 +758,33 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "mouseMoved", e);
 }
 
 
-    public mouseEntered(mouseEvent: java.awt.event.MouseEvent){
+    public mouseEntered(mouseEvent: MouseEvent){
 }
 
 
-    public mouseExited(mouseEvent: java.awt.event.MouseEvent){
+    public mouseExited(mouseEvent: MouseEvent){
 }
 
 
-    public mousePressed(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
+    public mousePressed(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
 }
 
 
-    public mouseReleased(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
+    public mouseReleased(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
 }
 
 
-    public mouseDragged(mouseEvent: java.awt.event.MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
+    public mouseDragged(mouseEvent: MouseEvent, xPixelsPerCell: number, yPixelsPerCell: number){
 }
 
 
-    public mouseMoved(mouseEvent: java.awt.event.MouseEvent, x: number, y: number){
+    public mouseMoved(mouseEvent: MouseEvent, x: number, y: number){
 
  try { 
     let mousePoint: GPoint = PointFactory.getInstance()!.createXY(mouseEvent!.getPoint()!.x, mouseEvent!.getPoint()!.y)!;;
     
 
-    let point: GPoint = PointFactory.getInstance()!.createXY(mousePoint!.getX() /x, mousePoint!.getY() /y)!;;
+    let point: GPoint = PointFactory.getInstance()!.createXY(jr$div(mousePoint!.getX(), x), jr$div(mousePoint!.getY(), y))!;;
     
 this.currentMousePoint= point;
     
@@ -794,7 +802,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "mouseMoved", e);
 }
 
 
-    public keyPressed(keyEvent: java.awt.event.KeyEvent){
+    public keyPressed(keyEvent: KeyEvent){
 
  try { 
     let keyCode: number = keyEvent!.getKeyCode()!;;
@@ -860,11 +868,11 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.KE
 }
 
 
-    public keyReleased(keyEvent: java.awt.event.KeyEvent){
+    public keyReleased(keyEvent: KeyEvent){
 }
 
 
-    public keyTyped(keyEvent: java.awt.event.KeyEvent){
+    public keyTyped(keyEvent: KeyEvent){
 }
 
 

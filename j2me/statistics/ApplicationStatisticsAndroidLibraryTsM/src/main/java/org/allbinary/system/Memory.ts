@@ -44,7 +44,12 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //ActualPlatform
+        
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+//ActualPlatform
 /*actual*/ export class Memory
             extends Object
          {
@@ -74,11 +79,11 @@ stringBuffer!.appendlong(memoryUsed);
     
 stringBuffer!.append(" Free: ");
     
-stringBuffer!.appendlong(maxUtilizedMemoryAvailable -memoryUsed);
+stringBuffer!.appendlong(jr$lsub(maxUtilizedMemoryAvailable, memoryUsed));
     
 stringBuffer!.append("/");
     
-stringBuffer!.appendlong(Runtime.getRuntime()!.maxMemory() -memoryUsed);
+stringBuffer!.appendlong(jr$lsub(Runtime.getRuntime()!.maxMemory(), memoryUsed));
     
 
 

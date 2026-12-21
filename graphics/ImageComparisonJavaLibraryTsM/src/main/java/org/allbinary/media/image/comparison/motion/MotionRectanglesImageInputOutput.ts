@@ -123,6 +123,10 @@ import { Rectangle } from './Rectangle.js';
 import { Color } from './Color.js';
 //sameFolderImports - not GWT import - same folder const Color
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+
 export class MotionRectanglesImageInputOutput
             extends Object
          implements ImageIOInterface {
@@ -182,7 +186,7 @@ this.save(motionRectangles, frame);
                                     }
                                 
                         else {
-                            this.logUtil!.putF("No Motion Rectangle Results for Frame: " +frame, this, commonStrings!.SAVE);
+                            this.logUtil!.putF("No Motion Rectangle Results for Frame: " +jr$btext(frame, jr$num, null), this, commonStrings!.SAVE);
     
 
                         }
@@ -201,7 +205,7 @@ this.save(motionRectangles, frame);
     
 filePathStringBuffer!.append(ImageOutputData.SAVE_PATH);
     
-filePathStringBuffer!.append(LongUtil.fillIn(frame.toString()));
+filePathStringBuffer!.append(LongUtil.fillIn(jr$btext(jr$num(frame), jr$num, null)));
     
 filePathStringBuffer!.append("_");
     

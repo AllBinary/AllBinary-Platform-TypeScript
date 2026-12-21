@@ -89,6 +89,12 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -160,7 +166,7 @@ export class DownloadFileServlet extends HttpServlet {
                         if(beginIndex >= 0)
                         
                                     {
-                                    filePath= requestPath!.substring(beginIndex +this.DOWNLOAD.length);
+                                    filePath= requestPath!.substring((beginIndex +this.DOWNLOAD.length | 0));
     
 
                                     }
@@ -264,7 +270,7 @@ StreamUtil.getInstance()!.get(inputStream, response.getOutputStream(), new Array
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEWERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "processRequest()", e);

@@ -41,6 +41,10 @@
         import { HtmlValueInput } from './HtmlValueInput.js';
 //sameFolderImports - not GWT import - same folder const HtmlValueInput
 
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class HtmlLengthInput extends HtmlValueInput {
         
 
@@ -62,17 +66,17 @@ public constructor (before: string, type: string, name: string, value: string, a
 
 
     public setMaxLength(length: Integer){
-this.length= length.toString();
+this.length= (jr$btext(jr$int(length), jr$int, null));
     
-addAttribute(this.MAXLENGTH, this.length);
+this.addAttribute(this.MAXLENGTH, this.length);
     
 }
 
 
     public setSize(size: Integer){
-this.size= size.toString();
+this.size= (jr$btext(jr$int(size), jr$int, null));
     
-addAttribute(this.MAXLENGTH, this.size);
+this.addAttribute(this.MAXLENGTH, this.size);
     
 }
 

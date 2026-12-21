@@ -86,6 +86,9 @@ import { NodeList } from '../../../../../../org/w3c/dom/NodeList.js';
         import { StoreThemeCategoryInterface } from './StoreThemeCategoryInterface.js';
 //sameFolderImports - not GWT import - same folder const StoreThemeCategoryInterface
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class StoreThemeCategory extends Category implements StoreThemeCategoryInterface {
         
 
@@ -248,7 +251,7 @@ this.themeVector!.add(themeValidation);
             
     public isValid(): Boolean{
 
-                        if(!super.isValid().valueOf())
+                        if(!jr$bool(super.isValid()))
                         
                                     {
                                     

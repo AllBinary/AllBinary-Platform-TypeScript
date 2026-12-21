@@ -229,7 +229,7 @@ this.logUtil!.putF(new StringMaker().append("ImageCache: ")!.append(this.toStrin
 
     getFromAvailable(foundIndex: number, width: number, height: number): Image{
 
-                        if(foundIndex !=  -1)
+                        if(foundIndex !=   -1)
                         
                                     {
                                     
@@ -243,7 +243,7 @@ this.logUtil!.putF(new StringMaker().append("ImageCache: ")!.append(this.toStrin
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return list.removeAt(list.size() -1) as Image;
+                        return list.removeAt((list.size() -1 | 0)) as Image;
     
 
                                     }
@@ -315,7 +315,7 @@ this.logUtil!.putF(new StringMaker().append("ImageCache: ")!.append(this.toStrin
 
 
                         for (
-    let index: number = this.nextIndex -1;index >= 0; index--)
+    let index: number = this.nextIndex -1 | 0;index >= 0; index--)
         {
 
     let width: number = this.widths[index]!;;

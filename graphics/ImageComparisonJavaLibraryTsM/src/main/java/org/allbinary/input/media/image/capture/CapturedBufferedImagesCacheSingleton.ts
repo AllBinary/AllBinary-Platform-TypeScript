@@ -101,7 +101,7 @@ export class CapturedBufferedImagesCacheSingleton
 
  try { logUtil!.putF(commonStrings!.START, instance, STATIC_BLOCK);
     
-CapturedBufferedImagesCacheSingleton.cacheInterface= CacheInterfaceFactory.getInstance((), ()) as AutomaticCacheInterface;
+CapturedBufferedImagesCacheSingleton.cacheInterface= CacheInterfaceFactory.getInstance((CacheTypeFactory.getInstance()!.SET), (CachePolicyFactory.getInstance()!.ONE_MINUTE_FIVE_MAX)) as AutomaticCacheInterface;
     
 logUtil!.putF(commonStrings!.END, instance, STATIC_BLOCK);
     

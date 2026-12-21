@@ -33,6 +33,12 @@ import { EmailInterface } from '../../../../../../org/allbinary/logic/communicat
 import { BasicQueue } from '../../../../../../org/allbinary/logic/util/queue/BasicQueue.js';
 //not GWT import const BasicQueue
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -157,7 +163,7 @@ this.processAllUnsent();
 
     processAllUnsent(){
 
-    let size: number = queueVector!.size()!;;
+    let size: number = this.queueVector!.size()!;;
     
 
 
@@ -167,7 +173,7 @@ this.processAllUnsent();
     let index: number = 0;index < size; index++)
         {
 
-    let emailInterface: EmailInterface = queueVector!.get(index) as EmailInterface;;
+    let emailInterface: EmailInterface = this.queueVector!.get(index) as EmailInterface;;
     
 
                         if(this.send(emailInterface))
@@ -189,7 +195,7 @@ this.processAllUnsent();
     send(emailInterface: EmailInterface): boolean{
 
  try { 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Sending: " +emailInterface!.log(), this, "send");
@@ -200,7 +206,7 @@ this.processAllUnsent();
 Transport.send(emailInterface!.getMimeMessage());
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
                                     {
                                     this.logUtil!.putF("Email Send Debug: " +emailInterface!.getDebugInfo(), this, "send");
@@ -220,7 +226,7 @@ Transport.send(emailInterface!.getMimeMessage());
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
                                     {
                                     this.logUtil!.put("Failed Email Send Debug: " +emailInterface!.getDebugInfo(), this, "send", e);

@@ -39,6 +39,10 @@ import { TimeDelayHelper } from '../../../../org/allbinary/time/TimeDelayHelper.
 import { PlaynImage } from '../../../../org/microemu/device/playn/PlaynImage.js';
 //not GWT import const PlaynImage
 
+//not plain js import { CoreImage } 
+const CoreImage = globalThis.playn.core.CoreImage;
+type CoreImage<T = any, U = any> = typeof CoreImage extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreImage;
+
 
 
 
@@ -58,6 +62,8 @@ import { PlaynImage } from '../../../../org/microemu/device/playn/PlaynImage.js'
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+const jr$fround = globalThis.Math.fround;
+
 export class ImageCompleteUtil
             extends Object
          {
@@ -92,10 +98,10 @@ export class ImageCompleteUtil
     let playnImage: PlaynImage = image as PlaynImage;;
     
 
-    let playnCoreImage: playn.core.Image = playnImage!.getImage() as playn.core.Image;;
+    let playnCoreImage: CoreImage = playnImage!.getImage() as CoreImage;;
     
 
-                        if(!playnCoreImage!.isReady() || playnCoreImage!.width() +playnCoreImage!.height() <= 0)
+                        if(!playnCoreImage!.isReady() || jr$fround(playnCoreImage!.width() +playnCoreImage!.height()) <= 0)
                         
                                     {
                                     this.handleTimeout(name);

@@ -92,6 +92,12 @@ import { Document } from '../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -190,9 +196,7 @@ this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
     let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
     
 
-    let mimeBodyParts: MimeBodyPart[] = new Array(
-                            //Otherwise - levels - level - dimension - ConditionalExpr
-);;
+    let mimeBodyParts: MimeBodyPart[] = new Array((!stringValidationUtil!.isEmpty(htmlAttachment) ? 2 : 1));;
     
 mimeBodyParts[0]= new MimeBodyPart();
     
@@ -233,7 +237,7 @@ new InternetAddress(to)
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
                         
                                     {
                                     
@@ -272,7 +276,7 @@ this.properties.put(Email.SMTP_HOST, server);
                         
                                     {
                                     
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.putF("Unable to get HostName so using fake", this, "init()");
@@ -291,7 +295,7 @@ this.properties.put(Email.SMTP_LOCAL_HOST, "FakeHostName");
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put("Continuing on Exception: Unable to get HostName", this, "init()", e);
@@ -383,7 +387,7 @@ this.msg.setContent(mimeMultipart);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return "More Logging Before This To Standard Out: " +this.bs.toString();
+                        return "More Logging Before This To Standard Out: " +(this.bs.toString());
     
 
                                     }
@@ -551,7 +555,7 @@ hashMap!.put(EmailData.CONTENT, content);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "toHashMap()", e);

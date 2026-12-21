@@ -43,6 +43,12 @@ import { Document } from '../../../../../../../org/w3c/dom/Document.js';
 import { Node } from '../../../../../../../org/w3c/dom/Node.js';
 //not GWT import const Node
 
+import { LogConfigTypeFactory } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -88,7 +94,7 @@ public constructor (itemInterface: ItemInterface){
  try { 
                         if(this.itemInterface!.getId() == 
                                     null
-                                 || this.itemInterface!.getId()!.length() < 1 || this.itemInterface!.getId()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getId()!.length < 1 || this.itemInterface!.getId()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -106,7 +112,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getId() != 
                                     null
-                                 && !stringValidationUtil!.isNumber(this.itemInterface!.getId()))
+                                 &&  !stringValidationUtil!.isNumber(this.itemInterface!.getId()))
                         
                                     {
                                     
@@ -121,7 +127,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getNumber() == 
                                     null
-                                 || this.itemInterface!.getNumber()!.length() < 1 || this.itemInterface!.getNumber()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getNumber()!.length < 1 || this.itemInterface!.getNumber()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -136,7 +142,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getNumber() != 
                                     null
-                                 && !stringValidationUtil!.isNumber(this.itemInterface!.getNumber()))
+                                 &&  !stringValidationUtil!.isNumber(this.itemInterface!.getNumber()))
                         
                                     {
                                     
@@ -151,7 +157,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getInBaskets() == 
                                     null
-                                 || this.itemInterface!.getInBaskets()!.length() < 1 || this.itemInterface!.getInBaskets()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getInBaskets()!.length < 1 || this.itemInterface!.getInBaskets()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -166,7 +172,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getInBaskets() != 
                                     null
-                                 && !stringValidationUtil!.isNumber(this.itemInterface!.getInBaskets()))
+                                 &&  !stringValidationUtil!.isNumber(this.itemInterface!.getInBaskets()))
                         
                                     {
                                     
@@ -181,7 +187,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getWeight() == 
                                     null
-                                 || this.itemInterface!.getWeight()!.length() < 1 || this.itemInterface!.getWeight()!.length() > this.MAXWEIGHT)
+                                 || this.itemInterface!.getWeight()!.length < 1 || this.itemInterface!.getWeight()!.length > this.MAXWEIGHT)
                         
                                     {
                                     
@@ -196,7 +202,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getWeight() != 
                                     null
-                                 && !stringValidationUtil!.isNumber(this.itemInterface!.getWeight()))
+                                 &&  !stringValidationUtil!.isNumber(this.itemInterface!.getWeight()))
                         
                                     {
                                     
@@ -211,7 +217,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getEnabled() == 
                                     null
-                                 || this.itemInterface!.getEnabled()!.length() < 1 || this.itemInterface!.getEnabled()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getEnabled()!.length < 1 || this.itemInterface!.getEnabled()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -226,7 +232,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getNewOrUsed() == 
                                     null
-                                 || this.itemInterface!.getNewOrUsed()!.length() < 1 || this.itemInterface!.getNewOrUsed()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getNewOrUsed()!.length < 1 || this.itemInterface!.getNewOrUsed()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -241,7 +247,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getSummary() == 
                                     null
-                                 || this.itemInterface!.getSummary()!.length() < 1 || this.itemInterface!.getSummary()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getSummary()!.length < 1 || this.itemInterface!.getSummary()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -256,7 +262,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getDescription() == 
                                     null
-                                 || this.itemInterface!.getDescription()!.length() < 1 || this.itemInterface!.getDescription()!.length() > AbSqlData.MAXBLOB)
+                                 || this.itemInterface!.getDescription()!.length < 1 || this.itemInterface!.getDescription()!.length > AbSqlData.MAXBLOB)
                         
                                     {
                                     
@@ -271,7 +277,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getKeywords() == 
                                     null
-                                 || this.itemInterface!.getKeywords()!.length() < 1 || this.itemInterface!.getKeywords()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getKeywords()!.length < 1 || this.itemInterface!.getKeywords()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -286,7 +292,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getCategory() == 
                                     null
-                                 || this.itemInterface!.getCategory()!.length() < 1 || this.itemInterface!.getCategory()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getCategory()!.length < 1 || this.itemInterface!.getCategory()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -301,7 +307,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getType() == 
                                     null
-                                 || this.itemInterface!.getType()!.length() < 1 || this.itemInterface!.getType()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getType()!.length < 1 || this.itemInterface!.getType()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     
@@ -316,7 +322,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getPrice() == 
                                     null
-                                 || !this.itemInterface!.getPrice()!.isValid())
+                                 ||  !this.itemInterface!.getPrice()!.isValid())
                         
                                     {
                                     
@@ -331,7 +337,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getCustoms() == 
                                     null
-                                 || this.itemInterface!.getCustoms()!.length() < 1 || this.itemInterface!.getCustoms()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getCustoms()!.length < 1 || this.itemInterface!.getCustoms()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -346,7 +352,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getDownloads() == 
                                     null
-                                 || this.itemInterface!.getDownloads()!.length() < 1 || this.itemInterface!.getDownloads()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getDownloads()!.length < 1 || this.itemInterface!.getDownloads()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -361,7 +367,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getGroups() == 
                                     null
-                                 || this.itemInterface!.getGroups()!.length() < 1 || this.itemInterface!.getGroups()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getGroups()!.length < 1 || this.itemInterface!.getGroups()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -376,7 +382,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getOptions() == 
                                     null
-                                 || this.itemInterface!.getOptions()!.length() < 1 || this.itemInterface!.getOptions()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getOptions()!.length < 1 || this.itemInterface!.getOptions()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -391,7 +397,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getPermissions() == 
                                     null
-                                 || this.itemInterface!.getPermissions()!.length() < 1 || this.itemInterface!.getPermissions()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getPermissions()!.length < 1 || this.itemInterface!.getPermissions()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -406,7 +412,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getSpecials() == 
                                     null
-                                 || this.itemInterface!.getSpecials()!.length() < 1 || this.itemInterface!.getSpecials()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getSpecials()!.length < 1 || this.itemInterface!.getSpecials()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     
@@ -430,7 +436,7 @@ public constructor (itemInterface: ItemInterface){
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
@@ -459,7 +465,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getId() == 
                                     null
-                                 || this.itemInterface!.getId()!.length() < 1 || this.itemInterface!.getId()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getId()!.length < 1 || this.itemInterface!.getId()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Id is invalid. Must be number < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -473,7 +479,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getId() != 
                                     null
-                                 && !stringValidationUtil!.isNumber(this.itemInterface!.getId()))
+                                 &&  !stringValidationUtil!.isNumber(this.itemInterface!.getId()))
                         
                                     {
                                     stringBuffer!.append("Id is invalid. Must be > 0.<br />");
@@ -484,7 +490,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getNumber() == 
                                     null
-                                 || this.itemInterface!.getNumber()!.length() < 1 || this.itemInterface!.getNumber()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getNumber()!.length < 1 || this.itemInterface!.getNumber()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Number of items is invalid. Must be number < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -495,7 +501,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getNumber() != 
                                     null
-                                 && !stringValidationUtil!.isNumber(this.itemInterface!.getNumber()))
+                                 &&  !stringValidationUtil!.isNumber(this.itemInterface!.getNumber()))
                         
                                     {
                                     stringBuffer!.append("Number of items value is not a valid number.<br />");
@@ -506,7 +512,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getInBaskets() == 
                                     null
-                                 || this.itemInterface!.getInBaskets()!.length() < 1 || this.itemInterface!.getInBaskets()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getInBaskets()!.length < 1 || this.itemInterface!.getInBaskets()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Number in baskets is invalid. Must be < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -517,7 +523,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getInBaskets() != 
                                     null
-                                 && !stringValidationUtil!.isNumber(this.itemInterface!.getInBaskets()))
+                                 &&  !stringValidationUtil!.isNumber(this.itemInterface!.getInBaskets()))
                         
                                     {
                                     stringBuffer!.append("In Baskets value is not a valid number.<br />");
@@ -528,7 +534,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getWeight() == 
                                     null
-                                 || this.itemInterface!.getWeight()!.length() < 1 || this.itemInterface!.getWeight()!.length() > this.MAXWEIGHT)
+                                 || this.itemInterface!.getWeight()!.length < 1 || this.itemInterface!.getWeight()!.length > this.MAXWEIGHT)
                         
                                     {
                                     stringBuffer!.append("Weight value is invalid. Must be < " +this.MAXWEIGHT +" and > 0 digits.<br />");
@@ -539,7 +545,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getWeight() != 
                                     null
-                                 && !stringValidationUtil!.isNumber(this.itemInterface!.getWeight()))
+                                 &&  !stringValidationUtil!.isNumber(this.itemInterface!.getWeight()))
                         
                                     {
                                     stringBuffer!.append("Weight value is not a valid number.<br />");
@@ -550,7 +556,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getEnabled() == 
                                     null
-                                 || this.itemInterface!.getEnabled()!.length() < 1 || this.itemInterface!.getEnabled()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getEnabled()!.length < 1 || this.itemInterface!.getEnabled()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("For Sale value is invalid. Must be < " +AbSqlData.MAXSTRING +" and > 0 characters long.<br />");
@@ -561,7 +567,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getNewOrUsed() == 
                                     null
-                                 || this.itemInterface!.getNewOrUsed()!.length() < 1 || this.itemInterface!.getNewOrUsed()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getNewOrUsed()!.length < 1 || this.itemInterface!.getNewOrUsed()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("New Or Used value is invalid. Must be < " +AbSqlData.MAXSTRING +" and > 0 characters long.<br />");
@@ -572,7 +578,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getSummary() == 
                                     null
-                                 || this.itemInterface!.getSummary()!.length() < 1 || this.itemInterface!.getSummary()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getSummary()!.length < 1 || this.itemInterface!.getSummary()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("Summary value is invalid. Must be < " +AbSqlData.MAXSTRING +" and > 0 characters long.<br />");
@@ -583,7 +589,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getDescription() == 
                                     null
-                                 || this.itemInterface!.getDescription()!.length() < 1 || this.itemInterface!.getDescription()!.length() > AbSqlData.MAXBLOB)
+                                 || this.itemInterface!.getDescription()!.length < 1 || this.itemInterface!.getDescription()!.length > AbSqlData.MAXBLOB)
                         
                                     {
                                     stringBuffer!.append("Description value is invalid. Must be < " +AbSqlData.MAXBLOB +" and > 0 characters long.<br />");
@@ -594,7 +600,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getKeywords() == 
                                     null
-                                 || this.itemInterface!.getKeywords()!.length() < 1 || this.itemInterface!.getKeywords()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getKeywords()!.length < 1 || this.itemInterface!.getKeywords()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("Keywords value is invalid. Must be < " +AbSqlData.MAXSTRING +" and > 0 characters long.<br />");
@@ -605,7 +611,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getCategory() == 
                                     null
-                                 || this.itemInterface!.getCategory()!.length() < 1 || this.itemInterface!.getCategory()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getCategory()!.length < 1 || this.itemInterface!.getCategory()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("Category value is invalid. Must be < " +AbSqlData.MAXSTRING +" and > 0 characters long.<br />");
@@ -616,7 +622,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getType() == 
                                     null
-                                 || this.itemInterface!.getType()!.length() < 1 || this.itemInterface!.getType()!.length() > AbSqlData.MAXSTRING)
+                                 || this.itemInterface!.getType()!.length < 1 || this.itemInterface!.getType()!.length > AbSqlData.MAXSTRING)
                         
                                     {
                                     stringBuffer!.append("Type value is invalid. Must be < " +AbSqlData.MAXSTRING +" and > 0 characters long.<br />");
@@ -627,7 +633,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getPrice() == 
                                     null
-                                 || !this.itemInterface!.getPrice()!.isValid())
+                                 ||  !this.itemInterface!.getPrice()!.isValid())
                         
                                     {
                                     stringBuffer!.append("Price value is invalid. Must be < " +this.MAXPRICE +" and > 0 in length.<br />");
@@ -638,7 +644,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getCustoms() == 
                                     null
-                                 || this.itemInterface!.getCustoms()!.length() < 1 || this.itemInterface!.getCustoms()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getCustoms()!.length < 1 || this.itemInterface!.getCustoms()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Custom items value is invalid. Must be number < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -649,7 +655,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getDownloads() == 
                                     null
-                                 || this.itemInterface!.getDownloads()!.length() < 1 || this.itemInterface!.getDownloads()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getDownloads()!.length < 1 || this.itemInterface!.getDownloads()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Downloadable item value is invalid. Must be number < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -660,7 +666,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getGroups() == 
                                     null
-                                 || this.itemInterface!.getGroups()!.length() < 1 || this.itemInterface!.getGroups()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getGroups()!.length < 1 || this.itemInterface!.getGroups()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Group item value is invalid. Must be number < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -671,7 +677,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getOptions() == 
                                     null
-                                 || this.itemInterface!.getOptions()!.length() < 1 || this.itemInterface!.getOptions()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getOptions()!.length < 1 || this.itemInterface!.getOptions()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Option item value is invalid. Must be number < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -682,7 +688,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getPermissions() == 
                                     null
-                                 || this.itemInterface!.getPermissions()!.length() < 1 || this.itemInterface!.getPermissions()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getPermissions()!.length < 1 || this.itemInterface!.getPermissions()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Permission item value is invalid. Must be number < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -693,7 +699,7 @@ public constructor (itemInterface: ItemInterface){
 
                         if(this.itemInterface!.getSpecials() == 
                                     null
-                                 || this.itemInterface!.getSpecials()!.length() < 1 || this.itemInterface!.getSpecials()!.length() > AbSqlData.MAXNUM)
+                                 || this.itemInterface!.getSpecials()!.length < 1 || this.itemInterface!.getSpecials()!.length > AbSqlData.MAXNUM)
                         
                                     {
                                     stringBuffer!.append("Special item value is invalid. Must be number < " +AbSqlData.MAXNUM +" and > 0 digits.<br />");
@@ -713,7 +719,7 @@ public constructor (itemInterface: ItemInterface){
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

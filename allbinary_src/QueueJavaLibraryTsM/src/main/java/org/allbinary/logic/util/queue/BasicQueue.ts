@@ -87,7 +87,7 @@ this.queueVector!.remove(anyType);
 
     removeLast(): any{
 
-    let anyType: any = this.queueVector!.get(this.queueVector!.size() -1)!;;
+    let anyType: any = this.queueVector!.get((this.queueVector!.size() -1 | 0))!;;
     
 this.queueVector!.remove(anyType);
     

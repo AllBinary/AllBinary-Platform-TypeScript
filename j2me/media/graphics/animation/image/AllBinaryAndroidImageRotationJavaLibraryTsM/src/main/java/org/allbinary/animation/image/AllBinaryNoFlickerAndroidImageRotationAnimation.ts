@@ -68,6 +68,8 @@ import { ImageModifierUtil } from '../../../../org/allbinary/media/image/ImageMo
         import { ImageBaseRotationAnimation } from './ImageBaseRotationAnimation.js';
 //sameFolderImports - not GWT import - same folder const ImageBaseRotationAnimation
 
+const jr$fround = globalThis.Math.fround;
+
 export class AllBinaryNoFlickerAndroidImageRotationAnimation extends ImageBaseRotationAnimation {
         
 
@@ -137,7 +139,7 @@ super.setBasicColorP(basicColor);
                         if(changed)
                         
                                     {
-                                    this.matrix.setRotate(0.0, this.halfWidth, this.halfHeight);
+                                    this.matrix.setRotate(0.0, jr$fround(this.halfWidth), jr$fround(this.halfHeight));
     
 this.updateImage();
     
@@ -174,7 +176,7 @@ this.imageModifierUtil!.setAlpha(this.originalImage, this.imageToShow, 0, this.a
                         if(changed)
                         
                                     {
-                                    this.matrix.setRotate(0.0, this.halfWidth, this.halfHeight);
+                                    this.matrix.setRotate(0.0, jr$fround(this.halfWidth), jr$fround(this.halfHeight));
     
 this.updateImage();
     
@@ -187,7 +189,7 @@ this.updateImage();
     public nextRotation(){
 super.nextRotation();
     
-this.matrix.setRotate(this.increment, this.halfWidth, this.halfHeight);
+this.matrix.setRotate(this.increment, jr$fround(this.halfWidth), jr$fround(this.halfHeight));
     
 this.updateImage();
     
@@ -197,7 +199,7 @@ this.updateImage();
     public previousRotation(){
 super.previousRotation();
     
-this.matrix.setRotate( -this.increment, this.halfWidth, this.halfHeight);
+this.matrix.setRotate( -this.increment, jr$fround(this.halfWidth), jr$fround(this.halfHeight));
     
 this.updateImage();
     
@@ -223,7 +225,7 @@ this.circularIndexUtil!.setIndex(index);
     
 this.angleInfo!.adjustAngle(newFrame);
     
-this.matrix.setRotate((newFrame -currentFrame) *this.increment, this.halfWidth, this.halfHeight);
+this.matrix.setRotate(jr$fround(jr$fround((newFrame -currentFrame) | 0) *this.increment), jr$fround(this.halfWidth), jr$fround(this.halfHeight));
     
 this.updateImage();
     

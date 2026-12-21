@@ -91,13 +91,13 @@ this.reset();
 
 
     public setLastFrame(){
-this.circularIndexUtil!.setIndex(this.circularIndexUtil!.getSize() -1);
+this.circularIndexUtil!.setIndex((this.circularIndexUtil!.getSize() -1 | 0));
     
 }
 
 
     public reset(){
-this.setFrame(this.getSize() -1);
+this.setFrame((this.getSize() -1 | 0));
     
 this.loopCount= 0;
     
@@ -119,7 +119,7 @@ this.loopCount= 0;
                         if(this.getFrame() == 0)
                         
                                     {
-                                    this.loopCount++;
+                                    this.loopCount= this.loopCount +1 | 0;
     
 
                                     }
@@ -163,7 +163,7 @@ this.loopCount= 0;
 
 
     public paintXY(graphics: Graphics, x: number, y: number){
-x= DisplayInfoSingleton.getInstance()!.getLastHalfWidth() -(this.getImage(this.circularIndexUtil!.getIndex())!.getWidth()>>1);
+x= DisplayInfoSingleton.getInstance()!.getLastHalfWidth() -(this.getImage(this.circularIndexUtil!.getIndex())!.getWidth()>>1) | 0;
     
 y= 5;
     

@@ -162,7 +162,7 @@ UserEmailEventNameData.userNameEvenNameHashMap!.put(this.eventHandlerName, this)
     initNextId(){
 this.eventNameId= UserEmailEventNameData.nextId;
     
-UserEmailEventNameData.nextId++;
+UserEmailEventNameData.nextId= UserEmailEventNameData.nextId +1 | 0;
     
 }
 

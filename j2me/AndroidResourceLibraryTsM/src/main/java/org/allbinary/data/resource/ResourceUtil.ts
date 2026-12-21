@@ -100,7 +100,11 @@ type HashtableUtil<T = any, U = any> = typeof HashtableUtil extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //Android
+        
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+//Android
 export class ResourceUtil
             extends Object
          {
@@ -168,7 +172,7 @@ this.context= aContext;
                         if(DebugFactory.getInstance() != NoDebug.getInstance())
                         
                                     {
-                                    PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(value.toString())!.toString(), this, "getResourceId");
+                                    PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(jr$btext(jr$int(value), jr$int, null))!.toString(), this, "getResourceId");
     
 
                                     }
@@ -187,7 +191,7 @@ this.context= aContext;
                         if(DebugFactory.getInstance() != NoDebug.getInstance())
                         
                                     {
-                                    PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(value.toString())!.toString(), this, "addResource");
+                                    PreLogUtil.put(new StringMaker().append(resource)!.append(CommonSeps.getInstance()!.COLON)!.append(jr$btext(jr$int(value), jr$int, null))!.toString(), this, "addResource");
     
 
                         if(this.containsDuplicate(resource, value))
@@ -230,7 +234,7 @@ this.hashMap!.put(resource, value);
                         
                                     {
                                     
-                        if(value.intValue() == integer.intValue())
+                        if(jr$int(value) == jr$int(integer))
                         
                                     {
                                     
@@ -274,7 +278,7 @@ this.resources= resources;
     let integer: Integer = this.hashMap!.get(resource) as Integer;;
     
 
-    let id: number = integer.intValue()!;;
+    let id: number = jr$int(integer);;
     
 
     let resources: Resources = (this.resources as Resources);;

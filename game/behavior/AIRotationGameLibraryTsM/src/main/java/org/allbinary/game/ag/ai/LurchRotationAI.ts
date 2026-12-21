@@ -58,6 +58,9 @@ import { AngleIncrementInfo } from '../../../../../org/allbinary/math/AngleIncre
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class LurchRotationAI extends LurchAI {
         
 
@@ -101,7 +104,7 @@ this.update();
 
     let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as RotationAnimationInterfaceCompositeInterface;;
     
-rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME.intValue());
+rotationAnimationInterfaceCompositeInterface!.setFrame(jr$int(angleIncrementInfo!.RIGHT_FRAME));
     
 
                                     }
@@ -119,7 +122,7 @@ rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT
 
     let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface = this.getOwnerLayerInterface() as RotationAnimationInterfaceCompositeInterface;;
     
-rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.LEFT_FRAME.intValue());
+rotationAnimationInterfaceCompositeInterface!.setFrame(jr$int(angleIncrementInfo!.LEFT_FRAME));
     
 
                                     }

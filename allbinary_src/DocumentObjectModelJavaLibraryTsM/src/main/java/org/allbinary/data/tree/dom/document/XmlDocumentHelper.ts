@@ -22,6 +22,8 @@
         
             import { Exception } from '../../../../../../java/lang/Exception.js';
         
+            import { IllegalArgumentException } from '../../../../../../java/lang/IllegalArgumentException.js';
+        
 import { ByteArrayOutputStream } from '../../../../../../java/io/ByteArrayOutputStream.js';
 //not GWT import const ByteArrayOutputStream
 
@@ -65,6 +67,9 @@ import { BooleanFactory } from '../../../../../../org/allbinary/logic/java/bool/
 
 import { CharacterSetData } from '../../../../../../org/allbinary/logic/java/characters/CharacterSetData.js';
 //not GWT import const CharacterSetData
+
+import { XslHelper } from '../../../../../../org/allbinary/data/tree/dom/XslHelper.js';
+//not GWT import const XslHelper
 
 import { Document } from '../../../../../../org/w3c/dom/Document.js';
 //not GWT import const Document
@@ -123,7 +128,7 @@ export class XmlDocumentHelper
     let streamResult: StreamResult = new StreamResult(byteArrayOutputStream);;
     
 
-    let copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()!;;
+    let copyTransformerFactory: TransformerFactory = XslHelper.getInstance()!.newTransformerFactory()!;;
     
 
     let copyTransformer: Transformer = copyTransformerFactory!.newTransformer()!;;
@@ -193,10 +198,20 @@ createTransformer(...args: any[]): any {
     let booleanFactory: BooleanFactory = BooleanFactory.getInstance()!;;
     
 
-    let transformerFactory: TransformerFactory = TransformerFactory.newInstance()!;;
+    let transformerFactory: TransformerFactory = XslHelper.getInstance()!.newTransformerFactory()!;;
     
-transformerFactory!.setAttribute(this.INDENT_NUMBER, indent);
+
+ try { transformerFactory!.setAttribute(this.INDENT_NUMBER, indent);
     
+ }
+ catch (caught: any) {
+ if (caught instanceof IllegalArgumentException || caught?.name === 'java.lang.NumberFormatException') {
+  const e = caught;
+  
+
+ }
+  else { throw caught; } }
+ 
 
     let transformer: Transformer = transformerFactory!.newTransformer()!;;
     

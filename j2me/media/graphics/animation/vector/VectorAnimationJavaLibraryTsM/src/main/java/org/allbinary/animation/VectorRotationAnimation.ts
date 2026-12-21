@@ -58,11 +58,14 @@ import { AngleInfo } from '../../../org/allbinary/math/AngleInfo.js';
 import { AnimationBehavior } from './AnimationBehavior.js';
 //sameFolderImports - not GWT import - same folder const AnimationBehavior
 
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class VectorRotationAnimation extends VectorBaseRotationAnimation {
         
 
 public constructor (currentPoints: number[][][], basicColor: BasicColor, animationBehavior: AnimationBehavior){
-            super(AngleInfo.getInstance((AngleFactory.getInstance()!.TOTAL_ANGLE /currentPoints!.length)), currentPoints, basicColor, animationBehavior);
+            super(AngleInfo.getInstance(((jr$div(AngleFactory.getInstance()!.TOTAL_ANGLE, currentPoints!.length)) << 16 >> 16)), currentPoints, basicColor, animationBehavior);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -96,7 +99,7 @@ this.angleInfo!.adjustAngle(this.getFrame());
 
 
     public adjustFrame(newAngle: number){
-this.setFrame(this.frameUtil!.getFrameForAngle(newAngle, globalThis.Math.trunc(this.angleInfo!.getAngleIncrementInfo()!.getAngleIncrement())));
+this.setFrame(this.frameUtil!.getFrameForAngle(newAngle, this.angleInfo!.getAngleIncrementInfo()!.getAngleIncrement()));
     
 }
 

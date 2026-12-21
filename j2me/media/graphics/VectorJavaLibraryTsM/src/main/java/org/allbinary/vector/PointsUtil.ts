@@ -88,9 +88,9 @@ newPoints[index]= new Array(size2).fill(null).map(() => new Array(2).fill(0));
                         if(points[index]![index2]![0] != 1000)
                         
                                     {
-                                    newPoints[index]![index2]![0]= points[index]![index2]![0] +x;
+                                    newPoints[index]![index2]![0]= points[index]![index2]![0] +x | 0;
     
-newPoints[index]![index2]![1]= points[index]![index2]![1] +y;
+newPoints[index]![index2]![1]= points[index]![index2]![1] +y | 0;
     
 
                                     }
@@ -118,9 +118,9 @@ newPoints[index]![index2]![1]= 1000;
 adjust(...args: any[]): any {
    
    
-    if (args.length === 2 && typeof args[1] === 'number') return this.adjust$overload1(args[0], args[1]);
-   
     if (args.length === 3 && typeof args[1] === 'number' && typeof args[2] === 'number') return this.adjust$overload2(args[0], args[1], args[2]);
+   
+    if (args.length === 2 && typeof args[1] === 'number') return this.adjust$overload1(args[0], args[1]);
    
    throw new TypeError('No matching overload: adjust'); }
   
@@ -149,9 +149,9 @@ adjust(...args: any[]): any {
                         if(points[index2]![0] != 1000)
                         
                                     {
-                                    newPoints[index2]![0]= points[index2]![0] +x;
+                                    newPoints[index2]![0]= points[index2]![0] +x | 0;
     
-newPoints[index2]![1]= points[index2]![1] +y;
+newPoints[index2]![1]= points[index2]![1] +y | 0;
     
 
                                     }

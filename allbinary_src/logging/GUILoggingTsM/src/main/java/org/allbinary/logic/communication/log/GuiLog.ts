@@ -34,6 +34,15 @@ import { swing } from '../../../../../javax/swing.js';
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { JLabel } from '../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JScrollPane } from '../../../../../javax/swing/JScrollPane.js';
+//not GWT import const JScrollPane
+
+import { JTextArea } from '../../../../../javax/swing/JTextArea.js';
+//not GWT import const JTextArea
+
 
 
 
@@ -58,12 +67,6 @@ import { JDialog } from './JDialog.js';
 //sameFolderImports - not GWT import - same folder const JDialog
 import { GridLayout } from './GridLayout.js';
 //sameFolderImports - not GWT import - same folder const GridLayout
-import { JScrollPane } from './JScrollPane.js';
-//sameFolderImports - not GWT import - same folder const JScrollPane
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { JTextArea } from './JTextArea.js';
-//sameFolderImports - not GWT import - same folder const JTextArea
 //not plain js - same folder import { PreLogUtil } 
 const PreLogUtil = globalThis.org.allbinary.logic.communication.log.PreLogUtil;
 
@@ -100,7 +103,7 @@ private constructor (){
     let error: JDialog = new JDialog();;
     
 
-    let size: number = msg.length *9;;
+    let size: number = msg.length *9 | 0;;
     
 
     let x: number = size;;
@@ -119,7 +122,7 @@ error.getContentPane()!.setLayout(new GridLayout(1, 1));
     
 error.setSize(x, y);
     
-error.getContentPane()!.add(new javax.swing.JScrollPane(new javax.swing.JTextArea(msg)));
+error.getContentPane()!.add(new JScrollPane(new JTextArea(msg)));
     
 
                                     }
@@ -133,7 +136,7 @@ error.getContentPane()!.add(new javax.swing.JScrollPane(new javax.swing.JTextAre
     
 error.setSize(x, y);
     
-error.getContentPane()!.add(new javax.swing.JScrollPane(new javax.swing.JLabel(msg)));
+error.getContentPane()!.add(new JScrollPane(new JLabel(msg)));
     
 
                                     }
@@ -145,13 +148,13 @@ error.show();
 put(...args: any[]): any {
    
    
-    if (args.length === 3 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload1(args[0], args[1], args[2]);
-   
-    if (args.length === 4 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload2(args[0], args[1], args[2], args[3]);
-   
     if (args.length === 3 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string') return this.put$overload3(args[0], args[1], args[2]);
    
     if (args.length === 4 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string') return this.put$overload4(args[0], args[1], args[2], args[3]);
+   
+    if (args.length === 3 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload1(args[0], args[1], args[2]);
+   
+    if (args.length === 4 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload2(args[0], args[1], args[2], args[3]);
    
    throw new TypeError('No matching overload: put'); }
   //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.

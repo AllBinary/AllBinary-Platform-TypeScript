@@ -94,19 +94,19 @@ stringBuffer!.appendint(this.currentIndex);
 
                                     }
                                 
-this.ensureCapacity(this.currentIndex +1);
+this.ensureCapacity((this.currentIndex +1 | 0));
     
-System.arraycopy(this.objectArray, index, this.objectArray, index +1, this.currentIndex -index);
+System.arraycopy(this.objectArray, index, this.objectArray, (index +1 | 0), (this.currentIndex -index | 0));
     
 this.objectArray[index]= element;
     
-this.currentIndex++;
+this.currentIndex= this.currentIndex +1 | 0;
     
 }
 
 
     public add(anyType: any): boolean{
-this.ensureCapacity(this.currentIndex +1);
+this.ensureCapacity((this.currentIndex +1 | 0));
     
 this.objectArray[this.currentIndex++]= anyType;
     
@@ -147,13 +147,13 @@ stringBuffer!.appendint(this.currentIndex);
     let oldValue: any = this.objectArray[index]!;;
     
 
-    let numMoved: number = this.currentIndex -index -1;;
+    let numMoved: number = this.currentIndex -index -1 | 0;;
     
 
                         if(numMoved > 0)
                         
                                     {
-                                    System.arraycopy(this.objectArray, index +1, this.objectArray, index, numMoved);
+                                    System.arraycopy(this.objectArray, (index +1 | 0), this.objectArray, index, numMoved);
     
 
                                     }
@@ -192,13 +192,13 @@ this.objectArray[--this.currentIndex]=
                         
                                     {
                                     
-    let numMoved: number = this.currentIndex -index -1;;
+    let numMoved: number = this.currentIndex -index -1 | 0;;
     
 
                         if(numMoved > 0)
                         
                                     {
-                                    System.arraycopy(this.objectArray, index +1, this.objectArray, index, numMoved);
+                                    System.arraycopy(this.objectArray, (index +1 | 0), this.objectArray, index, numMoved);
     
 
                                     }
@@ -234,13 +234,13 @@ this.objectArray[--this.currentIndex]=
                         
                                     {
                                     
-    let numMoved: number = this.currentIndex -index -1;;
+    let numMoved: number = this.currentIndex -index -1 | 0;;
     
 
                         if(numMoved > 0)
                         
                                     {
-                                    System.arraycopy(this.objectArray, index +1, this.objectArray, index, numMoved);
+                                    System.arraycopy(this.objectArray, (index +1 | 0), this.objectArray, index, numMoved);
     
 
                                     }
@@ -311,7 +311,7 @@ this.objectArray[--this.currentIndex]=
 
 
     public addAll2(list: BasicArrayList): boolean{
-this.ensureCapacity(this.currentIndex +list.currentIndex);
+this.ensureCapacity((this.currentIndex +list.currentIndex | 0));
     
 
     let listSize: number = list.currentIndex;;
@@ -354,11 +354,11 @@ this.objectArray[this.currentIndex++]= list.objectArray[index]!;
     let numSize: number = newObjectArray!.length
                 ;;
     
-this.ensureCapacity(this.currentIndex +numSize);
+this.ensureCapacity((this.currentIndex +numSize | 0));
     
 System.arraycopy(newObjectArray, 0, this.objectArray, this.currentIndex, numSize);
     
-this.currentIndex += numSize;
+this.currentIndex= this.currentIndex +numSize | 0;
     
 
 
@@ -379,7 +379,7 @@ this.currentIndex += numSize;
                         
                                     {
                                     
-    let newCapacity: number = ((oldCapacity *3)>>1) +1;;
+    let newCapacity: number = ((oldCapacity *3)>>1) +1 | 0;;
     
 
                         if(newCapacity < minSize)
@@ -496,7 +496,7 @@ this.objectArray= this.arrayUtil!.copyOf(this.objectArray, newCapacity);
 
 
                         for (
-    let i: number = this.currentIndex -1;i >= 0; i--)
+    let i: number = this.currentIndex -1 | 0;i >= 0; i--)
         {
 
                         if(this.objectArray[i] == 
@@ -524,7 +524,7 @@ this.objectArray= this.arrayUtil!.copyOf(this.objectArray, newCapacity);
 
 
                         for (
-    let i: number = this.currentIndex -1;i >= 0; i--)
+    let i: number = this.currentIndex -1 | 0;i >= 0; i--)
         {
 
                         if((anyType === this.objectArray[i]))

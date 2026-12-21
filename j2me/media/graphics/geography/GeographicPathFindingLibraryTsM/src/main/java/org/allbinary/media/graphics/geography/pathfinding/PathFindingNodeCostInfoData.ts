@@ -66,7 +66,7 @@ private constructor (){
 
     public MAX_TOTAL_COST: number = Integer.MAX_VALUE;
 
-    public MAX_NODE_COST: number = Integer.MAX_VALUE /10000;
+    public MAX_NODE_COST: number = (Integer.MAX_VALUE /10000 | 0);
 
 }
 

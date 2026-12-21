@@ -138,9 +138,9 @@ stringBuffer!.append(lineBreak);
 static isImplemented(...args: any[]): any {
    
    
-    if (args.length === 2) return this.isImplemented$overload1(args[0], args[1]);
-   
     if (args.length === 2 && typeof args[0] === 'string') return this.isImplemented$overload2(args[0], args[1]);
+   
+    if (args.length === 2) return this.isImplemented$overload1(args[0], args[1]);
    
    throw new TypeError('No matching overload: isImplemented'); }
   

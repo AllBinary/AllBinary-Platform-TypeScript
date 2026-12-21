@@ -18,8 +18,24 @@
         
 
 
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
+import { DefaultComboBoxModel } from '../../../../../../../../../javax/swing/DefaultComboBoxModel.js';
+//not GWT import const DefaultComboBoxModel
+
+import { GroupLayout } from '../../../../../../../../../javax/swing/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { JComboBox } from '../../../../../../../../../javax/swing/JComboBox.js';
+//not GWT import const JComboBox
+
+import { JLabel } from '../../../../../../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JPanel } from '../../../../../../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { LayoutStyle } from '../../../../../../../../../javax/swing/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -38,18 +54,8 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JComboBox } from './JComboBox.js';
-//sameFolderImports - not GWT import - same folder const JComboBox
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { DefaultComboBoxModel } from './DefaultComboBoxModel.js';
-//sameFolderImports - not GWT import - same folder const DefaultComboBoxModel
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-
-export class InputAutomationTypeJPanel extends javax.swing.JPanel {
+        
+export class InputAutomationTypeJPanel extends JPanel {
         
 
 public constructor (){
@@ -60,7 +66,7 @@ public constructor (){
 }
 
 
-    public getInputAutomationTypeJComboBox(): javax.swing.JComboBox{
+    public getInputAutomationTypeJComboBox(): JComboBox{
 
 
 
@@ -70,38 +76,38 @@ public constructor (){
 }
 
 
-    public setInputAutomationTypeJComboBox(inputAutomationTypeJComboBox: javax.swing.JComboBox){
+    public setInputAutomationTypeJComboBox(inputAutomationTypeJComboBox: JComboBox){
 this.inputAutomationTypeJComboBox= inputAutomationTypeJComboBox;
     
 }
 
 
     initComponents(){
-this.inputAutomationTypeJComboBox= new javax.swing.JComboBox();
+this.inputAutomationTypeJComboBox= new JComboBox();
     
-this.jLabel1= new javax.swing.JLabel();
+this.jLabel1= new JLabel();
     
-this.inputAutomationTypeJComboBox!.setModel(new javax.swing.DefaultComboBoxModel([
+this.inputAutomationTypeJComboBox!.setModel(new DefaultComboBoxModel([
 "DirectX","DirectX 8","Low Level","Java Robot"
                                                 ]));
     
 this.jLabel1!.setText("Input Type:");
     
 
-    let layout: javax.swing.GroupLayout = new javax.swing.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.inputAutomationTypeJComboBox, 0, 98, Short.MAX_VALUE)));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createSequentialGroup()!.addComponent(this.jLabel1)!.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)!.addComponent(this.inputAutomationTypeJComboBox, 0, 98, 32767)));
     
-layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.inputAutomationTypeJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)!.addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)!.addComponent(this.jLabel1)!.addComponent(this.inputAutomationTypeJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)));
     
 }
 
 
-    private inputAutomationTypeJComboBox: javax.swing.JComboBox;
+    private inputAutomationTypeJComboBox: JComboBox;
 
-    private jLabel1: javax.swing.JLabel;
+    private jLabel1: JLabel;
 
 }
 

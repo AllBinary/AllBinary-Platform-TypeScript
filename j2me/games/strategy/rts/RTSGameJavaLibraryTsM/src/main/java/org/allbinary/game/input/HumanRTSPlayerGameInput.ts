@@ -243,7 +243,7 @@ this.notYoursGameNotificationEvent!.setBasicColorP(geographicMapInterface!.getFo
             
     processDraggingMotionInput(layerManager: AllBinaryLayerManager): boolean{
 
-    let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get(this.getMotionGestureInputList()!.size() -1) as MotionGestureEvent;;
+    let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get((this.getMotionGestureInputList()!.size() -1 | 0)) as MotionGestureEvent;;
     
 
     let motionGestureInput: MotionGestureInput = motionGestureEvent!.getMotionGesture()!;;
@@ -415,7 +415,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD);
 
 
                         for (
-    let index: number = rtsLayerList!.size() -1;index >= 0; index--)
+    let index: number = rtsLayerList!.size() -1 | 0;index >= 0; index--)
         {
 rtsLayer= rtsLayerList!.get(index) as RTSLayer;
     
@@ -432,16 +432,16 @@ stringBuffer!.append(this.SPACE);
     
 stringBuffer!.append(this.AT);
     
-stringBuffer!.appendint((viewPosition!.getX() +rtsLayer!.getHalfWidth()));
+stringBuffer!.appendint((viewPosition!.getX() +rtsLayer!.getHalfWidth() | 0));
     
 stringBuffer!.append(this.SPACE);
     
-stringBuffer!.appendint((viewPosition!.getY() +rtsLayer!.getHalfHeight()));
+stringBuffer!.appendint((viewPosition!.getY() +rtsLayer!.getHalfHeight() | 0));
     
 this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD);
     
 
-                        if(this.rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition!.getX() +rtsLayer!.getHalfWidth(), viewPosition!.getY() +rtsLayer!.getHalfHeight()))
+                        if(this.rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, (viewPosition!.getX() +rtsLayer!.getHalfWidth() | 0), (viewPosition!.getY() +rtsLayer!.getHalfHeight() | 0)))
                         
                                     {
                                     this.logUtil!.putF(new StringMaker().append(this.ADDING)!.append(rtsLayer!.getName())!.toString(), this, this.METHOD);
@@ -492,7 +492,7 @@ this.updatePaintable();
 
 
                         for (
-    let index: number = this.getMotionGestureInputList()!.size() -1;index >= 0; index--)
+    let index: number = this.getMotionGestureInputList()!.size() -1 | 0;index >= 0; index--)
         {
 
     let motionGestureEvent: MotionGestureEvent = this.getMotionGestureInputList()!.get(index) as MotionGestureEvent;;
@@ -847,7 +847,7 @@ rectY1= this.endPoint!.getY();
 
                                     }
                                 
-graphics.drawRect(rectX1, rectY1, rectX2 -rectX1, rectY2 -rectY1);
+graphics.drawRect(rectX1, rectY1, (rectX2 -rectX1 | 0), (rectY2 -rectY1 | 0));
     
 
                                     }

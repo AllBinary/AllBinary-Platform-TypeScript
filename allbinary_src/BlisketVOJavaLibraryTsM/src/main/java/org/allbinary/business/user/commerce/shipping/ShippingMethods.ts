@@ -47,6 +47,12 @@ import { AbeClientInformationInterface } from '../../../../../../org/allbinary/l
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -135,7 +141,7 @@ shipping= this.shippingVector!.get(index) as ShippingInterface;
     let error: string = "Error Finding Shipping: " +name;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SHIPPINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SHIPPINGERROR))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.EXCEPTION, this, "getShippingInterface(String name)");

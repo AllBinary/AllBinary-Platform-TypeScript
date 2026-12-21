@@ -88,7 +88,7 @@ this.setHealth(maxHealth);
 
     public heal(ahealth: number){
 
-    let newHealth: number = this.getHealth() +ahealth;;
+    let newHealth: number = this.getHealth() +ahealth | 0;;
     
 
                         if(newHealth > this.getMaxHealth())
@@ -169,7 +169,7 @@ ForcedLogUtil.log(stringBuffer!.toString(), this);
                                     }
                                 
 
-    let health: number = this.getHealth() -ahealth;;
+    let health: number = this.getHealth() -ahealth | 0;;
     
 this.setHealth(health);
     

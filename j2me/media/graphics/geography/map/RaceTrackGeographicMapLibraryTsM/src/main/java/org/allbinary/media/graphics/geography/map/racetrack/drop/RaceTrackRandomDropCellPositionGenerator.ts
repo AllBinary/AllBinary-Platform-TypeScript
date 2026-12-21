@@ -75,6 +75,8 @@ import { GeographicMapCellPosition } from '../../../../../../../../org/allbinary
         import { RaceTrackDropCellPositionGenerator } from './RaceTrackDropCellPositionGenerator.js';
 //sameFolderImports - not GWT import - same folder const RaceTrackDropCellPositionGenerator
 
+const jr$imul = globalThis.Math.imul;
+
 export class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPositionGenerator {
         
 
@@ -118,9 +120,9 @@ super.update(allBinaryGameLayerManager, geographicMapInterface);
 
     let tiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
     
-this.cellWidth= tiledLayer!.getCellWidth() /this.cellsPerRowOrColumn;
+this.cellWidth= (tiledLayer!.getCellWidth() /this.cellsPerRowOrColumn | 0);
     
-this.cellHeight= tiledLayer!.getCellHeight() /this.cellsPerRowOrColumn;
+this.cellHeight= (tiledLayer!.getCellHeight() /this.cellsPerRowOrColumn | 0);
     
 }
 
@@ -144,10 +146,10 @@ this.cellHeight= tiledLayer!.getCellHeight() /this.cellsPerRowOrColumn;
     let column: number = this.columnArray[randomCell]!;;
     
 
-    let x: number = point.getX() +(row *this.cellWidth);;
+    let x: number = point.getX() +(jr$imul(row, this.cellWidth)) | 0;;
     
 
-    let y: number = point.getY() +(column *this.cellHeight);;
+    let y: number = point.getY() +(jr$imul(column, this.cellHeight)) | 0;;
     
 
     let pickedUpLayerInterfaceFactory: PickedUpLayerInterfaceFactoryInterface = DropLayerFactory.getInstance()!.getRandomInstance()!;;
@@ -156,7 +158,7 @@ this.cellHeight= tiledLayer!.getCellHeight() /this.cellsPerRowOrColumn;
     let tiledLayer: AllBinaryTiledLayer = this.raceTrackGeographicMap!.getAllBinaryTiledLayer()!;;
     
 
-    let pickupLayer: RaceTrackPickupLayer = PickupLayerCircularStaticPool.getInstance()!.getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer!.getZP() +3) as RaceTrackPickupLayer;;
+    let pickupLayer: RaceTrackPickupLayer = PickupLayerCircularStaticPool.getInstance()!.getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, (tiledLayer!.getZP() +3 | 0)) as RaceTrackPickupLayer;;
     
 pickupLayer!.setTiledLayer(tiledLayer);
     

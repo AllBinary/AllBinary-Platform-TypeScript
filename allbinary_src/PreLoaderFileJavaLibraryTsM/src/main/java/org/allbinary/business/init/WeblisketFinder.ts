@@ -165,7 +165,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "findAll", e);
     let filePath: string = file.getPath()!;;
     
 
-    let end: number = filePath!.indexOf(KEY)!;;
+    let end: number = filePath!.indexOf(WeblisketFinder.KEY)!;;
     
 
                         if(end < 0)
@@ -192,7 +192,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "findAll", e);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.PRELOADERERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRELOADERERROR))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "getInstallationPath", e);

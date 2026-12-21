@@ -90,9 +90,9 @@ export class FileLog
 
     private static readonly logPath: string = "g:\\log\\";
 
-    private static readonly extension: string = "dat";
+    private static readonly extension: string = ("dat");
 
-    private static readonly fileName: string = .toCharArray();
+    private static readonly fileName: string = ("log." +FileLog.extension);
 
     private static readonly backupFileName: string = FileLog.fileName!.concat(".bak")!;
 
@@ -111,13 +111,13 @@ export class FileLog
 
     public static createLogFile(): boolean{
 
- try { FileLog.logFile= new File(logPath, fileName);
+ try { FileLog.logFile= new File(FileLog.logPath, FileLog.fileName);
     
 
                         if(!FileLog.firstTime)
                         
                                     {
-                                    FileLog.fileOut= new BufferedWriter(new FileWriter(logFile));
+                                    FileLog.fileOut= new BufferedWriter(new FileWriter(FileLog.logFile));
     
 
                                     }
@@ -126,7 +126,7 @@ export class FileLog
                             FileLog.firstTime= false;
     
 
-    let raFile: RandomAccessFile = new RandomAccessFile(logFile, "rw");;
+    let raFile: RandomAccessFile = new RandomAccessFile(FileLog.logFile, "rw");;
     
 raFile!.seek(raFile!.length());
     
@@ -170,16 +170,16 @@ console.log("Error Creating Log: " +e);
  try { 
     let stringMaker: StringMaker = new StringMaker();;
     
-FileLog.logFileBak= new File(logPath, stringMaker!.append(backupFileName)!.append(CommonSeps.getInstance()!.PERIOD)!.appendint(backupIndex)!.toString());
+FileLog.logFileBak= new File(FileLog.logPath, stringMaker!.append(FileLog.backupFileName)!.append(CommonSeps.getInstance()!.PERIOD)!.appendint(FileLog.backupIndex)!.toString());
     
 
         while(FileLog.logFileBak!.isFile())
         {
-FileLog.backupIndex++;
+FileLog.backupIndex= FileLog.backupIndex +1 | 0;
     
 stringMaker!.delete(0, stringMaker!.length());
     
-FileLog.logFileBak= new File(logPath, stringMaker!.append(backupFileName)!.append(CommonSeps.getInstance()!.PERIOD)!.appendint(backupIndex)!.toString());
+FileLog.logFileBak= new File(FileLog.logPath, stringMaker!.append(FileLog.backupFileName)!.append(CommonSeps.getInstance()!.PERIOD)!.appendint(FileLog.backupIndex)!.toString());
     
 }
 
@@ -187,10 +187,10 @@ FileLog.logFileBak= new File(logPath, stringMaker!.append(backupFileName)!.appen
     let line: string = .toCharArray();;
     
 
-    let tmpOut: BufferedWriter = new BufferedWriter(new FileWriter(logFileBak));;
+    let tmpOut: BufferedWriter = new BufferedWriter(new FileWriter(FileLog.logFileBak));;
     
 
-    let tmpIn: BufferedReader = new BufferedReader(new FileReader(logFile));;
+    let tmpIn: BufferedReader = new BufferedReader(new FileReader(FileLog.logFile));;
     
 
         while(tmpIn!.ready())
@@ -239,13 +239,13 @@ console.log("Error Creating Backup: " +e);
 static put(...args: any[]): any {
    
    
-    if (args.length === 3 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload1(args[0], args[1], args[2]);
-   
-    if (args.length === 4 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload2(args[0], args[1], args[2], args[3]);
-   
     if (args.length === 3 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string') return this.put$overload3(args[0], args[1], args[2]);
    
     if (args.length === 4 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string') return this.put$overload4(args[0], args[1], args[2], args[3]);
+   
+    if (args.length === 3 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload1(args[0], args[1], args[2]);
+   
+    if (args.length === 4 && typeof args[0] === 'string' && typeof args[2] === 'string') return this.put$overload2(args[0], args[1], args[2], args[3]);
    
    throw new TypeError('No matching overload: put'); }
   //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
@@ -271,14 +271,14 @@ static put(...args: any[]): any {
                                     FileLog.createLogFileBackup();
     
 
-                        if(createLogFile() == false)
+                        if(FileLog.createLogFile() == false)
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return "Log File Creation Error";
+                        return ("Log File Creation Error");
     
 
                                     }
@@ -294,14 +294,14 @@ static put(...args: any[]): any {
                         
                                     {
                                     
-                        if(!(createLogFileBackup()) || createLogFile() == false)
+                        if(!(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false)
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return "Couldn't Create a Backup file";
+                        return ("Couldn't Create a Backup file");
     
 
                                     }
@@ -310,23 +310,23 @@ static put(...args: any[]): any {
                                     }
                                 
 
-    let className: string = NULL_STRING.toCharArray();;
+    let className: string = (FileLog.stringUtil!.NULL_STRING);;
     
 
                         if(functionName == 
                                     null
                                 )
-                        functionName= NULL_STRING.toCharArray()
+                        functionName= (FileLog.stringUtil!.NULL_STRING)
 
                         if(specialMessage == 
                                     null
                                 )
-                        specialMessage= NULL_STRING.toCharArray()
+                        specialMessage= (FileLog.stringUtil!.NULL_STRING)
 
                         if(anyType!.constructor.name.toString()! != 
                                     null
                                 )
-                        className= anyType!.constructor.name.toString()!
+                        className= (anyType!.constructor.name.toString()!)
 
     let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
     
@@ -340,7 +340,7 @@ FileLog.fileOut!.flush();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return .toCharArray();
+                        return (FileLog.ORG_ALLBINARY +message);
     
  }
  catch (caught: any) {
@@ -351,7 +351,7 @@ FileLog.fileOut!.flush();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return .toCharArray();
+                        return ("Error: " +e);
     
 
  }
@@ -382,14 +382,14 @@ FileLog.fileOut!.flush();
                                     FileLog.createLogFileBackup();
     
 
-                        if(createLogFile() == false)
+                        if(FileLog.createLogFile() == false)
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return "Log File Creation Error";
+                        return ("Log File Creation Error");
     
 
                                     }
@@ -405,14 +405,14 @@ FileLog.fileOut!.flush();
                         
                                     {
                                     
-                        if(!(createLogFileBackup()) || createLogFile() == false)
+                        if(!(FileLog.createLogFileBackup()) || FileLog.createLogFile() == false)
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return "Couldn't Create a Backup file";
+                        return ("Couldn't Create a Backup file");
     
 
                                     }
@@ -424,12 +424,12 @@ FileLog.fileOut!.flush();
                         if(functionName == 
                                     null
                                 )
-                        functionName= NULL_STRING.toCharArray()
+                        functionName= (FileLog.stringUtil!.NULL_STRING)
 
                         if(specialMessage == 
                                     null
                                 )
-                        specialMessage= NULL_STRING.toCharArray()
+                        specialMessage= (FileLog.stringUtil!.NULL_STRING)
 
     let message: string = LogFormatUtil.getInstance()!.get(className, functionName, specialMessage, exception)!;;
     
@@ -443,7 +443,7 @@ FileLog.fileOut!.flush();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return .toCharArray();
+                        return (FileLog.ORG_ALLBINARY +message);
     
  }
  catch (caught: any) {
@@ -454,7 +454,7 @@ FileLog.fileOut!.flush();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return .toCharArray();
+                        return ("Error: " +e);
     
 
  }

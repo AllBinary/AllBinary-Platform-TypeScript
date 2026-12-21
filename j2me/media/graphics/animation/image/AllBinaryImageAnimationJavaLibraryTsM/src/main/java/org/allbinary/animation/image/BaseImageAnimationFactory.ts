@@ -80,6 +80,9 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
         import { AnimationFactoryInitializationVisitor } from './AnimationFactoryInitializationVisitor.js';
 //sameFolderImports - not GWT import - same folder const AnimationFactoryInitializationVisitor
 
+function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
+
 export class BaseImageAnimationFactory
             extends Object
          implements AnimationInterfaceFactoryInterface {
@@ -170,9 +173,9 @@ this.scaleProperties= scaleProperties;
                         if(this.scaleProperties!.shouldScale)
                         
                                     {
-                                    this.scaleProperties!.scaleWidth= globalThis.Math.trunc((this.animationFactoryInitializationVisitor!.width *this.scaleProperties!.scaleX));
+                                    this.scaleProperties!.scaleWidth= jr$d2i(jr$fround(this.animationFactoryInitializationVisitor!.width *this.scaleProperties!.scaleX));
     
-this.scaleProperties!.scaleHeight= globalThis.Math.trunc((this.animationFactoryInitializationVisitor!.height *this.scaleProperties!.scaleY));
+this.scaleProperties!.scaleHeight= jr$d2i(jr$fround(this.animationFactoryInitializationVisitor!.height *this.scaleProperties!.scaleY));
     
 
                                     }

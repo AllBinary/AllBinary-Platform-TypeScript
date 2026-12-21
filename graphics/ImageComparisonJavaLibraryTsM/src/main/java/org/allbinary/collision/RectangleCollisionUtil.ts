@@ -56,11 +56,11 @@ static isCollision(...args: any[]): any {
    
     if (args.length === 2 && args[1] instanceof GPoint) return this.isCollision$overload1(args[0], args[1]);
     
+    if (args.length === 8 && typeof args[0] === 'number' && typeof args[1] === 'number' && typeof args[2] === 'number' && typeof args[3] === 'number' && typeof args[4] === 'number' && typeof args[5] === 'number' && typeof args[6] === 'number' && typeof args[7] === 'number') return this.isCollision$overload3(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7]);
+   
     if (args.length === 2 && args[1] == null) return this.isCollision$overload1(args[0], args[1]);
    
     if (args.length === 2) return this.isCollision$overload2(args[0], args[1]);
-   
-    if (args.length === 8 && typeof args[0] === 'number' && typeof args[1] === 'number' && typeof args[2] === 'number' && typeof args[3] === 'number' && typeof args[4] === 'number' && typeof args[5] === 'number' && typeof args[6] === 'number' && typeof args[7] === 'number') return this.isCollision$overload3(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7]);
    
     if (args.length === 2) return this.isCollision$overload1(args[0], args[1]);
     
@@ -68,7 +68,7 @@ static isCollision(...args: any[]): any {
   
     public static isCollision$overload1(rectangle: Rectangle, point: GPoint): boolean{
 
-                        if(point.getX() > (globalThis.Math.trunc(rectangle.x) +rectangle.getWidth()) || point.getY() > (globalThis.Math.trunc(rectangle.y) +rectangle.getHeight()) || point.getX() < rectangle.x || point.getY() < rectangle.y)
+                        if(point.getX() > (rectangle.x +rectangle.getWidth()) || point.getY() > (rectangle.y +rectangle.getHeight()) || point.getX() < rectangle.x || point.getY() < rectangle.y)
                         
                                     {
                                     
@@ -98,7 +98,7 @@ static isCollision(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return RectangleCollisionUtil.isCollision(rectangle1.x, rectangle1.y, rectangle1.x +rectangle1.width, rectangle1.y +rectangle1.height, rectangle2.x, rectangle2.y, rectangle2.x +rectangle2.width, rectangle2.y +rectangle2.height);;
+                        return RectangleCollisionUtil.isCollision(rectangle1.x, rectangle1.y, (rectangle1.x +rectangle1.width | 0), (rectangle1.y +rectangle1.height | 0), rectangle2.x, rectangle2.y, (rectangle2.x +rectangle2.width | 0), (rectangle2.y +rectangle2.height | 0));;
     
 }
 

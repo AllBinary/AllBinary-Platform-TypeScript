@@ -158,7 +158,7 @@ private constructor (){
                         if(indexOfFileExtensionDelmiter >= 0)
                         
                                     {
-                                    extension= filePath!.substring(indexOfFileExtensionDelmiter +1);
+                                    extension= filePath!.substring((indexOfFileExtensionDelmiter +1 | 0));
     
 
                                     }
@@ -199,7 +199,7 @@ private constructor (){
                                     }
                                 
 
-                        if(path.length == endIndex +1)
+                        if(path.length == (endIndex +1 | 0))
                         
                                     {
                                     
@@ -216,7 +216,7 @@ private constructor (){
                                 
                         else {
                             
-    let categoryName: string = path.substring(endIndex +1)!;;
+    let categoryName: string = path.substring((endIndex +1 | 0))!;;
     
 
 
@@ -257,14 +257,14 @@ private constructor (){
                                     }
                                 
 
-                        if(path.length == endIndex +1)
+                        if(path.length == (endIndex +1 | 0))
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.removeNameFromPath(path.substring(0, endIndex -1));;
+                        return this.removeNameFromPath(path.substring(0, (endIndex -1 | 0)));;
     
 
                                     }

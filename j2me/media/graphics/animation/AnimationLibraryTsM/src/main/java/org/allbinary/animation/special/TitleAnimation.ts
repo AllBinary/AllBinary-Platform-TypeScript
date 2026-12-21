@@ -69,6 +69,11 @@ import { PrimitiveIntUtil } from '../../../../org/allbinary/logic/math/Primitive
         import { SpecialAnimation } from './SpecialAnimation.js';
 //sameFolderImports - not GWT import - same folder const SpecialAnimation
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class TitleAnimation extends SpecialAnimation {
         
 
@@ -140,7 +145,7 @@ this.reset();
     let currentTime: number = this.systemWrapper!.currentTimeMillis()!;;
     
 
-    let totalTimeElapsed: number = currentTime -this.lastFrameStartTime;;
+    let totalTimeElapsed: number = jr$lsub(currentTime, this.lastFrameStartTime);;
     
 
     let indexedAnimationBehavior: IndexedAnimationBehavior = this.getAnimationBehavior() as IndexedAnimationBehavior;;
@@ -160,7 +165,7 @@ this.lastFrameStartTime= currentTime;
                         if(this.animationInterfaceArray[0]!.getFrame() == 0)
                         
                                     {
-                                    indexedAnimationBehavior!.loopIndex++;
+                                    indexedAnimationBehavior!.loopIndex= indexedAnimationBehavior!.loopIndex +1 | 0;
     
 
                                     }
@@ -173,7 +178,7 @@ this.lastFrameStartTime= currentTime;
     let indexedAnimationBehavior: IndexedAnimationBehavior = this.getAnimationBehavior() as IndexedAnimationBehavior;;
     
 
-                        if(indexedAnimationBehavior!.loopTotal ==  -1 || indexedAnimationBehavior!.loopIndex < indexedAnimationBehavior!.loopTotal || this.getFrame() != 0)
+                        if(indexedAnimationBehavior!.loopTotal ==   -1 || indexedAnimationBehavior!.loopIndex < indexedAnimationBehavior!.loopTotal || this.getFrame() != 0)
                         
                                     {
                                     
@@ -248,7 +253,7 @@ this.animationInterfaceArray[index]!.setFrame(frame);
 
 
     public setLastFrame(){
-this.setFrame(this.getSize() -1);
+this.setFrame((this.getSize() -1 | 0));
     
 }
 
@@ -297,7 +302,7 @@ this.paintXY(graphics, x, y);
                         if(this.widthP != Integer.MIN_VALUE)
                         
                                     {
-                                    x= ((this.displayInfoSingleton!.getLastWidth() -this.widthP) /2);
+                                    x= (((this.displayInfoSingleton!.getLastWidth() -this.widthP | 0) /2 | 0));
     
 
                                     }
@@ -315,9 +320,9 @@ this.paintXY(graphics, x, y);
                         for (
     let index: number = 0;index < this.sizeP; index++)
         {
-deltaX= this.dxArray[index] +x;
+deltaX= this.dxArray[index] +x | 0;
     
-deltaY= this.dyArray[index] +this.y;
+deltaY= this.dyArray[index] +this.y | 0;
     
 
                         if(this.basicColorArray[index] != this.CLEAR_COLOR)

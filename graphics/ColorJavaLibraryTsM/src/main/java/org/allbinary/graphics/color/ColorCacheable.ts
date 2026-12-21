@@ -49,6 +49,9 @@ import { CacheableInterface } from '../../../../org/allbinary/logic/util/cache/C
         import { Color } from './Color.js';
 //sameFolderImports - not GWT import - same folder const Color
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ColorCacheable
             extends Object
          implements CacheableInterface {
@@ -63,7 +66,7 @@ public constructor (key: any){
             super();
         this.key= key;
     
-this.color= new Color((key as Integer).intValue());
+this.color= new Color(jr$int(key as Integer));
     
 }
 

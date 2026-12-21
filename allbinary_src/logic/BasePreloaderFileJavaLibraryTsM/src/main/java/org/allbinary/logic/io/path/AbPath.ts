@@ -235,14 +235,14 @@ this.hasSchemaP= false;
                         if(beginIndex >= 0)
                         
                                     {
-                                    beginIndex++;
+                                    beginIndex= beginIndex +1 | 0;
     
 
         while(tempPath[beginIndex] == this.abPathData!.SEPARATORCHAR || tempPath[beginIndex] == filePathData!.SEPARATORCHAR)
         {
-beginIndex++;
+beginIndex= beginIndex +1 | 0;
     
-this.numberOfSeps++;
+this.numberOfSeps= this.numberOfSeps +1 | 0;
     
 
                         if(this.numberOfSeps > 2)

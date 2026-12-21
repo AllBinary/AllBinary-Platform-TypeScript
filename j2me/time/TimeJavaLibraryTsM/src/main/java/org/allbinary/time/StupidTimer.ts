@@ -59,6 +59,9 @@ import { ThreadObjectUtil } from '../../../org/allbinary/thread/ThreadObjectUtil
         import { TimeDelayHelper } from './TimeDelayHelper.js';
 //sameFolderImports - not GWT import - same folder const TimeDelayHelper
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class StupidTimer
             extends Object
          {
@@ -77,7 +80,7 @@ export class StupidTimer
     let result: Boolean = visitorInterface!.visit(this.nullUtil!.NULL_OBJECT) as Boolean;;
     
 
-    let result2: boolean = result.valueOf()!;;
+    let result2: boolean = jr$bool(result);;
     
 
 
@@ -114,7 +117,7 @@ PreLogUtil.put(new StringMaker().append(WAITING_FOR)!.append(StringUtil.getInsta
 
                                     }
                                 
-index++;
+index= index +1 | 0;
     
 
         

@@ -109,7 +109,7 @@ export class InputAutomationConfiguration
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new File(FILENAME);
+                        return new File(InputAutomationConfiguration.FILENAME);
     
 }
 
@@ -160,11 +160,9 @@ this.logUtil!.putF("Installed: " +installed, this, "setIntalled");
 
     let document: Document = DomDocumentHelper.create()!;;
     
+;
 
-                    //Otherwise - statement - EmptyStmt
-
-
-    let file: File = new File(FILENAME);;
+    let file: File = new File(InputAutomationConfiguration.FILENAME);;
     
 FileUtil.getInstance()!.copy(new AbPath(file.getAbsolutePath(), StringUtil.getInstance()!.EMPTY_STRING), new AbPath(file.getAbsolutePath() +".bak.xml", StringUtil.getInstance()!.EMPTY_STRING));
     

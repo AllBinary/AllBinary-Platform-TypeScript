@@ -145,6 +145,8 @@ destroyedEvent= destroyEventCircularStaticPool!.getInstanceForLayer(layerInterfa
     
 destroyedEventHandler!.fireEvent(destroyedEvent);
     
+layerInterface!.release();
+    
 
                                     }
                                 

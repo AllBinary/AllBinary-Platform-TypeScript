@@ -63,7 +63,9 @@ import { Paintable } from '../../../../org/allbinary/graphics/paint/Paintable.js
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //HTMLForJ2ME
+        
+const jr$imul = globalThis.Math.imul;
+//HTMLForJ2ME
 export class AboutPaintable extends Paintable implements UpdateMyFontInterface {
         
 
@@ -175,7 +177,7 @@ this.myFontProcessor!.process(graphics);
 
     let halfWidth: number = this.displayInfoSingleton!.getLastHalfWidth()!;;
     
-graphics.drawString(this.ABOUT, halfWidth -this.aboutBeginWidth, 2 *this.charHeight, this.anchor);
+graphics.drawString(this.ABOUT, (halfWidth -this.aboutBeginWidth | 0), (2 *this.charHeight | 0), this.anchor);
     
 
     let infoSize: number = this.info.length
@@ -188,7 +190,7 @@ graphics.drawString(this.ABOUT, halfWidth -this.aboutBeginWidth, 2 *this.charHei
                         for (
     let index: number = 0;index < infoSize; index++)
         {
-graphics.drawString(this.info[index]!, halfWidth -this.infoBeginWidth[index], (4 +index) *this.charHeight, this.anchor);
+graphics.drawString(this.info[index]!, (halfWidth -this.infoBeginWidth[index] | 0), jr$imul((4 +index), this.charHeight), this.anchor);
     
 }
 
@@ -203,7 +205,7 @@ graphics.drawString(this.info[index]!, halfWidth -this.infoBeginWidth[index], (4
                         for (
     let index: number = 0;index < size; index++)
         {
-graphics.drawString(this.developers[index]!, halfWidth -this.developersBeginWidth[index], (5 +infoSize +index) *this.charHeight, this.anchor);
+graphics.drawString(this.developers[index]!, (halfWidth -this.developersBeginWidth[index] | 0), jr$imul((5 +infoSize +index), this.charHeight), this.anchor);
     
 }
 

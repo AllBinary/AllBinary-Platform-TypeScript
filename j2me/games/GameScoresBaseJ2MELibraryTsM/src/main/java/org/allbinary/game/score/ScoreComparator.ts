@@ -22,8 +22,6 @@
         
             import { Exception } from '../../../../java/lang/Exception.js';
         
-            import { Long } from '../../../../java/lang/Long.js';
-        
 import { ByteArrayInputStream } from '../../../../java/io/ByteArrayInputStream.js';
 //not GWT import const ByteArrayInputStream
 
@@ -66,6 +64,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$lit(a: string): any { return (globalThis as any).BigInt(a); }
+
 export class ScoreComparator
             extends Object
          implements RecordComparator {
@@ -88,7 +88,7 @@ public constructor (isHighestBest: boolean){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (this.isHighestBest ? Long.MAX_VALUE : 0);
+                        return (this.isHighestBest ? jr$lit('9223372036854775807') : 0);
     
 }
 

@@ -58,6 +58,15 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { SimpleWeaponProperties } from './SimpleWeaponProperties.js';
 //sameFolderImports - not GWT import - same folder const SimpleWeaponProperties
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ldiv(a: any, b: any): any { if (b == 0) jr$zero(); return typeof a === 'number' && typeof b === 'number' ? globalThis.Math.trunc(a / b) + 0 : jr$long(jr$big(a) / jr$big(b)); }
+function jr$lmul(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a * b + 0; if (jr$safe(c)) return c; } return jr$long(jr$big(a) * jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class WeaponProperties extends SimpleWeaponProperties {
         
 
@@ -85,7 +94,7 @@ public constructor (reloadTime: number, targetingTime: number, speed: number, da
 
             super();
         
-                        if(speed < this.MAX && speed != 0 && !WeaponProperties.messageSent)
+                        if(speed < this.MAX && speed != 0 &&  !WeaponProperties.messageSent)
                         
                                     {
                                     
@@ -116,15 +125,15 @@ this.setSpeed(new BasicDecimal(speed));
                         
                                     {
                                     
-    let unscaledDamage: number = this.speed.getUnscaled() *damage;;
+    let unscaledDamage: number = jr$lmul(this.speed.getUnscaled(), damage);;
     
 
-    let scaledDissipation: number = dissipation *this.speed.getScaledFactorValue();;
+    let scaledDissipation: number = dissipation *this.speed.getScaledFactorValue() | 0;;
     
 
-    let value: number = (globalThis.Math.trunc(unscaledDamage /scaledDissipation));;
+    let value: number = (jr$ldiv(unscaledDamage, scaledDissipation));;
     
-this.setRange(globalThis.Math.trunc(globalThis.Math.trunc((value *9)) /10));
+this.setRange((jr$l2i(jr$lmul(value, 9)) /10 | 0));
     
 
                                     }
@@ -185,7 +194,7 @@ this.speed= speed;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getDamage() -((this.getDissipation() *range) /this.speed.getScaled());
+                        return this.getDamage() -(jr$div((this.getDissipation() *range) | 0, this.speed.getScaled())) | 0;
     
 }
 

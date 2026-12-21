@@ -112,7 +112,7 @@ FileLog.put(specialMessage, className, functionName);
 
 
     /*actual*/ public put(specialMessage: string, anyType: any, functionName: string, exception: any){
-FileLog.put(specialMessage, anyType, functionName, exception as Throwable);
+FileLog.put$overload2(specialMessage, anyType, functionName, exception as Throwable);
     
 }
 

@@ -22,8 +22,6 @@
         
             import { Integer } from '../../../../../../../../java/lang/Integer.js';
         
-            import { Long } from '../../../../../../../../java/lang/Long.js';
-        
             import { Float } from '../../../../../../../../java/lang/Float.js';
         
 import { Calendar } from '../../../../../../../../java/util/Calendar.js';
@@ -152,6 +150,12 @@ import { AbeClientInformationInterface } from '../../../../../../../../org/allbi
 import { ServiceClientInformationInterfaceFactory } from '../../../../../../../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.js';
 //not GWT import const ServiceClientInformationInterfaceFactory
 
+import { LogConfigTypeFactory } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -172,6 +176,11 @@ import { ServiceClientInformationInterfaceFactory } from '../../../../../../../.
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { OrderHistoryEntityInterface } from './OrderHistoryEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const OrderHistoryEntityInterface
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
 export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterface {
         
@@ -268,7 +277,7 @@ vector.add(order.getStoreName());
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 vector.add(ZERO);
     
@@ -299,7 +308,7 @@ vector.add(paymentInterface!.getExpiration());
     
 vector.add(new SuperCrypt(random).encrypt(paymentInterface!.getNumber()));
     
-vector.add(new Integer(random).toString());
+vector.add(jr$btext(jr$int(new Integer(random)), jr$int, null));
     
 
                                     }
@@ -415,10 +424,10 @@ vector.add(order.getStoreCancelComments());
 this.insert(vector);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
     
 
                                     }
@@ -429,10 +438,10 @@ this.insert(vector);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.put("Command Failed: " +vector, this, INSERT, e);
+                                    this.logUtil!.put("Command Failed: " +vector, this, this.INSERT, e);
     
 
                                     }
@@ -449,10 +458,10 @@ this.insert(vector);
  try { super.insert(values);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, INSERT);
+                                    this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.INSERT);
     
 
                                     }
@@ -463,10 +472,10 @@ this.insert(vector);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.put(this.commonStrings!.FAILURE, this, INSERT, e);
+                                    this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
     
 
                                     }
@@ -484,7 +493,7 @@ this.insert(vector);
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 
     let updateHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
@@ -517,7 +526,7 @@ super.updateWhere(OrderData.ID, orderId, updateHashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "setStatus", e);
@@ -538,7 +547,7 @@ super.updateWhere(OrderData.ID, orderId, updateHashMap);
     let calendar: Calendar = Calendar.getInstance()!;;
     
 
-    let time: string = new Long(calendar.getTimeInMillis()).toString();;
+    let time: string = (jr$btext(jr$num((calendar.getTimeInMillis())), jr$num, null));;
     
 
     let updateHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
@@ -555,7 +564,7 @@ super.updateWhere(OrderData.ID, orderId, updateHashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.FAILURE, this, "setPaymentMethod", e);
@@ -615,11 +624,11 @@ orderReviewVector!.add(orderReview);
 getOrders(...args: any[]): any {
    
    
-    if (args.length === 1 && typeof args[0] === 'string') return this.getOrders$overload1(args[0]);
-   
     if (args.length === 3 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string') return this.getOrders$overload2(args[0], args[1], args[2]);
    
     if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return this.getOrders$overload3(args[0], args[1]);
+   
+    if (args.length === 1 && typeof args[0] === 'string') return this.getOrders$overload1(args[0]);
    
    throw new TypeError('No matching overload: getOrders'); }
   
@@ -989,7 +998,7 @@ stringBuffer!.append(") )");
             
     public update(whereHashMap: HashMap<any, any>, orderHashMap: HashMap<any, any>){
 
- try { updateWhere(whereHashMap, orderHashMap);
+ try { this.updateWhere(whereHashMap, orderHashMap);
     
  }
  catch (caught: any) {

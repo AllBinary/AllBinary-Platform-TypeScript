@@ -316,7 +316,7 @@ stringBuffer!.append(this.sqlStrings!.WHERE);
     let key: string = keyArray[i]! as string;;
     
 
-    let value: string = .toCharArray();;
+    let value: string = (keysAndValues!.get(key) as string);;
     
 stringBuffer!.append(key);
     
@@ -327,7 +327,7 @@ stringBuffer!.append(this.getValue(value));
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(i < size -1)
+                        if(i < (size -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.sqlStrings!.AND);
@@ -341,7 +341,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let sqlStatement: string = stringBuffer!.toString()!;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     PreLogUtil.put(this.sqlStrings!.SQL_STATEMENT_LABEL +sqlStatement, this.INIT_SQL, this.METHOD_GET_ROW);
@@ -368,7 +368,7 @@ result= this.stdUtil!.createHashMap();
 
 
                         for (
-    let index: number = 1;index <= columnCount; index++)
+    let index: number = 1;index <= columnCount; index= index +1 | 0)
         {
 
     let columnName: string = resultSetMetaData!.getColumnName(index)!;;
@@ -381,7 +381,7 @@ result.put(columnName, field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     PreLogUtil.put(this.ROW_VALUE_LABEL +result.toString(), this.INIT_SQL, this.METHOD_GET_ROW);
@@ -398,7 +398,7 @@ result.put(columnName, field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     PreLogUtil.put(this.NO_RESULTS_IN_RESULT_SET, this.INIT_SQL, this.METHOD_GET_ROW);
@@ -418,7 +418,7 @@ result.put(columnName, field);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     PreLogUtil.putOE(this.FAILED_SQL_STATEMENT +stringBuffer, this.INIT_SQL, this.METHOD_GET_ROW, e);
@@ -497,7 +497,7 @@ stringBuffer!.append(this.getValue(columnValue));
 stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     
 
-                        if(i < size -1)
+                        if(i < (size -1 | 0))
                         
                                     {
                                     stringBuffer!.append(this.commonSeps!.COMMA);
@@ -523,7 +523,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 this.executeSQLStatement(sqlStatement);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     PreLogUtil.put(this.SUCCESS_SQL_STATEMENT +sqlStatement, this.INIT_SQL, this.METHOD_UPDATE_WHERE);
@@ -537,7 +537,7 @@ this.executeSQLStatement(sqlStatement);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     PreLogUtil.putOE(this.FAILED_SQL_STATEMENT +stringBuffer, this.INIT_SQL, this.METHOD_UPDATE_WHERE, e);
@@ -571,7 +571,7 @@ stringBuffer!.append(this.sqlStrings!.VALUES);
 
 
                         for (
-    let i: number = 0;i < size -1; i++)
+    let i: number = 0;i < (size -1 | 0); i++)
         {
 
     let value: string = this.getValue(values.get(i) as string)!;;
@@ -583,7 +583,7 @@ stringBuffer!.append(this.sqlStrings!.SINGLE_QUOTE_COMMA_SEP);
 }
 
 
-    let value: string = this.getValue(values.get(values.size() -1) as string)!;;
+    let value: string = this.getValue(values.get((values.size() -1 | 0)) as string)!;;
     
 stringBuffer!.append(value);
     
@@ -595,7 +595,7 @@ stringBuffer!.append(this.INSERT_END);
 this.executeSQLStatement(sqlStatement);
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     PreLogUtil.put(this.SUCCESS_SQL_STATEMENT +sqlStatement, this.INIT_SQL, this.INSERT);
@@ -609,7 +609,7 @@ this.executeSQLStatement(sqlStatement);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     PreLogUtil.putOE(this.FAILED_SQL_STATEMENT +stringBuffer!.toString(), this.INIT_SQL, this.INSERT, e);

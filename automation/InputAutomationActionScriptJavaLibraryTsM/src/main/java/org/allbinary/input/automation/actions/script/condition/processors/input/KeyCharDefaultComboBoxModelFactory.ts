@@ -58,6 +58,9 @@ import { KeySingletonFactory } from '../../../../../../../../../org/allbinary/in
 import { KeyStroke } from './KeyStroke.js';
 //sameFolderImports - not GWT import - same folder const KeyStroke
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class KeyCharDefaultComboBoxModelFactory
             extends Object
          {
@@ -81,7 +84,7 @@ export class KeyCharDefaultComboBoxModelFactory
     let nextKey: Integer = keyArray[index]!;;
     
 
-    let keyStroke: KeyStroke = KeyStroke.getKeyStroke(nextKey!.intValue(), 0)!;;
+    let keyStroke: KeyStroke = KeyStroke.getKeyStroke(jr$int(nextKey), 0)!;;
     
 
     let keyChar: string = KeyStrokeMap.getChar(keyStroke)!;;

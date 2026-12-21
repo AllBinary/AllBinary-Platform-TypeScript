@@ -231,7 +231,7 @@ private constructor (){
                                     }
                                 
 
-                        if(path[path.length -1] == this.abPathData!.SEPARATORCHAR)
+                        if(path[(path.length -1 | 0)] == this.abPathData!.SEPARATORCHAR)
                         
                                     {
                                     
@@ -358,14 +358,14 @@ private constructor (){
                                     }
                                 
 
-                        if(path.length == endIndex +1)
+                        if(path.length == (endIndex +1 | 0))
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.removeNameFromPath(path.substring(0, endIndex -1));;
+                        return this.removeNameFromPath(path.substring(0, (endIndex -1 | 0)));;
     
 
                                     }

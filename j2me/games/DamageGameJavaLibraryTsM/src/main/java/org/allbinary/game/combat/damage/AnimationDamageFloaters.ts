@@ -98,7 +98,7 @@ public constructor (layerInterface: AllBinaryLayer, animationInterfaceArray: Ind
                         for (
     let index: number = this.animationInterfaceArray!.length -1;index >= 0; index--)
         {
-this.animationInterfaceArray[index]!.setFrame(this.animationInterfaceArray[index]!.getSize() -1);
+this.animationInterfaceArray[index]!.setFrame((this.animationInterfaceArray[index]!.getSize() -1 | 0));
     
 }
 
@@ -146,13 +146,13 @@ this.circularIndexUtil!.next();
     let animationInterface: IndexedAnimation = this.animationInterfaceArray[index]!;;
     
 
-                        if(animationInterface!.getFrame() < animationInterface!.getAnimationSize() -1)
+                        if(animationInterface!.getFrame() < (animationInterface!.getAnimationSize() -1 | 0))
                         
                                     {
                                     
-    let delta: number = animationInterface!.getFrame() *20;;
+    let delta: number = animationInterface!.getFrame() *20 | 0;;
     
-animationInterface!.paintXY(graphics, x +this.dx, y -delta +this.dy);
+animationInterface!.paintXY(graphics, (x +this.dx | 0), (y -delta +this.dy | 0));
     
 animationInterface!.nextFrame();
     

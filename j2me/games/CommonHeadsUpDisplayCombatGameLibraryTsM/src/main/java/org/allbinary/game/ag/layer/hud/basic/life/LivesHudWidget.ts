@@ -78,7 +78,7 @@ public constructor (animationInterface: Animation, lifeInterface: Life, location
 this.lifeInterface= lifeInterface;
     
 
-    let size: number = globalThis.Math.trunc(this.getLifeInterface()!.getMaxlives());;
+    let size: number = this.getLifeInterface()!.getMaxlives()!;;
     
 this.xArray= new Array(size).fill(0);
     
@@ -95,7 +95,7 @@ this.updateMaxHeight= 16;
 super.updateMeasurement(graphics);
     
 
-    let maxLives: number = globalThis.Math.trunc(this.getLifeInterface()!.getMaxlives());;
+    let maxLives: number = this.getLifeInterface()!.getMaxlives()!;;
     
 
 
@@ -104,7 +104,7 @@ super.updateMeasurement(graphics);
                         for (
     let index: number = 0;index < maxLives; index++)
         {
-this.xArray[index]= this.getX() +(index *16);
+this.xArray[index]= this.getX() +(index *16) | 0;
     
 }
 
@@ -135,7 +135,7 @@ this.myFontProcessor!.process(graphics);
 
 
                         for (
-    let index: number = globalThis.Math.trunc(this.getLifeInterface()!.get());--index >= 0; )
+    let index: number = this.getLifeInterface()!.get()!;--index >= 0; )
         {
 this.animationInterface!.paintXY(graphics, this.xArray[index]!, this.getY());
     

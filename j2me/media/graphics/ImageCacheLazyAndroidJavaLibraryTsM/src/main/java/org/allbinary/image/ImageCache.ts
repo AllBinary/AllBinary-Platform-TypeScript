@@ -89,6 +89,8 @@ import { Memory } from '../../../org/allbinary/system/Memory.js';
         import { ImageCacheBase } from './ImageCacheBase.js';
 //sameFolderImports - not GWT import - same folder const ImageCacheBase
 
+const jr$imul = globalThis.Math.imul;
+
 export class ImageCache extends ImageCacheBase {
         
 
@@ -129,7 +131,7 @@ get(...args: any[]): any {
                         if(image == NullImage.NULL_IMAGE)
                         
                                     {
-                                    this.volume += width *height;
+                                    this.volume= this.volume +jr$imul(width, height) | 0;
     
 
                         if(this.volume > 32000)
@@ -145,7 +147,7 @@ this.volume= 0;
 image= this.createImage(caller, width, height);
     
 
-                        if(foundIndex ==  -1)
+                        if(foundIndex ==   -1)
                         
                                     {
                                     foundIndex= this.nextIndex;
@@ -154,7 +156,7 @@ this.widths[this.nextIndex]= width;
     
 this.heights[this.nextIndex]= height;
     
-this.nextIndex++;
+this.nextIndex= this.nextIndex +1 | 0;
     
 
                                     }

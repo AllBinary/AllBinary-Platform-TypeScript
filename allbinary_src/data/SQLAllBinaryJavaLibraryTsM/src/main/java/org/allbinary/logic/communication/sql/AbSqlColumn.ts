@@ -44,6 +44,12 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 const StringMaker = globalThis.org.allbinary.logic.string.StringMaker;
 type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (...args: any[]) => infer Instance ? Instance : typeof StringMaker;
 
+import { LogConfigTypeFactory } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -64,6 +70,10 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { AbSqlTable } from './AbSqlTable.js';
 //sameFolderImports - not GWT import - same folder const AbSqlTable
+
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class AbSqlColumn extends AbSqlTable {
         
@@ -119,7 +129,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let largest: number = 0;;
     
 
-    let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+    let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
     
 
         while(rset.next())
@@ -139,10 +149,10 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
 }
 
 
-    let largestAsString: string = new Integer(largest).toString()!;;
+    let largestAsString: string = jr$btext(jr$int(new Integer(largest)), jr$int, null);;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -172,7 +182,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_GET_LARGETS_INTEG
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +sqlStatement, this, this.METHOD_GET_LARGETS_INTEGER_IN_COLUMN, e);
@@ -213,7 +223,7 @@ stringBuffer!.append(this.getTableName());
     
 
  try { 
-    let rset: ResultSet = executeSQLStatement(sqlStatement)!;;
+    let rset: ResultSet = this.executeSQLStatement(sqlStatement)!;;
     
 
         while(rset.next())
@@ -226,7 +236,7 @@ column.add(field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -256,7 +266,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_GET_COLUMN);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +sqlStatement, this, this.METHOD_GET_COLUMN, e);
@@ -312,7 +322,7 @@ stringBuffer!.append(this.sqlStrings!.CLOSE_QUOTE);
     let field: string;;
     
 
- try { rset= executeSQLStatement(sqlStatement);
+ try { rset= this.executeSQLStatement(sqlStatement);
     
 
         while(rset.next())
@@ -324,7 +334,7 @@ column.add(field);
 }
 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
                                     stringBuffer!.delete(0, stringBuffer!.length());
@@ -354,7 +364,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_GET_COLUMN_WHERE)
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
                                     this.logUtil!.put(this.FAILED_SQL_STATEMENT +sqlStatement, this, this.METHOD_GET_COLUMN_WHERE, e);

@@ -132,7 +132,7 @@ export class InputAutomationModuleConfigurations
     let endIndex: number = data.lastIndexOf('>')!;;
     
 
-    let document: Document = DomDocumentHelper.create(data.substring(0, endIndex +1))!;;
+    let document: Document = DomDocumentHelper.create(data.substring(0, (endIndex +1 | 0)))!;;
     
 
     let nodeList: NodeList = document.getElementsByTagName(NewInputAutomationModulesData.NAME)!;;

@@ -76,7 +76,7 @@ public constructor (animationBehavior: AnimationBehavior){
 
     let indexedAnimationBehavior: IndexedAnimationBehavior = (this.animationBehaviorP as IndexedAnimationBehavior);;
     
-indexedAnimationBehavior!.loopIndex++;
+indexedAnimationBehavior!.loopIndex= indexedAnimationBehavior!.loopIndex +1 | 0;
     
 }
 

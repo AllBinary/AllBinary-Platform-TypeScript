@@ -56,6 +56,9 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
         import { CategoryHierarchyInterface } from './CategoryHierarchyInterface.js';
 //sameFolderImports - not GWT import - same folder const CategoryHierarchyInterface
 
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class CategoryHierarchy
             extends Object
          implements CategoryHierarchyInterface {
@@ -110,7 +113,7 @@ this.setParent(parentCategoryInterface);
         
     let levelString: string = StringUtil.getInstance()!.getNonNull(categoryPropertiesHashMap!.get(CategoryData.getInstance()!.LEVEL) as string)!;;
     
-this.level= Integer.valueOf(levelString)!.intValue();
+this.level= jr$int(Integer.valueOf(levelString));
     
 this.setRoot(rootCategoryInterface);
     

@@ -225,11 +225,11 @@ this.init(abeClientInformation);
 
     public init$overload2(abeClientInformation: AbeClientInformationInterface){
 
- try { this.logUtil!.putF("Name: " +getName(), this, this.commonStrings!.INIT);
+ try { this.logUtil!.putF("Name: " +this.getName(), this, this.commonStrings!.INIT);
     
 this.logUtil!.putF("ClassName: " +this.className, this, this.commonStrings!.INIT);
     
-this.setInputAutomationModuleInterface(AbeFactory.getInstance()!.getInstance()!.getInstance(abeClientInformation, getClassName()) as InputAutomationModuleFactoryInterface);
+this.setInputAutomationModuleInterface(AbeFactory.getInstance()!.getInstance()!.getInstance(abeClientInformation, this.getClassName()) as InputAutomationModuleFactoryInterface);
     
  }
  catch (caught: any) {

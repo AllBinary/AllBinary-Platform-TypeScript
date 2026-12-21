@@ -61,6 +61,12 @@ import { Node } from '../../../../../../../../../org/w3c/dom/Node.js';
 import { NodeList } from '../../../../../../../../../org/w3c/dom/NodeList.js';
 //not GWT import const NodeList
 
+import { LogConfigTypeFactory } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -81,6 +87,10 @@ import { NodeList } from '../../../../../../../../../org/w3c/dom/NodeList.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { HeadingData } from './HeadingData.js';
 //sameFolderImports - not GWT import - same folder const HeadingData
+
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$null(): never { throw new TypeError('null'); }
 
 export class HeadingValidation extends Validation implements DomNodeInterface {
         
@@ -163,7 +173,7 @@ this.logo= new LogoValidation(hashMap);
     let logoValid: Boolean = Boolean.TRUE;;
     
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
                                     this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.IS_VALID);
@@ -172,7 +182,7 @@ this.logo= new LogoValidation(hashMap);
                                     }
                                 
 
-                        if(!this.title.isValid().valueOf())
+                        if(!jr$bool(this.title.isValid()))
                         
                                     {
                                     titleValid= false;
@@ -181,7 +191,7 @@ this.logo= new LogoValidation(hashMap);
                                     }
                                 
 
-                        if(!this.logo.isValid().valueOf())
+                        if(!jr$bool(this.logo.isValid()))
                         
                                     {
                                     logoValid= false;
@@ -196,7 +206,7 @@ this.logo= new LogoValidation(hashMap);
                         }
                             
 
-                        if(!titleValid.valueOf() && !logoValid.valueOf())
+                        if(!jr$bool(titleValid) &&  !jr$bool(logoValid))
                         
                                     {
                                     valid= false;
@@ -205,10 +215,10 @@ this.logo= new LogoValidation(hashMap);
                                     }
                                 
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.VIEW))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("HeadingValidation: " +valid, this, this.commonStrings!.IS_VALID);
+                                    this.logUtil!.putF("HeadingValidation: " +jr$btext(valid, jr$bool, null), this, this.commonStrings!.IS_VALID);
     
 
                                     }
@@ -225,7 +235,7 @@ this.logo= new LogoValidation(hashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to validate form", this, this.commonStrings!.IS_VALID, e);
@@ -261,7 +271,7 @@ this.logo= new LogoValidation(hashMap);
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(!this.title.isValid().valueOf())
+                        if(!jr$bool(this.title.isValid()))
                         
                                     {
                                     titleValid= false;
@@ -270,7 +280,7 @@ this.logo= new LogoValidation(hashMap);
                                     }
                                 
 
-                        if(!this.logo.isValid().valueOf())
+                        if(!jr$bool(this.logo.isValid()))
                         
                                     {
                                     logoValid= false;
@@ -279,7 +289,7 @@ this.logo= new LogoValidation(hashMap);
                                     }
                                 
 
-                        if(!titleValid.valueOf() && !logoValid.valueOf())
+                        if(!jr$bool(titleValid) &&  !jr$bool(logoValid))
                         
                                     {
                                     valid= false;
@@ -288,7 +298,7 @@ this.logo= new LogoValidation(hashMap);
                                     }
                                 
 
-                        if(!valid.valueOf())
+                        if(!jr$bool(valid))
                         
                                     {
                                     stringBuffer!.append("Include a title and/or logo for the header.");
@@ -308,7 +318,7 @@ this.logo= new LogoValidation(hashMap);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
                         
                                     {
                                     this.logUtil!.put("Failed to generate validation error info", this, "validationInfo()", e);

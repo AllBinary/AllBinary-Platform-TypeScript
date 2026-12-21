@@ -22,6 +22,10 @@
         
             import { Exception } from '../../../../../java/lang/Exception.js';
         
+            import { System } from '../../../../../java/lang/System.js';
+        
+            import { Thread } from '../../../../../java/lang/Thread.js';
+        
 import { ByteArrayOutputStream } from '../../../../../java/io/ByteArrayOutputStream.js';
 //not GWT import const ByteArrayOutputStream
 
@@ -34,6 +38,18 @@ import { OutputStream } from '../../../../../java/io/OutputStream.js';
 import { StringBufferInputStream } from '../../../../../java/io/StringBufferInputStream.js';
 //not GWT import const StringBufferInputStream
 
+import { Objects } from '../../../../../java/util/Objects.js';
+//not GWT import const Objects
+
+import { Callable } from '../../../../../java/util/concurrent/Callable.js';
+//not GWT import const Callable
+
+import { Supplier } from '../../../../../java/util/function/Supplier.js';
+//not GWT import const Supplier
+
+import { Source } from '../../../../../javax/xml/transform/Source.js';
+//not GWT import const Source
+
 import { Templates } from '../../../../../javax/xml/transform/Templates.js';
 //not GWT import const Templates
 
@@ -42,6 +58,9 @@ import { Transformer } from '../../../../../javax/xml/transform/Transformer.js';
 
 import { TransformerFactory } from '../../../../../javax/xml/transform/TransformerFactory.js';
 //not GWT import const TransformerFactory
+
+import { TransformerFactoryConfigurationError } from '../../../../../javax/xml/transform/TransformerFactoryConfigurationError.js';
+//not GWT import const TransformerFactoryConfigurationError
 
 import { URIResolver } from '../../../../../javax/xml/transform/URIResolver.js';
 //not GWT import const URIResolver
@@ -76,12 +95,179 @@ import { Document } from '../../../../../org/w3c/dom/Document.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //import org.allbinary.data.tree.dom.document.DomDocumentHelper;
+        //import { Processor } from './Processor.js';
+//sameFolderImports - not GWT import - same folder const Processor
+//import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 export class XslHelper
             extends Object
          {
         
 
+//inner= member=true isStatic=static
+static Processor = class Processor
+            extends Object
+         {
+        
+/*Static stuff is not allowed for TypeScript inner classes*/
+    public static readonly QUIXSLT_FACTORY_PROPERTY: string = "allbinary.xslt.quixslt.factory";
+
+    public static readonly GAE = named("GAE", "org.apache.xalan.processor.TransformerFactoryImpl")!;
+
+    public static readonly JAXP = new outer$XslHelper.Processor("JAXP", 
+  //Otherwise - argument - MethodReferenceExpr
+);
+
+    public static readonly JDK_XSLTC = named("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")!;
+
+    public static readonly SAXON = named("SAXON", "net.sf.saxon.TransformerFactoryImpl")!;
+
+    public static readonly XALAN = named("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl")!;
+
+    public static readonly QUIXSLT = new outer$XslHelper.Processor("QUIXSLT", 
+  //Otherwise - argument - MethodReferenceExpr
+);
+
+    static named(name: string, factoryClass: string): Processor{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return new outer$XslHelper.Processor(name, 
+  //Otherwise - argument - LambdaExpr
+);
+    
+}
+
+
+    static loadFactory(factoryClass: string): TransformerFactory{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return TransformerFactory.newInstance(factoryClass, Thread.currentThread()!.getContextClassLoader());;
+    
+}
+
+
+    static newQuiXsltFactory(): TransformerFactory{
+
+    let factoryClass: string = System.getProperty(QUIXSLT_FACTORY_PROPERTY, "")!.trim()!;;
+    
+
+                        if(factoryClass!.isEmpty())
+                        
+                                    {
+                                    
+
+
+                            throw new TransformerFactoryConfigurationError("QuiXSLT requires a JAXP adapter on the classpath. Set " +QUIXSLT_FACTORY_PROPERTY +" to its TransformerFactory class name.");
+                    
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return loadFactory(factoryClass);;
+    
+}
+
+/**/
+
+
+    private readonly name: string;
+
+    private readonly factory: Supplier<TransformerFactory>;
+
+private constructor (name: string, factory: Supplier<TransformerFactory>){
+
+            super();
+        this.name= name;
+    
+this.factory= factory;
+    
+}
+
+
+    public newTransformerFactory(): TransformerFactory{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.factory.get();;
+    
+}
+
+
+    public toString(): string{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.name;
+    
+}
+
+
+}// Caches a single stylesheet and recompiles it when the selected processor changes. 
+//inner= member=true isStatic=static
+static TemplatesCache = class TemplatesCache
+            extends Object
+         {
+        
+/*Static stuff is not allowed for TypeScript inner classes*//**/
+
+
+    private readonly resolver: URIResolver;
+
+    private processor;
+
+    private templates: Templates;
+
+public constructor (resolver: URIResolver){
+
+            super();
+        this.resolver= resolver;
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+    public get(stylesheet: Callable<any>): Templates{
+
+    let selected = XslHelper.getInstance()!.getProcessor()!;;
+    
+
+                        if(this.templates == 
+                                    null
+                                 || this.processor != selected)
+                        
+                                    {
+                                    
+    let factory: TransformerFactory = selected.newTransformerFactory()!;;
+    
+factory.setURIResolver(this.resolver);
+    
+this.templates= factory.newTemplates(stylesheet.call());
+    
+this.processor= selected;
+    
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.templates;
+    
+}
+
+
+}
     private static readonly instance: XslHelper = new XslHelper();
 
     public static getInstance(): XslHelper{
@@ -90,6 +276,34 @@ export class XslHelper
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return XslHelper.instance;
+    
+}
+
+
+    private processor = Processor.JAXP;
+
+    public getProcessor(): Processor{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.processor;
+    
+}
+
+
+    public setProcessor(processor: Processor){
+this.processor= Objects.requireNonNull(processor);
+    
+}
+
+
+    public newTransformerFactory(): TransformerFactory{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.processor.newTransformerFactory();;
     
 }
 
@@ -119,7 +333,7 @@ translate(...args: any[]): any {
     public translate$overload1(xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream{
 
  try { 
-    let transformerFactory: TransformerFactory = TransformerFactory.newInstance()!;;
+    let transformerFactory: TransformerFactory = this.newTransformerFactory()!;;
     
 
     let transformer: Transformer = transformerFactory!.newTransformer(xsltStreamSource)!;;
@@ -154,7 +368,7 @@ transformer.transform(xmlStreamSource, streamResult);
     public translate$overload2(resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream{
 
  try { 
-    let tFactory: TransformerFactory = TransformerFactory.newInstance()!;;
+    let tFactory: TransformerFactory = this.newTransformerFactory()!;;
     
 tFactory!.setURIResolver(resolver);
     

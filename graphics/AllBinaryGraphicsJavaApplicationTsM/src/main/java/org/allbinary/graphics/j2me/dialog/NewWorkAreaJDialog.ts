@@ -46,6 +46,18 @@ import { WorkAreaJPanel } from '../../../../../org/allbinary/graphics/j2me/worka
 import { WorkAreaJPanelInterface } from '../../../../../org/allbinary/graphics/j2me/workarea/WorkAreaJPanelInterface.js';
 //not GWT import const WorkAreaJPanelInterface
 
+import { Frame } from '../../../../../java/awt/Frame.js';
+//not GWT import const Frame
+
+import { WindowAdapter } from '../../../../../java/awt/event/WindowAdapter.js';
+//not GWT import const WindowAdapter
+
+import { WindowEvent } from '../../../../../java/awt/event/WindowEvent.js';
+//not GWT import const WindowEvent
+
+import { JDialog } from '../../../../../javax/swing/JDialog.js';
+//not GWT import const JDialog
+
 
 
 
@@ -64,26 +76,21 @@ import { WorkAreaJPanelInterface } from '../../../../../org/allbinary/graphics/j
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JDialog } from './JDialog.js';
-//sameFolderImports - not GWT import - same folder const JDialog
-import { Dimension } from './Dimension.js';
+        import { Dimension } from './Dimension.js';
 //sameFolderImports - not GWT import - same folder const Dimension
 import { JTextField } from './JTextField.js';
 //sameFolderImports - not GWT import - same folder const JTextField
-import { Frame } from './Frame.js';
-//sameFolderImports - not GWT import - same folder const Frame
 import { JButton } from './JButton.js';
 //sameFolderImports - not GWT import - same folder const JButton
 import { GridLayout } from './GridLayout.js';
 //sameFolderImports - not GWT import - same folder const GridLayout
 import { JLabel } from './JLabel.js';
 //sameFolderImports - not GWT import - same folder const JLabel
-import { WindowAdapter } from './WindowAdapter.js';
-//sameFolderImports - not GWT import - same folder const WindowAdapter
-import { WindowEvent } from './WindowEvent.js';
-//sameFolderImports - not GWT import - same folder const WindowEvent
 
-export class NewWorkAreaJDialog extends javax.swing.JDialog {
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
+export class NewWorkAreaJDialog extends JDialog {
         
 
     public static main(args: string[]){
@@ -113,7 +120,7 @@ export class NewWorkAreaJDialog extends javax.swing.JDialog {
     private nameJTextField: JTextField;
 
 public constructor (parent: MyFrame, modal: boolean, dimension: Dimension, newName: string){
-            super(parent as java.awt.Frame, modal);
+            super(parent as Frame, modal);
                     
 
                             //For kotlin this is before the body of the constructor.
@@ -216,7 +223,7 @@ this.show();
                                     throw new GraphicsException("No Name", this, "disposeNewDialog");
                                 
 
-    let workAreaJPanel: WorkAreaJPanel = new WorkAreaJPanel(newName, this.dimension, canvasWidth!.intValue(), canvasHeight!.intValue());;
+    let workAreaJPanel: WorkAreaJPanel = new WorkAreaJPanel(newName, this.dimension, jr$int(canvasWidth), jr$int(canvasHeight));;
     
 workAreaJPanel!.setLayout(new GridLayout(1, 1));
     
@@ -242,10 +249,10 @@ this.dispose();
 
 
     initComponents(){
-addWindowListener(new class extends java.awt.event.WindowAdapter
+addWindowListener(new class extends WindowAdapter
                                 {
                                 
-    public windowClosing(evt: java.awt.event.WindowEvent){
+    public windowClosing(evt: WindowEvent){
 closeDialog(evt);
     
 }
@@ -257,7 +264,7 @@ pack();
 }
 
 
-    closeDialog(evt: java.awt.event.WindowEvent){
+    closeDialog(evt: WindowEvent){
 setVisible(false);
     
 dispose();

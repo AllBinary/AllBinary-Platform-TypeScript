@@ -33,9 +33,9 @@ import { PlaynImmutableImage } from '../../../../org/microemu/device/playn/Playn
 import { PlaynMutableImage } from '../../../../org/microemu/device/playn/PlaynMutableImage.js';
 //not GWT import const PlaynMutableImage
 
-//not plain js import { Canvas } 
-const Canvas = globalThis.playn.core.Canvas;
-type Canvas<T = any, U = any> = typeof Canvas extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Canvas;
+//not plain js import { CoreCanvas } 
+const CoreCanvas = globalThis.playn.core.CoreCanvas;
+type CoreCanvas<T = any, U = any> = typeof CoreCanvas extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CoreCanvas;
 
 //not plain js import { CoreImage } 
 const CoreImage = globalThis.playn.core.CoreImage;
@@ -69,6 +69,8 @@ type HTMLPlaynUtil<T = any, U = any> = typeof HTMLPlaynUtil extends abstract new
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { ImageCreationUtil } from './ImageCreationUtil.js';
 //sameFolderImports - not GWT import - same folder const ImageCreationUtil
+
+const jr$fround = globalThis.Math.fround;
 
 export class ImageRotationUtil
             extends Object
@@ -107,13 +109,13 @@ private constructor (){
     let canvasImage: ImageImpl = htmlImage!.getImage() as ImageImpl;;
     
 
-    let canvas: Canvas = this.playnUtil!.getCanvas(canvasImage)!;;
+    let canvas: CoreCanvas = this.playnUtil!.getCanvas(canvasImage)!;;
     
 canvas.save();
     
 canvas.clear();
     
-canvas.translate(originalImage!.getWidth() /2, originalImage!.getHeight() /2);
+canvas.translate((originalImage!.getWidth() /2 | 0), (originalImage!.getHeight() /2 | 0));
     
 
     let image2: Image = this.rotateImageCanvasSurface(originalImage, image, canvas, totalAngle)!;;
@@ -144,16 +146,16 @@ canvas.restore();
 }
 
 
-    public rotateImageCanvasSurfaceClear(originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: number): Image{
+    public rotateImageCanvasSurfaceClear(originalImage: Image, image: Image, canvasSurface: CoreCanvas, totalAngle: number): Image{
 
                         if(image.isMutable())
                         
                                     {
-                                    canvasSurface!.translate( -originalImage!.getWidth() /2,  -originalImage!.getHeight() /2);
+                                    canvasSurface!.translate((( -originalImage!.getWidth() | 0) /2 | 0), (( -originalImage!.getHeight() | 0) /2 | 0));
     
 canvasSurface!.clear();
     
-canvasSurface!.translate(originalImage!.getWidth() /2, originalImage!.getHeight() /2);
+canvasSurface!.translate((originalImage!.getWidth() /2 | 0), (originalImage!.getHeight() /2 | 0));
     
 
 
@@ -177,12 +179,12 @@ canvasSurface!.translate(originalImage!.getWidth() /2, originalImage!.getHeight(
 }
 
 
-    public rotateImageCanvasSurface(originalImage: Image, image: Image, canvasSurface: Canvas, totalAngle: number): Image{
+    public rotateImageCanvasSurface(originalImage: Image, image: Image, canvasSurface: CoreCanvas, totalAngle: number): Image{
 
                         if(image.isMutable())
                         
                                     {
-                                    canvasSurface!.rotate(Math.toRadians(totalAngle));
+                                    canvasSurface!.rotate(jr$fround(Math.toRadians(totalAngle)));
     
 
 
@@ -206,7 +208,7 @@ canvasSurface!.translate(originalImage!.getWidth() /2, originalImage!.getHeight(
 }
 
 
-    public drawImage(originalImage: Image, image: Image, canvasSurface: Canvas){
+    public drawImage(originalImage: Image, image: Image, canvasSurface: CoreCanvas){
 
     let originalPlayNImage: CoreImage = 
                 null
@@ -233,7 +235,7 @@ originalPlayNImage= originalHTMLImage!.getImage() as CoreImage;
 
                         }
                             
-canvasSurface!.draw(originalPlayNImage,  -originalImage!.getWidth() /2,  -originalImage!.getHeight() /2);
+canvasSurface!.draw(originalPlayNImage, (( -originalImage!.getWidth() | 0) /2 | 0), (( -originalImage!.getHeight() | 0) /2 | 0));
     
 }
 

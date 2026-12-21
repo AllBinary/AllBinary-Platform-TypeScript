@@ -74,7 +74,7 @@ PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance()!.
                                 )
                         
                                     {
-                                    className= anyType!.constructor.name.toString()!;
+                                    className= (anyType!.constructor.name.toString()!);
     
 
                                     }

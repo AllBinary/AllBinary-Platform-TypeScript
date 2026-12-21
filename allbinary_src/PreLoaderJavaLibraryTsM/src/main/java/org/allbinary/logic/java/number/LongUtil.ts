@@ -66,7 +66,7 @@ export class LongUtil
     let commonPhoneStrings: CommonPhoneStrings = CommonPhoneStrings.getInstance()!;;
     
 
-    let size: number = LongData.MAX_LONG_LENGTH -frameStringBuffer!.length();;
+    let size: number = LongData.MAX_LONG_LENGTH -frameStringBuffer!.length() | 0;;
     
 
 

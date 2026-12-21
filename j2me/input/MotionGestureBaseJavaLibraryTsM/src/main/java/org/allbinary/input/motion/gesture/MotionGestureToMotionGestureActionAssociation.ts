@@ -119,7 +119,7 @@ this.motionGestureAction= commandAction;
 
 
                         for (
-    let i: number = size -1;i >= 0; i--)
+    let i: number = size -1 | 0;i >= 0; i--)
         {
 
                         if(aList!.objectArray[i] != this.list.objectArray[i])

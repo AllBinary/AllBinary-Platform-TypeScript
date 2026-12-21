@@ -20,8 +20,6 @@
 
             import { Exception } from '../../../../java/lang/Exception.js';
         
-            const Short = (globalThis.java?.lang?.Short ?? class {}) as typeof globalThis.java.lang.Short;
-        
             import { Thread } from '../../../../java/lang/Thread.js';
         
 import { awt } from '../../../../java/awt.js';
@@ -59,6 +57,39 @@ import { MirrorImageUtil } from '../../../../org/allbinary/media/image/MirrorIma
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { ActionEvent } from '../../../../java/awt/event/ActionEvent.js';
+//not GWT import const ActionEvent
+
+import { ActionListener } from '../../../../java/awt/event/ActionListener.js';
+//not GWT import const ActionListener
+
+import { ButtonGroup } from '../../../../javax/swing/ButtonGroup.js';
+//not GWT import const ButtonGroup
+
+import { JButton } from '../../../../javax/swing/JButton.js';
+//not GWT import const JButton
+
+import { JCheckBox } from '../../../../javax/swing/JCheckBox.js';
+//not GWT import const JCheckBox
+
+import { JLabel } from '../../../../javax/swing/JLabel.js';
+//not GWT import const JLabel
+
+import { JLayeredPane } from '../../../../javax/swing/JLayeredPane.js';
+//not GWT import const JLayeredPane
+
+import { JPanel } from '../../../../javax/swing/JPanel.js';
+//not GWT import const JPanel
+
+import { JRadioButton } from '../../../../javax/swing/JRadioButton.js';
+//not GWT import const JRadioButton
+
+import { GroupLayout } from '../../../../org/jdesktop/layout/GroupLayout.js';
+//not GWT import const GroupLayout
+
+import { LayoutStyle } from '../../../../org/jdesktop/layout/LayoutStyle.js';
+//not GWT import const LayoutStyle
+
 
 
 
@@ -77,30 +108,10 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { JPanel } from './JPanel.js';
-//sameFolderImports - not GWT import - same folder const JPanel
-import { JLayeredPane } from './JLayeredPane.js';
-//sameFolderImports - not GWT import - same folder const JLayeredPane
-import { ButtonGroup } from './ButtonGroup.js';
-//sameFolderImports - not GWT import - same folder const ButtonGroup
-import { Graphics } from './Graphics.js';
+        import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
-import { JCheckBox } from './JCheckBox.js';
-//sameFolderImports - not GWT import - same folder const JCheckBox
-import { JButton } from './JButton.js';
-//sameFolderImports - not GWT import - same folder const JButton
-import { JRadioButton } from './JRadioButton.js';
-//sameFolderImports - not GWT import - same folder const JRadioButton
-import { JLabel } from './JLabel.js';
-//sameFolderImports - not GWT import - same folder const JLabel
-import { GroupLayout } from './GroupLayout.js';
-//sameFolderImports - not GWT import - same folder const GroupLayout
-import { ActionListener } from './ActionListener.js';
-//sameFolderImports - not GWT import - same folder const ActionListener
-import { ActionEvent } from './ActionEvent.js';
-//sameFolderImports - not GWT import - same folder const ActionEvent
 
-export class MirrorImageJPanel extends javax.swing.JPanel implements ImageProcessorInputCompositeInterface {
+export class MirrorImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
@@ -209,11 +220,11 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
 
 
     initComponents(){
-this.jLayeredPane1= new javax.swing.JLayeredPane();
+this.jLayeredPane1= new JLayeredPane();
     
-this.buttonGroup= new javax.swing.ButtonGroup();
+this.buttonGroup= new ButtonGroup();
     
-this.jPanel1= new class extends javax.swing.JPanel
+this.jPanel1= new class extends JPanel
                                 {
                                 
     public paint(graphics: Graphics){
@@ -235,30 +246,30 @@ this.jPanel1= new class extends javax.swing.JPanel
 
                                 }();
     
-this.jPanel2= new javax.swing.JPanel();
+this.jPanel2= new JPanel();
     
-this.horizontalJCheckBox= new javax.swing.JCheckBox();
+this.horizontalJCheckBox= new JCheckBox();
     
-this.verticleJCheckBox= new javax.swing.JCheckBox();
+this.verticleJCheckBox= new JCheckBox();
     
-this.generateJButton= new javax.swing.JButton();
+this.generateJButton= new JButton();
     
-this.renameJRadioButton= new javax.swing.JRadioButton();
+this.renameJRadioButton= new JRadioButton();
     
-this.writeOverOriginalJRadioButton= new javax.swing.JRadioButton();
+this.writeOverOriginalJRadioButton= new JRadioButton();
     
-this.jPanel3= new javax.swing.JPanel();
+this.jPanel3= new JPanel();
     
-this.jLabel2= new javax.swing.JLabel();
+this.jLabel2= new JLabel();
     
 
-    let jPanel1Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel1);;
+    let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
     
 this.jPanel1!.setLayout(jPanel1Layout);
     
-jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(0, 522, Short.MAX_VALUE));
+jPanel1Layout!.setHorizontalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.LEADING)!.add(0, 522, 32767));
     
-jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(0, 230, Short.MAX_VALUE));
+jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.LEADING)!.add(0, 230, 32767));
     
 this.horizontalJCheckBox!.setSelected(true);
     
@@ -272,10 +283,10 @@ this.verticleJCheckBox!.setEnabled(false);
     
 this.generateJButton!.setText("Generate");
     
-this.generateJButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.generateJButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 generateJButtonActionPerformed(evt);
     
 }
@@ -284,10 +295,10 @@ generateJButtonActionPerformed(evt);
     
 this.renameJRadioButton!.setText("Save As filename_mirror");
     
-this.renameJRadioButton!.addActionListener(new class extends java.awt.event.ActionListener
+this.renameJRadioButton!.addActionListener(new class extends ActionListener
                                 {
                                 
-    public actionPerformed(evt: java.awt.event.ActionEvent){
+    public actionPerformed(evt: ActionEvent){
 renameJRadioButtonActionPerformed(evt);
     
 }
@@ -297,68 +308,68 @@ renameJRadioButtonActionPerformed(evt);
 this.writeOverOriginalJRadioButton!.setText("Write Over Original");
     
 
-    let jPanel2Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel2);;
+    let jPanel2Layout: GroupLayout = new GroupLayout(this.jPanel2);;
     
 this.jPanel2!.setLayout(jPanel2Layout);
     
-jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(this.verticleJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)!.add(this.horizontalJCheckBox)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.writeOverOriginalJRadioButton)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)!.add(this.renameJRadioButton)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.generateJButton)!.add(37, 37, 37)));
+jPanel2Layout!.setHorizontalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)!.add(this.verticleJCheckBox)!.addPreferredGap(LayoutStyle.UNRELATED)!.add(this.horizontalJCheckBox)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.writeOverOriginalJRadioButton)!.addPreferredGap(LayoutStyle.UNRELATED)!.add(this.renameJRadioButton)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.generateJButton)!.add(37, 37, 37)));
     
-jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.add(jPanel2Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)!.add(this.horizontalJCheckBox)!.add(this.verticleJCheckBox)!.add(this.writeOverOriginalJRadioButton)!.add(this.renameJRadioButton)!.add(this.generateJButton))!.addContainerGap()));
+jPanel2Layout!.setVerticalGroup(jPanel2Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel2Layout!.createSequentialGroup()!.add(jPanel2Layout!.createParallelGroup(GroupLayout.BASELINE)!.add(this.horizontalJCheckBox)!.add(this.verticleJCheckBox)!.add(this.writeOverOriginalJRadioButton)!.add(this.renameJRadioButton)!.add(this.generateJButton))!.addContainerGap()));
     
 this.jLabel2!.setText("Results:");
     
 
-    let jPanel3Layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this.jPanel3);;
+    let jPanel3Layout: GroupLayout = new GroupLayout(this.jPanel3);;
     
 this.jPanel3!.setLayout(jPanel3Layout);
     
-jPanel3Layout!.setHorizontalGroup(jPanel3Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(jPanel3Layout!.createSequentialGroup()!.add(this.jLabel2)!.addContainerGap(433, Short.MAX_VALUE)));
+jPanel3Layout!.setHorizontalGroup(jPanel3Layout!.createParallelGroup(GroupLayout.LEADING)!.add(jPanel3Layout!.createSequentialGroup()!.add(this.jLabel2)!.addContainerGap(433, 32767)));
     
-jPanel3Layout!.setVerticalGroup(jPanel3Layout!.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(this.jLabel2));
+jPanel3Layout!.setVerticalGroup(jPanel3Layout!.createParallelGroup(GroupLayout.LEADING)!.add(this.jLabel2));
     
 
-    let layout: org.jdesktop.layout.GroupLayout = new org.jdesktop.layout.GroupLayout(this);;
+    let layout: GroupLayout = new GroupLayout(this);;
     
 this.setLayout(layout);
     
-layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup()!.addContainerGap()!.add(this.jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addContainerGap())!.add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.add(layout.createSequentialGroup()!.add(this.jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)!.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(GroupLayout.TRAILING, layout.createSequentialGroup()!.addContainerGap()!.add(this.jPanel3, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addContainerGap())!.add(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.add(layout.createSequentialGroup()!.add(this.jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)!.addContainerGap(GroupLayout.DEFAULT_SIZE, 32767)));
     
-layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.add(this.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 25, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)!.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)!.add(this.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.LEADING)!.add(layout.createSequentialGroup()!.add(this.jPanel2, GroupLayout.PREFERRED_SIZE, 25, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)!.addPreferredGap(LayoutStyle.RELATED)!.add(this.jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, 32767)));
     
 }
 
 
-    generateJButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    generateJButtonActionPerformed(evt: ActionEvent){
 this.process();
     
 }
 
 
-    renameJRadioButtonActionPerformed(evt: java.awt.event.ActionEvent){
+    renameJRadioButtonActionPerformed(evt: ActionEvent){
 }
 
 
-    private buttonGroup: javax.swing.ButtonGroup;
+    private buttonGroup: ButtonGroup;
 
-    private generateJButton: javax.swing.JButton;
+    private generateJButton: JButton;
 
-    private horizontalJCheckBox: javax.swing.JCheckBox;
+    private horizontalJCheckBox: JCheckBox;
 
-    private jLabel2: javax.swing.JLabel;
+    private jLabel2: JLabel;
 
-    private jLayeredPane1: javax.swing.JLayeredPane;
+    private jLayeredPane1: JLayeredPane;
 
-    private jPanel1: javax.swing.JPanel;
+    private jPanel1: JPanel;
 
-    private jPanel2: javax.swing.JPanel;
+    private jPanel2: JPanel;
 
-    private jPanel3: javax.swing.JPanel;
+    private jPanel3: JPanel;
 
-    private renameJRadioButton: javax.swing.JRadioButton;
+    private renameJRadioButton: JRadioButton;
 
-    private verticleJCheckBox: javax.swing.JCheckBox;
+    private verticleJCheckBox: JCheckBox;
 
-    private writeOverOriginalJRadioButton: javax.swing.JRadioButton;
+    private writeOverOriginalJRadioButton: JRadioButton;
 
     public getImageProcessorInput(): ImageProcessorInput{
 

@@ -39,6 +39,12 @@ import { AbFileSystem } from '../../../../org/allbinary/logic/io/file/AbFileSyst
 const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new (...args: any[]) => infer Instance ? Instance : typeof CommonStrings;
 
+import { LogConfigTypeFactory } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.js';
+//not GWT import const LogConfigTypeFactory
+
+import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.js';
+//not GWT import const LogConfigTypes
+
 
 
 
@@ -126,7 +132,7 @@ idOutData!.writeBytes(text);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.IDLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.IDLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "deleteAtStart", e);
@@ -164,7 +170,7 @@ endIndex= this.string.indexOf(end);
     let newStart: string = this.string.substring(0, beginIndex)!;;
     
 
-    let text: string = this.string.substring(endIndex +end.length, this.string.length)!;;
+    let text: string = this.string.substring((endIndex +end.length | 0), this.string.length)!;;
     
 
     let idFile: FileOutputStream = new FileOutputStream(this.fileName);;
@@ -195,7 +201,7 @@ idOutData!.writeBytes(newStart +newText +text);
   const e = caught;
   
 
-                        if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance()!.IDLOGGING))
+                        if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.IDLOGGING))
                         
                                     {
                                     this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "deleteAtStart", e);

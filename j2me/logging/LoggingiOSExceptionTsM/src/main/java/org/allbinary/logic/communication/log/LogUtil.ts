@@ -142,7 +142,7 @@ this.put(specialMessage, anyType, functionName, exception);
                                 )
                         
                                     {
-                                    className= anyType!.constructor.name.toString()!;
+                                    className= (anyType!.constructor.name.toString()!);
     
 
                                     }

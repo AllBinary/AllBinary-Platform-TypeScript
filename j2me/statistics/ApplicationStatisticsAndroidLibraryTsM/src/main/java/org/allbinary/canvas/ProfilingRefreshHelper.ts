@@ -50,6 +50,12 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
         import { AndroidGameStatistics } from './AndroidGameStatistics.js';
 //sameFolderImports - not GWT import - same folder const AndroidGameStatistics
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class ProfilingRefreshHelper extends AndroidGameStatistics {
         
 
@@ -92,7 +98,7 @@ this.worstFrameProcessingTime= 0;
 
 
     public nextFrame(){
-this.frameProcessingTimeElapsed= Date.now() -this.frameProcessingTimeElapsed;
+this.frameProcessingTimeElapsed= jr$lsub(Date.now(), this.frameProcessingTimeElapsed);
     
 
                         if(this.firstTime != true)
@@ -100,10 +106,10 @@ this.frameProcessingTimeElapsed= Date.now() -this.frameProcessingTimeElapsed;
                                     {
                                     
                         if(this.frameProcessingTimeElapsed > this.worstFrameProcessingTime)
-                        this.worstFrameProcessingTime= globalThis.Math.trunc(this.frameProcessingTimeElapsed)
+                        this.worstFrameProcessingTime= jr$l2i(this.frameProcessingTimeElapsed)
 
                         if(this.frameProcessingTimeElapsed < this.bestFrameProcessingTime)
-                        this.bestFrameProcessingTime= globalThis.Math.trunc(this.frameProcessingTimeElapsed)
+                        this.bestFrameProcessingTime= jr$l2i(this.frameProcessingTimeElapsed)
 
                                     }
                                 

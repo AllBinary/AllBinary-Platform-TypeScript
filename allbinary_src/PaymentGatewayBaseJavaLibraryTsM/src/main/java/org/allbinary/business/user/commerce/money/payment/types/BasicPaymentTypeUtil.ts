@@ -162,7 +162,7 @@ this.paymentTypeVector!.add(paymentType);
     
 
                         if(!a_PaymentTypeVector!.contains(paymentType))
-                        diff.add(paymentType)
+                        diff.add(paymentType);
 }
 
 

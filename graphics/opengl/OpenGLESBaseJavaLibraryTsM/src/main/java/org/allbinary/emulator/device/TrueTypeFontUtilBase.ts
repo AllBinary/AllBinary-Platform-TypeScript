@@ -49,6 +49,10 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$imul = globalThis.Math.imul;
+function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
+
 export class TrueTypeFontUtilBase
             extends Object
          {
@@ -66,7 +70,7 @@ export class TrueTypeFontUtilBase
 
     readonly characterArray: string[] = 
                                                         
-                                                        new Array(1)
+                                                        new Array(1).fill('\0')
                                                     ;
 
     readonly size: number = this.pattern.length!;
@@ -122,15 +126,15 @@ this.scale= scale;
     
 this.CELLS_PER_ROW= 16;
     
-this.fontSize= (20 +6) *this.scale;
+this.fontSize= (20 +6) *this.scale | 0;
     
-this.baseCharWidth= this.fontSize +(6 *this.scale);
+this.baseCharWidth= this.fontSize +(6 *this.scale) | 0;
     
-this.cellSize= this.fontSize +(6 *this.scale);
+this.cellSize= this.fontSize +(6 *this.scale) | 0;
     
-this.textureSize= this.getAsTextureSize(this.CELLS_PER_ROW *this.cellSize);
+this.textureSize= this.getAsTextureSize(jr$imul(this.CELLS_PER_ROW, this.cellSize));
     
-this.actualCellsPerRow= globalThis.Math.trunc(this.textureSize /this.cellSize);
+this.actualCellsPerRow= jr$div(this.textureSize, this.cellSize);
     
 }
 
@@ -250,7 +254,7 @@ this.actualCellsPerRow= globalThis.Math.trunc(this.textureSize /this.cellSize);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ((this.scale -1) *this.cellSize);
+                        return (jr$imul((this.scale -1), this.cellSize));
     
 }
 

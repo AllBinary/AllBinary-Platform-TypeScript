@@ -95,6 +95,12 @@ import { ViewPositionEvent } from '../../../org/allbinary/view/event/ViewPositio
 import { LayerInterface } from './LayerInterface.js';
 //sameFolderImports - not GWT import - same folder const LayerInterface
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+
 export class AllBinaryLayer extends Layer implements LayerInterface {
         
 
@@ -235,12 +241,18 @@ super.paint(graphics);
 }
 
 
+                //@Throws(Exception.constructor)
+            
+    public release(){
+}
+
+
     public getX2(): number{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getXP() +this.getWidth();
+                        return this.getXP() +this.getWidth() | 0;
     
 }
 
@@ -250,7 +262,7 @@ super.paint(graphics);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getYP() +this.getHeight();
+                        return this.getYP() +this.getHeight() | 0;
     
 }
 
@@ -260,7 +272,7 @@ super.paint(graphics);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc((this.getZP() +this.getDepth()));
+                        return jr$l2i(jr$ladd(this.getZP(), this.getDepth()));
     
 }
 
@@ -312,7 +324,7 @@ this.halfHeight= halfHeight;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return globalThis.Math.trunc(globalThis.Math.trunc(this.getDepth()) /2);
+                        return (jr$l2i(this.getDepth()) /2 | 0);
     
 }
 

@@ -81,7 +81,7 @@ public constructor (remoteInfo: RemoteInfo){
 
 
     public processTick(allBinaryLayerManager: AllBinaryLayerManager){
-this.setPosition(this.x, this.y +1, this.z);
+this.setPosition(this.x, (this.y +1 | 0), this.z);
     
 }
 

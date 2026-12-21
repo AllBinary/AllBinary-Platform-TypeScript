@@ -106,7 +106,7 @@ export class GenericProfileActionScript extends DefaultMutableTreeNode implement
     private profileActionConditionInterfaceVector: BasicArrayList;
 
 public constructor (genericProfileActionJPanel: GenericProfileActionJPanel, node: Node){
-            super(NAME);
+            super(GenericProfileActionScript.NAME);
                     
 
                             //For kotlin this is before the body of the constructor.

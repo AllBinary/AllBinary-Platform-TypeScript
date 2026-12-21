@@ -62,6 +62,9 @@ type ABHashtable<T = any, U = any> = typeof ABHashtable extends abstract new (..
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class KeySingletonFactory
             extends Object
          {
@@ -92,12 +95,12 @@ export class KeySingletonFactory
 
 
                         for (
-    let index: number = 0;index < keyArray!.length; index++)
+    let index: number = 0;index < KeySingletonFactory.keyArray!.length; index++)
         {
 
-    let keyAsString: string = KeyEvent.getKeyText(keyArray[index]!)!;;
+    let keyAsString: string = KeyEvent.getKeyText(jr$int(KeySingletonFactory.keyArray[index]))!;;
     
-KeySingletonFactory.keyStringHashtable!.put(keyAsString, keyArray[index]!);
+KeySingletonFactory.keyStringHashtable!.put(keyAsString, KeySingletonFactory.keyArray[index]!);
     
 }
 
