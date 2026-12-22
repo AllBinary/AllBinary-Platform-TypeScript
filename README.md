@@ -27,3 +27,11 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/AndersHejlsberg_TypeScript.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/AndersHejlsberg_TypeScript.png" width="310" alt="Anders Hejlsberg — TypeScript"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/SteveLucco_TypeScript.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/SteveLucco_TypeScript.png" width="310" alt="Steve Lucco — TypeScript"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/LukeHoban_TypeScript.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/LukeHoban_TypeScript.png" width="310" alt="Luke Hoban — TypeScript"></a>
+<!-- /polyglot-cards -->
