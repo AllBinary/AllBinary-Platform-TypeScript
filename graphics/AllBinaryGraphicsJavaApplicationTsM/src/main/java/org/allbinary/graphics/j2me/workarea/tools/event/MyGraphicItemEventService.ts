@@ -55,6 +55,8 @@ import { EventListenerList } from '../../../../../../../javax/swing/event/EventL
 import { MyGraphicItemEvent } from './MyGraphicItemEvent.js';
 //sameFolderImports - not GWT import - same folder const MyGraphicItemEvent
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class MyGraphicItemEventService
             extends Object
          {
@@ -105,7 +107,7 @@ MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any
                         
                                     {
                                     
-                        if(evt.getCommand()!.compareTo(MyGraphicItemEventService.SELECT) == 0)
+                        if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.SELECT) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyGraphicItemEventListener).highlight(evt);
@@ -114,7 +116,7 @@ MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DESELECT) == 0)
+                        if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.DESELECT) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyGraphicItemEventListener).deselect(evt);
@@ -123,7 +125,7 @@ MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DELETE) == 0)
+                        if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.DELETE) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyGraphicItemEventListener).delete(evt);
@@ -132,7 +134,7 @@ MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyGraphicItemEventService.DUPLICATE) == 0)
+                        if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.DUPLICATE) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyGraphicItemEventListener).duplicate(evt);
@@ -141,7 +143,7 @@ MyGraphicItemEventService.listenerList!.remove(listener.constructor as Class<any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyGraphicItemEventService.ROTATE) == 0)
+                        if(jr$scmp(evt.getCommand(), MyGraphicItemEventService.ROTATE) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyGraphicItemEventListener).rotate(evt);

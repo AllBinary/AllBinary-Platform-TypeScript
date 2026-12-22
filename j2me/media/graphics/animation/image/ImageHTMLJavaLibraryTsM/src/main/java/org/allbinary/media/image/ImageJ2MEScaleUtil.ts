@@ -71,7 +71,7 @@ private constructor (){
             
     public scaleArray(images: Image[], width: number, height: number): Image[]{
 
-    let scaledImages: Image[] = new Array(images.length);;
+    let scaledImages: Image[] = new Array(images.length).fill(null);;
     
 
 

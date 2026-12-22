@@ -121,7 +121,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let viewName: string = this.getName()!;;
     
 
-    let componentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(this.abeClientInformation, viewName, this.getTransformInfoInterface())!;;
+    let componentInterface: TransformInterface = TransformFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, viewName, this.getTransformInfoInterface())!;;
     
 
 
@@ -163,7 +163,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let objectConfig: NoTemplateTransformInfoObjectConfig = new NoTemplateTransformInfoObjectConfig(this.getTransformInfoInterface(), this.getTransformInfoInterface()!.getObjectConfigInterface()!.toXmlDoc());;
     
 
-    let componentsVector: BasicArrayList = objectConfig!.getTransforms()!;;
+    let componentsVector: BasicArrayList = objectConfig!.getTransforms$overload2()!;;
     
 
                         if(componentsVector!.size() == 0)

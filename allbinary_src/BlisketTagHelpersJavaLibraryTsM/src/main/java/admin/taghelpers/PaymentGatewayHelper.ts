@@ -393,7 +393,7 @@ stringBuffer!.append(gatewayName);
     public create(): string{
 
  try { 
-    let success: string = PaymentGatewayEntityFactory.getInstance()!.createTable()!;;
+    let success: string = PaymentGatewayEntityFactory.getInstance()!.createTable$overload1()!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))

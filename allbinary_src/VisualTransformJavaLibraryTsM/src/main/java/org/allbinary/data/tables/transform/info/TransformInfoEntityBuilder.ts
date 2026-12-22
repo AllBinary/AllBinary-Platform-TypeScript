@@ -62,7 +62,7 @@ export class TransformInfoEntityBuilder
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return TransformInfoEntityFactory.getInstance(TransformInfoObjectConfigGeneratorFactory.getInstance(), TransformInfoObjectConfigAndManipulatorFactory.getInstance(), TransformInfoHttpStoreFactory.getInstance());;
+                        return TransformInfoEntityFactory.getInstance(TransformInfoObjectConfigGeneratorFactory.getInstance$overload1(), TransformInfoObjectConfigAndManipulatorFactory.getInstance$overload1(), TransformInfoHttpStoreFactory.getInstance$overload1());;
     
 }
 

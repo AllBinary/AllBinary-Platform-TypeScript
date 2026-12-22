@@ -63,13 +63,13 @@ export class TouchButtonLocationHelper
 
     private readonly totalRows: number;
 
-    private columnsRemainder: number;
+    private columnsRemainder: number= 0;
 
-    private rowsRemainder: number;
+    private rowsRemainder: number= 0;
 
-    private columnsRemainderHalf: number;
+    private columnsRemainderHalf: number= 0;
 
-    private rowsRemainderHalf: number;
+    private rowsRemainderHalf: number= 0;
 
 public constructor (){
 
@@ -80,9 +80,9 @@ public constructor (){
 
     let displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;;
     
-this.totalColumns= Math.round(jr$fround(jr$fround(displayInfo!.getLastWidth()) /buttonSize));
+this.totalColumns= Math.round(jr$fround(jr$fround(displayInfo!.getLastWidth()) /jr$fround(buttonSize)));
     
-this.totalRows= Math.round(jr$fround(jr$fround(displayInfo!.getLastHeight()) /buttonSize));
+this.totalRows= Math.round(jr$fround(jr$fround(displayInfo!.getLastHeight()) /jr$fround(buttonSize)));
     
 this.columnsRemainder= jr$rem(displayInfo!.getLastWidth(), buttonSize);
     

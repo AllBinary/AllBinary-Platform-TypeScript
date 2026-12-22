@@ -80,7 +80,7 @@ static viewAll(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ClassUtil.viewAll(anyType!.constructor, lineBreak);;
+                        return ClassUtil.viewAll$overload2(anyType!.constructor, lineBreak);;
     
 
                                     }

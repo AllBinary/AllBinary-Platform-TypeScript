@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { Integer } from '../../../../java/lang/Integer.js';
@@ -152,7 +154,7 @@ this.imageProcessorInput= imageProcessorInput;
 
 
     public process(){
-new class extends Thread
+((outer$RotationSpriteImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -177,10 +179,10 @@ new class extends Thread
     let index: number = 0;index < bufferedImageArray!.length; index++)
         {
 
-    let totalFrames: Integer = Integer.valueOf(outer$RotationSpriteImageJPanel.totalFramesJComboBox!.getSelectedItem() as string)!;;
+    let totalFrames: Integer = new Integer(outer$RotationSpriteImageJPanel.totalFramesJComboBox!.getSelectedItem() as string);;
     
 
-    let totalAngle: Integer = Integer.valueOf(outer$RotationSpriteImageJPanel.totalAngleJComboBox!.getSelectedItem() as string)!;;
+    let totalAngle: Integer = new Integer(outer$RotationSpriteImageJPanel.totalAngleJComboBox!.getSelectedItem() as string);;
     
 generatedBufferedImageArray= ImageJ2SERotationUtil.getInstance()!.getRotatedImages(bufferedImageArray[index]!, jr$int(totalFrames), jr$int(totalAngle));
     
@@ -199,11 +201,11 @@ outer$RotationSpriteImageJPanel.getParent()!.repaint();
     let filePath: string = file.getAbsolutePath()!;;
     
 
-    let extensionIndex: number = filePath!.indexOf(imageStrings!.PNG_EXTENSION)!;;
+    let extensionIndex: number = filePath!.indexOf(outer$RotationSpriteImageJPanel!.imageStrings!.PNG_EXTENSION)!;;
     
-filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append("sprite")!.append(imageStrings!.PNG_EXTENSION)!.toString();
+filePath= new StringMaker().append(filePath!.substring(0, extensionIndex))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append("sprite")!.append(outer$RotationSpriteImageJPanel!.imageStrings!.PNG_EXTENSION)!.toString();
     
-logUtil!.putF("New File Path: " +filePath, this, commonStrings!.RUN);
+logUtil!.putF("New File Path: " +filePath, this, outer$RotationSpriteImageJPanel!.commonStrings!.RUN);
     
 file= new File(filePath);
     
@@ -211,9 +213,9 @@ file= new File(filePath);
                                     }
                                 
 
-    let isWritten: boolean = ImageIO.write(outer$RotationSpriteImageJPanel.result as RenderedImage, imageStrings!.PNG, file)!;;
+    let isWritten: boolean = ImageIO.write(outer$RotationSpriteImageJPanel.result as RenderedImage, outer$RotationSpriteImageJPanel!.imageStrings!.PNG, file)!;;
     
-logUtil!.putF("File: " +file +" Wrote: " +isWritten, this, commonStrings!.RUN);
+logUtil!.putF("File: " +file +" Wrote: " +isWritten, this, outer$RotationSpriteImageJPanel!.commonStrings!.RUN);
     
 }
 
@@ -222,7 +224,7 @@ logUtil!.putF("File: " +file +" Wrote: " +isWritten, this, commonStrings!.RUN);
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$RotationSpriteImageJPanel!.commonStrings!.EXCEPTION, this, outer$RotationSpriteImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -230,13 +232,13 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
 
     initComponents(){
-this.jPanel1= new class extends JPanel
+this.jPanel1= ((outer$RotationSpriteImageJPanel: any) => new class extends JPanel
                                 {
                                 
     public paint(graphics: Graphics){
@@ -256,7 +258,7 @@ this.jPanel1= new class extends JPanel
                                 
 }
 
-                                }();
+                                }())(this);
     
 this.jPanel2= new JPanel();
     
@@ -293,29 +295,29 @@ this.jLabel1!.setText("Total Frames:");
     
 this.generateJButton!.setText("Generate");
     
-this.generateJButton!.addActionListener(new class extends ActionListener
+this.generateJButton!.addActionListener(((outer$RotationSpriteImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateJButtonActionPerformed(evt);
+outer$RotationSpriteImageJPanel!.generateJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.totalAngleJComboBox!.setModel(new DefaultComboBoxModel([
 "360","90"
                                                 ]));
     
-this.totalAngleJComboBox!.addActionListener(new class extends ActionListener
+this.totalAngleJComboBox!.addActionListener(((outer$RotationSpriteImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-totalAngleJComboBoxActionPerformed(evt);
+outer$RotationSpriteImageJPanel!.totalAngleJComboBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel3!.setText("Total Angle:");
     

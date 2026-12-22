@@ -79,6 +79,8 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
         import { TableTag } from './TableTag.js';
 //sameFolderImports - not GWT import - same folder const TableTag
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class StaticPagesTag extends TableTag {
         
 
@@ -245,7 +247,7 @@ this.xslFile= value;
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(SearchData.GENERATESTATICPAGES) == 0)
+                        if(jr$scmp(this.getCommand(), SearchData.GENERATESTATICPAGES) == 0)
                         
                                     {
                                     this.getPropertiesHashMap()!.put(TransformInfoData.getInstance()!.TEMPLATEFILENAME, this.xslFile);
@@ -266,7 +268,7 @@ this.xslFile= value;
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(SearchData.MAKEPUBLIC) == 0)
+                        if(jr$scmp(this.getCommand(), SearchData.MAKEPUBLIC) == 0)
                         
                                     {
                                     

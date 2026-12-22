@@ -133,7 +133,7 @@ this.totalPixelsChecked= totalPixelsChecked;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (jr$fround(jr$fround(Number(this.getMatchingPixelsChecked())) /Number(this.getTotalPixelsChecked())));
+                        return (jr$fround(jr$fround(Number(this.getMatchingPixelsChecked())) /jr$fround(Number(this.getTotalPixelsChecked()))));
     
 }
 

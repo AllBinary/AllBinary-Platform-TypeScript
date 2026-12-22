@@ -62,7 +62,7 @@ export class HorizontalManeuverAI extends BasicAI {
 
     currentRelativeAngle: number = 0;
 
-    private currentSpeed: number;
+    private currentSpeed: number= 0;
 
 public constructor (ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
             super(ownerLayerInterface, gameInput);

@@ -108,24 +108,11 @@ private constructor (){
             super();
         }
 
-getInstance(...args: any[]): any {
-   
-   
-    if (args.length === 3 && args[2] instanceof AbPath) return this.getInstance$overload2(args[0], args[1], args[2]);
-    
-    if (args.length === 3 && args[2] == null) return this.getInstance$overload2(args[0], args[1], args[2]);
-   
-    if (args.length === 2) return this.getInstance$overload3(args[0], args[1]);
-   
-    if (args.length === 3) return this.getInstance$overload4(args[0], args[1], args[2]);
-   
-    if (args.length === 3) return this.getInstance$overload2(args[0], args[1], args[2]);
-    
-   throw new TypeError('No matching overload: getInstance'); }
-  
+
+ 
                 //@Throws(Exception.constructor)
             
-    public getInstance$overload2(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath): TransformInfoObjectConfigInterface{
+    public getInstance$overload1(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath): TransformInfoObjectConfigInterface{
 
  try { 
     let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)!;;
@@ -134,7 +121,7 @@ getInstance(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data));;
+                        return this.getInstance$overload3(abeClientInformation, transformInfoInterface, DomDocumentHelper.create$overload3(data));;
     
  }
  catch (caught: any) {
@@ -145,7 +132,7 @@ getInstance(...args: any[]): any {
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
-                                    this.logUtil!.put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings!.GET_INSTANCE, e);
+                                    this.logUtil!.put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance$overload1(), this.commonStrings!.GET_INSTANCE, e);
     
 
                                     }
@@ -162,9 +149,10 @@ getInstance(...args: any[]): any {
 }
 
 
+ 
                 //@Throws(Exception.constructor)
             
-    public getInstance$overload3(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfigInterface{
+    public getInstance$overload2(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfigInterface{
 
  try { 
     let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
@@ -217,7 +205,7 @@ getInstance(...args: any[]): any {
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR))
                         
                                     {
-                                    this.logUtil!.put(this.commonStrings!.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), this.commonStrings!.GET_INSTANCE, e);
+                                    this.logUtil!.put(this.commonStrings!.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance$overload1(), this.commonStrings!.GET_INSTANCE, e);
     
 
                                     }
@@ -234,9 +222,10 @@ getInstance(...args: any[]): any {
 }
 
 
+ 
                 //@Throws(Exception.constructor)
             
-    public getInstance$overload4(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): TransformInfoObjectConfigInterface{
+    public getInstance$overload3(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): TransformInfoObjectConfigInterface{
 
  try { 
     let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
@@ -289,7 +278,7 @@ getInstance(...args: any[]): any {
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORYERROR))
                         
                                     {
-                                    this.logUtil!.put(this.commonStrings!.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e);
+                                    this.logUtil!.put(this.commonStrings!.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance$overload1(), "getInstance(document)", e);
     
 
                                     }

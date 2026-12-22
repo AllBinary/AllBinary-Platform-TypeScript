@@ -66,18 +66,18 @@ export class AbstractInputAutomationFactory extends InputAutomationModuleFactory
     public constructor(...args: any[]) {
         super();if(args.length === 3) {
             
-            this.constructor$0(args[0], args[1], args[2]);
+            this.constructor$AbstractInputAutomationFactory$0(args[0], args[1], args[2]);
             
         }
         else if(args.length === 2) {
             
-            this.constructor$1(args[0], args[1]);
+            this.constructor$AbstractInputAutomationFactory$1(args[0], args[1]);
             
         }
         
     }
     
-    private constructor$0(name: string, jPanel: JPanel, helpSet: HelpSet): void {
+    private constructor$AbstractInputAutomationFactory$0(name: string, jPanel: JPanel, helpSet: HelpSet): void {
         this.name= name;
     
 this.jPanel= jPanel;
@@ -87,7 +87,7 @@ this.helpSet= helpSet;
 
     }
     
-    private constructor$1(name: string, jPanel: JPanel): void {
+    private constructor$AbstractInputAutomationFactory$1(name: string, jPanel: JPanel): void {
         this.name= name;
     
 this.jPanel= jPanel;
@@ -95,7 +95,7 @@ this.jPanel= jPanel;
 
     let url: URL = this.constructor.name.getResource("/help/Help.hs")!;;
     
-this.helpSet= JavaHelpUtil.getInstance()!.getHelpSet(url);
+this.helpSet= JavaHelpUtil.getInstance()!.getHelpSet$overload2(url);
     
 
     }

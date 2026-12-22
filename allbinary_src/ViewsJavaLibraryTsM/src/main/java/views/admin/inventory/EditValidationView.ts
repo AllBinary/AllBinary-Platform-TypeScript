@@ -166,7 +166,7 @@ this.itemInterface= InventoryEntityFactory.getInstance()!.getInventoryEntityInst
                                     
     let downloadItemsEntity: DownloadItemsEntity = DownloadItemsEntityFactory.getInstance()!.getDownloadItemsEntityInstance()!;;
     
-this.downloadableItemVector= downloadItemsEntity!.getForItem(this.itemInterface!.getId());
+this.downloadableItemVector= downloadItemsEntity!.getForItem$overload1(this.itemInterface!.getId());
     
 
                                     }

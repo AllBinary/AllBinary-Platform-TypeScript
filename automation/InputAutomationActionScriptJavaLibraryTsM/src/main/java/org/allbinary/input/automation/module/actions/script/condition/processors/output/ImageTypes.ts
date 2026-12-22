@@ -77,6 +77,8 @@ import { NodeList } from '../../../../../../../../../../org/w3c/dom/NodeList.js'
         import { ImageActionScriptOutputData } from './ImageActionScriptOutputData.js';
 //sameFolderImports - not GWT import - same folder const ImageActionScriptOutputData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class ImageTypes
             extends Object
          {
@@ -114,22 +116,22 @@ imageTypes!.getVector()!.add(imageType);
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$ImageTypes$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$ImageTypes$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$ImageTypes$0(): void {
         
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$ImageTypes$1(node: Node): void {
         
     let nodeList: NodeList = node.getChildNodes()!;;
     
@@ -144,11 +146,11 @@ imageTypes!.getVector()!.add(imageType);
     let childNode: Node = nodeList!.item(index)!;;
     
 
-                        if(childNode!.getNodeName()!.compareTo(ImageActionScriptOutputData.TYPE) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ImageActionScriptOutputData.TYPE) == 0)
                         
                                     {
                                     
-    let nextImageTypeString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let nextImageTypeString: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
 this.getVector()!.add(InputImageType.getInstance(nextImageTypeString));
     

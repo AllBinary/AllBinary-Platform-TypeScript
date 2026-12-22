@@ -89,7 +89,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
 

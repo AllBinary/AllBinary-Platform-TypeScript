@@ -98,10 +98,10 @@ this.logUtil!.putF(this.commonStrings!.START, this, "getScreenAsBufferedImages")
     let rectScreenSize: Rectangle = new Rectangle(dimScreenSize);;
     
 
-    let robotHashtable: ABHashtable<any, any> = InputRobotFactory.getInstance()!.get()!;;
+    let robotHashtable: ABHashtable<any, any> = InputRobotFactory.getInstance()!.get$overload1()!;;
     
 
-    let bufferedImageArray: BufferedImage[] = new Array(1);;
+    let bufferedImageArray: BufferedImage[] = new Array(1).fill(null);;
     
 
     let index: number = 0;;

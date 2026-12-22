@@ -112,26 +112,53 @@ export class StreetAddressesEntity extends AbSqlBean implements StreetAddressesE
 
     private userName: string;
 
-public constructor (){
-            super(new UserDbInitInfo());
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            return [new UserDbInitInfo()];
+            }
+        
+            if(index === 1) {
+            const userName = args[0];
+            return [new UserDbInitInfo()];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$StreetAddressesEntity$0();
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$StreetAddressesEntity$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$StreetAddressesEntity$0(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
-public constructor (userName: string){
-            super(new UserDbInitInfo());
-                    
+    }
+    
+    private constructor$StreetAddressesEntity$1(userName: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.userName= userName;
     
-}
 
-
+    }
+    
     public remove(index: Integer){
 
  try { 
@@ -141,7 +168,7 @@ whereHashMap!.put(UserData.USERNAME, this.userName);
     
 whereHashMap!.put(StreetAddressData.ID, jr$btext(jr$int(index), jr$int, null) as string);
     
-super.deleteWhere(whereHashMap);
+super.deleteWhere$overload2(whereHashMap);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -182,7 +209,7 @@ add(...args: any[]): any {
    throw new TypeError('No matching overload: add'); }
   
     public add$overload1(address: StreetAddress){
-this.add(address, TableDataFactory.getInstance()!.INTEGER_MAX_VALUE_STRING);
+this.add$overload2(address, TableDataFactory.getInstance()!.INTEGER_MAX_VALUE_STRING);
     
 }
 
@@ -264,7 +291,7 @@ whereKeyValuePairs!.put(StreetAddressData.ID, address.getId());
     
 whereKeyValuePairs!.put(UserData.USERNAME, this.userName);
     
-super.updateWhere(whereKeyValuePairs, addressHashMap);
+super.updateWhere$overload2(whereKeyValuePairs, addressHashMap);
     
 this.setDefault(address.getId());
     
@@ -327,7 +354,7 @@ get(...args: any[]): any {
 keyAndValue!.put(UserData.USERNAME, this.userName);
     
 
-    let addressList: BasicArrayList = super.getRows(keyAndValue)!;;
+    let addressList: BasicArrayList = super.getRows$overload1(keyAndValue)!;;
     
 
     let size: number = addressList!.size()!;;
@@ -565,7 +592,7 @@ whereKeyAndValue!.put(UserData.USERNAME, this.userName);
     
 whereKeyAndValue!.put(StreetAddressData.ID, streetAddress!.getId());
     
-super.updateWhere(whereKeyAndValue, updateKeyAndValue);
+super.updateWhere$overload2(whereKeyAndValue, updateKeyAndValue);
     
 
                                     }
@@ -574,7 +601,7 @@ whereKeyAndValue!.put(StreetAddressData.ID, value);
     
 updateKeyAndValue!.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT);
     
-super.updateWhere(whereKeyAndValue, updateKeyAndValue);
+super.updateWhere$overload2(whereKeyAndValue, updateKeyAndValue);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -631,7 +658,11 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.getTableName())
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

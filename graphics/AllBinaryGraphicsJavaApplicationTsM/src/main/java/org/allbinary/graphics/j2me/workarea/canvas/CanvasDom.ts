@@ -99,6 +99,7 @@ function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFini
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class CanvasDom
             extends Object
@@ -131,27 +132,29 @@ export class CanvasDom
 
     private graphicItemHashMap: HashMap<any, any>;
 
-    private angle: number;
+    private angle: number= 0.0;
 
     private dimension: IntegerDimension;
 
-    private readonly grid: Grid;
+    private grid: Grid;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Node) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && args[0] instanceof CanvasJPanel ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || args[0] instanceof CanvasJPanel) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$CanvasDom$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$CanvasDom$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(canvasNode: Node): void {
+    private constructor$CanvasDom$0(canvasNode: Node): void {
         this.grid= new Grid();
     
 this.grid.grid= PointFactory.getInstance()!.createXY(0, 0);
@@ -162,13 +165,13 @@ this.dimension= new IntegerDimension(0, 0);
     let name: string = canvasNode!.getNodeName()!;;
     
 
-                        if(name.compareTo(CanvasDom.FRAME) == 0)
+                        if(jr$scmp(name, CanvasDom.FRAME) == 0)
                         
                                     {
                                     this.graphicItemHashMap= StdUtil.getInstance()!.createHashMap();
     
 
-    let angleNode: Node = DomHelper.getInstance()!.searchNodeList(this.ROTATE, canvasNode!.getChildNodes())!;;
+    let angleNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.ROTATE, canvasNode!.getChildNodes())!;;
     
 
     let angleTextNode: Node = angleNode!.getFirstChild()!;;
@@ -179,10 +182,10 @@ this.dimension= new IntegerDimension(0, 0);
 this.setAngle(angle);
     
 
-    let sizeNode: Node = DomHelper.getInstance()!.searchNodeList(this.SIZE, canvasNode!.getChildNodes())!;;
+    let sizeNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.SIZE, canvasNode!.getChildNodes())!;;
     
 
-    let xNode: Node = DomHelper.getInstance()!.searchNodeList(this.X, sizeNode!.getChildNodes())!;;
+    let xNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.X, sizeNode!.getChildNodes())!;;
     
 
     let xTextNode: Node = xNode!.getFirstChild()!;;
@@ -191,7 +194,7 @@ this.setAngle(angle);
     let x: number = jr$int(new Integer(xTextNode!.getNodeValue()));;
     
 
-    let yNode: Node = DomHelper.getInstance()!.searchNodeList(this.Y, sizeNode!.getChildNodes())!;;
+    let yNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.Y, sizeNode!.getChildNodes())!;;
     
 
     let yTextNode: Node = yNode!.getFirstChild()!;;
@@ -202,7 +205,7 @@ this.setAngle(angle);
 this.setWorkArea(x, y);
     
 
-    let zoomNode: Node = DomHelper.getInstance()!.searchNodeList(this.ZOOM, canvasNode!.getChildNodes())!;;
+    let zoomNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.ZOOM, canvasNode!.getChildNodes())!;;
     
 
     let zoomTextNode: Node = zoomNode!.getFirstChild()!;;
@@ -210,13 +213,13 @@ this.setWorkArea(x, y);
 this.grid.setZoom(jr$int(new Integer(zoomTextNode!.getNodeValue())));
     
 
-    let gridNode: Node = DomHelper.getInstance()!.searchNodeList(this.GRID, canvasNode!.getChildNodes())!;;
+    let gridNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.GRID, canvasNode!.getChildNodes())!;;
     
 
-    let gridSizeNode: Node = DomHelper.getInstance()!.searchNodeList(this.SIZE, gridNode!.getChildNodes())!;;
+    let gridSizeNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.SIZE, gridNode!.getChildNodes())!;;
     
 
-    let gridXNode: Node = DomHelper.getInstance()!.searchNodeList(this.X, gridSizeNode!.getChildNodes())!;;
+    let gridXNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.X, gridSizeNode!.getChildNodes())!;;
     
 
     let gridXTextNode: Node = gridXNode!.getFirstChild()!;;
@@ -225,7 +228,7 @@ this.grid.setZoom(jr$int(new Integer(zoomTextNode!.getNodeValue())));
     let gridX: number = jr$int(new Integer(gridXTextNode!.getNodeValue()));;
     
 
-    let gridYNode: Node = DomHelper.getInstance()!.searchNodeList(this.Y, gridSizeNode!.getChildNodes())!;;
+    let gridYNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.Y, gridSizeNode!.getChildNodes())!;;
     
 
     let gridYTextNode: Node = gridYNode!.getFirstChild()!;;
@@ -236,7 +239,7 @@ this.grid.setZoom(jr$int(new Integer(zoomTextNode!.getNodeValue())));
 this.setGrid(gridX, gridY);
     
 
-    let enableNode: Node = DomHelper.getInstance()!.searchNodeList(this.ENABLED, gridNode!.getChildNodes())!;;
+    let enableNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.ENABLED, gridNode!.getChildNodes())!;;
     
 
     let enableTextNode: Node = enableNode!.getFirstChild()!;;
@@ -244,7 +247,7 @@ this.setGrid(gridX, gridY);
 this.grid.showGrid(jr$bool(('true' === (enableTextNode!.getNodeValue()).toLowerCase())));
     
 
-    let possibleNode: Node = DomHelper.getInstance()!.searchNodeList(this.POSSIBLE, gridNode!.getChildNodes())!;;
+    let possibleNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(CanvasDom.POSSIBLE, gridNode!.getChildNodes())!;;
     
 
     let possibleTextNode: Node = possibleNode!.getFirstChild()!;;
@@ -252,7 +255,7 @@ this.grid.showGrid(jr$bool(('true' === (enableTextNode!.getNodeValue()).toLowerC
 this.grid.isGridPossible= jr$bool(('true' === (possibleTextNode!.getNodeValue()).toLowerCase()));
     
 
-    let graphicItemNodeList: BasicArrayList = DomHelper.getInstance()!.getChildrenWithoutTextNodes(this.GRAPHICITEMS, canvasNode!.getChildNodes())!;;
+    let graphicItemNodeList: BasicArrayList = DomHelper.getInstance()!.getChildrenWithoutTextNodes(CanvasDom.GRAPHICITEMS, canvasNode!.getChildNodes())!;;
     
 
                         if(graphicItemNodeList != 
@@ -260,7 +263,7 @@ this.grid.isGridPossible= jr$bool(('true' === (possibleTextNode!.getNodeValue())
                                 )
                         
                                     {
-                                    this.graphicItemHashMap= GraphicItemFactory.getInstance()!.getInstance(graphicItemNodeList);
+                                    this.graphicItemHashMap= GraphicItemFactory.getInstance$overload1()!.getInstance$overload3(graphicItemNodeList);
     
 
                                     }
@@ -280,7 +283,7 @@ this.grid.isGridPossible= jr$bool(('true' === (possibleTextNode!.getNodeValue())
 
     }
     
-    private constructor$1(canvasJPanel: CanvasJPanel): void {
+    private constructor$CanvasDom$1(canvasJPanel: CanvasJPanel): void {
         this.angle= canvasJPanel!.getAngle();
     
 this.graphicItemHashMap= canvasJPanel!.getGraphicItemHashMap();
@@ -344,7 +347,7 @@ this.grid.grid= PointFactory.getInstance()!.createXY(gridX, gridY);
     let pointNode: Node = document.createElement(pointName) as Node;;
     
 
-    let xNode: Node = document.createElement(this.X) as Node;;
+    let xNode: Node = document.createElement(CanvasDom.X) as Node;;
     
 
     let xTextNode: Node = document.createTextNode(Integer.toString(point.getX())) as Node;;
@@ -352,7 +355,7 @@ this.grid.grid= PointFactory.getInstance()!.createXY(gridX, gridY);
 xNode!.appendChild(xTextNode);
     
 
-    let yNode: Node = document.createElement(this.Y) as Node;;
+    let yNode: Node = document.createElement(CanvasDom.Y) as Node;;
     
 
     let yTextNode: Node = document.createTextNode(Integer.toString(point.getY())) as Node;;
@@ -379,10 +382,10 @@ pointNode!.appendChild(yNode);
     let document: Document = WorkAreaJPanel.getDocument()!;;
     
 
-    let frameNode: Node = document.createElement(this.FRAME) as Node;;
+    let frameNode: Node = document.createElement(CanvasDom.FRAME) as Node;;
     
 
-    let angleNode: Node = document.createElement(this.ROTATE) as Node;;
+    let angleNode: Node = document.createElement(CanvasDom.ROTATE) as Node;;
     
 
     let angleTextNode: Node = document.createTextNode(jr$btext(jr$num((this.getAngle())), jr$num, jr$d2s)) as Node;;
@@ -390,10 +393,10 @@ pointNode!.appendChild(yNode);
 angleNode!.appendChild(angleTextNode);
     
 
-    let sizeNode: Node = this.getPointNode(PointFactory.getInstance()!.createXY(this.getDimension()!.getWidth(), this.getDimension()!.getHeight()), this.SIZE) as Node;;
+    let sizeNode: Node = this.getPointNode(PointFactory.getInstance()!.createXY(this.getDimension()!.getWidth(), this.getDimension()!.getHeight()), CanvasDom.SIZE) as Node;;
     
 
-    let zoomNode: Node = document.createElement(this.ZOOM) as Node;;
+    let zoomNode: Node = document.createElement(CanvasDom.ZOOM) as Node;;
     
 
     let zoomTextNode: Node = document.createTextNode(jr$btext(jr$int(new Integer(this.getGrid()!.getZoom())), jr$int, null)) as Node;;
@@ -401,15 +404,15 @@ angleNode!.appendChild(angleTextNode);
 zoomNode!.appendChild(zoomTextNode);
     
 
-    let gridNode: Node = document.createElement(this.GRID) as Node;;
+    let gridNode: Node = document.createElement(CanvasDom.GRID) as Node;;
     
 
-    let gridSizeNode: Node = this.getPointNode(this.getGrid()!.grid, this.SIZE) as Node;;
+    let gridSizeNode: Node = this.getPointNode(this.getGrid()!.grid, CanvasDom.SIZE) as Node;;
     
 gridNode!.appendChild(gridSizeNode);
     
 
-    let enableNode: Node = document.createElement(this.ENABLED) as Node;;
+    let enableNode: Node = document.createElement(CanvasDom.ENABLED) as Node;;
     
 
     let enableTextNode: Node = document.createTextNode(jr$btext(jr$bool((this.getGrid()!.isGridOn())), jr$bool, null)) as Node;;
@@ -419,7 +422,7 @@ enableNode!.appendChild(enableTextNode);
 gridNode!.appendChild(enableNode);
     
 
-    let possibleNode: Node = document.createElement(this.POSSIBLE) as Node;;
+    let possibleNode: Node = document.createElement(CanvasDom.POSSIBLE) as Node;;
     
 
     let possibleTextNode: Node = document.createTextNode(jr$btext(jr$bool((this.getGrid()!.isGridPossible())), jr$bool, null)) as Node;;
@@ -467,7 +470,7 @@ frameNode!.appendChild(gridNode);
 frameNode!.appendChild(realSizeNode);
     
 
-    let graphicItemNode: Node = document.createElement(this.GRAPHICITEMS) as Node;;
+    let graphicItemNode: Node = document.createElement(CanvasDom.GRAPHICITEMS) as Node;;
     
 
     let graphicItemArray: any[] = this.getGraphicItemHashMap()!.keys().toArray()!;;

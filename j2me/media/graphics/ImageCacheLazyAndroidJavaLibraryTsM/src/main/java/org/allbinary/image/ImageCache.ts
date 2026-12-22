@@ -199,7 +199,7 @@ this.listOfList[foundIndex]!.add(image);
 
  try { this.logUtil!.putF(Memory.getInfo(), this, this.commonStrings!.GET);
     
-image= this.createImage(key, inputStream);
+image= this.createImage$overload1(key, inputStream);
     
  }
  catch (caught: any) {
@@ -218,7 +218,7 @@ this.logUtil!.putF(Memory.getInfo(), this, this.commonStrings!.GET);
     
 Thread.sleep(100);
     
-image= this.createImage(key, inputStream);
+image= this.createImage$overload1(key, inputStream);
     
 
  }
@@ -281,9 +281,13 @@ this.logUtil!.putF(new StringMaker().append("unable to find key: ")!.append(Stri
 }
 
 
+ createImage(...args: any[]): any {
+    if (args.length === 2) return this.createImage$overload1(args[0], args[1]);
+    return (super.createImage as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    createImage(key: any, inputStream: InputStream): Image{
+    createImage$overload1(key: any, inputStream: InputStream): Image{
 
 
 

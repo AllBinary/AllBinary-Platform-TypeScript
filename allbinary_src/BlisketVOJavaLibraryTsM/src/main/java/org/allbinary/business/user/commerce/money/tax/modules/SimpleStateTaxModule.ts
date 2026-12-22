@@ -121,6 +121,7 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
 const jr$fround = globalThis.Math.fround;
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class SimpleStateTaxModule
             extends Object
@@ -162,7 +163,7 @@ this.storeFrontInterface= storeFrontInterface;
 
     let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(fileAbPath)!;;
     
-this.document= DomDocumentHelper.create(data);
+this.document= DomDocumentHelper.create$overload3(data);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAX))
@@ -207,7 +208,7 @@ state= state.toUpperCase();
     let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
     
 
-                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && country.compareTo(taxableStreetAddress!.getCountry()) == 0)
+                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && jr$scmp(country, taxableStreetAddress!.getCountry()) == 0)
                         
                                     {
                                     
@@ -215,14 +216,14 @@ state= state.toUpperCase();
                                     null
                                  && taxableStreetAddress!.getState() != 
                                     null
-                                 && state.compareTo(taxableStreetAddress!.getState()) == 0)
+                                 && jr$scmp(state, taxableStreetAddress!.getState()) == 0)
                         
                                     {
                                     
     let rateNode: Node = DomSearchHelper.getNode(TaxData.RATE, taxNodeChildren)!;;
     
 
-    let taxRate: string = DomNodeHelper.getTextNodeValue(rateNode)!;;
+    let taxRate: string = DomNodeHelper.getTextNodeValue$overload1(rateNode)!;;
     
 
     let taxRateFloat: number = (jr$fround(jr$num(Number(taxRate)) *.01));;
@@ -262,7 +263,7 @@ this.storeFrontInterface= storeFrontInterface;
 
     let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(fileAbPath)!;;
     
-this.document= DomDocumentHelper.create(data);
+this.document= DomDocumentHelper.create$overload3(data);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAX))
@@ -329,7 +330,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
     let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
     
 
-                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && taxableStreetAddress!.getCountry()!.compareTo(this.ALL) == 0)
+                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && jr$scmp(taxableStreetAddress!.getCountry(), this.ALL) == 0)
                         
                                     {
                                     
@@ -342,7 +343,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
                                     }
                                 
 
-                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && country.compareTo(taxableStreetAddress!.getCountry()) == 0)
+                        if(!stringValidationUtil!.isEmpty(country) &&  !stringValidationUtil!.isEmpty(taxableStreetAddress!.getCountry()) && jr$scmp(country, taxableStreetAddress!.getCountry()) == 0)
                         
                                     {
                                     

@@ -82,9 +82,9 @@ export class AnimationDamageFloaters extends DamageFloaters {
 
     private readonly circularIndexUtil: CircularIndexUtil;
 
-    private dx: number;
+    private dx: number= 0;
 
-    private dy: number;
+    private dy: number= 0;
 
 public constructor (layerInterface: AllBinaryLayer, animationInterfaceArray: IndexedAnimation[], dx: number, dy: number){
 

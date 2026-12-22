@@ -85,6 +85,9 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
         import { GenericBodyCustomizerView } from './GenericBodyCustomizerView.js';
 //sameFolderImports - not GWT import - same folder const GenericBodyCustomizerView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InsertGenericBodyValidationView extends GenericBodyCustomizerView implements ValidationComponentInterface {
         
 
@@ -131,7 +134,7 @@ this.body= new GenericBodyValidation(requestHashMap);
     let isValid: Boolean = this.body.isValid()!;;
     
 
-                        if(isValid == true)
+                        if(jr$bool(isValid) == true)
                         
                                     {
                                     CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this.body as DomNodeInterface);
@@ -240,7 +243,7 @@ stringBuffer!.append(this.body.validationInfo());
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return StoreCustomizerComponentUtil.getInstance()!.generate(this.abeClientInformation, this.getTransformInfoInterface());;
+                        return StoreCustomizerComponentUtil.getInstance()!.generate$overload1(this.abeClientInformation, this.getTransformInfoInterface());;
     
  }
  catch (caught: any) {

@@ -88,7 +88,7 @@ export class DirectoryDataModel
 public constructor (file: AbFile){
 
             super();
-        this.fileBasicArrayList= Directory.getInstance()!.search(file);
+        this.fileBasicArrayList= Directory.getInstance()!.search$overload3(file);
     
 this.transformDocumentInterface= TransformDocumentFactory.getInstance() as TransformDocumentInterface;
     

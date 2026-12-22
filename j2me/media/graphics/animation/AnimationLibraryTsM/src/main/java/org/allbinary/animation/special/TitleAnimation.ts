@@ -109,7 +109,7 @@ export class TitleAnimation extends SpecialAnimation {
 
     readonly y: number;
 
-    private lastFrameStartTime: number;
+    private lastFrameStartTime: number= 0;
 
     private readonly displayInfoSingleton: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()!;
 

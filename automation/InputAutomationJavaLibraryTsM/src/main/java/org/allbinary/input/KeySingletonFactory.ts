@@ -135,7 +135,7 @@ logUtil!.put(commonStrings!.EXCEPTION, "KeySingleFactory", STATIC_BLOCK, e);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Integer.valueOf(index);;
+                        return new Integer(index);
     
 }
 

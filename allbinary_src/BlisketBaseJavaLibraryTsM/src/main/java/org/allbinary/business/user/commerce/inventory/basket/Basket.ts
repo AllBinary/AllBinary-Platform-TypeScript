@@ -75,7 +75,7 @@ type StdUtil<T = any, U = any> = typeof StdUtil extends abstract new (...args: a
 
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
 function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
-function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
+function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); if (value === 0) return jr$d2s(value); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
 const jr$fround = globalThis.Math.fround;
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
@@ -103,10 +103,10 @@ public constructor (){
     let oldNumStr: string = (this.items.get(id) as string);;
     
 
-    let oldNumInt: Integer = Integer.valueOf(oldNumStr)!;;
+    let oldNumInt: Integer = new Integer(oldNumStr);;
     
 
-    let numInt: Integer = Integer.valueOf(num)!;;
+    let numInt: Integer = new Integer(num);;
     
 
     let newNumInt: Integer = new Integer((jr$int(oldNumInt) +jr$int(numInt) | 0));;
@@ -133,7 +133,7 @@ this.items.remove(id);
 
     public adjustItem(id: string, num: string){
 
-                        if(jr$int(Integer.valueOf(num)) > 0)
+                        if(jr$int(new Integer(num)) > 0)
                         
                                     {
                                     this.items.put(id, num);
@@ -190,7 +190,7 @@ weightFloat= Number(new InventoryEntity().getWeight(product));
     
 weightFloat= (jr$fround(jr$fround(jr$int(this.getNumberOf(product))) *jr$num(weightFloat)));
     
-totalWeight!.add(jr$btext(jr$num(weightFloat), jr$num, jr$f2s));
+totalWeight!.add$overload2(jr$btext(jr$num(weightFloat), jr$num, jr$f2s));
     
 }
 
@@ -247,7 +247,7 @@ totalWeight!.add(jr$btext(jr$num(weightFloat), jr$num, jr$f2s));
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Integer.valueOf(numStr);;
+                        return new Integer(numStr);
     
 }
 
@@ -297,9 +297,9 @@ totalWeight!.add(jr$btext(jr$num(weightFloat), jr$num, jr$f2s));
 
     let productTotal: Money = itemInterface!.getPrice()!;;
     
-productTotal!.multiply(jr$int(this.getNumberOf(product)));
+productTotal!.multiply$overload2(jr$int(this.getNumberOf(product)));
     
-subTotal!.add(productTotal!.toString());
+subTotal!.add$overload2(productTotal!.toString());
     
 }
 

@@ -112,7 +112,7 @@ stringBuffer!.append(prePath);
     let file: AbFile = AbFile.createAbFileFromAbPath(path)!;;
     
 
-    let fileBasicArrayList: BasicArrayList = Directory.getInstance()!.search(file, true)!;;
+    let fileBasicArrayList: BasicArrayList = Directory.getInstance()!.search$overload4(file, true)!;;
     
 
     let size: number = fileBasicArrayList!.size()!;;

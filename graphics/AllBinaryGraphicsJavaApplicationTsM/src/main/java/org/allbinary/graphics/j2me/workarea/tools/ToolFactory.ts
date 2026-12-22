@@ -116,7 +116,7 @@ StatusFactory.getInstance()!.setStatus("Tool In Use: " +this.tool);
                                 )
                         
                                     {
-                                    this.selectedTool= GraphicItemFactory.getInstance()!.getInstance(this.tool);
+                                    this.selectedTool= GraphicItemFactory.getInstance$overload1()!.getInstance$overload2(this.tool);
     
 this.logUtil!.putF("New Tool: " +this.selectedTool, this, "getSelectedToolFactory");
     

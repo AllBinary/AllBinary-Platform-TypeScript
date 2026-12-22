@@ -80,7 +80,7 @@ export class PlayerQueue
 
     private readonly list: BasicArrayList = new BasicArrayListD();
 
-    private max: number;
+    private max: number= 0;
 
  constructor (max: number){
 

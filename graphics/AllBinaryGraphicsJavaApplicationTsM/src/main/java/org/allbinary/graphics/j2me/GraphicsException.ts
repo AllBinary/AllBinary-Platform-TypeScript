@@ -53,9 +53,42 @@ export class GraphicsException extends Exception {
 
     private readonly guiLog: GuiLog = GuiLog.getInstance()!;
 
-public constructor (msg: string, obj: any, method: string){
-            super(msg);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 3 && typeof args[0] === 'string' && true && typeof args[2] === 'string' ? 0 : args.length === 3 && typeof args[0] === 'string' && typeof args[1] === 'string' && typeof args[2] === 'string' ? 1 : args.length === 3 && (args[0] == null || typeof args[0] === 'string') && (args[1] == null || true) && (args[2] == null || typeof args[2] === 'string') ? 0 : args.length === 3 && (args[0] == null || typeof args[0] === 'string') && (args[1] == null || typeof args[1] === 'string') && (args[2] == null || typeof args[2] === 'string') ? 1 : args.length === 3 ? 0 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const msg = args[0];
+            const obj = args[1];
+            const method = args[2];
+            return [msg];
+            }
+        
+            if(index === 1) {
+            const msg = args[0];
+            const className = args[1];
+            const method = args[2];
+            return [msg];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$GraphicsException$0(args[0], args[1], args[2]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$GraphicsException$1(args[0], args[1], args[2]);
+            
+        }
+        
+    }
+    
+    private constructor$GraphicsException$0(msg: string, obj: any, method: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -73,12 +106,11 @@ this.logUtil!.put(msg, obj, method, this);
  }
    }
  
-}
 
-
-public constructor (msg: string, className: string, method: string){
-            super(msg);
-                    
+    }
+    
+    private constructor$GraphicsException$1(msg: string, className: string, method: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -96,8 +128,8 @@ this.logUtil!.put(msg, className, method, this);
  }
    }
  
-}
 
-
+    }
+    
 }
 

@@ -79,7 +79,7 @@ public constructor (userConfigurationInterface: UserConfigurationInterface){
             
     public toXmlDoc(): Document{
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 
     let node: Node = new UserConfigurationView(this.userConfigurationInterface).toXmlNode(document)!;;

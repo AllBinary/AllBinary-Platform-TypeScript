@@ -116,45 +116,88 @@ export class GenericStoreTransformInfoObjectConfig extends TransformInfoObjectCo
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    readonly abeClientInformation: AbeClientInformationInterface;
+    abeClientInformation: AbeClientInformationInterface;
 
-public constructor (abeClientInformation: Object, transformInfoInterface: Object){
-            super(transformInfoInterface);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 3 ? 1 : args.length === 4 ? 2 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const abeClientInformation = args[0];
+            const transformInfoInterface = args[1];
+            return [transformInfoInterface];
+            }
+        
+            if(index === 1) {
+            const abeClientInformation = args[0];
+            const transformInfoInterface = args[1];
+            const document = args[2];
+            return [transformInfoInterface, document];
+            }
+        
+            if(index === 2) {
+            const abeClientInformation = args[0];
+            const transformInfoInterface = args[1];
+            const name = args[2];
+            const type = args[3];
+            return [transformInfoInterface, name, type];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$GenericStoreTransformInfoObjectConfig$0(args[0], args[1]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$GenericStoreTransformInfoObjectConfig$1(args[0], args[1], args[2]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$GenericStoreTransformInfoObjectConfig$2(args[0], args[1], args[2], args[3]);
+            
+        }
+        
+    }
+    
+    private constructor$GenericStoreTransformInfoObjectConfig$0(abeClientInformation: Object, transformInfoInterface: Object): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.abeClientInformation= abeClientInformation;
     
-}
 
-
-public constructor (abeClientInformation: Object, transformInfoInterface: Object, document: Object){
-            super(transformInfoInterface, document);
-                    
+    }
+    
+    private constructor$GenericStoreTransformInfoObjectConfig$1(abeClientInformation: Object, transformInfoInterface: Object, document: Object): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.abeClientInformation= abeClientInformation;
     
-this.setDocument(this.generate(this.toXmlDoc()));
+this.setDocument(this.generate$overload1(this.toXmlDoc()));
     
-}
 
-
-public constructor (abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string){
-            super(transformInfoInterface, name, type);
-                    
+    }
+    
+    private constructor$GenericStoreTransformInfoObjectConfig$2(abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.abeClientInformation= abeClientInformation;
     
-this.setDocument(this.generate(this.toXmlDoc()));
+this.setDocument(this.generate$overload1(this.toXmlDoc()));
     
-}
 
-generate(...args: any[]): any {
+    }
+    generate(...args: any[]): any {
    
    
     if (args.length === 2 && typeof args[0] === 'string') return this.generate$overload2(args[0], args[1]);
@@ -210,7 +253,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "generate()");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.generate(objectConfigDocumentString, replaceHashMap);;
+                        return this.generate$overload2(objectConfigDocumentString, replaceHashMap);;
     
 }
 
@@ -286,7 +329,7 @@ templateNameStringBuffer!.append(RootTransformInfoData.NAME);
                         
                                     {
                                     
-    let templateInterface: TransformTemplateInterface = TransformTemplateFactory.getInstance()!.getInstance(this.abeClientInformation, templateNameStringBuffer!.toString(), transformInfoHttpStoreInterface!.getPropertiesHashMap(), transformInfoHttpStoreInterface!.getPageContext())!;;
+    let templateInterface: TransformTemplateInterface = TransformTemplateFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, templateNameStringBuffer!.toString(), transformInfoHttpStoreInterface!.getPropertiesHashMap(), transformInfoHttpStoreInterface!.getPageContext())!;;
     
 
     let selectedTemplate: string = templateInterface!.getName()!;;
@@ -312,7 +355,7 @@ hashMap!.put(templateNameKey, selectedTemplate);
     let replace: Replace = new Replace(hashMap);;
     
 
-    let newObjectConfigDocument: Document = DomDocumentHelper.create(replace.all(objectConfigDocumentString))!;;
+    let newObjectConfigDocument: Document = DomDocumentHelper.create$overload3(replace.all(objectConfigDocumentString))!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))

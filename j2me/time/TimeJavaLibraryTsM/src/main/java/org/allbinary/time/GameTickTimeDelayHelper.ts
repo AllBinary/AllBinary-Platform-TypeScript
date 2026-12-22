@@ -54,9 +54,9 @@ export class GameTickTimeDelayHelper
 
     public timeDelta: number= 0;
 
-    public startTime: number;
+    public startTime: number= 0;
 
-    public lastStartTime: number;
+    public lastStartTime: number= 0;
 
 public constructor (startTime: number){
 

@@ -74,6 +74,8 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class InventoryTag extends StoreValidationTransformTag {
         
 
@@ -253,7 +255,7 @@ pageContext!.getOut()!.print("Exception: " +e +"<br>");
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(GLOBALS2.SEARCH) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.SEARCH) == 0)
                         
                                     {
                                     this.setName("Basic Search Inventory View");
@@ -272,7 +274,7 @@ this.search();
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.VIEWSUMMARY) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.VIEWSUMMARY) == 0)
                         
                                     {
                                     this.setName("Basic Inventory View");
@@ -291,7 +293,7 @@ this.viewSummary();
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.VIEW) == 0)
                         
                                     {
                                     this.setName("Basic Inventory View");

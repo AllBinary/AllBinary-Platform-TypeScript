@@ -103,9 +103,9 @@ export class ImageCacheBase
 
     readonly heights: number[] = new Array(this.SIZE).fill(0);
 
-    readonly listOfList: BasicArrayList[] = new Array(this.SIZE);
+    readonly listOfList: BasicArrayList[] = new Array(this.SIZE).fill(null);
 
-    readonly availableListOfList: BasicArrayList[] = new Array(this.SIZE);
+    readonly availableListOfList: BasicArrayList[] = new Array(this.SIZE).fill(null);
 
     volume: number = 0;
 
@@ -301,7 +301,7 @@ this.logUtil!.putF(new StringMaker().append("ImageCache: ")!.append(this.toStrin
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.imageFactory!.createImageFromInputStream(key, inputStream);;
+                        return this.imageFactory!.createImageFromInputStream$overload1(key, inputStream);;
     
 }
 

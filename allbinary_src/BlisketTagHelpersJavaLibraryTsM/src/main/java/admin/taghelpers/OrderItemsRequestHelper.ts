@@ -173,7 +173,7 @@ OrderItemsEntityFactory.getInstance()!.setStatus(this.id, this.groupId, newStatu
     public setOrderStatus$overload2(): string{
 
  try { 
-    let success: string = "Status successfully set to: " +this.status;;
+    let success: string = "Status successfully set to: " +(this.status ?? null);;
     
 OrderItemsEntityFactory.getInstance()!.setStatus(this.id, this.groupId, this.status);
     

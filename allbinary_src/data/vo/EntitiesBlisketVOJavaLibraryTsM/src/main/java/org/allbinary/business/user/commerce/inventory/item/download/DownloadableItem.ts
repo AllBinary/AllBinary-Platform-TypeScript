@@ -82,7 +82,10 @@ import { TimeUtil } from '../../../../../../../../org/allbinary/time/TimeUtil.js
         import { DownloadItemData } from './DownloadItemData.js';
 //sameFolderImports - not GWT import - same folder const DownloadItemData
 
+function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
@@ -91,47 +94,49 @@ export class DownloadableItem
          {
         
 
-    private readonly id: string;
+    private id: string;
 
-    private readonly basicItemId: string;
+    private basicItemId: string;
 
-    private readonly enabled: string;
+    private enabled: string;
 
-    private readonly system: string;
+    private system: string;
 
-    private readonly platform: string;
+    private platform: string;
 
-    private readonly specialName: string;
+    private specialName: string;
 
-    private readonly version: string;
+    private version: string;
 
-    private readonly changes: string;
+    private changes: string;
 
-    private readonly licenseFile: string;
+    private licenseFile: string;
 
-    private readonly file: string;
+    private file: string;
 
-    private readonly size: Long;
+    private size: Long;
 
-    private readonly validTime: Long;
+    private validTime: Long;
 
-    private readonly retries: string;
+    private retries: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && typeof args[0] === 'string') {
+        
+        const index: number = args.length === 1 && typeof args[0] === 'string' ? 0 : args.length === 1 && args[0] instanceof HashMap ? 1 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 0 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$DownloadableItem$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$DownloadableItem$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(id: string): void {
+    private constructor$DownloadableItem$0(id: string): void {
         
     let EMPTY_STRING: string = StringUtil.getInstance()!.EMPTY_STRING;;
     
@@ -155,16 +160,16 @@ this.licenseFile= EMPTY_STRING;
     
 this.file= EMPTY_STRING;
     
-this.size= Number(0);
+this.size= (0);
     
-this.validTime= Number(0);
+this.validTime= (0);
     
 this.retries= EMPTY_STRING;
     
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$DownloadableItem$1(hashMap: HashMap<any, any>): void {
         this.id= hashMap!.get(DownloadItemData.ID) as string;
     
 this.basicItemId= hashMap!.get(BasicItemData.getInstance()!.ID) as string;
@@ -192,7 +197,7 @@ this.file= hashMap!.get(DownloadItemData.FILE) as string;
                         if(!StringValidationUtil.getInstance()!.isEmpty(value))
                         
                                     {
-                                    this.size= Number(value);
+                                    this.size= jr$lparse(value);
     
 
                                     }
@@ -210,7 +215,7 @@ this.file= hashMap!.get(DownloadItemData.FILE) as string;
                         if(!StringValidationUtil.getInstance()!.isEmpty(validTime))
                         
                                     {
-                                    this.validTime= Number(validTime);
+                                    this.validTime= jr$lparse(validTime);
     
 
                                     }

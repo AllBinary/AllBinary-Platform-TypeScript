@@ -166,7 +166,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONST
                 ;;
     
 
-    let scaledBufferedImageArray: Image[] = new Array(size);;
+    let scaledBufferedImageArray: Image[] = new Array(size).fill(null);;
     
 
     let bufferedImage: Image;;
@@ -212,7 +212,7 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWid
                 ;;
     
 
-    let scaledBufferedImageArray: Image[] = new Array(size);;
+    let scaledBufferedImageArray: Image[] = new Array(size).fill(null);;
     
 
     let bufferedImage: Image;;
@@ -232,10 +232,10 @@ bufferedImage= bufferedImageArray[index]!;
 imageData= bufferedImage!.getImageData();
     
 
-    let newWidth: number = jr$d2i(jr$fround(imageData!.width *percent));;
+    let newWidth: number = jr$d2i(jr$fround(jr$fround(imageData!.width) *percent));;
     
 
-    let newHeight: number = jr$d2i(jr$fround(imageData!.height *percent));;
+    let newHeight: number = jr$d2i(jr$fround(jr$fround(imageData!.height) *percent));;
     
 scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
     
@@ -258,7 +258,7 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImage, newWid
                 ;;
     
 
-    let scaledBufferedImageArray: Image[] = new Array(size);;
+    let scaledBufferedImageArray: Image[] = new Array(size).fill(null);;
     
 
 
@@ -311,16 +311,16 @@ scaledBufferedImageArray[index]= this.createBufferedImage5(bufferedImageArray[in
     let imageData: ImageData = bufferedImage!.getImageData()!;;
     
 
-    let width: number = imageData!.width;;
+    let width: number = jr$fround(imageData!.width);;
     
 
-    let height: number = imageData!.height;;
+    let height: number = jr$fround(imageData!.height);;
     
 
-    let d_newWidth: number = newWidth;;
+    let d_newWidth: number = jr$fround(newWidth);;
     
 
-    let d_newHeight: number = newHeight;;
+    let d_newHeight: number = jr$fround(newHeight);;
     
 
     let widthRatio: number = jr$fround(d_newWidth /width);;
@@ -357,9 +357,9 @@ this.logUtil!.putF(new StringMaker().appendfloat(width)!.append(this.commonSeps!
                         if(!scale && allowTranslate)
                         
                                     {
-                                    dx= (jr$fround(newWidth -width)) /2;
+                                    dx= (jr$fround(jr$fround(newWidth) -width)) /2;
     
-dy= (jr$fround(newHeight -height)) /2;
+dy= (jr$fround(jr$fround(newHeight) -height)) /2;
     
 this.logUtil!.putF(new StringMaker().append("Translate dx: ")!.appendfloat(dx)!.append(" dy: ")!.appendfloat(dy)!.toString(), this, this.CREATE_BUFFERED_IMAGE);
     
@@ -402,7 +402,7 @@ gc.dispose();
 
     let imageCanvas: Canvas = new Canvas(parent, SWT.NONE);;
     
-imageCanvas!.addPaintListener(new class extends PaintListener
+imageCanvas!.addPaintListener(new class extends Object 
                                 {
                                 
     public paintControl(event: PaintEvent){
@@ -412,7 +412,7 @@ imageCanvas!.addPaintListener(new class extends PaintListener
 
     let affineTransform: Transform = new Transform(gc.getDevice());;
     
-affineTransform!.translate(dx, dy);
+affineTransform!.translate(jr$fround(dx), jr$fround(dy));
     
 gc.setAntialias(SWT.ON);
     

@@ -82,7 +82,7 @@ public constructor (gameInfo: GameInfo){
     public setGeographicMapInterface(geographicMapInterfaceArray: BasicGeographicMap[]){
 this.geographicMapInterfaceArray= geographicMapInterfaceArray;
     
-this.cachedGeographicMapCellTypes= new Array(this.geographicMapInterfaceArray!.length);
+this.cachedGeographicMapCellTypes= new Array(this.geographicMapInterfaceArray!.length).fill(null);
     
 }
 

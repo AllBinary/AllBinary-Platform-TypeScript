@@ -323,7 +323,7 @@ this.endPage= value;
             
     public getParamsNode(document: Document): Node{
 
-    let paramsNode: Node = ModDomHelper.createNameValueNodes(document, SearchData.PARAMS, SearchData.PARAMS)!;;
+    let paramsNode: Node = ModDomHelper.createNameValueNodes$overload2(document, SearchData.PARAMS, SearchData.PARAMS)!;;
     
 paramsNode!.appendChild(this.getFieldsNode(document));
     
@@ -346,7 +346,7 @@ paramsNode!.appendChild(this.getLengthNode(document));
             
     getFieldsNode(document: Document): Node{
 
-    let fieldsNode: Node = ModDomHelper.createNameValueNodes(document, SearchData.FIELDS, jr$btext(jr$int(new Integer(this.columnsAndSearchValues!.size())), jr$int, null))!;;
+    let fieldsNode: Node = ModDomHelper.createNameValueNodes$overload2(document, SearchData.FIELDS, jr$btext(jr$int(new Integer(this.columnsAndSearchValues!.size())), jr$int, null))!;;
     
 
     let set: Set = this.columnsAndSearchValues!.keySet()!;;
@@ -371,7 +371,7 @@ paramsNode!.appendChild(this.getLengthNode(document));
 
     let searchValue: string = this.columnsAndSearchValues!.get(key) as string;;
     
-fieldsNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)));
+fieldsNode!.appendChild(ModDomHelper.createNameValueNodes$overload1(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)));
     
 }
 
@@ -391,7 +391,7 @@ fieldsNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.F
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueNodes(document, SearchData.ORDER, ToDomHelper.convertNull(this.getOrder()));;
+                        return ModDomHelper.createNameValueNodes$overload2(document, SearchData.ORDER, ToDomHelper.convertNull(this.getOrder()));;
     
 }
 
@@ -403,7 +403,7 @@ fieldsNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.F
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueNodes(document, SearchData.SORTBY, ToDomHelper.convertNull(this.getSortBy()));;
+                        return ModDomHelper.createNameValueNodes$overload2(document, SearchData.SORTBY, ToDomHelper.convertNull(this.getSortBy()));;
     
 }
 
@@ -415,7 +415,7 @@ fieldsNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.F
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueNodes(document, SearchData.LENGTH, ToDomHelper.convertNull(this.getLength()));;
+                        return ModDomHelper.createNameValueNodes$overload2(document, SearchData.LENGTH, ToDomHelper.convertNull(this.getLength()));;
     
 }
 

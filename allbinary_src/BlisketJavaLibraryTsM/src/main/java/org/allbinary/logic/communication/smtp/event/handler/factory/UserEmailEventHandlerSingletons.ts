@@ -174,9 +174,9 @@ getInstance(...args: any[]): any {
 
     let vector: BasicArrayList = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)!;;
     
-newUserEmailEventHandler!.addListener(vector);
+newUserEmailEventHandler!.addListener$overload1(vector);
     
-newUserEmailEventHandler!.addListener(new LogUserEmailEventListenerModule());
+newUserEmailEventHandler!.addListener$overload2(new LogUserEmailEventListenerModule());
     
 this.userEmailEventHandlerHashMap!.put(userEmailEventNameData, newUserEmailEventHandler);
     

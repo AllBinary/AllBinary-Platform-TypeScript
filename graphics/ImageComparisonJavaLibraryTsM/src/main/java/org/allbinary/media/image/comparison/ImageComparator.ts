@@ -116,7 +116,7 @@ public constructor (imageComparatorConstraintsInterface: ImageComparatorConstrai
     let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;
     
 
-    let colorInteger: Integer = Integer.valueOf(rgb1)!;;
+    let colorInteger: Integer = new Integer(rgb1);;
     
 
     let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as ColorCacheable;;
@@ -125,7 +125,7 @@ public constructor (imageComparatorConstraintsInterface: ImageComparatorConstrai
     let color: Color = colorCacheable!.getColor()!;;
     
 
-    let colorInteger2: Integer = Integer.valueOf(rgb2)!;;
+    let colorInteger2: Integer = new Integer(rgb2);;
     
 
     let colorCacheable2: ColorCacheable = automaticCacheInterface!.get(colorInteger) as ColorCacheable;;
@@ -182,7 +182,7 @@ compare(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.compare(bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance, StringUtil.getInstance()!.EMPTY_STRING);;
+                        return this.compare$overload2(bufferedImage1, bufferedImage2, frameOne, frameTwo, tolerance, StringUtil.getInstance()!.EMPTY_STRING);;
     
 }
 

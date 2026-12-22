@@ -47,19 +47,19 @@ export class HistoryDbInitInfo extends DbInitInfo {
     public constructor(...args: any[]) {
         if(args.length === 0) {
             super(HistoryDbInitInfo.INITFILE, true);
-            this.constructor$0();
+            this.constructor$HistoryDbInitInfo$0();
             
         }
         else if(args.length === 1) {
             const read = args[0];
             super(HistoryDbInitInfo.INITFILE, read);
-            this.constructor$1(read);
+            this.constructor$HistoryDbInitInfo$1(read);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$HistoryDbInitInfo$0(): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -67,7 +67,7 @@ export class HistoryDbInitInfo extends DbInitInfo {
 
     }
     
-    private constructor$1(read: boolean): void {
+    private constructor$HistoryDbInitInfo$1(read: boolean): void {
         
 
                             //For kotlin this is before the body of the constructor.

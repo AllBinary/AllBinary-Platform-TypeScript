@@ -47,6 +47,8 @@ import { StringValidationUtil } from '../../../../../org/allbinary/logic/string/
         //Current folder imports from return types, extended types, and scope (deduplicated)
         //not plain js - same folder import { FilePathData } 
 const FilePathData = globalThis.org.allbinary.logic.io.file.FilePathData;
+
+function jr$srep(a: any, b: any, c: any): string { const d = String(b); const e = String(c); return d === '' ? e + a.split('').join(e) + (a === '' ? '' : e) : a.split(d).join(e); }
 //Used to correct user input for paths
 export class FilePathUtil
             extends Object
@@ -76,7 +78,7 @@ export class FilePathUtil
 
                                     }
                                 
-path= path.replace(abPathData!.SEPARATORCHAR, filePathData!.SEPARATORCHAR);
+path= jr$srep(path, abPathData!.SEPARATORCHAR, filePathData!.SEPARATORCHAR);
     
 
 

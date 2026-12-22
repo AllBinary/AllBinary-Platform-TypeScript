@@ -48,9 +48,9 @@ export class BasicLayerPlacement
 
     private layerType: LayerPlacementType;
 
-    private width: number;
+    private width: number= 0;
 
-    private height: number;
+    private height: number= 0;
 
 public constructor (layerType: LayerPlacementType, width: number, height: number){
 

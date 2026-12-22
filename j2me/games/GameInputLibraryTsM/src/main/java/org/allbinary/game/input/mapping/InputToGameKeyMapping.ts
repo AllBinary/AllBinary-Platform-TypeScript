@@ -121,7 +121,7 @@ export class InputToGameKeyMapping extends InputMapping {
                                                             this.gameKeyFactory!.UP,this.gameKeyFactory!.DOWN,this.gameKeyFactory!.LEFT,this.gameKeyFactory!.RIGHT
                                                         ];
 
-    private readonly platformToGameKeyMapping: GameKey[] = new Array(InputFactory.getInstance()!.MAX);
+    private readonly platformToGameKeyMapping: GameKey[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     negativePlatformToGameKeyMapping: GameKey[] = [];
 
@@ -393,7 +393,7 @@ nextKey= canvas.getKeyCode(this.mappedGameKeys[index]!.getId());
 
                                     }
                                 
-negativePlatformToGameKeyMapping= new Array(( -smallestKey | 0));
+negativePlatformToGameKeyMapping= new Array(( -smallestKey | 0)).fill(null);
     
 
 

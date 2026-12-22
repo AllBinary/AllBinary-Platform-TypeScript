@@ -120,6 +120,7 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
 
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class UserEntity extends AbSqlBean implements UserEntityInterface {
         
@@ -213,7 +214,7 @@ keysAndValues!.put(UserRoleData.NAME.toString(), UserRoleFactory.getInstance()!.
 keysAndValues!.put(UserData.PERMISSIONS, storeFrontInterface!.getName());
     
 
-    let usersHashMapVector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let usersHashMapVector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let size: number = usersHashMapVector!.size()!;;
@@ -268,7 +269,7 @@ keysAndValues!.put(UserData.PERMISSIONS, storeFrontInterface!.getName());
 keysAndValues!.put(UserRoleData.NAME.toString(), userRole!.toString());
     
 
-    let usersHashMapVector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let usersHashMapVector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let size: number = usersHashMapVector!.size()!;;
@@ -311,7 +312,7 @@ keysAndValues!.put(UserRoleData.NAME.toString(), userRole!.toString());
 keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeFrontInterface!.getName());
     
 
-    let usersHashMapVector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let usersHashMapVector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let size: number = usersHashMapVector!.size()!;;
@@ -381,9 +382,10 @@ row.put(UserData.USERNAME, userName);
 }
 
 
-    public deleteWhere(key: string, value: string){
+ 
+    public deleteWhere$overload1(key: string, value: string){
 
- try { super.deleteWhere(key, value);
+ try { super.deleteWhere$overload1(key, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -421,16 +423,16 @@ row.put(UserData.USERNAME, userName);
     let isUserNameAndPasswordCorrect: number = 0;;
     
 
-    let result: string = super.getField(UserData.USERNAME, userName, UserData.PASSWORD)!;;
+    let result: string = super.getField$overload1(UserData.USERNAME, userName, UserData.PASSWORD)!;;
     
 
-    let encryption: string = super.getField(UserData.USERNAME, userName, EntryData.getInstance()!.ENCRYPTION)!;;
+    let encryption: string = super.getField$overload1(UserData.USERNAME, userName, EntryData.getInstance()!.ENCRYPTION)!;;
     
 
                         if(encryption != 
                                     null
-                                 && encryption.compareTo(this.stringUtil!.EMPTY_STRING) != 0)
-                        isUserNameAndPasswordCorrect= result.compareTo(new SuperCrypt(jr$int(new Integer(encryption))).encrypt(password))
+                                 && jr$scmp(encryption, this.stringUtil!.EMPTY_STRING) != 0)
+                        isUserNameAndPasswordCorrect= jr$scmp(result, new SuperCrypt(jr$int(new Integer(encryption))).encrypt(password))
                         else {
                             
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -551,7 +553,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "login");
 
 
     public update(userName: string, updatedValues: HashMap<any, any>){
-super.updateWhere(UserData.USERNAME, userName, updatedValues);
+super.updateWhere$overload1(UserData.USERNAME, userName, updatedValues);
     
 }
 
@@ -584,7 +586,11 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.app
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

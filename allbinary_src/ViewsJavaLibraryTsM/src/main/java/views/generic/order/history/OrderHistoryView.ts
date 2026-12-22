@@ -142,7 +142,7 @@ this.cancelled= this.request.getParameter(OrderHistoryData.CANCELLEDNAME);
     let orderHistoryEntity: OrderHistoryEntity = new OrderHistoryEntity();;
     
 
-    let orderReviewVector: BasicArrayList = orderHistoryEntity!.getOrders(this.getWeblisketSession()!.getUserName())!;;
+    let orderReviewVector: BasicArrayList = orderHistoryEntity!.getOrders$overload1(this.getWeblisketSession()!.getUserName())!;;
     
 
     let size: number = orderReviewVector!.size()!;;
@@ -176,17 +176,17 @@ node.appendChild(orderHistory!.toXmlNode(document));
 
                                     }
                                 
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.CANCELLEDNAME, OrderHistoryData.CANCELLED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.CANCELLEDNAME, OrderHistoryData.CANCELLED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PARTIALLYSHIPPEDNAME, OrderHistoryData.PARTIALLYSHIPPED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PARTIALLYSHIPPEDNAME, OrderHistoryData.PARTIALLYSHIPPED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.SHIPPEDNAME, OrderHistoryData.SHIPPED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.SHIPPEDNAME, OrderHistoryData.SHIPPED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW));
     
 
 

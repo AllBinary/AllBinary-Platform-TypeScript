@@ -42,9 +42,9 @@
 export class IndexedAnimationBehavior extends AnimationBehavior {
         
 
-    public frameDelayTime: number;
+    public frameDelayTime: number= 0;
 
-    public loopTotal: number;
+    public loopTotal: number= 0;
 
     public elapsedTime: number= 0;
 

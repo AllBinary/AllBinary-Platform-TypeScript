@@ -187,7 +187,7 @@ this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
 
     let numberInBasket: string = jr$btext(jr$int(basketInterface!.getNumberOf(product)), jr$int, null);;
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTALINBASKET, numberInBasket));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, BasketData.ITEMTOTALINBASKET, numberInBasket));
     
 
     let itemPrice: Money = itemInterface!.getPrice()!;;
@@ -195,9 +195,9 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTA
 
     let itemTotal: Money = new Money(itemPrice);;
     
-itemTotal!.multiply(jr$int(basketInterface!.getNumberOf(product)));
+itemTotal!.multiply$overload2(jr$int(basketInterface!.getNumberOf(product)));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, BasketData.ITEMTOTAL, itemTotal!.toString()));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, BasketData.ITEMTOTAL, itemTotal!.toString()));
     
 basketNode!.appendChild(node);
     

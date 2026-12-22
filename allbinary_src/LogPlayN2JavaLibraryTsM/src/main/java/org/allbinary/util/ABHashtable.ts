@@ -24,12 +24,6 @@ import { Enumeration } from '../../../java/util/Enumeration.js';
 import { Hashtable } from '../../../java/util/Hashtable.js';
 //not GWT import const Hashtable
 
-import { Map } from '../../../java/util/Map.js';
-//not GWT import const Map
-
-import { Set } from '../../../java/util/Set.js';
-//not GWT import const Set
-
 
 
 
@@ -92,7 +86,7 @@ public constructor (){
 }
 
 
-    public contains(value: any = {}): boolean{
+    public contains(value: any): boolean{
 
 
 
@@ -102,7 +96,7 @@ public constructor (){
 }
 
 
-    public containsValue(value: any = {}): boolean{
+    public containsValue(value: any): boolean{
 
 
 
@@ -112,7 +106,7 @@ public constructor (){
 }
 
 
-    public containsKey(key: any = {}): boolean{
+    public containsKey(key: any): boolean{
 
 
 
@@ -122,7 +116,7 @@ public constructor (){
 }
 
 
-    public get(key: any = {}): V{
+    public get(key: any): V{
 
 
 
@@ -158,12 +152,12 @@ super.clear();
 }
 
 
-    public equals(obj: any = {}): boolean{
+    public equals(obj: any): boolean{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super. === obj;;
+                        return super.equals(obj);
     
 }
 
@@ -179,6 +173,4 @@ super.clear();
 
 
 }
-
-
 

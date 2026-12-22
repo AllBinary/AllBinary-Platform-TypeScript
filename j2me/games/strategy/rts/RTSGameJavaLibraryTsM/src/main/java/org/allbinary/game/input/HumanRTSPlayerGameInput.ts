@@ -776,7 +776,7 @@ this.updatePaintable();
     
 this.multiSelectPaintable!.setBasicColorP(geographicMapInterface!.getForegroundBasicColor());
     
-this.multiSelectPaintable!.update(list);
+this.multiSelectPaintable!.update$overload1(list);
     
 this.getRTSLayerInfoPaintable()!.updateRTSLayerInfoSelection(this.multiSelectPaintable);
     

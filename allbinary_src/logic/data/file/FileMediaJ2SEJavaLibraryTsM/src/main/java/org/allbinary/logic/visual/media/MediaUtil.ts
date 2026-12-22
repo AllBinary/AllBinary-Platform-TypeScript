@@ -138,7 +138,7 @@ private constructor (){
 
                         if(originalImageFile == 
                                     null
-                                 || !originalImageFile!.isFile())
+                                 ||  !originalImageFile!.isFile())
                         
                                     {
                                     
@@ -171,7 +171,7 @@ private constructor (){
                         
                                     {
                                     
-    let hashMap: HashMap<any, any> = this.getImageBufferPropertyHashMap(bufferedImage)!;;
+    let hashMap: HashMap<any, any> = MediaUtil.getImageBufferPropertyHashMap(bufferedImage)!;;
     
 this.logUtil!.putF("Image Properties: " +hashMap!.toString(), this, "saveImageFile()");
     

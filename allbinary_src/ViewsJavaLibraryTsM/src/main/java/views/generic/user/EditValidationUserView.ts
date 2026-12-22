@@ -97,7 +97,7 @@ this.userName= this.getWeblisketSession()!.getUserName();
     public isValid(): Boolean{
 
  try { 
-                        if(UserName.getInstance()!.isValid(this.userName) == true)
+                        if(jr$bool(UserName.getInstance()!.isValid$overload2(this.userName)) == true)
                         
                                     {
                                     this.user= UserEntityFactory.getInstance()!.getUser(this.userName);
@@ -169,7 +169,7 @@ this.userName= this.getWeblisketSession()!.getUserName();
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(jr$bool(UserName.getInstance()!.isValid(this.userName)))
+                        if(jr$bool(UserName.getInstance()!.isValid$overload2(this.userName)))
                         
                                     {
                                     
@@ -216,7 +216,7 @@ this.user= UserEntityFactory.getInstance()!.getUser(this.userName);
                         }
                             
 
-                        if(this.user.isValid() == false)
+                        if(jr$bool(this.user.isValid()) == false)
                         
                                     {
                                     

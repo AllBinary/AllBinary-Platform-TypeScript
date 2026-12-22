@@ -98,7 +98,7 @@ export class ImageArrayRotationUtil
                         if(input == this.commonStrings!.UP)
                         
                                     {
-                                    totalAngle= Integer.valueOf( -90);
+                                    totalAngle= new Integer( -90);
     
 
                                     }
@@ -107,13 +107,13 @@ export class ImageArrayRotationUtil
                         if(input == this.commonStrings!.DOWN)
                         
                                     {
-                                    totalAngle= Integer.valueOf(90);
+                                    totalAngle= new Integer(90);
     
 
                                     }
                                 
                         else {
-                            totalAngle= Integer.valueOf(input);
+                            totalAngle= new Integer(input);
     
 
                         }

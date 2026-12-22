@@ -47,6 +47,8 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class ImageTypeUtil
             extends Object
          {
@@ -98,7 +100,7 @@ mediaFileType= mediaFileType!.toLowerCase();
     let name: string = this.list.get(index) as string;;
     
 
-                        if(mediaFileType!.compareTo(name) == 0)
+                        if(jr$scmp(mediaFileType, name) == 0)
                         
                                     {
                                     

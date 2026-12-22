@@ -138,7 +138,7 @@ node.appendChild(basicItemView!.toXmlNode(document));
     
 value= stringUtil!.getNonNull(value);
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 }
 

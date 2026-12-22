@@ -54,9 +54,9 @@ import { AnimationBehavior } from '../../../../../org/allbinary/animation/Animat
 export class AllBinaryAdjustedSpriteRotationAnimation extends AllBinarySpriteRotationAnimation {
         
 
-    private dx: number;
+    private dx: number= 0;
 
-    private dy: number;
+    private dy: number= 0;
 
 public constructor (sprite: Sprite, image: Image, dx: number, dy: number, animationBehavior: AnimationBehavior){
             super(sprite, image, animationBehavior);

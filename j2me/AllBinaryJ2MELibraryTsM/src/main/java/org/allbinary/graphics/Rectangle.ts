@@ -60,9 +60,9 @@ export class Rectangle
 
     private point: GPoint;
 
-    private width: number;
+    private width: number= 0;
 
-    private height: number;
+    private height: number= 0;
 
 public constructor (point: GPoint, width: number, height: number){
 

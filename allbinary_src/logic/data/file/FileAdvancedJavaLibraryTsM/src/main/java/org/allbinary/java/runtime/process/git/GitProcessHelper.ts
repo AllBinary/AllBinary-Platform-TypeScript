@@ -84,6 +84,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 //sameFolderImports - not GWT import - same folder const ProcessBuilder
 import { Process } from './Process.js';
 //sameFolderImports - not GWT import - same folder const Process
+
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
 //Do not use this instead just skip target, build, Application paths.
 export class GitProcessHelper
             extends Object
@@ -136,7 +138,7 @@ trackedFiles(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.trackedFiles(rootAsString, pathspec, ".java");;
+                        return this.trackedFiles$overload2(rootAsString, pathspec, ".java");;
     
 }
 
@@ -185,7 +187,7 @@ trackedFiles(...args: any[]): any {
                         if(output[index] == 0)
                         
                                     {
-                                    relativePath= String.fromCharCode(...output);
+                                    relativePath= jr$bstr(output, start, (index -start | 0));
     
 
                         if(relativePath!.endsWith(suffix))

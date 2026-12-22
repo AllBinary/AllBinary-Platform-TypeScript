@@ -71,7 +71,9 @@ import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communicat
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //Used to correct user input for paths
+        
+function jr$srep(a: any, b: any, c: any): string { const d = String(b); const e = String(c); return d === '' ? e + a.split('').join(e) + (a === '' ? '' : e) : a.split(d).join(e); }
+//Used to correct user input for paths
 export class AbPathUtilOld
             extends Object
          {
@@ -128,7 +130,7 @@ getExtension(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getExtension(abFilePath!.toString());;
+                        return this.getExtension$overload3(abFilePath!.toString());;
     
 }
 
@@ -140,7 +142,7 @@ getExtension(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getExtension(abPath!.toString());;
+                        return this.getExtension$overload3(abPath!.toString());;
     
 }
 
@@ -209,7 +211,7 @@ getWithoutExtension(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getWithoutExtension(abFilePath!.toString());;
+                        return this.getWithoutExtension$overload3(abFilePath!.toString());;
     
 }
 
@@ -221,7 +223,7 @@ getWithoutExtension(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getWithoutExtension(abPath!.toString());;
+                        return this.getWithoutExtension$overload3(abPath!.toString());;
     
 }
 
@@ -418,7 +420,7 @@ getWithoutExtension(...args: any[]): any {
                         if(path.indexOf("\\") >= 0)
                         
                                     {
-                                    path= path.replace('\\', this.abPathData!.SEPARATORCHAR);
+                                    path= jr$srep(path, '\\', this.abPathData!.SEPARATORCHAR);
     
 
                                     }

@@ -105,9 +105,39 @@ export class GenericProfileActionScript extends DefaultMutableTreeNode implement
 
     private profileActionConditionInterfaceVector: BasicArrayList;
 
-public constructor (genericProfileActionJPanel: GenericProfileActionJPanel, node: Node){
-            super(GenericProfileActionScript.NAME);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const genericProfileActionJPanel = args[0];
+            const node = args[1];
+            return [GenericProfileActionScript.NAME];
+            }
+        
+            if(index === 1) {
+            const genericProfileActionJPanel = args[0];
+            return [];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$GenericProfileActionScript$0(args[0], args[1]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$GenericProfileActionScript$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$GenericProfileActionScript$0(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -160,19 +190,17 @@ this.setProfileActionConditionInterfaceVector(new BasicArrayListD());
 
                         }
                             
-}
 
-
-public constructor (genericProfileActionJPanel: GenericProfileActionJPanel){
-
-            super();
+    }
+    
+    private constructor$GenericProfileActionScript$1(genericProfileActionJPanel: GenericProfileActionJPanel): void {
         this.genericProfileActionJPanel= genericProfileActionJPanel;
     
 this.setProfileActionConditionInterfaceVector(new BasicArrayListD());
     
-}
 
-
+    }
+    
     public addCondition(profileActionScriptNodeInterface: ProfileActionScriptNodeInterface){
 this.logUtil!.putF(this.commonStrings!.START, this, "addCondition");
     

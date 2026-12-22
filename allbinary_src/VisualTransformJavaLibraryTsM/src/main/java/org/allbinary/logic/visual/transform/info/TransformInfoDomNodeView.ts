@@ -64,37 +64,39 @@ export class TransformInfoDomNodeView extends TransformInfoDomNode implements Do
         
 
     public constructor(...args: any[]) {
-        if(args.length === 2 && args[0] instanceof TransformInfoInterface && typeof args[1] === 'string') {
+        
+        const index: number = args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && typeof args[1] === 'string' ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string' ? 2 : args.length === 1 && typeof args[0] === 'string' ? 3 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || typeof args[1] === 'string') ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 2 && (args[0] == null || typeof args[0] === 'string') && (args[1] == null || typeof args[1] === 'string') ? 2 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 3 : args.length === 2 ? 0 : args.length === 1 ? 1 : -1;
+    if(index === 0) {
             const transformInfoInterface = args[0];
             const mapping = args[1];
             super(transformInfoInterface, mapping);
-            this.constructor$0(transformInfoInterface, mapping);
+            this.constructor$TransformInfoDomNodeView$0(transformInfoInterface, mapping);
             
         }
-        else if(args.length === 1 && args[0] instanceof TransformInfoInterface) {
+        else if(index === 1) {
             const transformInfoInterface = args[0];
             super(transformInfoInterface);
-            this.constructor$1(transformInfoInterface);
+            this.constructor$TransformInfoDomNodeView$1(transformInfoInterface);
             
         }
-        else if(args.length === 2) {
+        else if(index === 2) {
             const name = args[0];
             const mappedName = args[1];
             super(name, mappedName);
-            this.constructor$2(name, mappedName);
+            this.constructor$TransformInfoDomNodeView$2(name, mappedName);
             
         }
-        else if(args.length === 1) {
+        else if(index === 3) {
             const name = args[0];
             super(name, 
                             null);
-            this.constructor$3(name);
+            this.constructor$TransformInfoDomNodeView$3(name);
             
         }
         
     }
     
-    private constructor$0(transformInfoInterface: TransformInfoInterface, mapping: string): void {
+    private constructor$TransformInfoDomNodeView$0(transformInfoInterface: TransformInfoInterface, mapping: string): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -102,7 +104,7 @@ export class TransformInfoDomNodeView extends TransformInfoDomNode implements Do
 
     }
     
-    private constructor$1(transformInfoInterface: TransformInfoInterface): void {
+    private constructor$TransformInfoDomNodeView$1(transformInfoInterface: TransformInfoInterface): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -110,7 +112,7 @@ export class TransformInfoDomNodeView extends TransformInfoDomNode implements Do
 
     }
     
-    private constructor$2(name: string, mappedName: string): void {
+    private constructor$TransformInfoDomNodeView$2(name: string, mappedName: string): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -118,7 +120,7 @@ export class TransformInfoDomNodeView extends TransformInfoDomNode implements Do
 
     }
     
-    private constructor$3(name: string): void {
+    private constructor$TransformInfoDomNodeView$3(name: string): void {
         
 
                             //For kotlin this is before the body of the constructor.

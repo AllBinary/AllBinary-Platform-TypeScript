@@ -63,7 +63,7 @@ export class KeyValueDrawCharArray
 
     private readonly LABEL: string;
 
-    private labelX: number;
+    private labelX: number= 0;
 
     private valueX: number= 0;
 

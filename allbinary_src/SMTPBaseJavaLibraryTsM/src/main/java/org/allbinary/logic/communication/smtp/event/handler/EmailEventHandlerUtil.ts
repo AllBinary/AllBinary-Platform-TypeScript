@@ -171,7 +171,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getEventHandler");
 
     let userEmailEventHandler: UserEmailEventHandler = new UserEmailEventHandler();;
     
-userEmailEventHandler!.addListener(new LogUserEmailEventListenerModule());
+userEmailEventHandler!.addListener$overload2(new LogUserEmailEventListenerModule());
     
 
     let size: number = userVector!.size()!;;
@@ -189,7 +189,7 @@ userEmailEventHandler!.addListener(new LogUserEmailEventListenerModule());
 
     let vector: BasicArrayList = EmailEventHandlerUtil.getUserEmailEventListenerVector(abeClientInformation, userEmailEventNameData, userInterface)!;;
     
-userEmailEventHandler!.addListener(vector);
+userEmailEventHandler!.addListener$overload1(vector);
     
 }
 

@@ -6,8 +6,7 @@
 
             import { Object } from '../../../java/lang/Object.js';
         
-            //import { Double } from '../../../java/lang/Double.js';
-            const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
+            import { StringBuffer } from '../../../java/lang/StringBuffer.js';
         
 //not plain js import { BasicArrayList } 
 const BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
@@ -39,12 +38,14 @@ type StdUtil<T = any, U = any> = typeof StdUtil extends abstract new (...args: a
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { StringBuffer } from './StringBuffer.js';
-//sameFolderImports - not GWT import - same folder const StringBuffer
-import { FixedPoint } from './FixedPoint.js';
+        import { FixedPoint } from './FixedPoint.js';
 //sameFolderImports - not GWT import - same folder const FixedPoint
 import { PGUtil } from './PGUtil.js';
 //sameFolderImports - not GWT import - same folder const PGUtil
+
+function jr$nfe(a: any): never { const e: any = new Error(a === null || a === undefined ? 'Cannot parse null string' : a === '' ? 'empty String' : 'For input string: "' + a + '"'); e.name = 'java.lang.NumberFormatException'; throw e; }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$pd(a: any): number { if (a === null || a === undefined) jr$null(); const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)[fFdD]?$/.exec(a.trim()); if (m) return Number(m[1]); const b = a.trim(); return /^[+-]?NaN$/.test(b) ? NaN : /^[+-]?Infinity$/.test(b) ? Number(b) : jr$nfe(b); }
 
 export class PathParser
             extends Object
@@ -101,7 +102,7 @@ sb.setLength(0);
 
                                     }
                                 
-tokens.add(c.slice(, ).join(''));
+tokens.add((c));
     
 
                                     }
@@ -118,7 +119,7 @@ tokens.add(c.slice(, ).join(''));
                         if(sb.length() > 0)
                         tokens.add(sb.toString());
 
-    let res: string[] = new Array(tokens.size());;
+    let res: string[] = new Array(tokens.size()).fill(null);;
     
 tokens.toArrayType(res);
     
@@ -164,10 +165,10 @@ tokens.toArrayType(res);
                         
                                     {
                                     
-    let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let x: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
-    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let y: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
                         if(cmd == 'm')
@@ -202,10 +203,10 @@ count[0]= count[0] +1 | 0;
                         
                                     {
                                     
-    let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let x: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
-    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let y: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
                         if(cmd == 'l')
@@ -236,7 +237,7 @@ count[0]= count[0] +1 | 0;
                         
                                     {
                                     
-    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let y: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
                         if(cmd == 'v')
@@ -263,22 +264,22 @@ count[0]= count[0] +1 | 0;
                         
                                     {
                                     
-    let x1: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let x1: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
-    let y1: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let y1: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
-    let x2: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let x2: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
-    let y2: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let y2: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
-    let x3: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let x3: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
-    let y3: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let y3: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
                         if(cmd == 'c')
@@ -333,10 +334,10 @@ count[0]= count[0] +1 | 0;
                         
                                     {
                                     
-    let x: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let x: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
-    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let y: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
                         if(cmd == 'm' || cmd == 'l')
@@ -367,7 +368,7 @@ count[0]= count[0] +1 | 0;
                         
                                     {
                                     
-    let y: number = fixedPoint!.toFixed(Double.parseDouble(tokens[idx++]!))!;;
+    let y: number = fixedPoint!.toFixed$overload1(jr$pd(tokens[idx++]!))!;;
     
 
                         if(cmd == 'v')

@@ -77,9 +77,9 @@ export class VelocityWidget extends BasicHud {
     private readonly totalChars: number = this.KILOMETERS_PER_HOUR_STR.length
                 ;
 
-    private velocity: number;
+    private velocity: number= 0;
 
-    private maxVelocity: number;
+    private maxVelocity: number= 0;
 
     private string: string[] = PrimitiveLongSingleton.getInstance()!.ZERO;
 

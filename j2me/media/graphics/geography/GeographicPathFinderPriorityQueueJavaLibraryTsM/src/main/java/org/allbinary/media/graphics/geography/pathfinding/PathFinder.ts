@@ -106,8 +106,10 @@ import { MultipassState } from './MultipassState.js';
 //sameFolderImports - not GWT import - same folder const MultipassState
 
 function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
 function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
 function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
+function jr$null(): never { throw new TypeError('null'); }
 function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
 
 export class PathFinder extends GeographicPathFinderBase {
@@ -405,7 +407,7 @@ current= this.openPriorityQueue!.poll();
 this.closedSet!.add(current);
     
 
-                        if((current === targetNode))
+                        if(jr$eq(current, targetNode))
                         
                                     {
                                     
@@ -598,7 +600,7 @@ current= this.openPriorityQueue!.poll();
 this.closedSet!.add(current);
     
 
-                        if((current === targetNode))
+                        if(jr$eq(current, targetNode))
                         
                                     {
                                     

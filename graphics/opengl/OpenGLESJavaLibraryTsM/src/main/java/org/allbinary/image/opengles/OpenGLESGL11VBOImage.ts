@@ -147,17 +147,17 @@ OpenGLLogUtil.getInstance()!.logError(gl10, this);
     private regionTextureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 *4 *2)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
 
     public drawRegion(gl: GL10, viewHeight: number, x_src: number, y_src: number, width: number, height: number, x: number, y: number, z: number){
-this.regionRectangleFloatArray[0]= x;
+this.regionRectangleFloatArray[0]= jr$fround(x);
     
-this.regionRectangleFloatArray[7]= viewHeight -y | 0;
+this.regionRectangleFloatArray[7]= jr$fround(viewHeight -y | 0);
     
 this.regionRectangleFloatArray[1]= jr$fround(this.regionRectangleFloatArray[7] -height);
     
-this.regionRectangleFloatArray[3]= jr$fround(x +width);
+this.regionRectangleFloatArray[3]= jr$fround(jr$fround(x) +width);
     
 this.regionRectangleFloatArray[4]= this.regionRectangleFloatArray[1]!;
     
-this.regionRectangleFloatArray[6]= x;
+this.regionRectangleFloatArray[6]= jr$fround(x);
     
 this.regionRectangleFloatArray[9]= this.regionRectangleFloatArray[3]!;
     
@@ -207,7 +207,7 @@ gl.glDisable(GL10.GL_TEXTURE_2D);
 
 
     public draw(gl: GL10, x: number, y: number, z: number){
-this.regionRectangleFloatArray[0]= x;
+this.regionRectangleFloatArray[0]= jr$fround(x);
     
 this.regionRectangleFloatArray[7]= jr$fround((DisplayInfoSingleton.getInstance()!.getLastHeight() -y) | 0);
     
@@ -217,7 +217,7 @@ this.regionRectangleFloatArray[3]= (x +this.getWidth());
     
 this.regionRectangleFloatArray[4]= this.regionRectangleFloatArray[1]!;
     
-this.regionRectangleFloatArray[6]= x;
+this.regionRectangleFloatArray[6]= jr$fround(x);
     
 this.regionRectangleFloatArray[9]= this.regionRectangleFloatArray[3]!;
     

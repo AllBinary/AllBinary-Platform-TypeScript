@@ -114,7 +114,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
     let categoryFactoryInterface: CategoryFactoryInterface = new StoreThemeCategoryFactory(this.getTransformInfoInterface());;
@@ -136,7 +136,7 @@ isValid= this.validationInterface!.isValid();
     let domNodeInterface: DomNodeInterface = this.validationInterface as DomNodeInterface;;
     
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 document.appendChild(domNodeInterface!.toXmlNode(document));
     

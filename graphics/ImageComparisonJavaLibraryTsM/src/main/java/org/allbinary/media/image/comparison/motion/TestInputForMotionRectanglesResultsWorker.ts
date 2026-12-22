@@ -101,6 +101,7 @@ function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
 function jr$ladd(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a + b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) + jr$big(b)); }
 function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
 function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class TestInputForMotionRectanglesResultsWorker
             extends Object
@@ -192,7 +193,7 @@ timeHelper!.setStartTimeTNT();
     let rectangle: Rectangle = motionRectangleVector!.get(0) as Rectangle;;
     
 
-    let robotHashtable: ABHashtable<any, any> = InputRobotFactory.getInstance()!.get()!;;
+    let robotHashtable: ABHashtable<any, any> = InputRobotFactory.getInstance()!.get$overload1()!;;
     
 
     let inputTypeNameArray: any[] = robotHashtable!.keys().toArray()!;;
@@ -217,7 +218,7 @@ timeHelper!.setStartTimeTNT();
 inputRobotInterface!.mouseMoveToTarget(rectangle);
     
 
-                        if(inputRobotInterface!.getName()!.compareTo(TempInputRobotNames.DX_NAME) == 0)
+                        if(jr$scmp(inputRobotInterface!.getName(), TempInputRobotNames.DX_NAME) == 0)
                         
                                     {
                                     inputRobotInterface!.mousePress(InputEvent.BUTTON1_MASK);

@@ -114,7 +114,7 @@ save(...args: any[]): any {
     
 this.logUtil!.putF(("Saving: " +capturedBufferedImageCacheable!.toString()), this, commonStrings!.SAVE);
     
-this.save(capturedBufferedImageCacheable!.getBufferedImage(), frame);
+this.save$overload2(capturedBufferedImageCacheable!.getBufferedImage(), frame);
     
 }
 
@@ -143,7 +143,7 @@ this.logUtil!.putF(("Image File Path: " +filePath +imageUtil!.toString(bufferedI
 
     let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
     
-imagePersistanceUtil!.saveWithImageIO(filePath, bufferedImage);
+imagePersistanceUtil!.saveWithImageIO$overload1(filePath, bufferedImage);
     
 }
 

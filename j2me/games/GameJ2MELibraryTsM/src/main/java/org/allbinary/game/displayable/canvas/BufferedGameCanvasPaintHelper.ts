@@ -76,7 +76,7 @@ export class BufferedGameCanvasPaintHelper extends ProcessPaintable {
 
     private gameCanvas: Canvas = NullCanvas.NULL_CANVAS;
 
-    private readonly offScreenImage: Image[] = new Array(BufferedGameCanvasPaintHelper.MAX_IMAGES);
+    private readonly offScreenImage: Image[] = new Array(BufferedGameCanvasPaintHelper.MAX_IMAGES).fill(null);
 
     private previousImage: Image = NullImage.NULL_IMAGE;
 

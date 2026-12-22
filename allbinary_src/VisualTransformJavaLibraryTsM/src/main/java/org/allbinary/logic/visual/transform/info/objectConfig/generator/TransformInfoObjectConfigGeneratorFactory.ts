@@ -69,6 +69,8 @@ import { BasicGenerator } from './BasicGenerator.js';
 import { TransformInfoObjectConfigGenerator } from './TransformInfoObjectConfigGenerator.js';
 //sameFolderImports - not GWT import - same folder const TransformInfoObjectConfigGenerator
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class TransformInfoObjectConfigGeneratorFactory
             extends Object
          implements TransformInfoObjectConfigGeneratorFactoryInterface {
@@ -127,7 +129,7 @@ this.logUtil!.putF("Generating Instance for type: " +type, this, commonStrings!.
 
                         if(type == 
                                     null
-                                 || type.compareTo(InputOutputTypeData.getInstance()!.RESPONSE) == 0 || transformInfoInterface!.isChild())
+                                 || jr$scmp(type, InputOutputTypeData.getInstance()!.RESPONSE) == 0 || transformInfoInterface!.isChild())
                         
                                     {
                                     
@@ -140,7 +142,7 @@ this.logUtil!.putF("Generating Instance for type: " +type, this, commonStrings!.
                                     }
                                 
                              else 
-                        if(type.compareTo(InputOutputTypeData.getInstance()!.FILE) == 0)
+                        if(jr$scmp(type, InputOutputTypeData.getInstance()!.FILE) == 0)
                         
                                     {
                                     

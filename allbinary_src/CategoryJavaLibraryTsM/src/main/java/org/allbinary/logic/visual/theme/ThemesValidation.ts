@@ -74,35 +74,37 @@ export class ThemesValidation extends Validation implements DomNodeInterface {
     private themeVector: BasicArrayList;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Node) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$ThemesValidation$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$ThemesValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$ThemesValidation$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$ThemesValidation$0(): void {
         this.themeVector= new BasicArrayListD();
     
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$ThemesValidation$1(node: Node): void {
         
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$ThemesValidation$2(hashMap: HashMap<any, any>): void {
         
     }
     

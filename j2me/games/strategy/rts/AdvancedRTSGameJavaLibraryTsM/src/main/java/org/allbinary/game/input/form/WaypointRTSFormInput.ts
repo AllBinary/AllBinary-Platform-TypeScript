@@ -176,7 +176,7 @@ export class WaypointRTSFormInput extends RTSFormInput {
 
     readonly noMoneyGameNotificationEvent: GameNotificationEvent;
 
-    private isPrimaryWaypointCreator: boolean;
+    private isPrimaryWaypointCreator: boolean= false;
 
     private stickyAssociatedRtsLayer: PathFindingLayerInterface = NullPathFindingLayer.NULL_PATH_FINDING_LAYER;
 

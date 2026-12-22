@@ -87,7 +87,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
     public create(): string{
 
  try { 
-    let success: string = BasicGroupItemsEntityFactory.getInstance()!.getBasicGroupItemsEntityInstance()!.createTable()!;;
+    let success: string = BasicGroupItemsEntityFactory.getInstance()!.getBasicGroupItemsEntityInstance()!.createTable$overload1()!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))

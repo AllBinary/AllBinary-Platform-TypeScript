@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../../java/lang/Exception.js';
         
             import { System } from '../../../../../java/lang/System.js';
@@ -180,15 +182,15 @@ this.jLabel2!.setText("Total Angular Rotation:");
     
 this.jButton1!.setText("OK");
     
-this.jButton1!.addActionListener(new class extends ActionListener
+this.jButton1!.addActionListener(((outer$RotateJDialog: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jButton1ActionPerformed(evt);
+outer$RotateJDialog!.jButton1ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
@@ -215,9 +217,9 @@ pack();
 
     jButton1ActionPerformed(evt: ActionEvent){
 
- try { this.hashMap!.put(Integer.valueOf(0)Integer.valueOf(this.angleIncrementJTextField!.getText()));
+ try { this.hashMap!.put(new Integer(0), new Integer(this.angleIncrementJTextField!.getText()));
     
-this.hashMap!.put(Integer.valueOf(1)Integer.valueOf(this.totalRotationJTextField!.getText()));
+this.hashMap!.put(new Integer(1), new Integer(this.totalRotationJTextField!.getText()));
     
 (this.getParent() as HashMapJDialogListenerInterface).onHashMap(this.hashMap);
     

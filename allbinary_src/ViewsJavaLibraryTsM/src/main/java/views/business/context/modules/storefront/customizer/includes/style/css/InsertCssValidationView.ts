@@ -76,6 +76,9 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
         import { CssCustomizerView } from './CssCustomizerView.js';
 //sameFolderImports - not GWT import - same folder const CssCustomizerView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InsertCssValidationView extends CssCustomizerView implements ValidationComponentInterface {
         
 
@@ -105,7 +108,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -117,7 +120,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
                                     }
                                 
 
-                        if(isValid == true)
+                        if(jr$bool(isValid) == true)
                         
                                     {
                                     CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this.styleValidationInterface as DomNodeInterface);
@@ -224,7 +227,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return StoreCustomizerComponentUtil.getInstance()!.generate(this.abeClientInformation, this.getTransformInfoInterface());;
+                        return StoreCustomizerComponentUtil.getInstance()!.generate$overload1(this.abeClientInformation, this.getTransformInfoInterface());;
     
  }
  catch (caught: any) {

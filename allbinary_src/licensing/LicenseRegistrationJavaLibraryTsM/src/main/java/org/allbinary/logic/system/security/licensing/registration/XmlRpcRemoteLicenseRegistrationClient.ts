@@ -107,9 +107,13 @@ this.setServer(0);
 }
 
 
+ get(...args: any[]): any {
+    if (args.length === 2) return this.get$overload1(args[0], args[1]);
+    return (super.get as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    public get(anyType: any, cryptInterface: CryptInterface): any{
+    public get$overload1(anyType: any, cryptInterface: CryptInterface): any{
 
  try { 
     let server: string = this.getClientInfo()!.getLicenseServer(this.getServer())!;;
@@ -157,7 +161,7 @@ param.add(hashtable);
     
 this.logUtil!.putF(this.RESULT +result.toString(), this, this.commonStrings!.GET);
     
-isOnline= true;
+XmlRpcAbeClient.isOnline= true;
     
 
 

@@ -92,6 +92,8 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
 import { CategoryLoaderInterface } from './CategoryLoaderInterface.js';
 //sameFolderImports - not GWT import - same folder const CategoryLoaderInterface
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class CategoryLoader extends CategoryModifierTree implements CategoryLoaderInterface {
         
 
@@ -164,7 +166,7 @@ this.save(categoryInterface);
     let cryptFileReader: CryptFileReader = new CryptFileReader(CategoryData.getInstance()!.UNCRYPTED_EXTENSION, CategoryData.getInstance()!.ENCRYPTED_EXTENSION);;
     
 
-    let document: Document = DomDocumentHelper.create(cryptFileReader!.get(fileAbPath))!;;
+    let document: Document = DomDocumentHelper.create$overload3(cryptFileReader!.get(fileAbPath))!;;
     
 
 
@@ -337,7 +339,7 @@ getAll(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getAll(document);;
+                        return this.getAll$overload2(document);;
     
  }
  catch (caught: any) {
@@ -430,7 +432,7 @@ getAll(...args: any[]): any {
 
                         if(categoryNode != 
                                     null
-                                 && categoryNode!.getNodeName()!.compareTo(CategoryData.getInstance()!.NAME) == 0)
+                                 && jr$scmp(categoryNode!.getNodeName(), CategoryData.getInstance()!.NAME) == 0)
                         
                                     {
                                     
@@ -501,7 +503,7 @@ parentCategoryInterface!.addChild(categoryInterface);
 
                         if(categoryNode != 
                                     null
-                                 && categoryNode!.getNodeName()!.compareTo(CategoryData.getInstance()!.NAME) == 0)
+                                 && jr$scmp(categoryNode!.getNodeName(), CategoryData.getInstance()!.NAME) == 0)
                         
                                     {
                                     

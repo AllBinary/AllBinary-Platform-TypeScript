@@ -73,6 +73,8 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
         import { TableTag } from './TableTag.js';
 //sameFolderImports - not GWT import - same folder const TableTag
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class PaymentGatewayTag extends TableTag {
         
 
@@ -159,7 +161,7 @@ this.logUtil!.put("LicensingException", this, this.commonStrings!.PROCESS, e);
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 || jr$scmp(this.getCommand(), GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 || jr$scmp(this.getCommand(), GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)
                         
                                     {
                                     
@@ -174,7 +176,7 @@ this.logUtil!.put("LicensingException", this, this.commonStrings!.PROCESS, e);
                             }
                     
 
-                        if(this.getCommand()!.compareTo(GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0)
                         
                                     {
                                     

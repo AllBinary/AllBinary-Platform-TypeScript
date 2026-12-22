@@ -73,7 +73,7 @@ export class TestInputAutomationActionWorker extends AbstractInputAutomationWork
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private sleep: number;
+    private sleep: number= 0;
 
 public constructor (sleep: number, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface){
             super(inputAutomationActionInterface);
@@ -102,7 +102,7 @@ Thread.sleep(2000);
 this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.PROCESS);
     
 
-    let hashtable: ABHashtable<any, any> = InputRobotFactory.getInstance()!.get()!;;
+    let hashtable: ABHashtable<any, any> = InputRobotFactory.getInstance()!.get$overload1()!;;
     
 
     let set: Set = hashtable.keys()!;;

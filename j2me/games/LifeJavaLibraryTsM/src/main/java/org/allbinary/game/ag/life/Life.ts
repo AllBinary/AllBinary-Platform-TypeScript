@@ -77,11 +77,11 @@ export class Life
 
     public static readonly NO_LIFE: Life = Life.createLife()!;
 
-    private lives: number;
+    private lives: number= 0;
 
-    private startLives: number;
+    private startLives: number= 0;
 
-    private maxlives: number;
+    private maxlives: number= 0;
 
 public constructor (lives: number, maxlives: number){
 

@@ -81,6 +81,8 @@ const Log = globalThis.org.allbinary.logic.communication.log.Log;
 const LogFormatUtil = globalThis.org.allbinary.logic.communication.log.LogFormatUtil;
 import { XmlRpcRemoteLogClient } from './XmlRpcRemoteLogClient.js';
 //sameFolderImports - not GWT import - same folder const XmlRpcRemoteLogClient
+
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 //ActualPlatform
 /*actual*/ export class LogUtil
             extends Object
@@ -164,7 +166,7 @@ this.put(specialMessage, anyType, functionName, exception);
                         
                                     {
                                     
-                        if(exception.constructor.name.toString()!.compareTo(XmlRpcException.toString()!) == 0)
+                        if(jr$scmp(exception.constructor.name.toString()!, XmlRpcException.toString()!) == 0)
                         
                                     {
                                     
@@ -177,7 +179,7 @@ this.put(specialMessage, anyType, functionName, exception);
                                     }
                                 
 
-                        if(exception.constructor.name.toString()!.compareTo(IOException.toString()!) == 0)
+                        if(jr$scmp(exception.constructor.name.toString()!, IOException.toString()!) == 0)
                         
                                     {
                                     

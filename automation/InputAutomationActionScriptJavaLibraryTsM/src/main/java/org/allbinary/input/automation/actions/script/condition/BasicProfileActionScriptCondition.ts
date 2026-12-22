@@ -124,6 +124,8 @@ import { AlwaysActionScriptCondition } from './AlwaysActionScriptCondition.js';
 import { ColorAtActionScriptCondition } from './ColorAtActionScriptCondition.js';
 //sameFolderImports - not GWT import - same folder const ColorAtActionScriptCondition
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class BasicProfileActionScriptCondition extends ProfileActionScriptItem implements ProfileActionScriptConditionInterface {
         
 
@@ -133,9 +135,39 @@ export class BasicProfileActionScriptCondition extends ProfileActionScriptItem i
 
     private profileActionConditionInterfaceVector: BasicArrayList;
 
-public constructor (label: string, node: Node){
-            super(label, node);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const label = args[0];
+            const node = args[1];
+            return [label, node];
+            }
+        
+            if(index === 1) {
+            const label = args[0];
+            return [label];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$BasicProfileActionScriptCondition$0(args[0], args[1]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$BasicProfileActionScriptCondition$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$BasicProfileActionScriptCondition$0(label: string, node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -159,7 +191,7 @@ this.init();
                         
                                     {
                                     
-                        if(actionItemNode!.getNodeName()!.compareTo(GenericProfileActionScriptConditionData.NAME) == 0)
+                        if(jr$scmp(actionItemNode!.getNodeName(), GenericProfileActionScriptConditionData.NAME) == 0)
                         
                                     {
                                     this.addCondition(ProfileActionScriptConditionFactory.getInstance(actionItemNode));
@@ -168,7 +200,7 @@ this.init();
                                     }
                                 
                              else 
-                        if(actionItemNode!.getNodeName()!.compareTo(GenericProfileActionScriptInputData.NAME) == 0)
+                        if(jr$scmp(actionItemNode!.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0)
                         
                                     {
                                     this.addProcessor(ProfileActionScriptInputFactory.getInstance(actionItemNode));
@@ -177,7 +209,7 @@ this.init();
                                     }
                                 
                              else 
-                        if(actionItemNode!.getNodeName()!.compareTo(GenericProfileActionScriptOutputData.NAME) == 0)
+                        if(jr$scmp(actionItemNode!.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0)
                         
                                     {
                                     this.addProcessor(ProfileActionScriptOutputFactory.getInstance(actionItemNode));
@@ -190,9 +222,9 @@ this.init();
                                 
 }
 
-}
 
-
+    }
+    
                 //@Throws(Exception.constructor)
             
     public addProcessorNodes(node: Node){
@@ -210,7 +242,7 @@ this.init();
     let processorActionItemNode: Node = nodeList!.item(index)!;;
     
 
-                        if(processorActionItemNode!.getNodeName()!.compareTo(GenericProfileActionScriptInputData.NAME) == 0)
+                        if(jr$scmp(processorActionItemNode!.getNodeName(), GenericProfileActionScriptInputData.NAME) == 0)
                         
                                     {
                                     this.addProcessor(ProfileActionScriptInputFactory.getInstance(processorActionItemNode));
@@ -219,7 +251,7 @@ this.init();
                                     }
                                 
                              else 
-                        if(processorActionItemNode!.getNodeName()!.compareTo(GenericProfileActionScriptOutputData.NAME) == 0)
+                        if(jr$scmp(processorActionItemNode!.getNodeName(), GenericProfileActionScriptOutputData.NAME) == 0)
                         
                                     {
                                     this.addProcessor(ProfileActionScriptOutputFactory.getInstance(processorActionItemNode));
@@ -232,17 +264,16 @@ this.init();
 }
 
 
-public constructor (label: string){
-            super(label);
-                    
+    private constructor$BasicProfileActionScriptCondition$1(label: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.init();
     
-}
 
-
+    }
+    
     init(){
 this.setProfileActionProcessorInterfaceVector(new BasicArrayListD());
     
@@ -259,16 +290,16 @@ this.getJPopupMenu()!.add(this.getOutputJPopupMenu());
 
     getConditionJPopupMenu(): JMenu{
 
-    let jMenu: JMenu = new JMenu(NEW_CONDITION);;
+    let jMenu: JMenu = new JMenu(ProfileActionScriptItem.NEW_CONDITION);;
     
 
-    let jMenuItemColorAt: JMenuItem = new JMenuItem(NEW_COLOR_AT);;
+    let jMenuItemColorAt: JMenuItem = new JMenuItem(ProfileActionScriptItem.NEW_COLOR_AT);;
     
 
-    let jMenuItemAlways: JMenuItem = new JMenuItem(NEW_ALWAYS);;
+    let jMenuItemAlways: JMenuItem = new JMenuItem(ProfileActionScriptItem.NEW_ALWAYS);;
     
 
-    let jMenuItemTimeInterval: JMenuItem = new JMenuItem(NEW_TIME_INTERVAL);;
+    let jMenuItemTimeInterval: JMenuItem = new JMenuItem(ProfileActionScriptItem.NEW_TIME_INTERVAL);;
     
 jMenuItemColorAt!.addActionListener(this);
     
@@ -293,16 +324,16 @@ jMenu!.add(jMenuItemTimeInterval);
 
     getInputJPopupMenu(): JMenu{
 
-    let jMenu: JMenu = new JMenu(NEW_INPUT);;
+    let jMenu: JMenu = new JMenu(ProfileActionScriptItem.NEW_INPUT);;
     
 
-    let jMenuItemKey: JMenuItem = new JMenuItem(NEW_KEY_INPUT);;
+    let jMenuItemKey: JMenuItem = new JMenuItem(ProfileActionScriptItem.NEW_KEY_INPUT);;
     
 
-    let jMenuItemMouse: JMenuItem = new JMenuItem(NEW_MOUSE_INPUT);;
+    let jMenuItemMouse: JMenuItem = new JMenuItem(ProfileActionScriptItem.NEW_MOUSE_INPUT);;
     
 
-    let jMenuItemJoystick: JMenuItem = new JMenuItem(NEW_JOYSTICK_INPUT);;
+    let jMenuItemJoystick: JMenuItem = new JMenuItem(ProfileActionScriptItem.NEW_JOYSTICK_INPUT);;
     
 jMenuItemKey!.addActionListener(this);
     
@@ -327,10 +358,10 @@ jMenu!.add(jMenuItemJoystick);
 
     getOutputJPopupMenu(): JMenu{
 
-    let jMenu: JMenu = new JMenu(NEW_OUTPUT);;
+    let jMenu: JMenu = new JMenu(ProfileActionScriptItem.NEW_OUTPUT);;
     
 
-    let jMenuItemImage: JMenuItem = new JMenuItem(NEW_IMAGE_OUTPUT);;
+    let jMenuItemImage: JMenuItem = new JMenuItem(ProfileActionScriptItem.NEW_IMAGE_OUTPUT);;
     
 jMenuItemImage!.addActionListener(this);
     
@@ -461,7 +492,7 @@ this.profileActionConditionInterfaceVector= profileActionConditionInterfaceVecto
  try { super.actionPerformed(actionEvent);
     
 
-                        if(actionEvent!.getActionCommand()!.compareTo(DELETE) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.DELETE) == 0)
                         
                                     {
                                     
@@ -482,7 +513,7 @@ JTreeInterfaceFactory.getInstance()!.getJTreeInterface()!.updateJTree();
                                     }
                                 
                              else 
-                        if(actionEvent!.getActionCommand()!.compareTo(NEW_COLOR_AT) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.NEW_COLOR_AT) == 0)
                         
                                     {
                                     this.addCondition(new ColorAtActionScriptCondition());
@@ -493,7 +524,7 @@ this.updateTree();
                                     }
                                 
                              else 
-                        if(actionEvent!.getActionCommand()!.compareTo(NEW_ALWAYS) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.NEW_ALWAYS) == 0)
                         
                                     {
                                     this.addCondition(new AlwaysActionScriptCondition());
@@ -504,7 +535,7 @@ this.updateTree();
                                     }
                                 
                              else 
-                        if(actionEvent!.getActionCommand()!.compareTo(NEW_TIME_INTERVAL) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.NEW_TIME_INTERVAL) == 0)
                         
                                     {
                                     this.addCondition(new TimeIntervalActionScriptCondition());
@@ -515,7 +546,7 @@ this.updateTree();
                                     }
                                 
                              else 
-                        if(actionEvent!.getActionCommand()!.compareTo(NEW_KEY_INPUT) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.NEW_KEY_INPUT) == 0)
                         
                                     {
                                     this.addProcessor(new KeyboardActionScriptInput());
@@ -526,7 +557,7 @@ this.updateTree();
                                     }
                                 
                              else 
-                        if(actionEvent!.getActionCommand()!.compareTo(NEW_MOUSE_INPUT) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.NEW_MOUSE_INPUT) == 0)
                         
                                     {
                                     this.addProcessor(new MouseActionScriptInput());
@@ -537,7 +568,7 @@ this.updateTree();
                                     }
                                 
                              else 
-                        if(actionEvent!.getActionCommand()!.compareTo(NEW_IMAGE_OUTPUT) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.NEW_IMAGE_OUTPUT) == 0)
                         
                                     {
                                     this.addProcessor(new ImageActionScriptOutput());

@@ -67,7 +67,7 @@ public constructor (propertiesHashMap: HashMap<any, any>, pageContext: PageConte
     setObjectConfigFile(value: string){
 this.setObjectConfigFileName(value);
     
-this.setObjectConfigInterface(TransformInfoObjectConfigNoManipulationFactory.getInstance()!.getInstance(this, this.getObjectConfigFilePath()));
+this.setObjectConfigInterface(TransformInfoObjectConfigNoManipulationFactory.getInstance$overload1()!.getInstance$overload2(this, this.getObjectConfigFilePath()));
     
 }
 

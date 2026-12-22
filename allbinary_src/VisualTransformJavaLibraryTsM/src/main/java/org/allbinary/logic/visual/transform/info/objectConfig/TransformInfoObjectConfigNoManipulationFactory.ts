@@ -118,13 +118,13 @@ getInstance(...args: any[]): any {
     let transformInfoObjectConfigData: TransformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()!;;
     
 
-    let data: string = new CryptFileReader(transformInfoObjectConfigData!.UNCRYPTED_EXTENSION, transformInfoObjectConfigData!.getInstance()!.ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)!;;
+    let data: string = new CryptFileReader(transformInfoObjectConfigData!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(objectConfigFileAbPath)!;;
     
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new TransformInfoObjectConfig(transformInfoInterface, DomDocumentHelper.create(data));
+                        return new TransformInfoObjectConfig(transformInfoInterface, DomDocumentHelper.create$overload3(data));
     
  }
  catch (caught: any) {

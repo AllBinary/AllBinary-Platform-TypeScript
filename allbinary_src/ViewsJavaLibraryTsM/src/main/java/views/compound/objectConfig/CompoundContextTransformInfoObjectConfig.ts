@@ -111,42 +111,87 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class CompoundContextTransformInfoObjectConfig extends GenericStoreTransformInfoObjectConfig {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (abeClientInformation: Object, transformInfoInterface: Object){
-            super(abeClientInformation, transformInfoInterface);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-public constructor (abeClientInformation: Object, transformInfoInterface: Object, document: Object){
-            super(abeClientInformation, transformInfoInterface, document);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-this.setDocument(this.generate(this.toXmlDoc()));
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 3 ? 1 : args.length === 4 ? 2 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const abeClientInformation = args[0];
+            const transformInfoInterface = args[1];
+            return [abeClientInformation, transformInfoInterface];
+            }
+        
+            if(index === 1) {
+            const abeClientInformation = args[0];
+            const transformInfoInterface = args[1];
+            const document = args[2];
+            return [abeClientInformation, transformInfoInterface, document];
+            }
+        
+            if(index === 2) {
+            const abeClientInformation = args[0];
+            const transformInfoInterface = args[1];
+            const name = args[2];
+            const type = args[3];
+            return [abeClientInformation, transformInfoInterface, name, type];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$CompoundContextTransformInfoObjectConfig$0(args[0], args[1]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$CompoundContextTransformInfoObjectConfig$1(args[0], args[1], args[2]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$CompoundContextTransformInfoObjectConfig$2(args[0], args[1], args[2], args[3]);
+            
+        }
+        
+    }
     
-}
-
-
-public constructor (abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string){
-            super(abeClientInformation, transformInfoInterface, name, type);
-                    
+    private constructor$CompoundContextTransformInfoObjectConfig$0(abeClientInformation: Object, transformInfoInterface: Object): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-this.setDocument(this.generate(this.toXmlDoc()));
+
+    }
     
-}
+    private constructor$CompoundContextTransformInfoObjectConfig$1(abeClientInformation: Object, transformInfoInterface: Object, document: Object): void {
+        
 
+                            //For kotlin this is before the body of the constructor.
+                    
+this.setDocument(this.generate$overload1(this.toXmlDoc()));
+    
 
+    }
+    
+    private constructor$CompoundContextTransformInfoObjectConfig$2(abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string): void {
+        
+
+                            //For kotlin this is before the body of the constructor.
+                    
+this.setDocument(this.generate$overload1(this.toXmlDoc()));
+    
+
+    }
+    
                 //@Throws(Exception.constructor)
             
     public get(): string{
@@ -171,10 +216,10 @@ stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
 stringBuffer!.append(RootTransformInfoData.NAME);
     
 
-    let rootComponentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(this.abeClientInformation, stringBuffer!.toString(), this.getTransformInfoInterface())!;;
+    let rootComponentInterface: TransformInterface = TransformFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, stringBuffer!.toString(), this.getTransformInfoInterface())!;;
     
 
-    let viewVector: BasicArrayList = this.getTransformDomNodes()!;;
+    let viewVector: BasicArrayList = this.getTransformDomNodes$overload2()!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -211,7 +256,7 @@ stringBuffer!.append(RootTransformInfoData.NAME);
     let templateKey: string = objectConfigTransformInfoDomNode!.getReplaceKey()!;;
     
 
-    let componentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(this.abeClientInformation, objectConfigTransformInfoDomNode!.getTransformInfoInterface()!.getName(), this.getTransformInfoInterface())!;;
+    let componentInterface: TransformInterface = TransformFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, objectConfigTransformInfoDomNode!.getTransformInfoInterface()!.getName(), this.getTransformInfoInterface())!;;
     
 
     let replacementViewString: string = componentInterface!.view()!;;
@@ -286,7 +331,7 @@ rootView= replace.all(rootView);
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("Template: " +String.fromCharCode(...completeTemplateViewBytes).toString(), this, "createInputStream()");
+                                    this.logUtil!.putF("Template: " +jr$bstr(completeTemplateViewBytes)!.toString(), this, "createInputStream()");
     
 
                                     }

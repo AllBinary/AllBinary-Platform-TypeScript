@@ -109,7 +109,7 @@ valueCanBeNull= hashtable.get(keyCanBeNull);
 
     public getKeysAsArray(hashtable: ABHashtable<any, any>): any[]{
 
-    let objectArray: any[] = new Array(hashtable.size());;
+    let objectArray: any[] = new Array(hashtable.size()).fill(null);;
     
 
     let index: number = 0;;

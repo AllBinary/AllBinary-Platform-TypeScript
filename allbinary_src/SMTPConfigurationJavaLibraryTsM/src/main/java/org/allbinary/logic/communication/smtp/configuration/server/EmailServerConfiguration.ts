@@ -80,23 +80,23 @@ export class EmailServerConfiguration
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$EmailServerConfiguration$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$EmailServerConfiguration$1(args[0]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$EmailServerConfiguration$2(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$EmailServerConfiguration$0(): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
@@ -114,7 +114,7 @@ this.setSmtpServer(StringUtil.getInstance()!.EMPTY_STRING);
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$EmailServerConfiguration$1(hashMap: HashMap<any, any>): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
@@ -138,7 +138,7 @@ this.log();
 
     }
     
-    private constructor$2(account: string, password: string, server: string): void {
+    private constructor$EmailServerConfiguration$2(account: string, password: string, server: string): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         

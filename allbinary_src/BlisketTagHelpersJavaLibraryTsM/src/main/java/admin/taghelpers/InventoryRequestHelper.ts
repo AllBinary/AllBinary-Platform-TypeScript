@@ -183,7 +183,7 @@ InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.insert(value
 
     let id: string = dataMappingInterface!.getKey() as string;;
     
-InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.deleteWhere(this.basicItemData!.ID, id);
+InventoryEntityFactory.getInstance()!.getInventoryEntityInstance()!.deleteWhere$overload1(this.basicItemData!.ID, id);
     
 
     let stringBuffer: StringMaker = new StringMaker();;

@@ -104,6 +104,9 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
         import { AbTransformer } from './AbTransformer.js';
 //sameFolderImports - not GWT import - same folder const AbTransformer
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class BasicTransformer extends AbTransformer {
         
 
@@ -156,7 +159,7 @@ outputStream= this.streamUtil!.get(inputStream, outputStream, new Array(16384).f
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORY))
                         
                                     {
-                                    this.logUtil!.putF("Decrypted Template: \n" +String.fromCharCode(...decrypted), this, "setEncryptedTemplateFileAsInputStream(file)");
+                                    this.logUtil!.putF("Decrypted Template: \n" +jr$bstr(decrypted), this, "setEncryptedTemplateFileAsInputStream(file)");
     
 
                                     }
@@ -326,7 +329,7 @@ this.streamUtil!.close(inputStream);
                                     }
                                 
 
-                        if(extension.compareTo(transformInfoTemplateData!.UNCRYPTED_EXTENSION) == 0)
+                        if(jr$scmp(extension, transformInfoTemplateData!.UNCRYPTED_EXTENSION) == 0)
                         
                                     {
                                     
@@ -445,7 +448,7 @@ this.setURIResolver(new BasicUriResolver(transformInfoTemplateData!.UNCRYPTED_EX
                                     }
                                 
                              else 
-                        if(extension.compareTo(transformInfoTemplateData!.ENCRYPTED_EXTENSION) == 0)
+                        if(jr$scmp(extension, transformInfoTemplateData!.ENCRYPTED_EXTENSION) == 0)
                         
                                     {
                                     

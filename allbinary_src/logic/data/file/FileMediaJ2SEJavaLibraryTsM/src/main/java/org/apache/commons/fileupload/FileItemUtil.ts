@@ -54,6 +54,8 @@ type StringMaker<T = any, U = any> = typeof StringMaker extends abstract new (..
 import { FileItem } from './FileItem.js';
 //sameFolderImports - not GWT import - same folder const FileItem
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class FileItemUtil
             extends Object
          {
@@ -90,7 +92,7 @@ getString(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return byteArray;
+                        return jr$bstr(byteArray, undefined, undefined, this.DEFAULT_CHARSET);;
     
 }
 
@@ -102,7 +104,7 @@ getString(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getBytes.toCharArray().slice(0, ).join('');
+                        return jr$bstr(this.getBytes(fileItem), undefined, undefined, this.DEFAULT_CHARSET);;
     
 }
 

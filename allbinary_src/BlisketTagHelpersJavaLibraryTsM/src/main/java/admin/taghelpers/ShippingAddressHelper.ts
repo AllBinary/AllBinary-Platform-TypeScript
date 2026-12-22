@@ -196,7 +196,7 @@ this.streetAddress= new StreetAddress(this.request);
     public create(): string{
 
  try { 
-    let success: string = new ShippingAddressesEntity(this.stringUtil!.EMPTY_STRING).createTable()!;;
+    let success: string = new ShippingAddressesEntity(this.stringUtil!.EMPTY_STRING).createTable$overload1()!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
@@ -354,7 +354,7 @@ this.streetAddress= new StreetAddress(this.request);
  try { 
     let success: string = "Successfully Added Shipping Address";;
     
-ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.add(this.streetAddress);
+ShippingAddressesEntityFactory.getInstance$overload1()!.getInstance$overload2(this.weblisketSession!.getUserName())!.add$overload1(this.streetAddress);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
@@ -406,7 +406,7 @@ ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!
  try { 
     let success: string = "Successfully Updated Shipping Address";;
     
-ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.update(this.streetAddress);
+ShippingAddressesEntityFactory.getInstance$overload1()!.getInstance$overload2(this.weblisketSession!.getUserName())!.update(this.streetAddress);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
@@ -456,7 +456,7 @@ ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!
     setToBillingAddress(): string{
 
  try { 
-    let streetAddress: StreetAddress = BillingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.getDefault()!;;
+    let streetAddress: StreetAddress = BillingAddressesEntityFactory.getInstance$overload1()!.getInstance$overload2(this.weblisketSession!.getUserName())!.getDefault()!;;
     
 
                         if(streetAddress != 
@@ -464,7 +464,7 @@ ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!
                                 )
                         
                                     {
-                                    ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.add(streetAddress);
+                                    ShippingAddressesEntityFactory.getInstance$overload1()!.getInstance$overload2(this.weblisketSession!.getUserName())!.add$overload1(streetAddress);
     
 
                                     }
@@ -520,7 +520,7 @@ ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!
  try { 
     let success: string = "Successfully Removed Shipping Address";;
     
-ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.remove(new Integer(this.streetAddress!.getId()));
+ShippingAddressesEntityFactory.getInstance$overload1()!.getInstance$overload2(this.weblisketSession!.getUserName())!.remove(new Integer(this.streetAddress!.getId()));
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
@@ -572,7 +572,7 @@ ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!
  try { 
     let success: string = "Successfully Set Shipping Address";;
     
-ShippingAddressesEntityFactory.getInstance()!.getInstance(this.weblisketSession!.getUserName())!.setDefault(this.streetAddress!.getId());
+ShippingAddressesEntityFactory.getInstance$overload1()!.getInstance$overload2(this.weblisketSession!.getUserName())!.setDefault(this.streetAddress!.getId());
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))

@@ -117,24 +117,24 @@ export class CssPropertyValues
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$CssPropertyValues$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$CssPropertyValues$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$CssPropertyValues$0(): void {
         this.propertyValueVector= new BasicArrayListD();
     
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$CssPropertyValues$1(node: Node): void {
         
     let indexPropertyValueHashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
     
@@ -169,7 +169,7 @@ this.propertyValueVector= new BasicArrayListD();
     let valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, cssPropertyValueNode!.getChildNodes())!;;
     
 
-    let propertyValue: string = DomNodeHelper.getTextNodeValue(valueNode)!;;
+    let propertyValue: string = DomNodeHelper.getTextNodeValue$overload1(valueNode)!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.STYLE))
@@ -184,7 +184,7 @@ this.propertyValueVector= new BasicArrayListD();
     let indexNode: Node = DomSearchHelper.getNode(DomData.INDEX, cssPropertyValueNode!.getChildNodes())!;;
     
 
-    let indexValue: string = DomNodeHelper.getTextNodeValue(indexNode)!;;
+    let indexValue: string = DomNodeHelper.getTextNodeValue$overload1(indexNode)!;;
     
 indexPropertyValueHashMap!.put(indexValue, propertyValue);
     
@@ -283,7 +283,7 @@ this.logUtil!.putF("CssPropertyValues HashMap: " +hashMap!.toString(), this, "to
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance()!.VALUES, CssPropertyValueData.getInstance()!.NAME, this.propertyValueVector);;
+                        return ModDomHelper.createNameValueIndexNodes$overload2(document, CssPropertyData.getInstance()!.VALUES, CssPropertyValueData.getInstance()!.NAME, this.propertyValueVector);;
     
 }
 

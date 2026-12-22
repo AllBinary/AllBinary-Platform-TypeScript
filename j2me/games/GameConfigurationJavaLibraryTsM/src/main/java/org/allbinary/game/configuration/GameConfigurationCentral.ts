@@ -218,7 +218,7 @@ keyValuePersistance!.loadAll(abeClientInformation);
 
     let value: string = hashtable.get(anyType) as string;;
     
-this.SCALE.setValue(smallIntegerSingletonFactory!.getAt(jr$int(Integer.valueOf(value))));
+this.SCALE.setValue(smallIntegerSingletonFactory!.getAt(jr$int(new Integer(value))));
     
 
                                     }

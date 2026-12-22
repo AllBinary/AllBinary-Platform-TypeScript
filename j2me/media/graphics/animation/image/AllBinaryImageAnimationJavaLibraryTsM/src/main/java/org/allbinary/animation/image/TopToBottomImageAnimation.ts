@@ -63,7 +63,7 @@ function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.Ar
 export class TopToBottomImageAnimation extends ImageSegmentAnimation {
         
 
-    private currentHeight: number;
+    private currentHeight: number= 0;
 
 public constructor (image: Image, sequenceArray: number[], animationBehavior: AnimationBehavior){
             super(image, sequenceArray, animationBehavior);

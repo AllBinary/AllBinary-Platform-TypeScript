@@ -112,7 +112,7 @@ export class InputAutomationBundleActivator
 
  try { this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.START);
     
-this.bundleContext= bundleContext;
+InputAutomationBundleActivator.bundleContext= bundleContext;
     
 InputAutomationBundleActivator.moduleManagementThread= new Thread(new InputAutomationNewBundleRunnable(this));
     
@@ -142,9 +142,9 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.START
                 //@Throws(Exception.constructor)
             
     public registerAsService(){
-OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationConfigurationModuleChangeListener.toString()!);
+OSGIActivatorUtil.registerAsService$overload1(InputAutomationBundleActivator.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationConfigurationModuleChangeListener.toString()!);
     
-OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationRobotChangeListener.toString()!);
+OSGIActivatorUtil.registerAsService$overload1(InputAutomationBundleActivator.getBundleContext(), InputAutomationServiceFactory.getInstance(), InputAutomationRobotChangeListener.toString()!);
     
 }
 
@@ -152,9 +152,9 @@ OSGIActivatorUtil.registerAsService(this.getBundleContext(), InputAutomationServ
                 //@Throws(Exception.constructor)
             
     public useServices(){
-new InputAutomationRobotServiceConsumer(this.getBundleContext()).process();
+new InputAutomationRobotServiceConsumer(InputAutomationBundleActivator.getBundleContext()).process();
     
-new InputAutomationModuleServiceConsumer(this.getBundleContext()).process();
+new InputAutomationModuleServiceConsumer(InputAutomationBundleActivator.getBundleContext()).process();
     
 }
 

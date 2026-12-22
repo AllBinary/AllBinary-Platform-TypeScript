@@ -118,7 +118,7 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
 function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
-function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
+function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); if (value === 0) return jr$d2s(value); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 
@@ -158,7 +158,7 @@ this.shippingMethods= new ShippingMethods(this.abeClientInformation, this.storeF
     let basket: BasketInterface = this.getWeblisketSession()!.getOrder()!.getBasket()!;;
     
 
-    let shippingAddressesEntityInterface: StreetAddressesEntityInterface = ShippingAddressesEntityFactory.getInstance()!.getInstance(this.getWeblisketSession()!.getUserName())!;;
+    let shippingAddressesEntityInterface: StreetAddressesEntityInterface = ShippingAddressesEntityFactory.getInstance$overload1()!.getInstance$overload2(this.getWeblisketSession()!.getUserName())!;;
     
 
     let streetAddress: StreetAddress = shippingAddressesEntityInterface!.getDefault()!;;
@@ -194,7 +194,7 @@ shippingMethodNode!.appendChild(shippingView!.toXmlNode(document));
     let subTotal: Money = basket.getSubTotal()!;;
     
 
-    let taxRate: number = TaxFactory.getInstance()!.getInstance(this.abeClientInformation, this.storeFrontInterface)!.getTaxRate(streetAddress, this.storeFrontInterface)!;;
+    let taxRate: number = TaxFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, this.storeFrontInterface)!.getTaxRate(streetAddress, this.storeFrontInterface)!;;
     
 
     let tax: Money = new Money();;
@@ -202,27 +202,27 @@ shippingMethodNode!.appendChild(shippingView!.toXmlNode(document));
 
     let total: Money = new Money();;
     
-total.add(shippingCost!.toString());
+total.add$overload2(shippingCost!.toString());
     
-total.add(subTotal!.toString());
+total.add$overload2(subTotal!.toString());
     
-tax.add(total.toString());
+tax.add$overload2(total.toString());
     
-tax.multiply(taxRate);
+tax.multiply$overload1(taxRate);
     
-total.add(tax.toString());
+total.add$overload2(tax.toString());
     
-shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.SHIPPINGCOST, shippingCost!.toString()));
+shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, ShippingMethodsData.SHIPPINGCOST, shippingCost!.toString()));
     
-shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.TAXRATE, jr$btext(jr$num(taxRate), jr$num, jr$f2s)));
+shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, ShippingMethodsData.TAXRATE, jr$btext(jr$num(taxRate), jr$num, jr$f2s)));
     
-shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.SUBTOTAL, subTotal!.toString()));
+shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, ShippingMethodsData.SUBTOTAL, subTotal!.toString()));
     
-shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.TAX, tax.toString()));
+shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, ShippingMethodsData.TAX, tax.toString()));
     
-shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodsData.TOTAL, total.toString()));
+shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, ShippingMethodsData.TOTAL, total.toString()));
     
-shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, EntryData.getInstance()!.DEFAULT, this.shippingMethods!.getDefault()!.getName()));
+shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, EntryData.getInstance()!.DEFAULT, this.shippingMethods!.getDefault()!.getName()));
     
 shippingMethodsNode!.appendChild(shippingMethodNode);
     

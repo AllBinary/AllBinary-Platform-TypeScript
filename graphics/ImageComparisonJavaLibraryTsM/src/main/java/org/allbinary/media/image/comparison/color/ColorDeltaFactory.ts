@@ -114,7 +114,7 @@ logUtil!.put(commonStrings!.EXCEPTION, instance, STATIC_BLOCK, e);
             
     public static getInstance(rgb1: number, rgb2: number): ColorDelta{
 
-    let colorDelta: ColorDelta = ColorDeltaFactory.cacheInterface!.get(ColorDelta.getKey(rgb1, rgb2)) as ColorDelta;;
+    let colorDelta: ColorDelta = ColorDeltaFactory.cacheInterface!.get(ColorDelta.getKey$overload2(rgb1, rgb2)) as ColorDelta;;
     
 
                         if(colorDelta == 

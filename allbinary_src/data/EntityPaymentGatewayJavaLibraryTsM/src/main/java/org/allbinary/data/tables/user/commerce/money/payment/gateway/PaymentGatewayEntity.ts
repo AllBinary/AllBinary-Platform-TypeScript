@@ -240,7 +240,7 @@ whereKeyValuePairs!.put(PaymentGatewayData.NAME.toString(), paymentGatewayInterf
 
     let updateHashMap: HashMap<any, any> = new PaymentGatewayEncryptedMapping(paymentGatewayInterface).toHashMap()!;;
     
-super.updateWhere(whereKeyValuePairs, updateHashMap);
+super.updateWhere$overload2(whereKeyValuePairs, updateHashMap);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -508,7 +508,7 @@ whereHashMap!.put(StoreFrontData.getInstance()!.NAME.toString(), storeName);
     
 whereHashMap!.put(PaymentGatewayData.NAME.toString(), paymentType!.getName());
     
-super.deleteWhere(whereHashMap);
+super.deleteWhere$overload2(whereHashMap);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -705,7 +705,11 @@ stringBuffer!.append(this.sqlStrings!.END);
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

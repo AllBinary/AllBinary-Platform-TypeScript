@@ -52,9 +52,9 @@ import { ColorCompositeInterface } from '../../../../org/allbinary/graphics/colo
 export class RectangleFilledAnimation extends Animation implements ColorCompositeInterface {
         
 
-    widthP: number;
+    widthP: number= 0;
 
-    heightP: number;
+    heightP: number= 0;
 
 public constructor (width: number, height: number, basicColor: BasicColor){
 

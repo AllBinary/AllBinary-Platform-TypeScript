@@ -152,7 +152,7 @@ import { RaceTrackGeographicMapCellTypeFactory } from '../../../../../org/allbin
 export class BuildingRTSFormInput extends RTSFormInput {
         
 
-    private isUnitProducer: boolean;
+    private isUnitProducer: boolean= false;
 
     private readonly buildOnPathGameNotificationEvent: GameNotificationEvent;
 

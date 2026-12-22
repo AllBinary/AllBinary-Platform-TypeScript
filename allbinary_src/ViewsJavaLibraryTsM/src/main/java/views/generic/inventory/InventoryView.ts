@@ -138,7 +138,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
     let itemVector: BasicArrayList = inventoryEntityInterface!.getItems(StoreFrontFactory.getInstance(this.getTransformInfoInterface()!.getStoreName()))!;;
     
-inventoryNode!.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(new Integer(itemVector!.size())), jr$int, null)));
+inventoryNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, SearchData.TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jr$btext(jr$int(new Integer(itemVector!.size())), jr$int, null)));
     
 
     let size: number = itemVector!.size()!;;

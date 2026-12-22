@@ -54,6 +54,8 @@ import { StoreValidationTransformTag } from '../../../tags/StoreValidationTransf
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class PaymentTag extends StoreValidationTransformTag {
         
 
@@ -78,21 +80,21 @@ this.setObjectFile("views.generic.payment.ValidationView");
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(PaymentData.VIEW) == 0 || this.getCommand()!.compareTo(PaymentData.CHANGE) == 0 || this.getCommand()!.compareTo(PaymentData.ADDNEW) == 0)
+                        if(jr$scmp(this.getCommand(), PaymentData.VIEW) == 0 || jr$scmp(this.getCommand(), PaymentData.CHANGE) == 0 || jr$scmp(this.getCommand(), PaymentData.ADDNEW) == 0)
                         
                                     {
                                     
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.INSERT) == 0)
                         
                                     {
                                     
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.DELETE) == 0)
                         
                                     {
                                     
@@ -105,7 +107,7 @@ this.setObjectFile("views.generic.payment.ValidationView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(PaymentData.SELECT) == 0)
+                        if(jr$scmp(this.getCommand(), PaymentData.SELECT) == 0)
                         
                                     {
                                     

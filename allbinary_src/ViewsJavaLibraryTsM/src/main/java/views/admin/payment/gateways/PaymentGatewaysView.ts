@@ -140,7 +140,7 @@ this.paymentGatewayVector= gatewayVector;
 hashMap!.put(EntryData.getInstance()!.DEFAULT, PaymentTypeUtil.getInstance()!.getDefault(storeName)!.getBasicPaymentType()!.getName());
     
 
-    let paymentGatewayNode: Node = ModDomHelper.createNodeWithValueNodes(document, PaymentGatewayData.NAME.toString(), hashMap)!;;
+    let paymentGatewayNode: Node = ModDomHelper.createNodeWithValueNodes$overload1(document, PaymentGatewayData.NAME.toString(), hashMap)!;;
     
 paymentGatewaysNode!.appendChild(paymentGatewayNode);
     

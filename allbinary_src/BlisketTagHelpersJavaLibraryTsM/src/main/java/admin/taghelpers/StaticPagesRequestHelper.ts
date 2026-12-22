@@ -192,7 +192,7 @@ this.searchParams= new SearchParams(this.request);
     let adminEmailSubject: string = "Generated Static Pages Email Notification";;
     
 
-    let adminEmailTextBody: string = "Generated static pages for store: " +this.storeName;;
+    let adminEmailTextBody: string = "Generated static pages for store: " +(this.storeName ?? null);;
     
 
     let adminBasicEmailInfo: BasicEmailInfo = new AdminEmailInfo(adminEmailSubject, adminEmailTextBody) as BasicEmailInfo;;
@@ -207,10 +207,10 @@ this.searchParams= new SearchParams(this.request);
     let adminEmailInfo: EmailInfo = new EmailInfo(adminBasicEmailInfo);;
     
 
-    let adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, UserEmailEventNameData.STOREGENERATINGSTATICPAGES)!;;
+    let adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, UserEmailEventNameData.STOREGENERATINGSTATICPAGES)!;;
     
 
-    let storeAdminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(UserEmailEventNameData.STOREGENERATINGSTATICPAGES, this.abeClientInformation, storeFrontInterface)!;;
+    let storeAdminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(UserEmailEventNameData.STOREGENERATINGSTATICPAGES, this.abeClientInformation, storeFrontInterface)!;;
     
 storeAdminUserEmailEventHandler!.receiveEmailInfo(UserEmailEventNameData.STOREGENERATINGSTATICPAGES, storeAdminEmailInfo);
     
@@ -307,7 +307,7 @@ this.email();
 
     let toAbPath: AbPath = new AbPath(URLGLOBALS.getWebappPath() +storeFrontInterface!.getName() +AbPathData.getInstance()!.SEPARATOR +storeFrontInterface!.getStaticPath(), StringUtil.getInstance()!.EMPTY_STRING);;
     
-FileUtil.getInstance()!.copy(fromAbPath, toAbPath);
+FileUtil.getInstance()!.copy$overload2(fromAbPath, toAbPath);
     
 
     let success: string = "Made Public";;

@@ -59,17 +59,17 @@ export class ColorRange
          implements ColorRangeInterface {
         
 
-    private minRed: number;
+    private minRed: number= 0;
 
-    private maxRed: number;
+    private maxRed: number= 0;
 
-    private minGreen: number;
+    private minGreen: number= 0;
 
-    private maxGreen: number;
+    private maxGreen: number= 0;
 
-    private minBlue: number;
+    private minBlue: number= 0;
 
-    private maxBlue: number;
+    private maxBlue: number= 0;
 
 public constructor (){
 

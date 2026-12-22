@@ -136,6 +136,7 @@ this.scaleProperties= scaleProperties;
     
 this.NULL_INDEX_ANIMATION= NullRotationAnimationFactory.getFactoryInstance()!.getInstance(0) as IndexedAnimation;
     
+var outer$LazyImageRotationAnimation: any = this;
 
 //inner=true member= isStatic=
 class ActualRotationAnimation extends RotationAnimation {

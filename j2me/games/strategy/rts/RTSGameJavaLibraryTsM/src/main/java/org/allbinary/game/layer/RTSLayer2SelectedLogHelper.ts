@@ -118,13 +118,21 @@ this.logUtil!.putF(new StringMaker().append(pathFindingLayerInterface!.getName()
 }
 
 
-    public buildingLeft(pathFindingLayerInterface: PathFindingLayerInterface){
+ buildingLeft(...args: any[]): any {
+    if (args.length === 1) return this.buildingLeft$overload1(args[0]);
+    return (super.buildingLeft as any)(...args); }
+
+    public buildingLeft$overload1(pathFindingLayerInterface: PathFindingLayerInterface){
 this.logUtil!.putF(new StringMaker().append(pathFindingLayerInterface!.getName())!.append(" Building Left")!.toString(), this, this.BUILDING_CHASE);
     
 }
 
 
-    public buildingRight(pathFindingLayerInterface: PathFindingLayerInterface){
+ buildingRight(...args: any[]): any {
+    if (args.length === 1) return this.buildingRight$overload1(args[0]);
+    return (super.buildingRight as any)(...args); }
+
+    public buildingRight$overload1(pathFindingLayerInterface: PathFindingLayerInterface){
 this.logUtil!.putF(new StringMaker().append(pathFindingLayerInterface!.getName())!.append(" Building Right")!.toString(), this, this.BUILDING_CHASE);
     
 }

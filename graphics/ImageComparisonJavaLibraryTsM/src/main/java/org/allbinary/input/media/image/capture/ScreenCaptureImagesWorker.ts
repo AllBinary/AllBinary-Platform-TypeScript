@@ -85,7 +85,7 @@ function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 900
 export class ScreenCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface {
         
 
-    private static index: number;
+    private static index: number= 0;
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 

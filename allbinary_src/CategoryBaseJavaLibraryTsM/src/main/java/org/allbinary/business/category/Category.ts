@@ -108,6 +108,7 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
 
 function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class Category
             extends Object
@@ -135,23 +136,23 @@ export class Category
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$Category$0(args[0]);
             
         }
         else if(args.length === 2) {
             
-            this.constructor$1(args[0], args[1]);
+            this.constructor$Category$1(args[0], args[1]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$Category$2(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
+    private constructor$Category$0(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
                         
@@ -170,7 +171,7 @@ this.log();
 
     }
     
-    private constructor$1(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: number): void {
+    private constructor$Category$1(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: number): void {
         this.categoryPropertiesInterface= categoryPropertiesFactoryInterface!.getInstance();
     
 this.categoryHierarchyInterface= new CategoryHierarchy(this, this, level) as CategoryHierarchyInterface;
@@ -180,7 +181,7 @@ this.log();
 
     }
     
-    private constructor$2(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
+    private constructor$Category$2(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
         this.categoryPropertiesInterface= categoryPropertiesFactoryInterface!.getInstance() as CategoryPropertiesInterface;
     
 this.categoryHierarchyInterface= new CategoryHierarchy(rootCategoryInterface, parentCategoryInterface) as CategoryHierarchyInterface;
@@ -356,7 +357,7 @@ this.typeVector!.add(this.CATEGORY);
     let currentCategoryInterface: CategoryInterface = anyType as CategoryInterface;;
     
 
-                        if(currentCategoryInterface!.getProperties()!.getValue()!.compareTo(categoryInterface!.getProperties()!.getValue()) == 0)
+                        if(jr$scmp(currentCategoryInterface!.getProperties()!.getValue(), categoryInterface!.getProperties()!.getValue()) == 0)
                         
                                     {
                                     removalVector!.add(currentCategoryInterface);
@@ -437,7 +438,7 @@ this.childCategoryVector!.remove(objectIndex);
     let categoryPropertiesInterface: CategoryPropertiesInterface = anyType as CategoryPropertiesInterface;;
     
 
-                        if(categoryInterface!.getProperties()!.getValue()!.compareTo(categoryPropertiesInterface!.getValue()) == 0)
+                        if(jr$scmp(categoryInterface!.getProperties()!.getValue(), categoryPropertiesInterface!.getValue()) == 0)
                         
                                     {
                                     removalVector!.add(categoryPropertiesInterface);
@@ -464,7 +465,7 @@ break;
     let categoryPropertiesInterface: CategoryPropertiesInterface = existingCategoryInterface!.getProperties()!;;
     
 
-                        if(categoryInterface!.getProperties()!.getValue()!.compareTo(categoryPropertiesInterface!.getValue()) == 0)
+                        if(jr$scmp(categoryInterface!.getProperties()!.getValue(), categoryPropertiesInterface!.getValue()) == 0)
                         
                                     {
                                     removalVector!.add(existingCategoryInterface);

@@ -80,7 +80,7 @@ list.add(commonFileStrings!.JAVA);
     let filePath: string = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java";;
     
 
-    let result: boolean = jr$bool(new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(list).visit(AbFile.createAbFileFromRawPath(filePath)));;
+    let result: boolean = jr$bool(new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(list).visit$overload2(AbFile.createAbFileFromRawPath(filePath)));;
     
 console.log(filePath +" is Tracked: " +result);
     
@@ -91,11 +91,41 @@ console.log(filePath +" is Tracked: " +result);
 
     private readonly gitProcessHelper: GitProcessHelper = GitProcessHelper.getInstance()!;
 
-    private readonly includesString: string;
+    private includesString: string;
 
-public constructor (filterStringBasicArrayList: BasicArrayList){
-            super(filterStringBasicArrayList);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 2 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const filterStringBasicArrayList = args[0];
+            return [filterStringBasicArrayList];
+            }
+        
+            if(index === 1) {
+            const filterStringBasicArrayList = args[0];
+            const includesString = args[1];
+            return [filterStringBasicArrayList];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor$1(args[0], args[1]);
+            
+        }
+        
+    }
+    
+    private constructor$DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor$0(filterStringBasicArrayList: BasicArrayList): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -103,29 +133,21 @@ this.includesString=
                                         null
                                     ;
     
-}
 
-
-public constructor (filterStringBasicArrayList: BasicArrayList, includesString: string){
-            super(filterStringBasicArrayList);
-                    
+    }
+    
+    private constructor$DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor$1(filterStringBasicArrayList: BasicArrayList, includesString: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.includesString= includesString;
     
-}
 
-visit(...args: any[]): any {
-   
-   
-    if (args.length === 2 && typeof args[1] === 'string') return this.visit$overload2(args[0], args[1]);
-   
-    if (args.length === 1) return this.visit$overload1(args[0]);
-   
-   throw new TypeError('No matching overload: visit'); }
-  
-    public visit$overload1(file: AbFile): Boolean{
+    }
+    
+ 
+    public visit$overload2(file: AbFile): Boolean{
 
                         if(file.isDirectory())
                         
@@ -149,7 +171,7 @@ visit(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.visit(file);;
+                        return super.visit$overload2(file);;
     
 
                                     }
@@ -167,20 +189,21 @@ visit(...args: any[]): any {
 }
 
 
-    public visit$overload2(file: AbFile, fileNameString: string): Boolean{
+ 
+    public visit$overload3(file: AbFile, fileNameString: string): Boolean{
 
     let filePath: string = file.getPath()!;;
     
 
-                        if(jr$bool(super.visit(file, fileNameString)))
+                        if(jr$bool(super.visit$overload3(file, fileNameString)))
                         
                                     {
                                     
-                        if(!(filePath!.contains(this.trackedStrings!.APPLICATION) || filePath!.contains(this.trackedStrings!.APP) || filePath!.contains(this.trackedStrings!.HTML_TEMP)))
+                        if(!(filePath!.includes(this.trackedStrings!.APPLICATION) || filePath!.includes(this.trackedStrings!.APP) || filePath!.includes(this.trackedStrings!.HTML_TEMP)))
                         
                                     {
                                     
-                        if(!(filePath!.contains(this.trackedStrings!.TARGET_PATH_WINDOWS) || filePath!.contains(this.trackedStrings!.TARGET_PATH_UNIX)))
+                        if(!(filePath!.includes(this.trackedStrings!.TARGET_PATH_WINDOWS) || filePath!.includes(this.trackedStrings!.TARGET_PATH_UNIX)))
                         
                                     {
                                     

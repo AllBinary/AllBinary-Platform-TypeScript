@@ -50,26 +50,26 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 export class DirectoryOrIncludeFileExtensionBooleanFileVisitor extends IncludeFileExtensionsBooleanFileVisitor {
         
 
-    private readonly includesString: string;
+    private includesString: string;
 
     public constructor(...args: any[]) {
         if(args.length === 1) {
             const filterStringBasicArrayList = args[0];
             super(filterStringBasicArrayList);
-            this.constructor$0(filterStringBasicArrayList);
+            this.constructor$DirectoryOrIncludeFileExtensionBooleanFileVisitor$0(filterStringBasicArrayList);
             
         }
         else if(args.length === 2) {
             const filterStringBasicArrayList = args[0];
             const includesString = args[1];
             super(filterStringBasicArrayList);
-            this.constructor$1(filterStringBasicArrayList, includesString);
+            this.constructor$DirectoryOrIncludeFileExtensionBooleanFileVisitor$1(filterStringBasicArrayList, includesString);
             
         }
         
     }
     
-    private constructor$0(filterStringBasicArrayList: BasicArrayList): void {
+    private constructor$DirectoryOrIncludeFileExtensionBooleanFileVisitor$0(filterStringBasicArrayList: BasicArrayList): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -81,7 +81,7 @@ this.includesString=
 
     }
     
-    private constructor$1(filterStringBasicArrayList: BasicArrayList, includesString: string): void {
+    private constructor$DirectoryOrIncludeFileExtensionBooleanFileVisitor$1(filterStringBasicArrayList: BasicArrayList, includesString: string): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -91,7 +91,8 @@ this.includesString= includesString;
 
     }
     
-    public visit(file: AbFile): Boolean{
+ 
+    public visit$overload2(file: AbFile): Boolean{
 
                         if(file.isDirectory())
                         
@@ -115,7 +116,7 @@ this.includesString= includesString;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.visit(file);;
+                        return super.visit$overload2(file);;
     
 
                                     }

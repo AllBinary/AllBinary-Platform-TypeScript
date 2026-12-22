@@ -60,7 +60,7 @@ export class HealthBarAnimation extends Animation {
 
     thickness: number= 0;
 
-    private location: number;
+    private location: number= 0;
 
     allbinaryLayer: AllBinaryLayer;
 

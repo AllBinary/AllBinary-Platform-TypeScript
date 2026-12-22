@@ -181,6 +181,7 @@ function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'n
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class OrderHistoryEntity extends AbSqlBean implements OrderHistoryEntityInterface {
         
@@ -241,7 +242,7 @@ insert(...args: any[]): any {
     let subTotal: Money = basketInterface!.getSubTotal()!;;
     
 
-    let taxRate: number = TaxFactory.getInstance()!.getInstance(abeClientInformation, storeFrontInterface)!.getTaxRate(shippingAddress, storeFrontInterface)!;;
+    let taxRate: number = TaxFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, storeFrontInterface)!.getTaxRate(shippingAddress, storeFrontInterface)!;;
     
 
     let tax: Money = new Money();;
@@ -249,15 +250,15 @@ insert(...args: any[]): any {
 
     let total: Money = new Money();;
     
-total.add(shippingCost!.toString());
+total.add$overload2(shippingCost!.toString());
     
-total.add(subTotal!.toString());
+total.add$overload2(subTotal!.toString());
     
-tax.add(total.toString());
+tax.add$overload2(total.toString());
     
-tax.multiply(taxRate);
+tax.multiply$overload1(taxRate);
     
-total.add(tax.toString());
+total.add$overload2(tax.toString());
     
 
     let empty: string = StringUtil.getInstance()!.EMPTY_STRING;;
@@ -421,7 +422,7 @@ vector.add(order.getStoreComments());
     
 vector.add(order.getStoreCancelComments());
     
-this.insert(vector);
+this.insert$overload2(vector);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -501,7 +502,7 @@ this.insert(vector);
 updateHashMap!.put(OrderHistoryData.STATUS, status);
     
 
-                        if(status.compareTo(OrderHistoryData.CANCELLED) == 0)
+                        if(jr$scmp(status, OrderHistoryData.CANCELLED) == 0)
                         
                                     {
                                     updateHashMap!.put(OrderHistoryData.CANCELDATE, time);
@@ -510,7 +511,7 @@ updateHashMap!.put(OrderHistoryData.STATUS, status);
                                     }
                                 
                              else 
-                        if(status.compareTo(OrderHistoryData.SHIPPED) == 0)
+                        if(jr$scmp(status, OrderHistoryData.SHIPPED) == 0)
                         
                                     {
                                     updateHashMap!.put(OrderHistoryData.SHIPPEDDATE, time);
@@ -518,7 +519,7 @@ updateHashMap!.put(OrderHistoryData.STATUS, status);
 
                                     }
                                 
-super.updateWhere(OrderData.ID, orderId, updateHashMap);
+super.updateWhere$overload1(OrderData.ID, orderId, updateHashMap);
     
  }
  catch (caught: any) {
@@ -556,7 +557,7 @@ updateHashMap!.put(PaymentData.METHOD, paymentMethod);
     
 updateHashMap!.put(OrderHistoryData.TRANSDATE, time);
     
-super.updateWhere(OrderData.ID, orderId, updateHashMap);
+super.updateWhere$overload1(OrderData.ID, orderId, updateHashMap);
     
  }
  catch (caught: any) {
@@ -591,7 +592,7 @@ super.updateWhere(OrderData.ID, orderId, updateHashMap);
 whereHashMap!.put(StoreFrontData.getInstance()!.NAME, storeFrontInterface!.getName());
     
 
-    let orderHashMapVector: BasicArrayList = super.getRows(whereHashMap)!;;
+    let orderHashMapVector: BasicArrayList = super.getRows$overload1(whereHashMap)!;;
     
 
     let size: number = orderHashMapVector!.size()!;;
@@ -644,7 +645,7 @@ getOrders(...args: any[]): any {
 whereHashMap!.put(UserData.USERNAME, userName);
     
 
-    let orderHashMapVector: BasicArrayList = super.getRows(whereHashMap)!;;
+    let orderHashMapVector: BasicArrayList = super.getRows$overload1(whereHashMap)!;;
     
 
     let size: number = orderHashMapVector!.size()!;;
@@ -687,7 +688,7 @@ orderReviewVector!.add(orderReview);
 whereHashMap!.put(OrderHistoryData.STATUS, status);
     
 
-    let orderHashMapVector: BasicArrayList = super.getRowsWhereBetween(whereHashMap, OrderHistoryData.ORDERDATE, fromDate, toDate)!;;
+    let orderHashMapVector: BasicArrayList = super.getRowsWhereBetween$overload1(whereHashMap, OrderHistoryData.ORDERDATE, fromDate, toDate)!;;
     
 
     let size: number = orderHashMapVector!.size()!;;
@@ -725,7 +726,7 @@ orderReviewVector!.add(orderReview);
     let orderReviewVector: BasicArrayList = new BasicArrayListD();;
     
 
-    let orderHashMapVector: BasicArrayList = super.getRowsWhereBetween(OrderHistoryData.ORDERDATE, fromDate, toDate)!;;
+    let orderHashMapVector: BasicArrayList = super.getRowsWhereBetween$overload2(OrderHistoryData.ORDERDATE, fromDate, toDate)!;;
     
 
     let size: number = orderHashMapVector!.size()!;;
@@ -974,7 +975,11 @@ stringBuffer!.append(") )");
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 
@@ -998,7 +1003,7 @@ stringBuffer!.append(") )");
             
     public update(whereHashMap: HashMap<any, any>, orderHashMap: HashMap<any, any>){
 
- try { this.updateWhere(whereHashMap, orderHashMap);
+ try { this.updateWhere$overload2(whereHashMap, orderHashMap);
     
  }
  catch (caught: any) {

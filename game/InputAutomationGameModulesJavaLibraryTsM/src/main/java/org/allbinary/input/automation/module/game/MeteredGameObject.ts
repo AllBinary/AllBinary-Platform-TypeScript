@@ -95,7 +95,7 @@ export class MeteredGameObject
 public constructor (bufferedImage: BufferedImage[], minX: Integer, maxX: Integer, y: Integer){
 
             super();
-        this.setRatios(new Array(bufferedImage!.length));
+        this.setRatios(new Array(bufferedImage!.length).fill(null));
     
 this.setMinX(minX);
     

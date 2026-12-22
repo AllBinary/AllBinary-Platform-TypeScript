@@ -338,7 +338,7 @@ this.getSimpleTiledLayer()!.moveDXY(dx, dy);
 
 
     public paint(graphics: Graphics){
-this.paintSimpleTiledLayer!.paint(graphics, this.currentlyVisibleCellPositions);
+this.paintSimpleTiledLayer!.paint$overload1(graphics, this.currentlyVisibleCellPositions);
     
 }
 

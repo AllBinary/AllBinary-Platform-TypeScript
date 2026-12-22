@@ -102,6 +102,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class UserNameOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface, DomNodeInterface {
         
 
@@ -199,7 +202,7 @@ this.addDomNodeInterface(this as DomNodeInterface);
     let orderHistoryEntity: OrderHistoryEntity = new OrderHistoryEntity();;
     
 
-    let orderReviewVector: BasicArrayList = orderHistoryEntity!.getOrders(this.userName)!;;
+    let orderReviewVector: BasicArrayList = orderHistoryEntity!.getOrders$overload1(this.userName)!;;
     
 
     let size: number = orderReviewVector!.size()!;;
@@ -233,17 +236,17 @@ node.appendChild(orderHistory!.toXmlNode(document));
 
                                     }
                                 
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.CANCELLEDNAME, OrderHistoryData.CANCELLED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.CANCELLEDNAME, OrderHistoryData.CANCELLED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PARTIALLYSHIPPEDNAME, OrderHistoryData.PARTIALLYSHIPPED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PARTIALLYSHIPPEDNAME, OrderHistoryData.PARTIALLYSHIPPED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.SHIPPEDNAME, OrderHistoryData.SHIPPED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.SHIPPEDNAME, OrderHistoryData.SHIPPED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW));
     
 
 
@@ -289,7 +292,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, 
                                     }
                                 
 
-                        if(UserName.getInstance()!.isValid(this.userName) == true)
+                        if(jr$bool(UserName.getInstance()!.isValid$overload2(this.userName)) == true)
                         
                                     {
                                     
@@ -342,7 +345,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, 
                         return "No User Name Specified<br />";
     
 
-                        if(UserName.getInstance()!.isValid(this.userName) == false)
+                        if(jr$bool(UserName.getInstance()!.isValid$overload2(this.userName)) == false)
                         
                                     {
                                     

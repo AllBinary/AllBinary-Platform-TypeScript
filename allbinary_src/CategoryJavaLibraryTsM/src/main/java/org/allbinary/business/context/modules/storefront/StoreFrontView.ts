@@ -126,7 +126,7 @@ hashMap!.put(storeFrontData!.CURRENTHOSTNAMEPATH, this.storeFrontInterface!.getC
 hashMap!.put(BasketData.NAME, this.storeFrontInterface!.getBasketName());
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, storeFrontData!.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, storeFrontData!.NAME, hashMap)!;;
     
 
 

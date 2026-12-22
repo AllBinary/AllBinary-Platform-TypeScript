@@ -79,22 +79,22 @@ export class InitDb
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$InitDb$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$InitDb$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$InitDb$0(): void {
         
     }
     
-    private constructor$1(dbConnectionInfo: DbConnectionInfo): void {
+    private constructor$InitDb$1(dbConnectionInfo: DbConnectionInfo): void {
         
     }
     

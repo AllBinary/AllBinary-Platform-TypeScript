@@ -69,7 +69,7 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
-function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
+function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); if (value === 0) return jr$d2s(value); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
 const jr$fround = globalThis.Math.fround;
 const jr$imul = globalThis.Math.imul;
 
@@ -90,9 +90,9 @@ export class ImageComparisonSearch
 
     public pixelsIgnored: number= 0;
 
-    public imageHeight: number;
+    public imageHeight: number= 0;
 
-    public imageWidth: number;
+    public imageWidth: number= 0;
 
     private tolerance: number= 0;
 
@@ -107,7 +107,7 @@ public constructor (bufferedImage: BufferedImage, bufferedImage2: BufferedImage,
             super();
         this.nonMatchingPixelVector= new BasicArrayListD();
     
-this.setBufferedImages(new Array(2));
+this.setBufferedImages(new Array(2).fill(null));
     
 this.getBufferedImages()[0]= bufferedImage;
     
@@ -189,7 +189,7 @@ this.logUtil!.putF("2: " +imageUtil!.toString(bufferedImage2), this, this.common
                         if(this.matchingPercent ==   -1)
                         
                                     {
-                                    this.matchingPercent= jr$fround(jr$fround(this.pixelsThatMatch) /(jr$imul(this.imageWidth, this.imageHeight)));
+                                    this.matchingPercent= jr$fround(jr$fround(this.pixelsThatMatch) /jr$fround(jr$imul(this.imageWidth, this.imageHeight)));
     
 
                                     }

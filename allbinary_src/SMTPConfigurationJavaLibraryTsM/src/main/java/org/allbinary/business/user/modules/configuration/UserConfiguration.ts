@@ -73,18 +73,18 @@ export class UserConfiguration
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$UserConfiguration$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$UserConfiguration$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$UserConfiguration$0(): void {
         this.userEmailConfigurationInterface= new UserEmailConfiguration() as UserEmailConfigurationInterface;
     
 this.timeCreated= new TimeCreated(0);
@@ -94,7 +94,7 @@ this.timeLastModified= new TimeLastModified(0);
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$UserConfiguration$1(hashMap: HashMap<any, any>): void {
         this.userEmailConfigurationInterface= new UserEmailConfiguration(hashMap) as UserEmailConfigurationInterface;
     
 this.timeCreated= new TimeCreated(hashMap!.get(EntryData.getInstance()!.TIMECREATED) as string);

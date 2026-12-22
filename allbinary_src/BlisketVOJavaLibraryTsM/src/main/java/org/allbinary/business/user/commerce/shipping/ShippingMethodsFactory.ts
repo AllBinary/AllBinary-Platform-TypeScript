@@ -119,6 +119,8 @@ import { NodeList } from '../../../../../../org/w3c/dom/NodeList.js';
 import { ShippingMethodData } from './ShippingMethodData.js';
 //sameFolderImports - not GWT import - same folder const ShippingMethodData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class ShippingMethodsFactory
             extends Object
          {
@@ -180,12 +182,12 @@ stringBuffer!.append(sep);
 stringBuffer!.append(ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING);
     
 
-    let abPath: AbPath = new AbPath(stringBuffer!.toString(), this.SHIPPINGMETHODSFILENAME) as AbPath;;
+    let abPath: AbPath = new AbPath(stringBuffer!.toString(), ShippingMethodsFactory.SHIPPINGMETHODSFILENAME) as AbPath;;
     
 
     let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(abPath)!;;
     
-this.document= DomDocumentHelper.create(data);
+this.document= DomDocumentHelper.create$overload3(data);
     
 this.shippingVector= new BasicArrayListD();
     
@@ -212,10 +214,10 @@ this.shippingVector= new BasicArrayListD();
     let classNameNode: Node = DomSearchHelper.getNode(DynamicObjectData.NAME, shippingMethodNameNode!.getChildNodes())!;;
     
 
-    let shippingMethodClassName: string = DomNodeHelper.getTextNodeValue(classNameNode)!;;
+    let shippingMethodClassName: string = DomNodeHelper.getTextNodeValue$overload1(classNameNode)!;;
     
 
-    let shippingMethodInterface: ShippingInterface = AbeFactory.getInstance()!.getInstance(abeClientInformation, shippingMethodClassName) as ShippingInterface;;
+    let shippingMethodInterface: ShippingInterface = AbeFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, shippingMethodClassName) as ShippingInterface;;
     
 this.shippingVector!.add(shippingMethodInterface);
     
@@ -223,12 +225,12 @@ this.shippingVector!.add(shippingMethodInterface);
     let defaultShippingMethodNameNode: Node = DomSearchHelper.getNode(ShippingMethodData.DEFAULT, shippingMethodNameNode!.getChildNodes())!;;
     
 
-    let defaultShippingMethodNameNodeValue: string = DomNodeHelper.getTextNodeValue(defaultShippingMethodNameNode)!;;
+    let defaultShippingMethodNameNodeValue: string = DomNodeHelper.getTextNodeValue$overload1(defaultShippingMethodNameNode)!;;
     
 
                         if(defaultShippingMethodNameNodeValue != 
                                     null
-                                 && defaultShippingMethodNameNodeValue!.compareTo(ShippingMethodData.DEFAULT) == 0)
+                                 && jr$scmp(defaultShippingMethodNameNodeValue, ShippingMethodData.DEFAULT) == 0)
                         this.defaultShippingMethodInterface= shippingMethodInterface
 }
 

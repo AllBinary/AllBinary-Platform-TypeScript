@@ -172,6 +172,7 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class ProductListing
             extends Object
@@ -286,7 +287,7 @@ newFile!.createNewFile();
                         
                                     {
                                     
-    let idOutData: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(newFile)!;;
+    let idOutData: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(newFile)!;;
     
 idOutData!.writeBytes(data);
     
@@ -410,7 +411,7 @@ stringBuffer!.append(InputOutputTypeData.getInstance()!.DEFAULT);
     let file: string = stringBuffer!.toString()!;;
     
 
-                        if(!this.directory.create(staticPath))
+                        if(!this.directory.create$overload1(staticPath))
                         
                                     {
                                     
@@ -618,12 +619,12 @@ stringBuffer!.append(this.INVENTORY);
                         
                                     {
                                     
-                        if(storeName!.compareTo(GLOBALS2.GENERATEALLSTORES) != 0)
+                        if(jr$scmp(storeName, GLOBALS2.GENERATEALLSTORES) != 0)
                         
                                     {
                                     this.searchRequest!.setStoreFront(this.storeFronts!.getStoreFrontInterface(storeName));
     
-stringBuffer!.append(this.generateAll());
+stringBuffer!.append(this.generateAll$overload1());
     
 stringBuffer!.append("<br />");
     
@@ -648,7 +649,7 @@ storeName= storeFrontVector!.get(index) as string;
     
 this.searchRequest!.setStoreFront(this.storeFronts!.getStoreFrontInterface(storeName));
     
-stringBuffer!.append(this.generateAll());
+stringBuffer!.append(this.generateAll$overload1());
     
 stringBuffer!.append("<br />");
     

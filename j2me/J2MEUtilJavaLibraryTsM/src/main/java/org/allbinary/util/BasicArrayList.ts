@@ -48,6 +48,9 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
 const ArrayUtil = globalThis.org.allbinary.util.ArrayUtil;
 //not plain js - same folder import { BasicArrayListS } 
 const BasicArrayListS = globalThis.org.allbinary.util.BasicArrayListS;
+
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
+function jr$null(): never { throw new TypeError('null'); }
 //This is a very fast and simple resizable list.
 export class BasicArrayList
             extends Object
@@ -230,7 +233,7 @@ this.objectArray[--this.currentIndex]=
     let index: number = 0;index < this.currentIndex; index++)
         {
 
-                        if(anyType == this.objectArray[index] || (anyType === this.objectArray[index]))
+                        if(anyType == this.objectArray[index] || jr$eq(anyType, this.objectArray[index]))
                         
                                     {
                                     
@@ -458,7 +461,7 @@ this.objectArray= this.arrayUtil!.copyOf(this.objectArray, newCapacity);
     let i: number = 0;i < this.currentIndex; i++)
         {
 
-                        if((anyType === this.objectArray[i]))
+                        if(jr$eq(anyType, this.objectArray[i]))
                         
                                     {
                                     
@@ -527,7 +530,7 @@ this.objectArray= this.arrayUtil!.copyOf(this.objectArray, newCapacity);
     let i: number = this.currentIndex -1 | 0;i >= 0; i--)
         {
 
-                        if((anyType === this.objectArray[i]))
+                        if(jr$eq(anyType, this.objectArray[i]))
                         
                                     {
                                     

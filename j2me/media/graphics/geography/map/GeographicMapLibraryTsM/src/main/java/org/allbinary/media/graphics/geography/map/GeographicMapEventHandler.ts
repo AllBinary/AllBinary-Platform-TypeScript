@@ -111,7 +111,11 @@ super.removeListener(eventListenerInterface);
 }
 
 
-    public fireEvent(){
+ fireEvent(...args: any[]): any {
+    if (args.length === 0) return this.fireEvent$overload1();
+    return (super.fireEvent as any)(...args); }
+
+    public fireEvent$overload1(){
 
 
 

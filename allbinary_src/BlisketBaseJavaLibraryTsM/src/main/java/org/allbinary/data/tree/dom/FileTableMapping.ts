@@ -148,13 +148,13 @@ filePropertyVector!.add(this.file.getPath());
     
 filePropertyHashMap!.put(fileData!.ROOT_NAME, rootFileName);
     
-filePropertyHashMap!.put(fileData!.ISFILE, jr$btext(jr$bool(isFile.slice(, ).join('')), jr$bool, null));
+filePropertyHashMap!.put(fileData!.ISFILE, jr$btext(jr$bool((this.file.isFile())), jr$bool, null));
     
-filePropertyHashMap!.put(fileData!.ISDIRECTORY, jr$btext(jr$bool(isDirectory.slice(, ).join('')), jr$bool, null));
+filePropertyHashMap!.put(fileData!.ISDIRECTORY, jr$btext(jr$bool((this.file.isDirectory())), jr$bool, null));
     
-filePropertyHashMap!.put(fileData!.ISHIDDEN, jr$btext(jr$bool(isHidden.slice(, ).join('')), jr$bool, null));
+filePropertyHashMap!.put(fileData!.ISHIDDEN, jr$btext(jr$bool((this.file.isHidden())), jr$bool, null));
     
-filePropertyHashMap!.put(fileData!.ISABSOLUTE, jr$btext(jr$bool(isAbsolute.slice(, ).join('')), jr$bool, null));
+filePropertyHashMap!.put(fileData!.ISABSOLUTE, jr$btext(jr$bool((this.file.isAbsolute())), jr$bool, null));
     
 filePropertyHashMap!.put(fileData!.ABSOLUTE_PATH, this.file.getAbsolutePath());
     

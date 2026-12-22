@@ -86,7 +86,7 @@ export class GenericProfileDataWorkerType
 
     public static getInstance(node: Node): GenericProfileDataWorkerType{
 
-    let name: string = DomNodeHelper.getTextNodeValue(node)!;;
+    let name: string = DomNodeHelper.getTextNodeValue$overload1(node)!;;
     
 
 

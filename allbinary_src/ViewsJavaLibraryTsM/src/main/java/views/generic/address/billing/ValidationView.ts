@@ -72,7 +72,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
     let billingAddressesEntity: BillingAddressesEntity = new BillingAddressesEntity(this.getWeblisketSession()!.getUserName());;
     
-this.streetAddresses= billingAddressesEntity!.get();
+this.streetAddresses= billingAddressesEntity!.get$overload1();
     
 
                         if(this.streetAddresses == 

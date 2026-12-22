@@ -124,7 +124,7 @@ export class ImageModifierUtil
 
     public setAlpha(originalImage: Image, image: Image, imageIndex: number, alpha: number){
 
-    let alphaF: number = alpha;;
+    let alphaF: number = jr$fround(alpha);;
     
 
     let alphaFloat: number = jr$fround(alphaF /255);;
@@ -200,7 +200,7 @@ canvas.setAlpha(alphaFloat);
 this.alphaArray= new Array(size).fill(false);
     
 
-    let imageArray: Image[] = new Array(size);;
+    let imageArray: Image[] = new Array(size).fill(null);;
     
 
 
@@ -245,16 +245,16 @@ this.handleImage(imageArray, index, originalImageArray[index]!);
                                 
                         else {
                             
-    let callback: Callback = new class extends Callback
+    let callback: Callback = ((outer$ImageModifierUtil: any) => new class extends Callback
                                 {
                                 
     public onSuccess(resource: any){
 
     let logUtil: LogUtil = LogUtil.getInstance()!;;
     
-logUtil!.putF(resourceCallbackStrings!.DONE +image.getName(), this, resourceCallbackStrings!.HANDLE_IMAGE);
+logUtil!.putF(outer$ImageModifierUtil!.resourceCallbackStrings!.DONE +image.getName(), this, outer$ImageModifierUtil!.resourceCallbackStrings!.HANDLE_IMAGE);
     
-copy(imageArray, index, image, image3);
+outer$ImageModifierUtil!.copy(imageArray, index, image, image3);
     
 }
 
@@ -262,11 +262,11 @@ copy(imageArray, index, image, image3);
 
     let logUtil: LogUtil = LogUtil.getInstance()!;;
     
-logUtil!.putF(new StringMaker().append(commonStrings!.EXCEPTION_LABEL)!.append(resourceCallbackStrings!.ERROR)!.append(image.getName())!.toString(), this, resourceCallbackStrings!.HANDLE_IMAGE);
+logUtil!.putF(new StringMaker().append(outer$ImageModifierUtil!.commonStrings!.EXCEPTION_LABEL)!.append(outer$ImageModifierUtil!.resourceCallbackStrings!.ERROR)!.append(image.getName())!.toString(), this, outer$ImageModifierUtil!.resourceCallbackStrings!.HANDLE_IMAGE);
     
 }
 
-                                }();;
+                                }())(this);;
     
 image3.addCallback(callback);
     

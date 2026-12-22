@@ -118,22 +118,22 @@ export class UserName
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$UserName$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$UserName$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$UserName$0(): void {
         
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$UserName$1(hashMap: HashMap<any, any>): void {
         this.userName= hashMap!.get(UserData.USERNAME) as string;
     
 
@@ -153,7 +153,7 @@ export class UserName
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.isValid(this.userName);;
+                        return this.isValid$overload2(this.userName);;
     
  }
  catch (caught: any) {

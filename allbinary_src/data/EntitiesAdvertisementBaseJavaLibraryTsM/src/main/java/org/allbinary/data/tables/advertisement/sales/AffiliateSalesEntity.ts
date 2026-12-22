@@ -100,7 +100,7 @@ this.setTableName(this.tableName);
 
     public delete(value: string){
 
- try { super.deleteWhere(StoreFrontData.getInstance()!.NAME, value);
+ try { super.deleteWhere$overload1(StoreFrontData.getInstance()!.NAME, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -156,7 +156,11 @@ stringBuffer!.append(entryData!.ID)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNS
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
     let returnStr: string = super.createTable(this.createTableStatement())!;;
     
@@ -170,7 +174,7 @@ stringBuffer!.append(entryData!.ID)!.append(this.sqlTypeStrings!.MAX_BIG_INT_UNS
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(EntryData.getInstance()!.ID, updatedValues!.get(EntryData.getInstance()!.ID) as string, updatedValues);
+super.updateWhere$overload1(EntryData.getInstance()!.ID, updatedValues!.get(EntryData.getInstance()!.ID) as string, updatedValues);
     
 }
 

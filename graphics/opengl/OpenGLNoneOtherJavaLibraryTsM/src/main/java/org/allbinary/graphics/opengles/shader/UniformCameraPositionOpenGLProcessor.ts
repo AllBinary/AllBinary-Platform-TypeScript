@@ -53,7 +53,8 @@ public constructor (shaderComposite: ShaderComposite, handleIndex: number){
         }
 
 
-    public process(gl: GL10, anyType: any){
+ 
+    public process$overload1(gl: GL10, anyType: any){
 }
 
 

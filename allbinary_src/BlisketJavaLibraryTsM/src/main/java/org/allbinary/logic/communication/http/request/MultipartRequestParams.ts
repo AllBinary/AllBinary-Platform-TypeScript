@@ -87,20 +87,22 @@ export class MultipartRequestParams extends RequestParams {
     private special: boolean = false;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof HttpServletRequest) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$MultipartRequestParams$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$MultipartRequestParams$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(request: HttpServletRequest): void {
+    private constructor$MultipartRequestParams$0(request: HttpServletRequest): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -110,7 +112,7 @@ this.processMultipartRequest(request);
 
     }
     
-    private constructor$1(pageContext: PageContext): void {
+    private constructor$MultipartRequestParams$1(pageContext: PageContext): void {
         
 
                             //For kotlin this is before the body of the constructor.

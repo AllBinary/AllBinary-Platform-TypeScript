@@ -55,6 +55,8 @@ type StdUtil<T = any, U = any> = typeof StdUtil extends abstract new (...args: a
         import { BasicPaymentType } from './BasicPaymentType.js';
 //sameFolderImports - not GWT import - same folder const BasicPaymentType
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class BasicPaymentTypeUtil
             extends Object
          {
@@ -111,7 +113,7 @@ this.paymentTypeVector!.add(paymentType);
     let paymentType: BasicPaymentType = this.paymentTypeVector!.get(i) as BasicPaymentType;;
     
 
-                        if(paymentType!.getName()!.compareTo(paymentTypeString) == 0)
+                        if(jr$scmp(paymentType!.getName(), paymentTypeString) == 0)
                         
                                     {
                                     

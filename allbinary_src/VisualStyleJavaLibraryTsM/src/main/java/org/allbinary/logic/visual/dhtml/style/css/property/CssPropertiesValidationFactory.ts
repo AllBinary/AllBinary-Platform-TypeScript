@@ -69,6 +69,8 @@ import { NodeList } from '../../../../../../../../org/w3c/dom/NodeList.js';
 import { CssPropertyValidationFactory } from './CssPropertyValidationFactory.js';
 //sameFolderImports - not GWT import - same folder const CssPropertyValidationFactory
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class CssPropertiesValidationFactory
             extends Object
          {
@@ -99,7 +101,7 @@ static getInstance(...args: any[]): any {
     let node: Node = nodeList!.item(index)!;;
     
 
-                        if(node.getNodeName()!.compareTo(CssPropertyData.getInstance()!.NAME) == 0)
+                        if(jr$scmp(node.getNodeName(), CssPropertyData.getInstance()!.NAME) == 0)
                         
                                     {
                                     

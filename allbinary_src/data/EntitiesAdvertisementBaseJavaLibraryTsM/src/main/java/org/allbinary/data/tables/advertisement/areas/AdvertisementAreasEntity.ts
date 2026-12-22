@@ -114,7 +114,7 @@ this.setTableName(this.tableName);
 
     public delete(value: string){
 
- try { super.deleteWhere(EntryData.getInstance()!.ID, value);
+ try { super.deleteWhere$overload1(EntryData.getInstance()!.ID, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -163,7 +163,7 @@ get(...args: any[]): any {
 keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
     
 
-    let hashMapVector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let hashMapVector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let vector: BasicArrayList = new BasicArrayListD();;
@@ -268,7 +268,11 @@ stringBuffer!.append(advertisementAreaData!.NAME)!.append(this.sqlTypeStrings!.M
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
     let returnStr: string = super.createTable(this.createTableStatement())!;;
     
@@ -282,7 +286,7 @@ stringBuffer!.append(advertisementAreaData!.NAME)!.append(this.sqlTypeStrings!.M
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(AdvertisementAreaData.getInstance()!.NAME, updatedValues!.get(AdvertisementAreaData.getInstance()!.NAME) as string, updatedValues);
+super.updateWhere$overload1(AdvertisementAreaData.getInstance()!.NAME, updatedValues!.get(AdvertisementAreaData.getInstance()!.NAME) as string, updatedValues);
     
 }
 

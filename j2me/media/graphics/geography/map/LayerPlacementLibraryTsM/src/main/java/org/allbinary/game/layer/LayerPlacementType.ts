@@ -44,7 +44,7 @@ export class LayerPlacementType
          {
         
 
-    private type: number;
+    private type: number= 0;
 
  constructor (type: number){
 

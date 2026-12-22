@@ -73,6 +73,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         import { OrderView } from './OrderView.js';
 //sameFolderImports - not GWT import - same folder const OrderView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ValidationView extends OrderView implements ValidationComponentInterface {
         
 
@@ -90,10 +93,10 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
-                        if(this.order.isIdValid() == false)
+                        if(jr$bool(this.order.isIdValid()) == false)
                         
                                     {
                                     
@@ -111,7 +114,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
                         if(this.orderHistory == 
                                     null
-                                 || this.orderHistory!.isValid() == false)
+                                 || jr$bool(this.orderHistory!.isValid()) == false)
                         
                                     {
                                     
@@ -131,7 +134,7 @@ this.basketReview= orderItems!.getBasketReview(this.order.getId());
 
                         if(this.basketReview == 
                                     null
-                                 || this.basketReview!.isValid() == false)
+                                 || jr$bool(this.basketReview!.isValid()) == false)
                         
                                     {
                                     
@@ -185,7 +188,7 @@ this.basketReview= orderItems!.getBasketReview(this.order.getId());
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(this.order.isIdValid() == false)
+                        if(jr$bool(this.order.isIdValid()) == false)
                         
                                     {
                                     stringBuffer!.append(this.order.getIdValidationInfo());
@@ -199,7 +202,7 @@ this.basketReview= orderItems!.getBasketReview(this.order.getId());
 
                         if(this.orderHistory == 
                                     null
-                                 || this.orderHistory!.isValid() == false)
+                                 || jr$bool(this.orderHistory!.isValid()) == false)
                         
                                     {
                                     stringBuffer!.append("Order History data error for: ");
@@ -232,7 +235,7 @@ stringBuffer!.append("<br />");
                                     }
                                 
                              else 
-                        if(this.basketReview!.isValid() == false)
+                        if(jr$bool(this.basketReview!.isValid()) == false)
                         
                                     {
                                     stringBuffer!.append("Order Items data error - not valid for: ");

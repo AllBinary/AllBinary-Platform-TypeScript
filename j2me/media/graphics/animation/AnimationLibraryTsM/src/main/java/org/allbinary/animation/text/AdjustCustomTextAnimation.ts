@@ -48,9 +48,9 @@ import { AnimationBehavior } from '../../../../org/allbinary/animation/Animation
 export class AdjustCustomTextAnimation extends CustomTextAnimation {
         
 
-    private dx: number;
+    private dx: number= 0;
 
-    private dy: number;
+    private dy: number= 0;
 
 public constructor (text: string, fontSize: number, dx: number, dy: number, animationBehavior: AnimationBehavior){
             super(text, fontSize, animationBehavior);

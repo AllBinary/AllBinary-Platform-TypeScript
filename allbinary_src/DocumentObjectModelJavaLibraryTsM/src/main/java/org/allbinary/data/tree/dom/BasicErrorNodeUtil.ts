@@ -64,7 +64,7 @@ export class BasicErrorNodeUtil
  try { 
     let node: Node = document.createElement(ErrorData.getInstance()!.NAME)!;;
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, ErrorData.getInstance()!.TEXT, errorText));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, ErrorData.getInstance()!.TEXT, errorText));
     
 
 

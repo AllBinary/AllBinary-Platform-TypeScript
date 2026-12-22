@@ -180,7 +180,7 @@ this.itemInterface= inventoryEntity!.getItem(this.id);
     let downloadItemsEntity: DownloadItemsEntity = DownloadItemsEntityFactory.getInstance()!.getDownloadItemsEntityInstance()!;;
     
 
-    let vector: BasicArrayList = downloadItemsEntity!.getForItem(this.id, this.downloadItemId)!;;
+    let vector: BasicArrayList = downloadItemsEntity!.getForItem$overload2(this.id, this.downloadItemId)!;;
     
 
                         if(vector.size() != 1)
@@ -270,7 +270,7 @@ this.itemInterface= inventoryEntity!.getItem(this.id);
     let downloadItemsEntity: DownloadItemsEntity = DownloadItemsEntityFactory.getInstance()!.getDownloadItemsEntityInstance()!;;
     
 
-    let vector: BasicArrayList = downloadItemsEntity!.getForItem(this.id, this.downloadItemId)!;;
+    let vector: BasicArrayList = downloadItemsEntity!.getForItem$overload2(this.id, this.downloadItemId)!;;
     
 
                         if(vector.size() == 0)

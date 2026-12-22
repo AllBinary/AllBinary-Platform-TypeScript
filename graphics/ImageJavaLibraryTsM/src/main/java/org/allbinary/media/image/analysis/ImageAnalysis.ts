@@ -136,7 +136,7 @@ static process(...args: any[]): any {
     let indexX: number = 0;indexX < bufferedImage!.getWidth(); indexX++)
         {
 
-    let keyInteger: Integer = Integer.valueOf(bufferedImage!.getRGB(indexX, indexY))!;;
+    let keyInteger: Integer = new Integer(bufferedImage!.getRGB(indexX, indexY));;
     
 
     let colorCacheable: ColorCacheable = ColorCacheFactory.getInstance()!.get(keyInteger) as ColorCacheable;;
@@ -164,11 +164,11 @@ blueTotal= jr$ladd(blueTotal, color.getBlue());
 
     let colorAverage: ColorAverage = imageAnalysisResults!.getImageColorResults()!.getColorAverage()!;;
     
-colorAverage!.setAvgRed(jr$fround(jr$fround(Number(redTotal)) /Number(totalPixels)));
+colorAverage!.setAvgRed(jr$fround(jr$fround(Number(redTotal)) /jr$fround(Number(totalPixels))));
     
-colorAverage!.setAvgGreen(jr$fround(jr$fround(Number(greenTotal)) /Number(totalPixels)));
+colorAverage!.setAvgGreen(jr$fround(jr$fround(Number(greenTotal)) /jr$fround(Number(totalPixels))));
     
-colorAverage!.setAvgBlue(jr$fround(jr$fround(Number(blueTotal)) /Number(totalPixels)));
+colorAverage!.setAvgBlue(jr$fround(jr$fround(Number(blueTotal)) /jr$fround(Number(totalPixels))));
     
 
 
@@ -279,7 +279,7 @@ process(...args: any[]): any {
 this.logUtil!.putF(CommonLabels.getInstance()!.START +colorRangeInterface!.toString(), this, commonStrings!.PROCESS);
     
 
-    let imageAnalysisResultsArray: ImageAnalysisResults[] = new Array(bufferedImageArray!.length);;
+    let imageAnalysisResultsArray: ImageAnalysisResults[] = new Array(bufferedImageArray!.length).fill(null);;
     
 
 
@@ -288,7 +288,7 @@ this.logUtil!.putF(CommonLabels.getInstance()!.START +colorRangeInterface!.toStr
                         for (
     let index: number = 0;index < bufferedImageArray!.length; index++)
         {
-imageAnalysisResultsArray[index]= ImageAnalysis.process(bufferedImageArray[index]!, colorRangeInterface);
+imageAnalysisResultsArray[index]= ImageAnalysis.process$overload2(bufferedImageArray[index]!, colorRangeInterface);
     
 }
 

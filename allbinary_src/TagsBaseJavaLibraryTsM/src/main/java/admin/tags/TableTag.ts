@@ -92,6 +92,8 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class TableTag extends PropertiesTag {
         
 
@@ -138,7 +140,7 @@ this.enabled= enabled;
                         
                                     {
                                     
-                        if(BooleanUtil.getInstance()!.getFromString(this.enabled) || this.enabled.compareTo("on") == 0)
+                        if(BooleanUtil.getInstance()!.getFromString(this.enabled) || jr$scmp(this.enabled, "on") == 0)
                         
                                     {
                                     
@@ -673,7 +675,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.INSERT_INTO) == 0 || this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0 || this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.INSERT) == 0 || jr$scmp(this.getCommand(), SqlStrings.getInstance()!.INSERT_INTO) == 0 || jr$scmp(this.getCommand(), this.commonStrings!.DELETE) == 0 || jr$scmp(this.getCommand(), this.commonStrings!.UPDATE) == 0 || jr$scmp(this.getCommand(), SqlStrings.getInstance()!.UPDATE) == 0)
                         
                                     {
                                     this.requestObject= this.getTagRequestHelperFactoryInterface()!.getInstance(this.getPropertiesHashMap(), pageContext);
@@ -682,7 +684,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.INSERT_INTO) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.INSERT) == 0 || jr$scmp(this.getCommand(), SqlStrings.getInstance()!.INSERT_INTO) == 0)
                         
                                     {
                                     this.insert();
@@ -691,7 +693,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.DELETE) == 0)
                         
                                     {
                                     this.delete();
@@ -700,7 +702,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0 || this.getCommand()!.compareTo(SqlStrings.getInstance()!.UPDATE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.UPDATE) == 0 || jr$scmp(this.getCommand(), SqlStrings.getInstance()!.UPDATE) == 0)
                         
                                     {
                                     this.update();
@@ -709,7 +711,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
 
-                        if(this.getCommand()!.compareTo(GLOBALS2.BACKUP) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.BACKUP) == 0)
                         
                                     {
                                     
@@ -734,7 +736,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.RESTORE) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.RESTORE) == 0)
                         
                                     {
                                     this.getPropertiesHashMap()!.put("current", this.getCurrent());
@@ -763,7 +765,7 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.DROP) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.DROP) == 0)
                         
                                     {
                                     
@@ -788,7 +790,7 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.CREATE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.CREATE) == 0)
                         
                                     {
                                     
@@ -813,7 +815,7 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.INSERT) == 0)
                         
                                     {
                                     
@@ -832,7 +834,7 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.DELETE) == 0)
                         
                                     {
                                     
@@ -851,7 +853,7 @@ this.getPropertiesHashMap()!.put("total", this.getTotal());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.UPDATE) == 0)
                         
                                     {
                                     

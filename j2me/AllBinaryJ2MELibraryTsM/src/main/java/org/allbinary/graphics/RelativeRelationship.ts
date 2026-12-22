@@ -60,11 +60,11 @@ export class RelativeRelationship
 
     private typesAllowedList: BasicArrayList;
 
-    private x: number;
+    private x: number= 0;
 
-    private y: number;
+    private y: number= 0;
 
-    private z: number;
+    private z: number= 0;
 
 public constructor (point: GPoint, typesAllowedList: BasicArrayList){
 

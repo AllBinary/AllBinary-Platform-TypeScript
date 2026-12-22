@@ -132,6 +132,8 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
 import { PaymentTransactionInterface } from './PaymentTransactionInterface.js';
 //sameFolderImports - not GWT import - same folder const PaymentTransactionInterface
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class PaymentTransactionInterfaceRequestFactory
             extends Object
          {
@@ -190,7 +192,7 @@ getInstance(...args: any[]): any {
 
                         if(command != 
                                     null
-                                 && command.compareTo(GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)
+                                 && jr$scmp(command, GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0)
                         
                                     {
                                     
@@ -243,7 +245,7 @@ orderReview!.setPaymentInfo(orderPaymentInfo);
                                     }
                                 
 
-    let paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance()!.getInstance(orderReview)!;;
+    let paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance$overload1()!.getInstance$overload2(orderReview)!;;
     
 
 
@@ -342,7 +344,7 @@ orderReview!.setUserName("testing");
 
                         if(orderId == 
                                     null
-                                 || orderId!.compareTo(StringUtil.getInstance()!.EMPTY_STRING) == 0)
+                                 || jr$scmp(orderId, StringUtil.getInstance()!.EMPTY_STRING) == 0)
                         
                                     {
                                     orderId= new OrderIdGenerator().getNext();
@@ -436,7 +438,7 @@ orderReview!.setBillingAddress(streetAddress);
 orderReview!.setPaymentInfo(payment);
     
 
-    let paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance()!.getInstance(orderReview)!;;
+    let paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance$overload1()!.getInstance$overload2(orderReview)!;;
     
 
 

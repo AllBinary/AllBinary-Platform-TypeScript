@@ -100,24 +100,51 @@ export class TransformInfoTag extends ModifyTag {
 
     private type: string;
 
-public constructor (){
-            super(new TransformInfoRequestHelperFactory());
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            return [new TransformInfoRequestHelperFactory()];
+            }
+        
+            if(index === 1) {
+            const tagHelperFactoryInterface = args[0];
+            return [tagHelperFactoryInterface];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$TransformInfoTag$0();
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$TransformInfoTag$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$TransformInfoTag$0(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
-public constructor (tagHelperFactoryInterface: TagHelperFactoryInterface){
-            super(tagHelperFactoryInterface);
-                    
+    }
+    
+    private constructor$TransformInfoTag$1(tagHelperFactoryInterface: TagHelperFactoryInterface): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
+    }
+    
     public setName(value: string){
 this.name= value;
     
@@ -207,7 +234,7 @@ this.getPropertiesHashMap()!.put(OutputTypeData.getInstance()!.NAME, this.type);
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPTAG))
                         
                                     {
-                                    this.logUtil!.putF("TransformInfoTag type set: " +this.type, this, "setType");
+                                    this.logUtil!.putF("TransformInfoTag type set: " +(this.type ?? null), this, "setType");
     
 
                                     }

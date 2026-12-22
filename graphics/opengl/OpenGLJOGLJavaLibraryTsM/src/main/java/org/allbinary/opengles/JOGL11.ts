@@ -60,28 +60,59 @@ import { GL11 } from '../../../javax/microedition/khronos/opengles/GL11.js';
 export class JOGL11 extends JOGL10 implements GL11 {
         
 
-    private readonly gl11: GL2;
+    private gl11: GL2;
 
-public constructor (gl: GL){
-            this(gl, gl as GL2);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 2 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const gl = args[0];
+            return superArguments([gl, gl as GL2], 1);
+            }
+        
+            if(index === 1) {
+            const gl = args[0];
+            const gl2 = args[1];
+            return [gl, gl2];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$JOGL11$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$JOGL11$1(args[0], args[1]);
+            
+        }
+        
+    }
+    
+    private constructor$JOGL11$0(gl: GL): void {
+        
+        this.constructor$JOGL11$1(gl, gl as GL2);
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
-public constructor (gl: GL, gl2: GL2){
-            super(gl, gl2);
-                    
+    }
+    
+    private constructor$JOGL11$1(gl: GL, gl2: GL2): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.gl11= this.getJOGLGL();
     
-}
 
-
+    }
+    
     public glBindBuffer(target: number, buffer: number){
 this.gl11.glBindBuffer(target, buffer);
     
@@ -126,7 +157,11 @@ this.gl11.glColor4ub(red, green, blue, alpha);
 }
 
 
-    public glColorPointer(size: number, type: number, stride: number, offset: number){
+ glColorPointer(...args: any[]): any {
+    if (args.length === 4 && typeof args[3] === 'number') return this.glColorPointer$overload1(args[0], args[1], args[2], args[3]);
+    return (super.glColorPointer as any)(...args); }
+
+    public glColorPointer$overload1(size: number, type: number, stride: number, offset: number){
 this.gl11.glColorPointer(size, type, stride, offset);
     
 }
@@ -152,7 +187,11 @@ this.gl11.glDeleteBuffers(n, buffers);
 }
 
 
-    public glDrawElements(mode: number, count: number, type: number, offset: number){
+ glDrawElements(...args: any[]): any {
+    if (args.length === 4 && typeof args[3] === 'number') return this.glDrawElements$overload1(args[0], args[1], args[2], args[3]);
+    return (super.glDrawElements as any)(...args); }
+
+    public glDrawElements$overload1(mode: number, count: number, type: number, offset: number){
 this.gl11.glDrawElements(mode, count, type, offset);
     
 }
@@ -368,7 +407,11 @@ this.gl11.glGetTexParameteriv(target, pname, params);
 }
 
 
-    public glNormalPointer(type: number, stride: number, offset: number){
+ glNormalPointer(...args: any[]): any {
+    if (args.length === 3 && typeof args[2] === 'number') return this.glNormalPointer$overload1(args[0], args[1], args[2]);
+    return (super.glNormalPointer as any)(...args); }
+
+    public glNormalPointer$overload1(type: number, stride: number, offset: number){
 this.gl11.glNormalPointer(type, stride, offset);
     
 }
@@ -400,7 +443,11 @@ this.gl11.glPointParameterfv(pname, params);
 }
 
 
-    public glTexCoordPointer(size: number, type: number, stride: number, offset: number){
+ glTexCoordPointer(...args: any[]): any {
+    if (args.length === 4 && typeof args[3] === 'number') return this.glTexCoordPointer$overload1(args[0], args[1], args[2], args[3]);
+    return (super.glTexCoordPointer as any)(...args); }
+
+    public glTexCoordPointer$overload1(size: number, type: number, stride: number, offset: number){
 this.gl11.glTexCoordPointer(size, type, stride, offset);
     
 }
@@ -484,7 +531,11 @@ this.gl11.glTexParameteriv(target, pname, params, offset);
 }
 
 
-    public glVertexPointer(size: number, type: number, stride: number, offset: number){
+ glVertexPointer(...args: any[]): any {
+    if (args.length === 4 && typeof args[3] === 'number') return this.glVertexPointer$overload1(args[0], args[1], args[2], args[3]);
+    return (super.glVertexPointer as any)(...args); }
+
+    public glVertexPointer$overload1(size: number, type: number, stride: number, offset: number){
 this.gl11.glVertexPointer(size, type, stride, offset);
     
 }

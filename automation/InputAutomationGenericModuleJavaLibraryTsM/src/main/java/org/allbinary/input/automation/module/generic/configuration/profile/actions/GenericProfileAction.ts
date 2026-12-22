@@ -93,18 +93,18 @@ export class GenericProfileAction
     public constructor(...args: any[]) {
         super();if(args.length === 2) {
             
-            this.constructor$0(args[0], args[1]);
+            this.constructor$GenericProfileAction$0(args[0], args[1]);
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$GenericProfileAction$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): void {
+    private constructor$GenericProfileAction$0(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): void {
         
     let actionNameNode: Node = DomSearchHelper.getNode(GenericProfileActionData.NAME, node.getChildNodes())!;;
     
@@ -114,7 +114,7 @@ export class GenericProfileAction
                                 )
                         
                                     {
-                                    this.name= DomNodeHelper.getTextNodeValue(actionNameNode);
+                                    this.name= DomNodeHelper.getTextNodeValue$overload1(actionNameNode);
     
 
                                     }
@@ -133,7 +133,7 @@ this.setGenericProfileActionScript(new GenericProfileActionScript(this.genericPr
 
     }
     
-    private constructor$1(name: string): void {
+    private constructor$GenericProfileAction$1(name: string): void {
         this.name= name;
     
 this.setGenericProfileActionScript(new GenericProfileActionScript(this.genericProfileActionJPanel));
@@ -178,7 +178,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.NAME, this.toHashMap())!;;
+    let node: Node = ModDomHelper.createNodeWithValueNodes$overload1(document, GenericProfileActionData.NAME, this.toHashMap())!;;
     
 node.appendChild(this.getGenericProfileActionScript()!.toXmlNode(document));
     

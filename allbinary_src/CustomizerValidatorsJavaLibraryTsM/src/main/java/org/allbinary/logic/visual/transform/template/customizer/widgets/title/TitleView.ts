@@ -102,38 +102,40 @@ export class TitleView
     private title: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Node) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$TitleView$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$TitleView$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$TitleView$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$TitleView$0(): void {
         this.title= TitleView.NAME;
     
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$TitleView$1(node: Node): void {
         
     let titleTextNode: Node = DomSearchHelper.getNode(TitleData.getInstance()!.TEXT, node.getChildNodes())!;;
     
 
     let valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, titleTextNode!.getChildNodes())!;;
     
-this.title= DomNodeHelper.getTextNodeValue(valueNode);
+this.title= DomNodeHelper.getTextNodeValue$overload1(valueNode);
     
 
                         if(StringValidationUtil.getInstance()!.isEmpty(this.title))
@@ -156,7 +158,7 @@ this.title= DomNodeHelper.getTextNodeValue(valueNode);
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$TitleView$2(hashMap: HashMap<any, any>): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
@@ -230,7 +232,7 @@ hashMap!.put(TitleData.getInstance()!.TEXT, this.getTitle());
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueNodes(document, TitleData.getInstance()!.NAME, hashMap);;
+                        return ModDomHelper.createNameValueNodes$overload3(document, TitleData.getInstance()!.NAME, hashMap);;
     
 }
 

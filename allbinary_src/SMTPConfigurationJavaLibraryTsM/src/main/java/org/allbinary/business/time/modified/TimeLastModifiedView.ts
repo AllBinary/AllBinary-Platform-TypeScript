@@ -69,27 +69,29 @@ export class TimeLastModifiedView
     private timeLastModified: TimeLastModified;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof TimeLastModified) {
+        
+        const index: number = args.length === 1 && args[0] instanceof TimeLastModified ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof TimeLastModified) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$TimeLastModifiedView$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$TimeLastModifiedView$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(timeLastModified: TimeLastModified): void {
+    private constructor$TimeLastModifiedView$0(timeLastModified: TimeLastModified): void {
         this.setTimeLastModified(timeLastModified);
     
 
     }
     
-    private constructor$1(node: Node): void {
-        this.setTimeLastModified(new TimeLastModified(DomNodeHelper.getTextNodeValue(node)));
+    private constructor$TimeLastModifiedView$1(node: Node): void {
+        this.setTimeLastModified(new TimeLastModified(DomNodeHelper.getTextNodeValue$overload1(node)));
     
 
     }

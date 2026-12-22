@@ -129,18 +129,18 @@ export class QuoteRequest
     public constructor(...args: any[]) {
         super();if(args.length === 2) {
             
-            this.constructor$0(args[0], args[1]);
+            this.constructor$QuoteRequest$0(args[0], args[1]);
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$QuoteRequest$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(userName: string, request: HttpServletRequest): void {
+    private constructor$QuoteRequest$0(userName: string, request: HttpServletRequest): void {
         
     let quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()!;;
     
@@ -170,7 +170,7 @@ this.setComments(request.getParameter(quoteRequestData!.COMMENTS) as string);
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$QuoteRequest$1(hashMap: HashMap<any, any>): void {
         
     let quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()!;;
     
@@ -203,7 +203,7 @@ this.setComments(hashMap!.get(quoteRequestData!.COMMENTS) as string);
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
                         if(this.userName == 

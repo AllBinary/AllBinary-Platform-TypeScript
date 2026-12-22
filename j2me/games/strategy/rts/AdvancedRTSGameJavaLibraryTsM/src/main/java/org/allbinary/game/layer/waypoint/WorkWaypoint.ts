@@ -87,9 +87,13 @@ public constructor (ownerLayer: PathFindingLayerInterface){
 }
 
 
+ visit(...args: any[]): any {
+    if (args.length === 1 && args[0] instanceof UnitLayer) return this.visit$overload1(args[0]);
+    return (super.visit as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    public visit(unitLayer: UnitLayer){
+    public visit$overload1(unitLayer: UnitLayer){
 
                         if(unitLayer!.getGroupInterface()[0] != this.ownerLayer!.getGroupInterface()[0])
                         

@@ -51,9 +51,9 @@ import { ColorCompositeInterface } from '../../../../org/allbinary/graphics/colo
 export class RectangleFilledAdjustedAnimation extends RectangleFilledAnimation implements ColorCompositeInterface {
         
 
-    private offsetX: number;
+    private offsetX: number= 0;
 
-    private offsetY: number;
+    private offsetY: number= 0;
 
 public constructor (width: number, height: number, offsetX: number, offsetY: number, basicColor: BasicColor){
             super(width, height, basicColor);

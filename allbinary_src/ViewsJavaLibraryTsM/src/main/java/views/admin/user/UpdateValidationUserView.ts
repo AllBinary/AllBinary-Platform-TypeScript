@@ -80,6 +80,9 @@ import { ValidationOnlyTempUtil } from '../../../views/ValidationOnlyTempUtil.js
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class UpdateValidationUserView extends HttpContextView implements ValidationComponentInterface {
         
 
@@ -93,7 +96,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
                             //For kotlin this is before the body of the constructor.
                     
-this.user= NewUserFactory.getInstance(transformInfoInterface);
+this.user= NewUserFactory.getInstance$overload2(transformInfoInterface);
     
 }
 
@@ -125,7 +128,7 @@ this.user= NewUserFactory.getInstance(transformInfoInterface);
                                     }
                                 
 
-                        if(this.user.isValid() == false)
+                        if(jr$bool(this.user.isValid()) == false)
                         
                                     {
                                     
@@ -196,7 +199,7 @@ stringBuffer!.append("Unable to update user that does not exist.<br />");
                                     }
                                 
 
-                        if(this.user.isValid() == false)
+                        if(jr$bool(this.user.isValid()) == false)
                         
                                     {
                                     stringBuffer!.append(this.user.validationInfo());

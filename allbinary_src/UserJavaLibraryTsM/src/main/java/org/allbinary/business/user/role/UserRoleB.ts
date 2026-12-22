@@ -63,6 +63,8 @@ import { BasicUserRole } from './BasicUserRole.js';
 import { UserRoleFactory } from './UserRoleFactory.js';
 //sameFolderImports - not GWT import - same folder const UserRoleFactory
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class UserRoleB extends UserRole {
         
 
@@ -95,7 +97,7 @@ UserRoleFactory.getInstance();
     let userRole: UserRole = roleVector!.get(index) as UserRole;;
     
 
-                        if(role.compareTo(userRole!.toString()) == 0)
+                        if(jr$scmp(role, userRole!.toString()) == 0)
                         
                                     {
                                     

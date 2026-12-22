@@ -110,7 +110,11 @@ this.textLine2Y= (this.y +font.getHeight()) | 0;
 }
 
 
-    public update(list: BasicArrayList){
+ update(...args: any[]): any {
+    if (args.length === 1) return this.update$overload1(args[0]);
+    return (super.update as any)(...args); }
+
+    public update$overload1(list: BasicArrayList){
 this.clear();
     
 

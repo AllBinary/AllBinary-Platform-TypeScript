@@ -121,10 +121,10 @@ export class AnimationFactoryImageScaleUtil
                                 
                         else {
                             
-    let scaledWidth: number = jr$d2i(jr$fround(scaleX *width));;
+    let scaledWidth: number = jr$d2i(jr$fround(scaleX *jr$fround(width)));;
     
 
-    let scaledHeight: number = jr$d2i(jr$fround(scaleY *height));;
+    let scaledHeight: number = jr$d2i(jr$fround(scaleY *jr$fround(height)));;
     
 scaledImage= this.imageScaleUtil!.scale(image, scaledWidth, scaledHeight);
     
@@ -176,9 +176,9 @@ scaledImage= this.imageScaleUtil!.scale(image, scaledWidth, scaledHeight);
                                     }
                                 
                         else {
-                            animationFactoryInitializationVisitor!.dx= jr$d2i(jr$fround(animationFactoryInitializationVisitor!.originalDx *scaleX));
+                            animationFactoryInitializationVisitor!.dx= jr$d2i(jr$fround(jr$fround(animationFactoryInitializationVisitor!.originalDx) *scaleX));
     
-animationFactoryInitializationVisitor!.dy= jr$d2i(jr$fround(animationFactoryInitializationVisitor!.originalDy *scaleY));
+animationFactoryInitializationVisitor!.dy= jr$d2i(jr$fround(jr$fround(animationFactoryInitializationVisitor!.originalDy) *scaleY));
     
 
                         }

@@ -22,8 +22,6 @@
         
             import { Integer } from '../../../../../../../java/lang/Integer.js';
         
-            import { Long } from '../../../../../../../java/lang/Long.js';
-        
 import { Color } from '../../../../../../../java/awt/Color.js';
 //not GWT import const Color
 
@@ -120,6 +118,7 @@ import { ColorAtActionScriptConditionData } from './ColorAtActionScriptCondition
 
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondition implements ColorAtActionScriptConditionInterface {
         
@@ -134,9 +133,37 @@ export class ColorAtActionScriptCondition extends BasicProfileActionScriptCondit
 
     private colorRangeInterface: ColorRangeInterface = new ColorRange() as ColorRangeInterface;
 
-public constructor (node: Node){
-            super(ColorAtActionScriptCondition.NAME, node);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 0 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const node = args[0];
+            return [ColorAtActionScriptCondition.NAME, node];
+            }
+        
+            if(index === 1) {
+            return [ColorAtActionScriptCondition.NAME];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$ColorAtActionScriptCondition$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$ColorAtActionScriptCondition$1();
+            
+        }
+        
+    }
+    
+    private constructor$ColorAtActionScriptCondition$0(node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -165,97 +192,97 @@ this.point= new Point(0, 0);
     let childNode: Node = nodeList!.item(index)!;;
     
 
-                        if(childNode!.getNodeName()!.compareTo(ColorAtActionScriptConditionData.LOCATION_X) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ColorAtActionScriptConditionData.LOCATION_X) == 0)
                         
                                     {
                                     
-    let locationX: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let locationX: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.point.x= jr$int(Integer.valueOf(locationX));
+this.point.x= jr$int(new Integer(locationX));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ColorAtActionScriptConditionData.LOCATION_Y) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ColorAtActionScriptConditionData.LOCATION_Y) == 0)
                         
                                     {
                                     
-    let locationY: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let locationY: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.point.y= jr$int(Integer.valueOf(locationY));
+this.point.y= jr$int(new Integer(locationY));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ColorAtActionScriptConditionData.MIN_RED) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ColorAtActionScriptConditionData.MIN_RED) == 0)
                         
                                     {
                                     
-    let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let string: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.getColorRangeInterface()!.setMinRed(jr$int(Integer.valueOf(string)));
+this.getColorRangeInterface()!.setMinRed(jr$int(new Integer(string)));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ColorAtActionScriptConditionData.MAX_RED) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ColorAtActionScriptConditionData.MAX_RED) == 0)
                         
                                     {
                                     
-    let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let string: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.getColorRangeInterface()!.setMaxRed(jr$int(Integer.valueOf(string)));
+this.getColorRangeInterface()!.setMaxRed(jr$int(new Integer(string)));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ColorAtActionScriptConditionData.MIN_GREEN) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ColorAtActionScriptConditionData.MIN_GREEN) == 0)
                         
                                     {
                                     
-    let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let string: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.getColorRangeInterface()!.setMinGreen(jr$int(Integer.valueOf(string)));
+this.getColorRangeInterface()!.setMinGreen(jr$int(new Integer(string)));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ColorAtActionScriptConditionData.MAX_GREEN) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ColorAtActionScriptConditionData.MAX_GREEN) == 0)
                         
                                     {
                                     
-    let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let string: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.getColorRangeInterface()!.setMaxGreen(jr$int(Integer.valueOf(string)));
+this.getColorRangeInterface()!.setMaxGreen(jr$int(new Integer(string)));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ColorAtActionScriptConditionData.MIN_BLUE) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ColorAtActionScriptConditionData.MIN_BLUE) == 0)
                         
                                     {
                                     
-    let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let string: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.getColorRangeInterface()!.setMinBlue(jr$int(Integer.valueOf(string)));
+this.getColorRangeInterface()!.setMinBlue(jr$int(new Integer(string)));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ColorAtActionScriptConditionData.MAX_BLUE) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ColorAtActionScriptConditionData.MAX_BLUE) == 0)
                         
                                     {
                                     
-    let string: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let string: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.getColorRangeInterface()!.setMaxBlue(jr$int(Integer.valueOf(string)));
+this.getColorRangeInterface()!.setMaxBlue(jr$int(new Integer(string)));
     
 
                                     }
@@ -276,12 +303,11 @@ this.getColorRangeInterface()!.setMaxBlue(jr$int(Integer.valueOf(string)));
                             
 this.init();
     
-}
 
-
-public constructor (){
-            super(ColorAtActionScriptCondition.NAME);
-                    
+    }
+    
+    private constructor$ColorAtActionScriptCondition$1(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -289,9 +315,9 @@ this.point= new Point(0, 0);
     
 this.init();
     
-}
 
-
+    }
+    
     init(){
 this.colorAtActionScriptConditionJPanel= new ColorAtActionScriptConditionJPanel(this);
     
@@ -357,7 +383,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
 
     let node: Node = super.toXmlNode(document)!;;
     
-node.appendChild(ModDomHelper.createNodeWithValueNodes(document, ColorAtActionScriptConditionData.NAME, this.toHashMap()));
+node.appendChild(ModDomHelper.createNodeWithValueNodes$overload1(document, ColorAtActionScriptConditionData.NAME, this.toHashMap()));
     
 
 
@@ -368,11 +394,15 @@ node.appendChild(ModDomHelper.createNodeWithValueNodes(document, ColorAtActionSc
 }
 
 
+ shouldProcess(...args: any[]): any {
+    if (args.length === 1 && /number|bigint/.test(typeof args[0])) return this.shouldProcess$overload1(args[0]);
+    return (super.shouldProcess as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    public shouldProcess(frame: number): boolean{
+    public shouldProcess$overload1(frame: number): boolean{
 
-    let capturedBufferedImageCacheable: BufferedImageFrameCacheable = (CapturedBufferedImagesCacheSingleton.getInstance() as AutomaticCacheInterface).get(Number(frame)) as BufferedImageFrameCacheable;;
+    let capturedBufferedImageCacheable: BufferedImageFrameCacheable = (CapturedBufferedImagesCacheSingleton.getInstance() as AutomaticCacheInterface).get((frame)) as BufferedImageFrameCacheable;;
     
 
     let bufferedImage: BufferedImage = capturedBufferedImageCacheable!.getBufferedImage()!;;
@@ -381,7 +411,7 @@ node.appendChild(ModDomHelper.createNodeWithValueNodes(document, ColorAtActionSc
     let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;
     
 
-    let colorInteger: Integer = Integer.valueOf(bufferedImage!.getRGB(this.getPoint()!.x, this.getPoint()!.y))!;;
+    let colorInteger: Integer = new Integer(bufferedImage!.getRGB(this.getPoint()!.x, this.getPoint()!.y));;
     
 
     let colorCacheable: ColorCacheable = automaticCacheInterface!.get(colorInteger) as ColorCacheable;;

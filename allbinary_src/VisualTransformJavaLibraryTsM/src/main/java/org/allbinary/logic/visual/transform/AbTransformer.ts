@@ -196,7 +196,7 @@ this.uriResolver= uriResolver;
                                     }
                                 
 
-    let transformInfoObjectConfigGeneratorInterface: TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance()!.getInstance(this.getTransformInfoInterface())!;;
+    let transformInfoObjectConfigGeneratorInterface: TransformInfoObjectConfigGenerator = TransformInfoObjectConfigGeneratorFactory.getInstance$overload1()!.getInstance$overload2(this.getTransformInfoInterface())!;;
     
 
 

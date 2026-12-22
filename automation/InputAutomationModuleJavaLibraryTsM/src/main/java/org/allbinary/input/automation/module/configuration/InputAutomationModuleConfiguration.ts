@@ -120,48 +120,48 @@ export class InputAutomationModuleConfiguration
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$InputAutomationModuleConfiguration$0();
             
         }
         else if(args.length === 2) {
             
-            this.constructor$1(args[0], args[1]);
+            this.constructor$InputAutomationModuleConfiguration$1(args[0], args[1]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$InputAutomationModuleConfiguration$2(args[0], args[1], args[2]);
             
         }
         else if(args.length === 1) {
             
-            this.constructor$3(args[0]);
+            this.constructor$InputAutomationModuleConfiguration$3(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$InputAutomationModuleConfiguration$0(): void {
         
     }
     
-    private constructor$1(abeClientInformation: AbeClientInformationInterface, node: Node): void {
-        this.init(abeClientInformation, node);
+    private constructor$InputAutomationModuleConfiguration$1(abeClientInformation: AbeClientInformationInterface, node: Node): void {
+        this.init$overload1(abeClientInformation, node);
     
 
     }
     
-    private constructor$2(abeClientInformation: AbeClientInformationInterface, name: string, className: string): void {
+    private constructor$InputAutomationModuleConfiguration$2(abeClientInformation: AbeClientInformationInterface, name: string, className: string): void {
         this.setName(name);
     
 this.setClassName(className);
     
-this.init(abeClientInformation);
+this.init$overload2(abeClientInformation);
     
 
     }
     
-    private constructor$3(inputAutomationModuleInterface: InputAutomationModuleFactoryInterface): void {
+    private constructor$InputAutomationModuleConfiguration$3(inputAutomationModuleInterface: InputAutomationModuleFactoryInterface): void {
         this.setInputAutomationModuleInterface(inputAutomationModuleInterface);
     
 this.setClassName(this.inputAutomationModuleInterface!.constructor.name.toString()!);
@@ -198,9 +198,9 @@ this.setClassName(this.inputAutomationModuleInterface!.constructor.name.toString
                                 )
                         
                                     {
-                                    this.setClassName(DomNodeHelper.getTextNodeValue(classNameNode));
+                                    this.setClassName(DomNodeHelper.getTextNodeValue$overload1(classNameNode));
     
-this.init(abeClientInformation);
+this.init$overload2(abeClientInformation);
     
 
                                     }
@@ -227,9 +227,9 @@ this.init(abeClientInformation);
 
  try { this.logUtil!.putF("Name: " +this.getName(), this, this.commonStrings!.INIT);
     
-this.logUtil!.putF("ClassName: " +this.className, this, this.commonStrings!.INIT);
+this.logUtil!.putF("ClassName: " +(this.className ?? null), this, this.commonStrings!.INIT);
     
-this.setInputAutomationModuleInterface(AbeFactory.getInstance()!.getInstance()!.getInstance(abeClientInformation, this.getClassName()) as InputAutomationModuleFactoryInterface);
+this.setInputAutomationModuleInterface(AbeFactory.getInstance$overload1()!.getInstance$overload1()!.getInstance$overload2(abeClientInformation, this.getClassName()) as InputAutomationModuleFactoryInterface);
     
  }
  catch (caught: any) {

@@ -54,6 +54,8 @@ import { LicensingException } from '../../../../../org/allbinary/logic/system/se
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class AbKeys
             extends Object
          {
@@ -87,7 +89,7 @@ private constructor (){
  try { this.logUtil!.putF("Getting Key: " +keyName, this, "getKey");
     
 
-                        if(keyName!.compareTo("DirectX 8") == 0 || keyName!.compareTo("DirectX") == 0 || keyName!.compareTo("Low Level") == 0 || keyName!.compareTo("System Drivers") == 0)
+                        if(jr$scmp(keyName, "DirectX 8") == 0 || jr$scmp(keyName, "DirectX") == 0 || jr$scmp(keyName, "Low Level") == 0 || jr$scmp(keyName, "System Drivers") == 0)
                         
                                     {
                                     

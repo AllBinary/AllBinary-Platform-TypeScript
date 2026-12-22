@@ -76,9 +76,37 @@ export class TransformTag extends TransformInfoTag {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (){
-            super(new ViewHelperFactory());
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            return [new ViewHelperFactory()];
+            }
+        
+            if(index === 1) {
+            const tagHelperFactoryInterface = args[0];
+            return [tagHelperFactoryInterface];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$TransformTag$0();
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$TransformTag$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$TransformTag$0(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -91,12 +119,11 @@ public constructor (){
 
                                     }
                                 
-}
 
-
-public constructor (tagHelperFactoryInterface: TagHelperFactoryInterface){
-            super(tagHelperFactoryInterface);
-                    
+    }
+    
+    private constructor$TransformTag$1(tagHelperFactoryInterface: TagHelperFactoryInterface): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -109,9 +136,9 @@ public constructor (tagHelperFactoryInterface: TagHelperFactoryInterface){
 
                                     }
                                 
-}
 
-
+    }
+    
                 //@Throws(Exception.constructor)
             
     view(): string{

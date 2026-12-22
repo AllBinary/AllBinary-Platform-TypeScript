@@ -123,7 +123,7 @@ this.rectangle.setTexturesEnabled(false);
                         for (
     let index: number = size;--index >= 0; )
         {
-colorBufferList!.set(index, this.basicColor);
+colorBufferList!.set$overload1(index, this.basicColor);
     
 }
 
@@ -153,16 +153,16 @@ colorBufferList!.set(index, this.basicColor);
     let col: number= 0;;
     
 
-    let w: number = jr$div(width, segsW);;
+    let w: number = jr$fround(jr$div(width, segsW));;
     
 
-    let h: number = jr$div(height, segsH);;
+    let h: number = jr$fround(jr$div(height, segsH));;
     
 
-    let width5: number = width /2;;
+    let width5: number = jr$fround(width) /2;;
     
 
-    let height5: number = height /2;;
+    let height5: number = jr$fround(height) /2;;
     
 
     let index: number = 0;;
@@ -181,7 +181,7 @@ colorBufferList!.set(index, this.basicColor);
                         for (
     col= 0; col <= segsW; col= col +1 | 0)
         {
-number3dBufferList!.set(((index= index +1 | 0) - 1 | 0), jr$fround(jr$fround(jr$fround(col) *w) -width5), jr$fround(jr$fround(jr$fround(row) *h) -height5), 0);
+number3dBufferList!.set$overload2(((index= index +1 | 0) - 1 | 0), jr$fround(jr$fround(jr$fround(col) *w) -width5), jr$fround(jr$fround(jr$fround(row) *h) -height5), 0);
     
 }
 
@@ -219,7 +219,7 @@ positionNumber3d!.x=  -(jr$fround(viewPosition!.getX()));
     
 positionNumber3d!.z=  -(jr$fround(viewPosition!.getY()));
     
-positionNumber3d!.y= viewPosition!.getZ() +this.allbinaryLayer!.getHeight() | 0;
+positionNumber3d!.y= jr$fround(viewPosition!.getZ() +this.allbinaryLayer!.getHeight() | 0);
     
 this.object3dProcessor!.drawObject(gl, this.rectangle);
     

@@ -85,6 +85,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class PCComponentFactory
             extends Object
          {
@@ -133,7 +135,7 @@ getInstance(...args: any[]): any {
                         
                                     {
                                     
-                        if(component.compareTo(this.componentFactory!.ETHERNET.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.ETHERNET.toString()) == 0)
                         
                                     {
                                     
@@ -146,7 +148,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(component.compareTo(this.componentFactory!.BRIDGE.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.BRIDGE.toString()) == 0)
                         
                                     {
                                     
@@ -159,7 +161,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(component.compareTo(this.componentFactory!.IDE.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.IDE.toString()) == 0)
                         
                                     {
                                     
@@ -172,7 +174,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(component.compareTo(this.componentFactory!.MULTIMEDIA.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.MULTIMEDIA.toString()) == 0)
                         
                                     {
                                     
@@ -185,7 +187,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(component.compareTo(this.componentFactory!.SCSI.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.SCSI.toString()) == 0)
                         
                                     {
                                     
@@ -198,7 +200,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(component.compareTo(this.componentFactory!.USB.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.USB.toString()) == 0)
                         
                                     {
                                     
@@ -211,7 +213,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(component.compareTo(this.componentFactory!.VGA.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.VGA.toString()) == 0)
                         
                                     {
                                     
@@ -224,7 +226,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(component.compareTo(this.componentFactory!.PCI.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.PCI.toString()) == 0)
                         
                                     {
                                     
@@ -368,7 +370,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(component.compareTo(this.componentFactory!.PCI.toString()) == 0)
+                        if(jr$scmp(component, this.componentFactory!.PCI.toString()) == 0)
                         
                                     {
                                     

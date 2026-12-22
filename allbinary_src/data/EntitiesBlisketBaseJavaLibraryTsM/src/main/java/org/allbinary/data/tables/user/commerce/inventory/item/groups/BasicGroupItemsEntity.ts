@@ -137,7 +137,7 @@ this.setTableName(this.tableName);
 
     public delete(value: string){
 
- try { super.deleteWhere(this.basicItemData!.ID, value);
+ try { super.deleteWhere$overload1(this.basicItemData!.ID, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -184,7 +184,11 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.app
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 
@@ -195,7 +199,7 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.app
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(this.basicItemData!.ID, updatedValues!.get(this.basicItemData!.ID) as string, updatedValues);
+super.updateWhere$overload1(this.basicItemData!.ID, updatedValues!.get(this.basicItemData!.ID) as string, updatedValues);
     
 }
 

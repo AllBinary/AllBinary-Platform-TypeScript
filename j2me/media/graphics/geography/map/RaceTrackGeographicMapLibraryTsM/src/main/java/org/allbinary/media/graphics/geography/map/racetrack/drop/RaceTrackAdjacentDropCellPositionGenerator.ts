@@ -138,7 +138,7 @@ export class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
 
     private readonly groupCommonFactory: GroupCommonFactory = GroupCommonFactory.getInstance()!;
 
-    private surroundingCellPositions: GeographicMapCellPosition[] = new Array(4);
+    private surroundingCellPositions: GeographicMapCellPosition[] = new Array(4).fill(null);
 
 private constructor (){
 

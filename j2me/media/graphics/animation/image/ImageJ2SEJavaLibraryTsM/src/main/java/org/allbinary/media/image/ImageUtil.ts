@@ -159,7 +159,7 @@ private constructor (){
                 ;;
     
 
-    let scaledBufferedImageArray: BufferedImage[] = new Array(size);;
+    let scaledBufferedImageArray: BufferedImage[] = new Array(size).fill(null);;
     
 
     let bufferedImage: BufferedImage;;
@@ -200,7 +200,7 @@ scaledBufferedImageArray[index]= this.createBufferedImage(bufferedImage, newWidt
                 ;;
     
 
-    let scaledBufferedImageArray: BufferedImage[] = new Array(size);;
+    let scaledBufferedImageArray: BufferedImage[] = new Array(size).fill(null);;
     
 
     let bufferedImage: BufferedImage;;
@@ -215,10 +215,10 @@ scaledBufferedImageArray[index]= this.createBufferedImage(bufferedImage, newWidt
 bufferedImage= bufferedImageArray[index]!;
     
 
-    let newWidth: number = jr$d2i(jr$fround(bufferedImage!.getWidth() *percent));;
+    let newWidth: number = jr$d2i(jr$fround(jr$fround(bufferedImage!.getWidth()) *percent));;
     
 
-    let newHeight: number = jr$d2i(jr$fround(bufferedImage!.getHeight() *percent));;
+    let newHeight: number = jr$d2i(jr$fround(jr$fround(bufferedImage!.getHeight()) *percent));;
     
 scaledBufferedImageArray[index]= this.createBufferedImage(bufferedImage, newWidth, newHeight, scale);
     
@@ -241,7 +241,7 @@ scaledBufferedImageArray[index]= this.createBufferedImage(bufferedImage, newWidt
                 ;;
     
 
-    let scaledBufferedImageArray: BufferedImage[] = new Array(size);;
+    let scaledBufferedImageArray: BufferedImage[] = new Array(size).fill(null);;
     
 
 

@@ -48,7 +48,7 @@ export class GeologicalResource
 
     private total: number= 0;
 
-    private initTotal: number;
+    private initTotal: number= 0;
 
 public constructor (initTotal: number){
 

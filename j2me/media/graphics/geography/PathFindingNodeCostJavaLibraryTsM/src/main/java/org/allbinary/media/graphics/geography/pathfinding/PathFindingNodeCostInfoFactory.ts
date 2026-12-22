@@ -66,7 +66,7 @@ public constructor (max: number){
                 //@Throws(Exception.constructor)
             
     public create(geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: number, costToEnd: number){
-this.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd);
+this.getInstance$overload1(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd);
     
 }
 
@@ -83,7 +83,7 @@ getInstance(...args: any[]): any {
             
     public getInstance$overload1(goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: number, costToEnd: number): PathFindingNodeCostInfo{
 
-    let pathFindingNodeCostInfo: PathFindingNodeCostInfo = this.getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition)!;;
+    let pathFindingNodeCostInfo: PathFindingNodeCostInfo = this.getInstance$overload2(goingToGeographicMapCellPosition, geographicMapCellPosition)!;;
     
 
                         if(pathFindingNodeCostInfo == 
@@ -134,7 +134,7 @@ pathFindingNodeCostInfo!.setCalculatedTotalCost();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition)!.totalCostP;
+                        return this.getInstance$overload2(comingFromGeographicMapCellPosition, geographicMapCellPosition)!.totalCostP;
     
 }
 

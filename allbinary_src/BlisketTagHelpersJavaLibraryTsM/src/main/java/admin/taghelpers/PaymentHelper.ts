@@ -362,7 +362,7 @@ paymentEntity!.remove(this.weblisketSession!.getUserName(), new Integer(this.val
     let paymentEntity: PaymentEntity = PaymentEntityFactory.getInstance()!.getPaymentEntityInstance()!;;
     
 
-    let success: string = paymentEntity!.createTable()!;;
+    let success: string = paymentEntity!.createTable$overload1()!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))

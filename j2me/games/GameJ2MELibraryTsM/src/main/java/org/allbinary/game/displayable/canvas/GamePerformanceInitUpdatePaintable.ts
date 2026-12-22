@@ -75,7 +75,7 @@ export class GamePerformanceInitUpdatePaintable extends InitUpdatePaintable impl
 
     private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private baseRefreshHelperCharArray: string[][] = new Array(0).fill(null).map(() => new Array(0).fill(null));
+    private baseRefreshHelperCharArray: string[][] = new Array(0).fill(null).map(() => new Array(0).fill('\0'));
 
     private defaultStringWidth: number= 0;
 

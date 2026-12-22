@@ -99,7 +99,7 @@ export class TestingInputSingleton extends AllBinaryGameLayer implements GameInp
 }
 
 
-    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
 private constructor (){
             super(StringUtil.getInstance()!.EMPTY_STRING, RectangleFactory.SINGLETON, ViewPosition.getInstanceD());

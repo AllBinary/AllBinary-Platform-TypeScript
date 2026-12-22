@@ -63,11 +63,11 @@ export class TextFieldItemValidator extends ValidatorBase {
 
     private readonly textFieldItem: ABTextFieldItem;
 
-    private min: number;
+    private min: number= 0;
 
-    private max: number;
+    private max: number= 0;
 
-    private allowOnEmpty: boolean;
+    private allowOnEmpty: boolean= false;
 
 public constructor (textFieldItem: ABTextFieldItem, min: number, max: number, allowOnEmpty: boolean){
 

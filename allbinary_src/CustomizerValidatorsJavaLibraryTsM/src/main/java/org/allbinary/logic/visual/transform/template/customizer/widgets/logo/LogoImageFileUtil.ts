@@ -98,7 +98,7 @@ this.imageFileAbPath= imageAbPath;
                                     }
                                 
 
-                        if(!this.directory.create(this.imageFileAbPath))
+                        if(!this.directory.create$overload1(this.imageFileAbPath))
                         
                                     {
                                     
@@ -114,7 +114,7 @@ this.imageFileAbPath= imageAbPath;
     
 originalImageFile!.createNewFile();
     
-FileUtil.getInstance()!.write(new ByteArrayInputStream(fileItem!.get()), originalImageFile);
+FileUtil.getInstance()!.write$overload1(new ByteArrayInputStream(fileItem!.get()), originalImageFile);
     
 }
 

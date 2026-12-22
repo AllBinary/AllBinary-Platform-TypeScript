@@ -94,24 +94,24 @@ export class BasicPaymentType
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$BasicPaymentType$0(args[0]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$BasicPaymentType$1(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(paymentMethod: string): void {
+    private constructor$BasicPaymentType$0(paymentMethod: string): void {
         this.init(paymentMethod);
     
 
     }
     
-    private constructor$1(paymentMethod: string, paymentGatewayInterfaceFactoryInterface: PaymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface: PaymentGatewayDomNodeFactoryInterface): void {
+    private constructor$BasicPaymentType$1(paymentMethod: string, paymentGatewayInterfaceFactoryInterface: PaymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface: PaymentGatewayDomNodeFactoryInterface): void {
         this.init(paymentMethod);
     
 this.paymentGatewayInterfaceFactoryInterface= paymentGatewayInterfaceFactoryInterface;

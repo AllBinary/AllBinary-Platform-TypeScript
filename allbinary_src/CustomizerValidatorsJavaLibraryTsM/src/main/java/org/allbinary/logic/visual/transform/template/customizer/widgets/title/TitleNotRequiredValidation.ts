@@ -80,33 +80,69 @@ export class TitleNotRequiredValidation extends TitleView implements ValidationI
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (){
-            super();
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            return [];
+            }
+        
+            if(index === 1) {
+            const node = args[0];
+            return [node];
+            }
+        
+            if(index === 2) {
+            const hashMap = args[0];
+            return [hashMap];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$TitleNotRequiredValidation$0();
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$TitleNotRequiredValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$TitleNotRequiredValidation$2(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$TitleNotRequiredValidation$0(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
-public constructor (node: Node){
-            super(node);
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-public constructor (hashMap: HashMap<any, any>){
-            super(hashMap);
-                    
+    }
+    
+    private constructor$TitleNotRequiredValidation$1(node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
+    }
+    
+    private constructor$TitleNotRequiredValidation$2(hashMap: HashMap<any, any>): void {
+        
 
+                            //For kotlin this is before the body of the constructor.
+                    
+
+    }
+    
     public isValid(): Boolean{
 
  try { 
@@ -119,7 +155,7 @@ public constructor (hashMap: HashMap<any, any>){
                                     }
                                 
 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
                         if(!StringValidationUtil.getInstance()!.isValidNotRequired(this.getTitle(), 0, TitleData.getInstance()!.MAXLEN))

@@ -163,7 +163,7 @@ this.list.add(textItem);
 }
 
 
-    let textItemArray: ABCustomItem[] = new Array(this.list.size());;
+    let textItemArray: ABCustomItem[] = new Array(this.list.size()).fill(null);;
     
 
     let size2: number = textItemArray!.length

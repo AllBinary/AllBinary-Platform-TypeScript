@@ -122,16 +122,16 @@ public constructor (storeFrontInterface: StoreFrontInterface){
     let itemInterface: ItemInterface = itemVector!.get(index) as ItemInterface;;
     
 
-    let numberInStock: number = jr$int(Integer.valueOf(itemInterface!.getNumber()));;
+    let numberInStock: number = jr$int(new Integer(itemInterface!.getNumber()));;
     
 this.totalNumberOfItems= jr$ladd(this.totalNumberOfItems, numberInStock);
     
 
     let itemPriceMoney: Money = itemInterface!.getPrice()!;;
     
-itemPriceMoney!.multiply(numberInStock);
+itemPriceMoney!.multiply$overload2(numberInStock);
     
-this.totalInventorySaleValueMoney!.add(itemPriceMoney!.toString());
+this.totalInventorySaleValueMoney!.add$overload2(itemPriceMoney!.toString());
     
 }
 

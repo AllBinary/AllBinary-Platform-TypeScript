@@ -74,6 +74,8 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
         import { Tokenizer } from './Tokenizer.js';
 //sameFolderImports - not GWT import - same folder const Tokenizer
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class UniqueTokens
             extends Object
          {
@@ -277,7 +279,7 @@ index= index +1 | 0;
     let index: number = 0;index < this.specialCharacters!.size(); index++)
         {
 
-                        if(subCleaningString!.compareTo(this.specialCharacters!.get(index) as string) == 0)
+                        if(jr$scmp(subCleaningString, this.specialCharacters!.get(index) as string) == 0)
                         
 
 

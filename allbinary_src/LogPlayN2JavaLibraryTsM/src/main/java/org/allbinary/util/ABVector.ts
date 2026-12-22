@@ -80,7 +80,7 @@ super.ensureCapacity(minCapacity);
 }
 
 
-    public contains(obj: any = {}): boolean{
+    public contains(obj: any): boolean{
 
 
 
@@ -90,7 +90,7 @@ super.ensureCapacity(minCapacity);
 }
 
 
-    public indexOf(obj: any = {}): number{
+    public indexOf(obj: any): number{
 
 
 
@@ -100,7 +100,7 @@ super.ensureCapacity(minCapacity);
 }
 
 
-    public lastIndexOf(obj: any = {}): number{
+    public lastIndexOf(obj: any): number{
 
 
 
@@ -164,7 +164,7 @@ super.insertElementAt(obj, index);
 }
 
 
-    public removeElement(obj: any = {}): boolean{
+    public removeElement(obj: any): boolean{
 
 
 
@@ -209,8 +209,16 @@ super.removeAllElements();
     
 }
 
-
-    public add(element: E): boolean{
+add(...args: any[]): any {
+   
+   
+    if (args.length === 2 && typeof args[0] === 'number') return this.add$overload2(args[0], args[1]);
+   
+    if (args.length === 1) return this.add$overload1(args[0]);
+   
+   throw new TypeError('No matching overload: add'); }
+  
+    public add$overload1(element: E): boolean{
 
 
 
@@ -219,8 +227,16 @@ super.removeAllElements();
     
 }
 
-
-    public remove(obj: any = {}): boolean{
+remove(...args: any[]): any {
+   
+   
+    if (args.length === 1 && typeof args[0] === 'number') return this.remove$overload2(args[0]);
+   
+    if (args.length === 1) return this.remove$overload1(args[0]);
+   
+   throw new TypeError('No matching overload: remove'); }
+  
+    public remove$overload1(obj: any): boolean{
 
 
 
@@ -230,18 +246,18 @@ super.removeAllElements();
 }
 
 
-    public add(index: number, element: E){
+    public add$overload2(index: number, element: E){
 super.add(index, element);
     
 }
 
 
-    public remove(index: number): E{
+    public remove$overload2(index: number): E{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.remove(index);;
+                        return super.removeByIndex(index);;
     
 }
 
@@ -252,12 +268,12 @@ super.clear();
 }
 
 
-    public equals(obj: any = {}): boolean{
+    public equals(obj: any): boolean{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super. === obj;;
+                        return super.equals(obj);
     
 }
 
@@ -289,6 +305,4 @@ super.removeRange(fromIndex, toIndex);
 
 
 }
-
-
 

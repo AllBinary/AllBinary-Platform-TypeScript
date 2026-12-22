@@ -128,7 +128,7 @@ stringBuffer!.append(URLGLOBALS.getWebappPath());
     let file: AbFile = AbFile.createAbFileFromAbPath(path)!;;
     
 
-    let fileBasicArrayList: BasicArrayList = Directory.getInstance()!.search(file, true)!;;
+    let fileBasicArrayList: BasicArrayList = Directory.getInstance()!.search$overload4(file, true)!;;
     
 
     let size: number = fileBasicArrayList!.size()!;;
@@ -191,7 +191,7 @@ nextFile= fileBasicArrayList!.get(index) as AbFile;
                                     }
                                 
                         else {
-                            FileUtil.getInstance()!.copyToCloud(nextFile, path, realPath, cloud, overwriteNewer, overwriteAll);
+                            FileUtil.getInstance()!.copyToCloud$overload2(nextFile, path, realPath, cloud, overwriteNewer, overwriteAll);
     
 
                         }

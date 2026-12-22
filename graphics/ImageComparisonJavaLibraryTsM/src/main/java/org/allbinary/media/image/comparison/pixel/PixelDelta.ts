@@ -75,7 +75,7 @@ static getKey(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new StringMaker().appendint(TsUtil.getInstance()!.hashCode(point))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append(colorDelta!.getKey()!.toString())!.toString();;
+                        return new StringMaker().appendint(TsUtil.getInstance()!.hashCode(point))!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append(colorDelta!.getKey$overload1()!.toString())!.toString();;
     
 }
 
@@ -93,7 +93,7 @@ public constructor (point: GPoint, colorDelta: ColorDelta){
     
 this.setColorDelta(colorDelta);
     
-this.key= PixelDelta.getKey(this.getPoint(), this.getColorDelta());
+this.key= PixelDelta.getKey$overload2(this.getPoint(), this.getColorDelta());
     
 }
 

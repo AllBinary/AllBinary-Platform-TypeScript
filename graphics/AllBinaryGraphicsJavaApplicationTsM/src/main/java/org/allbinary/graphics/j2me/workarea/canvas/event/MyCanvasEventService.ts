@@ -55,6 +55,8 @@ import { EventListenerList } from '../../../../../../../javax/swing/event/EventL
 import { MyCanvasEvent } from './MyCanvasEvent.js';
 //sameFolderImports - not GWT import - same folder const MyCanvasEvent
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class MyCanvasEventService
             extends Object
          {
@@ -109,7 +111,7 @@ MyCanvasEventService.listenerList!.remove(listener.constructor as Class<any><any
                         
                                     {
                                     
-                        if(evt.getCommand()!.compareTo(MyCanvasEventService.DELETE) == 0)
+                        if(jr$scmp(evt.getCommand(), MyCanvasEventService.DELETE) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyCanvasEventListener).delete(evt);
@@ -118,7 +120,7 @@ MyCanvasEventService.listenerList!.remove(listener.constructor as Class<any><any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyCanvasEventService.DUPLICATE) == 0)
+                        if(jr$scmp(evt.getCommand(), MyCanvasEventService.DUPLICATE) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyCanvasEventListener).duplicate(evt);
@@ -127,7 +129,7 @@ MyCanvasEventService.listenerList!.remove(listener.constructor as Class<any><any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyCanvasEventService.SELECT) == 0)
+                        if(jr$scmp(evt.getCommand(), MyCanvasEventService.SELECT) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyCanvasEventListener).select(evt);
@@ -136,7 +138,7 @@ MyCanvasEventService.listenerList!.remove(listener.constructor as Class<any><any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyCanvasEventService.ROTATE) == 0)
+                        if(jr$scmp(evt.getCommand(), MyCanvasEventService.ROTATE) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyCanvasEventListener).rotate(evt);
@@ -145,7 +147,7 @@ MyCanvasEventService.listenerList!.remove(listener.constructor as Class<any><any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyCanvasEventService.EXPLODE) == 0)
+                        if(jr$scmp(evt.getCommand(), MyCanvasEventService.EXPLODE) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyCanvasEventListener).explode(evt);
@@ -154,7 +156,7 @@ MyCanvasEventService.listenerList!.remove(listener.constructor as Class<any><any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyCanvasEventService.AUTOEXPLODE) == 0)
+                        if(jr$scmp(evt.getCommand(), MyCanvasEventService.AUTOEXPLODE) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyCanvasEventListener).autoExplode(evt);
@@ -163,7 +165,7 @@ MyCanvasEventService.listenerList!.remove(listener.constructor as Class<any><any
                                     }
                                 
                              else 
-                        if(evt.getCommand()!.compareTo(MyCanvasEventService.CENTER) == 0)
+                        if(jr$scmp(evt.getCommand(), MyCanvasEventService.CENTER) == 0)
                         
                                     {
                                     (listeners[i +1]! as MyCanvasEventListener).center(evt);

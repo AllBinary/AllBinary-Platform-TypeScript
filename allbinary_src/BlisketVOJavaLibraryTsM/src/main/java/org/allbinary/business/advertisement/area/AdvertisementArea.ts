@@ -92,7 +92,7 @@ this.description= hashMap!.get(AdvertisementAreaData.getInstance()!.DESCRIPTION)
     let constraintsDomString: string = hashMap!.get(AdvertisementAreaData.getInstance()!.CONSTRAINTS) as string;;
     
 
-    let document: Document = DomDocumentHelper.create(constraintsDomString)!;;
+    let document: Document = DomDocumentHelper.create$overload3(constraintsDomString)!;;
     
 this.advertisementAreaConstraintsInterface= new AdvertisementAreaConstraints(document);
     

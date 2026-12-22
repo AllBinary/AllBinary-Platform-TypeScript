@@ -125,7 +125,7 @@ getInstance(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return TransformInfoObjectFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface) as TransformTemplateInterface;
+                        return TransformInfoObjectFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, transformInfoInterface) as TransformTemplateInterface;
     
  }
  catch (caught: any) {

@@ -297,7 +297,7 @@ g.drawImage(bufferedImage, point.x, point.y, bufferedImage!.getWidth(), buffered
                         if(bufferedImageArray!.length < totalImages)
                         end= bufferedImageArray!.length
 
-    let fudgedBufferedImageArray: BufferedImage[] = new Array(end);;
+    let fudgedBufferedImageArray: BufferedImage[] = new Array(end).fill(null);;
     
 
 
@@ -306,7 +306,7 @@ g.drawImage(bufferedImage, point.x, point.y, bufferedImage!.getWidth(), buffered
                         for (
     let index: number = 0;index < end; index++)
         {
-fudgedBufferedImageArray[index]= this.fudge(bufferedImageArray[index]!, ratio);
+fudgedBufferedImageArray[index]= this.fudge$overload1(bufferedImageArray[index]!, ratio);
     
 }
 

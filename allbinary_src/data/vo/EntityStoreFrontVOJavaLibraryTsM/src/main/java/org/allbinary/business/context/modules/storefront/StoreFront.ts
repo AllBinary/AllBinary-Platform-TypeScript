@@ -171,6 +171,7 @@ function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined 
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class StoreFront
             extends Object
@@ -256,31 +257,33 @@ export class StoreFront
     private readonly ONE_EMPTY_STRING_ARRAY: string[] = StringUtil.getInstance()!.ONE_EMPTY_STRING_ARRAY;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$StoreFront$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$StoreFront$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$StoreFront$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$StoreFront$0(): void {
         this.contextConfigurationInterface= new ContextConfiguration();
     
 
     }
     
-    private constructor$1(request: HttpServletRequest): void {
+    private constructor$StoreFront$1(request: HttpServletRequest): void {
         this.getFormData(new RequestParams(request).toHashMap());
     
 
@@ -292,12 +295,12 @@ export class StoreFront
 
                                     }
                                 
-this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance()!.getInstance("Admin"));
+this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance$overload1()!.getInstance$overload3("Admin"));
     
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$StoreFront$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
     
 
@@ -310,9 +313,9 @@ this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getIn
                         
                                     {
                                     
-    let document: Document = DomDocumentHelper.create(domDocumentString)!;;
+    let document: Document = DomDocumentHelper.create$overload3(domDocumentString)!;;
     
-this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance()!.getInstance(document));
+this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance$overload1()!.getInstance$overload2(document));
     
 
                                     }
@@ -322,7 +325,7 @@ this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getIn
     
     isColumn(columnName: string): boolean{
 
-                        if(columnName!.compareTo(StoreFrontData.getInstance()!.NAME) == 0 || columnName!.compareTo(UserData.MAINEMAIL) == 0)
+                        if(jr$scmp(columnName, StoreFrontData.getInstance()!.NAME) == 0 || jr$scmp(columnName, UserData.MAINEMAIL) == 0)
                         
                                     {
                                     
@@ -448,25 +451,25 @@ this.basketName= storeHashMap!.get(storeFrontData!.NAME) as string;
     
 this.homeHostName= storeHashMap!.get(storeFrontData!.HOMEHOSTNAME) as string;
     
-this.homeHostNamePath= this.createPath(storeFrontData!.HOMEHOSTNAMEPATH, storeHashMap);
+this.homeHostNamePath= this.createPath$overload1(storeFrontData!.HOMEHOSTNAMEPATH, storeHashMap);
     
 this.hostName= storeHashMap!.get(storeFrontData!.HOSTNAME) as string;
     
-this.hostNamePath= this.createPath(storeFrontData!.HOSTNAMEPATH, storeHashMap);
+this.hostNamePath= this.createPath$overload1(storeFrontData!.HOSTNAMEPATH, storeHashMap);
     
 this.testHomeHostName= storeHashMap!.get(storeFrontData!.TESTHOMEHOSTNAME) as string;
     
-this.testHomeHostNamePath= this.createPath(storeFrontData!.TESTHOMEHOSTNAMEPATH, storeHashMap);
+this.testHomeHostNamePath= this.createPath$overload1(storeFrontData!.TESTHOMEHOSTNAMEPATH, storeHashMap);
     
 this.testHostName= storeHashMap!.get(storeFrontData!.TESTHOSTNAME) as string;
     
-this.testHostNamePath= this.createPath(storeFrontData!.TESTHOSTNAMEPATH, storeHashMap);
+this.testHostNamePath= this.createPath$overload1(storeFrontData!.TESTHOSTNAMEPATH, storeHashMap);
     
-this.imagePath= this.createPath(StoreFront.RESOURCES, storeFrontData!.IMAGEPATH, storeHashMap);
+this.imagePath= this.createPath$overload2(StoreFront.RESOURCES, storeFrontData!.IMAGEPATH, storeHashMap);
     
-this.staticPath= this.createPath(" Products" +AbPathData.getInstance()!.SEPARATOR, storeFrontData!.STATICPATH, storeHashMap);
+this.staticPath= this.createPath$overload2(" Products" +AbPathData.getInstance()!.SEPARATOR, storeFrontData!.STATICPATH, storeHashMap);
     
-this.categoryPath= this.createPath(StoreFront.RESOURCES, storeFrontData!.CATEGORYPATH, storeHashMap);
+this.categoryPath= this.createPath$overload2(StoreFront.RESOURCES, storeFrontData!.CATEGORYPATH, storeHashMap);
     
 this.inventoryControl= storeHashMap!.get(storeFrontData!.INVENTORYCONTROL) as string;
     
@@ -478,7 +481,7 @@ this.packageLocation= storeHashMap!.get(storeFrontData!.PACKAGELOCATION) as stri
     
 this.ftp= storeHashMap!.get(storeFrontData!.FTP) as string;
     
-this.ftpPath= this.createPath(storeFrontData!.FTPPATH, storeHashMap);
+this.ftpPath= this.createPath$overload1(storeFrontData!.FTPPATH, storeHashMap);
     
 this.ftpUserName= storeHashMap!.get(storeFrontData!.FTPUSERNAME) as string;
     
@@ -486,7 +489,7 @@ this.ftpPassword= storeHashMap!.get(storeFrontData!.FTPPASSWORD) as string;
     
 this.testFtp= storeHashMap!.get(storeFrontData!.TESTFTP) as string;
     
-this.testFtpPath= this.createPath(storeFrontData!.TESTFTPPATH, storeHashMap);
+this.testFtpPath= this.createPath$overload1(storeFrontData!.TESTFTPPATH, storeHashMap);
     
 this.testFtpUserName= storeHashMap!.get(storeFrontData!.TESTFTPUSERNAME) as string;
     
@@ -521,7 +524,7 @@ this.lastModified= storeHashMap!.get(EntryData.getInstance()!.LASTMODIFIED) as s
     let storeNameEscaped: string = StringEscapeUtils.escapeHtml3(this.name)!;;
     
 
-                        if(this.name.compareTo(storeNameEscaped) != 0)
+                        if(jr$scmp(this.name, storeNameEscaped) != 0)
                         
                                     {
                                     isEscapedCharactersContained= true;
@@ -574,7 +577,7 @@ this.name= new Replace(hashMap).all(this.name);
 
     public isValid(): Boolean{
 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 valid= this.isNameValid();
     
@@ -1743,7 +1746,7 @@ this.testFtpPath= new AbPath(value, StringUtil.getInstance()!.EMPTY_STRING);
     let storeAbPath: AbPath = new AbPath(URLGLOBALS.getWebappPath() +this.getCurrentHomeHostNamePath(), StringUtil.getInstance()!.EMPTY_STRING);;
     
 
-                        if(!this.directory.create(storeAbPath))
+                        if(!this.directory.create$overload1(storeAbPath))
                         
                                     {
                                     
@@ -1756,7 +1759,7 @@ this.testFtpPath= new AbPath(value, StringUtil.getInstance()!.EMPTY_STRING);
                                     }
                                 
 
-                        if(!this.directory.create(new AbPath(storeAbPath +this.getCategoryPath(), StringUtil.getInstance()!.EMPTY_STRING)))
+                        if(!this.directory.create$overload1(new AbPath(storeAbPath +this.getCategoryPath(), StringUtil.getInstance()!.EMPTY_STRING)))
                         
                                     {
                                     
@@ -1769,7 +1772,7 @@ this.testFtpPath= new AbPath(value, StringUtil.getInstance()!.EMPTY_STRING);
                                     }
                                 
 
-                        if(!this.directory.create(new AbPath(storeAbPath +this.getStaticPath(), StringUtil.getInstance()!.EMPTY_STRING)))
+                        if(!this.directory.create$overload1(new AbPath(storeAbPath +this.getStaticPath(), StringUtil.getInstance()!.EMPTY_STRING)))
                         
                                     {
                                     
@@ -1854,7 +1857,7 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
                         
                                     {
                                     
-                        if(!this.directory.create(toDirectoryAbPath))
+                        if(!this.directory.create$overload1(toDirectoryAbPath))
                         
                                     {
                                     

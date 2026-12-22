@@ -27,6 +27,8 @@
         import { FixedPoint } from './FixedPoint.js';
 //sameFolderImports - not GWT import - same folder const FixedPoint
 
+const jr$fround = globalThis.Math.fround;
+
 export class PGUtil
             extends Object
          {
@@ -59,7 +61,7 @@ export class PGUtil
     let i: number = 1;i <= steps; i= i +1 | 0)
         {
 
-    let t: number = fixedPoint!.div(fixedPoint!.toFixed(i), fixedPoint!.toFixed(steps))!;;
+    let t: number = fixedPoint!.div(fixedPoint!.toFixed$overload1(i), fixedPoint!.toFixed$overload2(jr$fround(steps)))!;;
     
 
     let mt: number = fixedPoint!.ONE -t | 0;;

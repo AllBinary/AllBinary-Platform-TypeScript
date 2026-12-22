@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../java/lang/Object.js';
+        
             import { Integer } from '../../../../../../../java/lang/Integer.js';
         
 //not plain js import { LogUtil } 
@@ -140,17 +142,17 @@ this.colorAtActionScriptConditionInterface!.log();
 
     let colorRangeInterface: ColorRangeInterface = this.colorAtActionScriptConditionInterface!.getColorRangeInterface()!;;
     
-colorRangeInterface!.setMinRed(jr$int(Integer.valueOf(this.getMinRedJTextField()!.getText())));
+colorRangeInterface!.setMinRed(jr$int(new Integer(this.getMinRedJTextField()!.getText())));
     
-colorRangeInterface!.setMaxRed(jr$int(Integer.valueOf(this.getMaxRedJTextField()!.getText())));
+colorRangeInterface!.setMaxRed(jr$int(new Integer(this.getMaxRedJTextField()!.getText())));
     
-colorRangeInterface!.setMinGreen(jr$int(Integer.valueOf(this.getMinGreenJTextField()!.getText())));
+colorRangeInterface!.setMinGreen(jr$int(new Integer(this.getMinGreenJTextField()!.getText())));
     
-colorRangeInterface!.setMaxGreen(jr$int(Integer.valueOf(this.getMaxGreenJTextField()!.getText())));
+colorRangeInterface!.setMaxGreen(jr$int(new Integer(this.getMaxGreenJTextField()!.getText())));
     
-colorRangeInterface!.setMinBlue(jr$int(Integer.valueOf(this.getMinBlueJTextField()!.getText())));
+colorRangeInterface!.setMinBlue(jr$int(new Integer(this.getMinBlueJTextField()!.getText())));
     
-colorRangeInterface!.setMaxBlue(jr$int(Integer.valueOf(this.getMaxBlueJTextField()!.getText())));
+colorRangeInterface!.setMaxBlue(jr$int(new Integer(this.getMaxBlueJTextField()!.getText())));
     
 
     let xString: string = this.getColorAtXJTextField()!.getText()!;;
@@ -410,15 +412,15 @@ this.blueJLabel!.setText("Blue:");
     
 this.okJButton!.setText("OK");
     
-this.okJButton!.addActionListener(new class extends ActionListener
+this.okJButton!.addActionListener(((outer$ColorAtActionScriptConditionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-okJButtonActionPerformed(evt);
+outer$ColorAtActionScriptConditionJPanel!.okJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let colorAtActionJDialogLayout: GroupLayout = new GroupLayout(this.colorAtActionJDialog!.getContentPane());;
@@ -433,15 +435,15 @@ setPreferredSize(new Dimension(100, 0));
     
 this.colorAtActionJButton!.setText("Edit");
     
-this.colorAtActionJButton!.addActionListener(new class extends ActionListener
+this.colorAtActionJButton!.addActionListener(((outer$ColorAtActionScriptConditionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-colorAtActionJButtonActionPerformed(evt);
+outer$ColorAtActionScriptConditionJPanel!.colorAtActionJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel1!.setText("Color At:");
     

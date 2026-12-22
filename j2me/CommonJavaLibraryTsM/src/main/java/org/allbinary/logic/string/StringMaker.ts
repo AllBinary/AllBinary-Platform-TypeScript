@@ -36,6 +36,9 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$cstr(a: any[], b: number = 0, c: number = a.length): string { return a.slice(b, b + c).join(''); }
+function jr$getc(a: any, start: number, end: number, to: any[], at: number): void { for (let i = start; i < end; i++) to[at++] = a.charAt(i); }
+
 export class StringMaker
             extends Object
          {
@@ -59,14 +62,7 @@ public constructor (){
     
 this.ensureCapacity((this.currentLength +stringLength | 0));
     
-
-
-
-        for (let i = 0; i < stringLength; i++) {
-            this.charArray[this.currentLength + i - 0] = 
-    string.charAt(i);
-        }
-                                    ;
+jr$getc(string, 0, stringLength, this.charArray, this.currentLength);
     
 this.currentLength= this.currentLength +stringLength | 0;
     
@@ -290,7 +286,7 @@ this.currentLength= this.currentLength -(end -start) | 0;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ((data: any[], offset: number, count: number) => data.slice(offset, offset + count).map(value => typeof value === 'number' ? String.fromCharCode(value & 255) : value).join(''))(this.charArray, 0, this.currentLength);
+                        return jr$cstr(this.charArray, 0, this.currentLength);;
     
 }
 

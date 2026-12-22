@@ -91,7 +91,7 @@ export class WorkFlowRequestHelper extends ModifyTable {
 public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
 
             super();
-        this.workFlowInterface= NewWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, hashMap, pageContext);
+        this.workFlowInterface= NewWorkFlowFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, hashMap, pageContext);
     
 }
 

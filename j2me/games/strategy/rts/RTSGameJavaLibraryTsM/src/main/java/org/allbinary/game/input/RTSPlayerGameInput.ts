@@ -165,9 +165,9 @@ import { GameInputProcessorUtil } from './GameInputProcessorUtil.js';
 export class RTSPlayerGameInput extends PlayerGameInput {
         
 
-    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
-    readonly removeInputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly removeInputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     private readonly inputList: BasicArrayList;
 

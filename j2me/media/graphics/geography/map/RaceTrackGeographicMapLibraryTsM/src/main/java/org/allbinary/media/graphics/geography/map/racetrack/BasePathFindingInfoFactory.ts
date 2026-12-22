@@ -93,15 +93,16 @@ export class BasePathFindingInfoFactory
             
     public init(geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: number[][]){
 
+
 //inner=true member= isStatic=
 class RaceTrackGeographicMapCellPositionFactoryInitVisitor
             extends Object
          implements GeographicMapCellPositionFactoryInitVisitorInterface {
         
 
-    private startLineId: number;
+    private startLineId: number= 0;
 
-    private finishLineId: number;
+    private finishLineId: number= 0;
 
     private readonly pathFindingInfoFactory: BasePathFindingInfoFactory;
 

@@ -72,7 +72,7 @@ export class AndroidGameStatistics extends BaseGameStatistics {
 
     private totalOnDraws: number= 0;
 
-    private readonly ANDROID_STRING_ARRAY: string[] = new Array(14);
+    private readonly ANDROID_STRING_ARRAY: string[] = new Array(14).fill(null);
 
 public constructor (){
 

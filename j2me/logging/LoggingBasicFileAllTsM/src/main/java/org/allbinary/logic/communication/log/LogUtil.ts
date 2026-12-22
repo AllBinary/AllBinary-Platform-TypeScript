@@ -100,13 +100,13 @@ this.put(specialMessage, anyType, functionName, exception);
 
 
     /*actual*/ public putF(specialMessage: string, anyType: any, functionName: string){
-FileLog.put(specialMessage, anyType, functionName);
+FileLog.put$overload1(specialMessage, anyType, functionName);
     
 }
 
 
     /*actual*/ public putFS(specialMessage: string, className: string, functionName: string){
-FileLog.put(specialMessage, className, functionName);
+FileLog.put$overload3(specialMessage, className, functionName);
     
 }
 

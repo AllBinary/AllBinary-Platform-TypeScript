@@ -58,6 +58,8 @@ import { HtmlTag } from '../../../../../../../org/allbinary/logic/visual/dhtml/h
         import { HtmlCell } from './HtmlCell.js';
 //sameFolderImports - not GWT import - same folder const HtmlCell
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class HtmlRow extends HtmlTag {
         
 
@@ -144,7 +146,7 @@ result += " ";
 
                         if(value != 
                                     null
-                                 && value.compareTo(stringUtil!.EMPTY_STRING) != 0)
+                                 && jr$scmp(value, stringUtil!.EMPTY_STRING) != 0)
                         
                                     {
                                     result += key;

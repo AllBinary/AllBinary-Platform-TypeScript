@@ -45,6 +45,8 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
         import { BasicArrayListD } from './BasicArrayListD.js';
 //sameFolderImports - not GWT import - same folder const BasicArrayListD
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class ImageTypeUtil
             extends Object
          {
@@ -96,7 +98,7 @@ mediaFileType= mediaFileType!.toLowerCase();
     let name: string = this.list.objectArray[index]! as string;;
     
 
-                        if(mediaFileType!.compareTo(name) == 0)
+                        if(jr$scmp(mediaFileType, name) == 0)
                         
                                     {
                                     

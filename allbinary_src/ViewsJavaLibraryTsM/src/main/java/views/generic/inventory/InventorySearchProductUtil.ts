@@ -135,7 +135,7 @@ export class InventorySearchProductUtil
                         
                                     {
                                     
-    let viewDocumentInterface: TransformDocumentInterface = TransformStoreDocumentFactory.getInstance(searchRequest)!;;
+    let viewDocumentInterface: TransformDocumentInterface = TransformStoreDocumentFactory.getInstance$overload2(searchRequest)!;;
     
 viewDocumentInterface!.getBaseNode()!.appendChild(new BasicItemView(itemInterface, new BasicArrayListD()).toXmlNode(viewDocumentInterface!.getDoc()));
     

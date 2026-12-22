@@ -92,7 +92,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
                             //For kotlin this is before the body of the constructor.
                     
-this.workFlowInterface= NewWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, this.getPropertiesHashMap(), this.getPageContext());
+this.workFlowInterface= NewWorkFlowFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, this.getPropertiesHashMap(), this.getPageContext());
     
 }
 
@@ -138,7 +138,7 @@ this.workFlowInterface= NewWorkFlowFactory.getInstance()!.getInstance(this.abeCl
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get(this.workFlowInterface!.getName(), this.getTransformInfoInterface()!.getStoreName()) != 
+                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get$overload1(this.workFlowInterface!.getName(), this.getTransformInfoInterface()!.getStoreName()) != 
                                     null
                                 )
                         

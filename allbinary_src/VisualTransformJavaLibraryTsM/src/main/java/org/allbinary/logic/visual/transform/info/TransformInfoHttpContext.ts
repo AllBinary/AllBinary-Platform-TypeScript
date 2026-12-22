@@ -83,9 +83,41 @@ export class TransformInfoHttpContext extends TransformInfoHttp {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (databaseHashMap: HashMap<any, any>, propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
-            super(databaseHashMap, propertiesHashMap, pageContext);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 3 ? 0 : args.length === 2 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const databaseHashMap = args[0];
+            const propertiesHashMap = args[1];
+            const pageContext = args[2];
+            return [databaseHashMap, propertiesHashMap, pageContext];
+            }
+        
+            if(index === 1) {
+            const propertiesHashMap = args[0];
+            const pageContext = args[1];
+            return [propertiesHashMap, pageContext];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$TransformInfoHttpContext$0(args[0], args[1], args[2]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$TransformInfoHttpContext$1(args[0], args[1]);
+            
+        }
+        
+    }
+    
+    private constructor$TransformInfoHttpContext$0(databaseHashMap: HashMap<any, any>, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -111,12 +143,11 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.CONSTRUCT
                                 
 this.setStoreName(StringUtil.getInstance()!.EMPTY_STRING);
     
-}
 
-
-public constructor (propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
-            super(propertiesHashMap, pageContext);
-                    
+    }
+    
+    private constructor$TransformInfoHttpContext$1(propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -131,9 +162,9 @@ public constructor (propertiesHashMap: HashMap<any, any>, pageContext: PageConte
                                 
 this.setStoreName(StringUtil.getInstance()!.EMPTY_STRING);
     
-}
 
-
+    }
+    
                 //@Throws(Exception.constructor)
             
     getPath(): string{

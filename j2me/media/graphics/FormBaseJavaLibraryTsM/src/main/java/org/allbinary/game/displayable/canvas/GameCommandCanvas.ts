@@ -238,9 +238,9 @@ export class GameCommandCanvas extends MyCanvas implements MenuListener, Display
 
     myFontProcessor: MyFontProcessor = this.updateMyFontProcessor;
 
-    foregroundColor: number;
+    foregroundColor: number= 0;
 
-    backgroundColor: number;
+    backgroundColor: number= 0;
 
     private menuInputProcessor: BasicMenuInputProcessor = NoMenuInputProcessor.getInstance()!;
 

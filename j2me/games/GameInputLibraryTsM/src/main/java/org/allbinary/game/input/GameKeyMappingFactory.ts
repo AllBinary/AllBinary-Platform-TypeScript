@@ -75,7 +75,7 @@ export class GameKeyMappingFactory
 }
 
 
-    private intKeyToGameKey: GameKey[] = new Array(InputFactory.getInstance()!.MAX);
+    private intKeyToGameKey: GameKey[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
 private constructor (){
 

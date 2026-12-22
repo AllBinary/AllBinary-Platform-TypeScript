@@ -104,6 +104,8 @@ import { LogConfigTypes } from '../org/allbinary/logic/communication/log/config/
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class InventoryHelper extends TagHelper {
         
 
@@ -231,7 +233,7 @@ this.id= this.request.getParameter(this.basicItemData!.ID);
 
                         if(keywords == 
                                     null
-                                 || keywords.compareTo(stringUtil!.EMPTY_STRING) == 0)
+                                 || jr$scmp(keywords, stringUtil!.EMPTY_STRING) == 0)
                         
                                     {
                                     

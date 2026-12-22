@@ -73,30 +73,57 @@ export class FontFamilyValidation extends FontFamilyView implements ValidationIn
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (){
-            super();
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            return [];
+            }
+        
+            if(index === 1) {
+            const node = args[0];
+            return [node];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$FontFamilyValidation$0();
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$FontFamilyValidation$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$FontFamilyValidation$0(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
-public constructor (node: Node){
-            super(node);
-                    
+    }
+    
+    private constructor$FontFamilyValidation$1(node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
+    }
+    
                 //@Throws(Exception.constructor)
             
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))

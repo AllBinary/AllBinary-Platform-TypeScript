@@ -284,9 +284,9 @@ stringBuffer!.append(entryFile!.getParent());
 this.logUtil!.putF(stringBuffer!.toString(), this, "unzip");
     
 
-    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(entryFile)!;;
+    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(entryFile)!;;
     
-fileUtil!.write(inputStream, dataOutputStream, buffer);
+fileUtil!.write$overload3(inputStream, dataOutputStream, buffer);
     
 
                         }

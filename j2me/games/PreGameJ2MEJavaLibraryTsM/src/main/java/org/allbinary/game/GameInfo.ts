@@ -102,7 +102,7 @@ export class GameInfo
 
     private highestLevel: number= 0;
 
-    private currentLevel: number;
+    private currentLevel: number= 0;
 
 public constructor (gameType: GameType, gameMode: GameMode, playerType: PlayerType, highestLevel: number, currentLevel: number){
 

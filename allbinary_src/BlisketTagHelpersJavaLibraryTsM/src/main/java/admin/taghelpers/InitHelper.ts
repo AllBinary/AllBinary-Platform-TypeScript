@@ -127,7 +127,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new InitInfoEntity().createTable();;
+                        return new InitInfoEntity().createTable$overload1();;
     
  }
  catch (caught: any) {

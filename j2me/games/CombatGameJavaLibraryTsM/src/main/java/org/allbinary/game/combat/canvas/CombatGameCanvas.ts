@@ -131,7 +131,7 @@ ProgressCanvasFactory.getInstance()!.addNormalPortion(portion, "Basic Processors
                         if(features.isFeature(gameFeatureFactory!.DROPPED_ITEMS) && features.isFeature(gameFeatureFactory!.DROPPED_ITEMS_FROM_DEATH))
                         
                                     {
-                                    CombatGameCanvas.basicLayerProcessor= new Array(2);
+                                    CombatGameCanvas.basicLayerProcessor= new Array(2).fill(null);
     
 CombatGameCanvas.basicLayerProcessor[0]= DestroyedLayerProcessor.getInstance();
     
@@ -141,7 +141,7 @@ CombatGameCanvas.basicLayerProcessor[1]= DropLayerProcessor.getInstance();
                                     }
                                 
                         else {
-                            CombatGameCanvas.basicLayerProcessor= new Array(1);
+                            CombatGameCanvas.basicLayerProcessor= new Array(1).fill(null);
     
 CombatGameCanvas.basicLayerProcessor[0]= DestroyedLayerProcessor.getInstance();
     

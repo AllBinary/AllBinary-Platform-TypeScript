@@ -92,28 +92,55 @@ export class CategoryEntity extends AbSqlBean implements CategoryEntityInterface
 
     readonly tableName: string = "categories";
 
-public constructor (categoryFactoryInterface: CategoryFactoryInterface){
-            super(new InventoryDbInitInfo());
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 0 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const categoryFactoryInterface = args[0];
+            return [new InventoryDbInitInfo()];
+            }
+        
+            if(index === 1) {
+            return [new InventoryDbInitInfo()];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$CategoryEntity$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$CategoryEntity$1();
+            
+        }
+        
+    }
+    
+    private constructor$CategoryEntity$0(categoryFactoryInterface: CategoryFactoryInterface): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.setTableName(this.tableName);
     
-}
 
-
-public constructor (){
-            super(new InventoryDbInitInfo());
-                    
+    }
+    
+    private constructor$CategoryEntity$1(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.setTableName(this.tableName);
     
-}
 
-insert(...args: any[]): any {
+    }
+    insert(...args: any[]): any {
    
    
     if (args.length === 1 && args[0] instanceof Category) return this.insert$overload1(args[0]);
@@ -176,7 +203,7 @@ super.insert(values);
 
     public delete(value: string){
 
- try { super.deleteWhere(CategoryData.getInstance()!.NAME, value);
+ try { super.deleteWhere$overload1(CategoryData.getInstance()!.NAME, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -241,7 +268,11 @@ stringBuffer!.append(this.sqlStrings!.END);
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 
@@ -252,7 +283,7 @@ stringBuffer!.append(this.sqlStrings!.END);
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(CategoryData.getInstance()!.NAME, updatedValues!.get(CategoryData.getInstance()!.NAME) as string, updatedValues);
+super.updateWhere$overload1(CategoryData.getInstance()!.NAME, updatedValues!.get(CategoryData.getInstance()!.NAME) as string, updatedValues);
     
 }
 

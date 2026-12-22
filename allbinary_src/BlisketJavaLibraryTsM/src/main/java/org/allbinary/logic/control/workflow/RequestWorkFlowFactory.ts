@@ -114,7 +114,7 @@ static getInstance(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return WorkFlowEntityFactory.getInstance()!.create2()!.get(requestName, storeName);;
+                        return WorkFlowEntityFactory.getInstance()!.create2()!.get$overload1(requestName, storeName);;
     
 }
 
@@ -135,7 +135,7 @@ static getInstance(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return WorkFlowEntityFactory.getInstance()!.create2()!.get(workFlowName, storeName);;
+                        return WorkFlowEntityFactory.getInstance()!.create2()!.get$overload1(workFlowName, storeName);;
     
 }
 

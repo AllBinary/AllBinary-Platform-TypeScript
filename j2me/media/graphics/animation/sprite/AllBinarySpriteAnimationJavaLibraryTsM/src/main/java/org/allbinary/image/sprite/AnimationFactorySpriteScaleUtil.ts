@@ -153,10 +153,10 @@ sprite= spriteFactory!.createSprite(scaledImage, width, height);
                         
                                     {
                                     
-    let width2: number = this.j2seMath!.round(jr$fround((scaleWidth) -0.5))!;;
+    let width2: number = this.j2seMath!.round(jr$fround(jr$fround(scaleWidth) -0.5))!;;
     
 
-    let height2: number = this.j2seMath!.round(jr$fround((scaleHeight) -0.5))!;;
+    let height2: number = this.j2seMath!.round(jr$fround(jr$fround(scaleHeight) -0.5))!;;
     
 
     let multiplesOf16Width: number = (width2 /16 | 0);;
@@ -164,7 +164,7 @@ sprite= spriteFactory!.createSprite(scaledImage, width, height);
 
     let by16Width: number = multiplesOf16Width *16 | 0;;
     
-scaleX= jr$fround((jr$fround(by16Width)) /width);
+scaleX= jr$fround((jr$fround(by16Width)) /jr$fround(width));
     
 
     let multiplesOf16Height: number = (height2 /16 | 0);;
@@ -172,7 +172,7 @@ scaleX= jr$fround((jr$fround(by16Width)) /width);
 
     let by16Height: number = multiplesOf16Height *16 | 0;;
     
-scaleY= jr$fround((jr$fround(by16Height)) /height);
+scaleY= jr$fround((jr$fround(by16Height)) /jr$fround(height));
     
 
                         if(scaleWidth < width)
@@ -197,7 +197,7 @@ scaleY= jr$fround((jr$fround(by16Height)) /height);
                                 
 scaledImage= this.imageScaleUtil!.createImage2(this.imageCache, image, scaleX, 1.0, scaleY, 1.0, true);
     
-sprite= spriteFactory!.createSprite(scaledImage, jr$d2i(jr$fround(width *scaleX)), jr$d2i(jr$fround(height *scaleY)));
+sprite= spriteFactory!.createSprite(scaledImage, jr$d2i(jr$fround(jr$fround(width) *scaleX)), jr$d2i(jr$fround(jr$fround(height) *scaleY)));
     
 
                         }

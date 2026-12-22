@@ -170,7 +170,7 @@ keysAndValues!.put(WorkFlowData.getInstance()!.NAME, name);
     
 keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
     
-super.deleteWhere(keysAndValues);
+super.deleteWhere$overload2(keysAndValues);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -228,7 +228,7 @@ keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return DbWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, hashMap) as WorkFlowInterface;
+                        return DbWorkFlowFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, hashMap) as WorkFlowInterface;
     
  }
  catch (caught: any) {
@@ -286,7 +286,7 @@ keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
 keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
     
 
-    let hashMapVector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let hashMapVector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let size: number = hashMapVector!.size()!;;
@@ -307,7 +307,7 @@ keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
                                 )
                         
                                     {
-                                    workFlowsVector!.add(DbWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, workFlowHashMap));
+                                    workFlowsVector!.add(DbWorkFlowFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, workFlowHashMap));
     
 
                                     }
@@ -356,7 +356,7 @@ wherekeysAndValues!.put(WorkFlowData.getInstance()!.NAME, updatedValues!.get(Wor
     
 wherekeysAndValues!.put(StoreFrontData.getInstance()!.NAME, updatedValues!.get(StoreFrontData.getInstance()!.NAME) as string);
     
-super.updateWhere(wherekeysAndValues, updatedValues);
+super.updateWhere$overload2(wherekeysAndValues, updatedValues);
     
  }
  catch (caught: any) {
@@ -397,7 +397,11 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.app
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

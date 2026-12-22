@@ -75,7 +75,7 @@ export class DomNodeListHelper
                         for (
     let index: number = 0;index < size; index++)
         {
-vector.add(DomNodeHelper.getTextNodeValue(nodeList!.item(index)));
+vector.add(DomNodeHelper.getTextNodeValue$overload1(nodeList!.item(index)));
     
 }
 

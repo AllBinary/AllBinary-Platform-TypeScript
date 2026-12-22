@@ -88,6 +88,7 @@ import { ImageActionScriptOutputProcessor } from './ImageActionScriptOutputProce
 
 function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class ImageActionScriptOutput extends BasicProfileActionScriptOutput implements ImageActionScriptOutputInterface {
         
@@ -104,9 +105,37 @@ export class ImageActionScriptOutput extends BasicProfileActionScriptOutput impl
 
     private actionScriptOutputJPanel: ImageActionScriptOutputJPanel;
 
-public constructor (node: Node){
-            super(ImageActionScriptOutput.NAME, node);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 0 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const node = args[0];
+            return [ImageActionScriptOutput.NAME, node];
+            }
+        
+            if(index === 1) {
+            return [ImageActionScriptOutput.NAME];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$ImageActionScriptOutput$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$ImageActionScriptOutput$1();
+            
+        }
+        
+    }
+    
+    private constructor$ImageActionScriptOutput$0(node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -135,11 +164,11 @@ this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUC
     let childNode: Node = nodeList!.item(index)!;;
     
 
-                        if(childNode!.getNodeName()!.compareTo(ImageActionScriptOutputData.SAVE) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ImageActionScriptOutputData.SAVE) == 0)
                         
                                     {
                                     
-    let booleanString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let booleanString: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
 this.setSaved(jr$bool(('true' === (booleanString).toLowerCase())));
     
@@ -147,11 +176,11 @@ this.setSaved(jr$bool(('true' === (booleanString).toLowerCase())));
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ImageActionScriptOutputData.DISPLAY) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ImageActionScriptOutputData.DISPLAY) == 0)
                         
                                     {
                                     
-    let booleanString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let booleanString: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
 this.setSaved(jr$bool(('true' === (booleanString).toLowerCase())));
     
@@ -159,7 +188,7 @@ this.setSaved(jr$bool(('true' === (booleanString).toLowerCase())));
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(ImageActionScriptOutputData.TYPES) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), ImageActionScriptOutputData.TYPES) == 0)
                         
                                     {
                                     this.setImageTypes(new ImageTypes(childNode));
@@ -194,12 +223,11 @@ this.setAllowsChildren(false);
     
 this.actionScriptOutputJPanel= new ImageActionScriptOutputJPanel(this);
     
-}
 
-
-public constructor (){
-            super(ImageActionScriptOutput.NAME);
-                    
+    }
+    
+    private constructor$ImageActionScriptOutput$1(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -209,9 +237,9 @@ this.setAllowsChildren(false);
     
 this.actionScriptOutputJPanel= new ImageActionScriptOutputJPanel(this);
     
-}
 
-
+    }
+    
     public getActionScriptOutputJPanel(): ImageActionScriptOutputJPanel{
 
 
@@ -226,9 +254,9 @@ this.actionScriptOutputJPanel= new ImageActionScriptOutputJPanel(this);
 
     let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
     
-hashMap!.put(ImageActionScriptOutputData.DISPLAY, Boolean.toString(this.isDisplay()));
+hashMap!.put(ImageActionScriptOutputData.DISPLAY, String(this.isDisplay()));
     
-hashMap!.put(ImageActionScriptOutputData.SAVE, Boolean.toString(this.isSaved()));
+hashMap!.put(ImageActionScriptOutputData.SAVE, String(this.isSaved()));
     
 this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
     
@@ -248,7 +276,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
     let node: Node = super.toXmlNode(document)!;;
     
 
-    let newNode: Node = ModDomHelper.createNodeWithValueNodes(document, ImageActionScriptOutputData.NAME, this.toHashMap())!;;
+    let newNode: Node = ModDomHelper.createNodeWithValueNodes$overload1(document, ImageActionScriptOutputData.NAME, this.toHashMap())!;;
     
 newNode!.appendChild(this.getImageTypes()!.toXmlNode(document));
     

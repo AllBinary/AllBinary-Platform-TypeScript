@@ -131,6 +131,8 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         import { InventoryUploadMediaUtil } from './InventoryUploadMediaUtil.js';
 //sameFolderImports - not GWT import - same folder const InventoryUploadMediaUtil
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class InventoryItemView extends HttpStoreComponentView implements RequestMapInterface {
         
 
@@ -140,7 +142,7 @@ export class InventoryItemView extends HttpStoreComponentView implements Request
 
     readonly basicItemData: BasicItemData = BasicItemData.getInstance()!;
 
-    readonly request: HttpServletRequest;
+    request: HttpServletRequest;
 
     private imageFileName: string;
 
@@ -152,9 +154,39 @@ export class InventoryItemView extends HttpStoreComponentView implements Request
 
     private requestHashMap: HashMap<any, any>;
 
-public constructor (transformInfoInterface: TransformInfoInterface){
-            super(transformInfoInterface);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 2 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const transformInfoInterface = args[0];
+            return [transformInfoInterface];
+            }
+        
+            if(index === 1) {
+            const transformInfoInterface = args[0];
+            const empty = args[1];
+            return [transformInfoInterface];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$InventoryItemView$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$InventoryItemView$1(args[0], args[1]);
+            
+        }
+        
+    }
+    
+    private constructor$InventoryItemView$0(transformInfoInterface: TransformInfoInterface): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -162,20 +194,19 @@ this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
     
 this.getFormData();
     
-}
 
-
-public constructor (transformInfoInterface: TransformInfoInterface, empty: string){
-            super(transformInfoInterface);
-                    
+    }
+    
+    private constructor$InventoryItemView$1(transformInfoInterface: TransformInfoInterface, empty: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.request= this.getPageContext()!.getRequest() as HttpServletRequest;
     
-}
 
-
+    }
+    
     public getTypeId(): number{
 
 
@@ -350,7 +381,7 @@ this.addDomNodeInterface(new BasicItemView(this.itemInterface, vector));
     let fieldName: string = fieldNameArray[index]! as string;;
     
 
-                        if(fieldName!.compareTo(this.basicItemData!.IMAGE) == 0)
+                        if(jr$scmp(fieldName, this.basicItemData!.IMAGE) == 0)
                         
                                     {
                                     

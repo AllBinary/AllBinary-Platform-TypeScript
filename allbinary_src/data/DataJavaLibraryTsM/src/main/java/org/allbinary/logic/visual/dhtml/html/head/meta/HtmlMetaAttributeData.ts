@@ -44,7 +44,7 @@ export class HtmlMetaAttributeData
          {
         
 
-    private id: number;
+    private id: number= 0;
 
     private name: string;
 

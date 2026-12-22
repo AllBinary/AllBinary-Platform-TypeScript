@@ -71,7 +71,7 @@ export class TimeDelayHelper
 
     private elapsedTimeAtPause: number = jr$lit('-9223372036854775808');
 
-    public delay: number;
+    public delay: number= 0;
 
 public constructor (delay: number){
 

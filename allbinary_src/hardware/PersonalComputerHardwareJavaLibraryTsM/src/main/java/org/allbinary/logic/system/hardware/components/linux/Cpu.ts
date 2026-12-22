@@ -118,25 +118,25 @@ export class Cpu
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$Cpu$0(args[0]);
             
         }
         else if(args.length === 0) {
             
-            this.constructor$1();
+            this.constructor$Cpu$1();
             
         }
         
     }
     
-    private constructor$0(filePath: string): void {
-        this.init(filePath);
+    private constructor$Cpu$0(filePath: string): void {
+        this.init$overload1(filePath);
     
 
     }
     
-    private constructor$1(): void {
-        this.init(this.CPUFILE);
+    private constructor$Cpu$1(): void {
+        this.init$overload1(this.CPUFILE);
     
 
     }
@@ -158,7 +158,7 @@ export class Cpu
             ;;
     
 
- try { this.init(lineNumberReader, filePath);
+ try { this.init$overload2(lineNumberReader, filePath);
     
  }
  catch (caught: any) {
@@ -204,7 +204,7 @@ this.cpuHashMap= StdUtil.getInstance()!.createHashMap();
                         
                                     {
                                     
-    let fileVector: BasicArrayList = SubDirectory.getInstance()!.search(filePath, AbFile.createAbFile(FilePathData.getInstance()!.PATH_START))!;;
+    let fileVector: BasicArrayList = SubDirectory.getInstance()!.search$overload3(filePath, AbFile.createAbFile(FilePathData.getInstance()!.PATH_START))!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.OS))

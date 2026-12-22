@@ -142,6 +142,7 @@ function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined 
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class User
             extends Object
@@ -197,44 +198,46 @@ export class User
     private userConfigurationInterface: UserConfigurationInterface;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$User$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$User$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$User$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
-        this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance();
+    private constructor$User$0(): void {
+        this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance$overload3();
     
 this.password= new Password(StringUtil.getInstance()!.EMPTY_STRING);
     
 
     }
     
-    private constructor$1(request: HttpServletRequest): void {
+    private constructor$User$1(request: HttpServletRequest): void {
         this.getFormData(new RequestParams(request).toHashMap());
     
-this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance(this.getRole());
+this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance$overload2(this.getRole());
     
 
     }
     
-    private constructor$2(userHashMap: HashMap<any, any>): void {
+    private constructor$User$2(userHashMap: HashMap<any, any>): void {
         this.getFormData(userHashMap);
     
-this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance(this.getRole());
+this.userConfigurationInterface= UserConfigurationInterfaceFactory.getInstance$overload2(this.getRole());
     
 
     }
@@ -307,7 +310,7 @@ this.role= UserRoleB.getRole(userHashMap!.get(UserRoleData.NAME.toString()) as s
 this.permissions= stringUtil!.getNonNull(userHashMap!.get(UserData.PERMISSIONS) as string);
     
 
-                        if(!stringValidationUtil!.isEmpty(this.permissions) && this.permissions.compareTo(StoreFrontData.getInstance()!.NAME) == 0)
+                        if(!stringValidationUtil!.isEmpty(this.permissions) && jr$scmp(this.permissions, StoreFrontData.getInstance()!.NAME) == 0)
                         this.permissions= stringUtil!.getNonNull(userHashMap!.get(StoreFrontData.getInstance()!.NAME) as string)
                              else 
                         if(this.permissions == 
@@ -328,10 +331,10 @@ this.enable= stringUtil!.getNonNull(userHashMap!.get(EntryData.getInstance()!.EN
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
-                        if(!jr$bool(UserName.getInstance()!.isValid(this.userName)))
+                        if(!jr$bool(UserName.getInstance()!.isValid$overload2(this.userName)))
                         
                                     {
                                     valid= false;

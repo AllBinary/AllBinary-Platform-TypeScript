@@ -93,20 +93,22 @@ export class TransactionResult
     private result: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && typeof args[0] === 'string') {
+        
+        const index: number = args.length === 1 && typeof args[0] === 'string' ? 0 : args.length === 1 && args[0] instanceof HashMap ? 1 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 0 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$TransactionResult$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$TransactionResult$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(result: string): void {
+    private constructor$TransactionResult$0(result: string): void {
         
  try { this.result= result;
     
@@ -141,7 +143,7 @@ this.logUtil!.putF(exceptionMessage, this, this.commonStrings!.CONSTRUCTOR);
 
     }
     
-    private constructor$1(keyValuePairs: HashMap<any, any>): void {
+    private constructor$TransactionResult$1(keyValuePairs: HashMap<any, any>): void {
         keyValuePairs= keyValuePairs;
     
 this.result= "Needs to have the hashmap converted to string for other constructor";

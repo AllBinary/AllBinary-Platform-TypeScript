@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../java/lang/Object.js';
+        
             import { Integer } from '../../../../../../../java/lang/Integer.js';
         
 //not plain js import { LogUtil } 
@@ -114,7 +116,7 @@ this.timeIntervalActionScriptConditionInterface!.log();
 
 
     update(){
-this.timeIntervalActionScriptConditionInterface!.getTimeDelayHelper()!.delay= jr$int(Integer.valueOf(this.getTimeIntervalJTextField()!.getText()));
+this.timeIntervalActionScriptConditionInterface!.getTimeDelayHelper()!.delay= jr$int(new Integer(this.getTimeIntervalJTextField()!.getText()));
     
 this.timeIntervalActionScriptConditionInterface!.log();
     
@@ -174,15 +176,15 @@ this.titleJLabel!.setText("Time Interval Condition Options");
     
 this.okJButton!.setText("OK");
     
-this.okJButton!.addActionListener(new class extends ActionListener
+this.okJButton!.addActionListener(((outer$TimeIntervalActionScriptConditionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-okJButtonActionPerformed(evt);
+outer$TimeIntervalActionScriptConditionJPanel!.okJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel2!.setText("Time (ms):");
     
@@ -199,15 +201,15 @@ setMinimumSize(new Dimension(100, 0));
     
 this.timeIntervalActionJButton!.setText("Edit");
     
-this.timeIntervalActionJButton!.addActionListener(new class extends ActionListener
+this.timeIntervalActionJButton!.addActionListener(((outer$TimeIntervalActionScriptConditionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-timeIntervalActionJButtonActionPerformed(evt);
+outer$TimeIntervalActionScriptConditionJPanel!.timeIntervalActionJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel1!.setText("Time Interval:");
     

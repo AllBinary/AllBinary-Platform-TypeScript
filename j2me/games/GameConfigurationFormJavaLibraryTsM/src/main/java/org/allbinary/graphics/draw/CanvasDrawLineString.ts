@@ -69,9 +69,9 @@ export class CanvasDrawLineString
 
     private myFontProcessor: MyFontProcessor = new UpdateMyFontProcessor(this);
 
-    private x: number;
+    private x: number= 0;
 
-    private y: number;
+    private y: number= 0;
 
     private fontHeight: number = 0;
 

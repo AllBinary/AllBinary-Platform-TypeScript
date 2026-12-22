@@ -59,7 +59,9 @@ import { GL10 } from '../../../javax/microedition/khronos/opengles/GL10.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //JOGLEToKhronosGL10
+        
+const jr$fround = globalThis.Math.fround;
+//JOGLEToKhronosGL10
 export class JOGL10
             extends Object
          implements GL10 {
@@ -620,7 +622,7 @@ this.gl10.glRotatef(angle, x, y, z);
 
 
     public glRotatex(angle: number, x: number, y: number, z: number){
-this.gl10.glRotatef(angle, x, y, z);
+this.gl10.glRotatef(jr$fround(angle), jr$fround(x), jr$fround(y), jr$fround(z));
     
 }
 
@@ -638,7 +640,7 @@ this.gl10.glScalef(x, y, z);
 
 
     public glScalex(x: number, y: number, z: number){
-this.gl10.glScalef(x, y, z);
+this.gl10.glScalef(jr$fround(x), jr$fround(y), jr$fround(z));
     
 }
 

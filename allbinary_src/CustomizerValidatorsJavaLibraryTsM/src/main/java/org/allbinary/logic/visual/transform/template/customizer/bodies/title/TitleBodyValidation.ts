@@ -116,25 +116,27 @@ export class TitleBodyValidation extends Validation implements DomNodeInterface 
     private titleValidation: TitleNotRequiredValidation;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Document) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$TitleBodyValidation$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$TitleBodyValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$TitleBodyValidation$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$TitleBodyValidation$0(): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
@@ -154,7 +156,7 @@ this.titleValidation= new TitleNotRequiredValidation();
 
     }
     
-    private constructor$1(document: Document): void {
+    private constructor$TitleBodyValidation$1(document: Document): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
@@ -180,7 +182,7 @@ this.titleValidation= new TitleNotRequiredValidation();
 
     let aBodyValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, aBodyNode!.getChildNodes())!;;
     
-this.body= DomNodeHelper.getTextNodeValue(aBodyValueNode);
+this.body= DomNodeHelper.getTextNodeValue$overload1(aBodyValueNode);
     
 
     let titleNode: Node = DomSearchHelper.getNode(TitleData.getInstance()!.NAME, aBodyNode!.getChildNodes())!;;
@@ -208,7 +210,7 @@ this.titleValidation= new TitleNotRequiredValidation(titleNode);
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$TitleBodyValidation$2(hashMap: HashMap<any, any>): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
@@ -236,7 +238,7 @@ this.titleValidation= new TitleNotRequiredValidation(hashMap);
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -386,13 +388,13 @@ stringBuffer!.appendint(AbSqlData.MAXBLOB);
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("Title Body: " +this.body, this, "toXmlNode(document)");
+                                    this.logUtil!.putF("Title Body: " +(this.body ?? null), this, "toXmlNode(document)");
     
 
                                     }
                                 
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance()!.NAME, this.body)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload2(document, BodyData.getInstance()!.NAME, this.body)!;;
     
 node.appendChild(this.titleValidation!.toXmlNode(document));
     

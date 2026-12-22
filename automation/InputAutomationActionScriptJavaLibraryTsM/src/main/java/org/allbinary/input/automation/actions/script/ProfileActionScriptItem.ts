@@ -72,6 +72,8 @@ import { JPopupMenu } from './JPopupMenu.js';
 import { JMenuItem } from './JMenuItem.js';
 //sameFolderImports - not GWT import - same folder const JMenuItem
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class ProfileActionScriptItem extends DefaultMutableTreeNode implements ProfileActionScriptItemInterface, ActionListener {
         
 
@@ -105,9 +107,39 @@ export class ProfileActionScriptItem extends DefaultMutableTreeNode implements P
 
     private jPopupMenu: JPopupMenu;
 
-public constructor (label: string, node: Node){
-            super(label);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const label = args[0];
+            const node = args[1];
+            return [label];
+            }
+        
+            if(index === 1) {
+            const label = args[0];
+            return [label];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$ProfileActionScriptItem$0(args[0], args[1]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$ProfileActionScriptItem$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$ProfileActionScriptItem$0(label: string, node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -115,12 +147,11 @@ this.init();
     
 this.logUtil!.putF("Label: " +label, this, this.commonStrings!.CONSTRUCTOR);
     
-}
 
-
-public constructor (label: string){
-            super(label);
-                    
+    }
+    
+    private constructor$ProfileActionScriptItem$1(label: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -128,9 +159,9 @@ this.init();
     
 this.logUtil!.putF("Label: " +label, this, this.commonStrings!.CONSTRUCTOR);
     
-}
 
-
+    }
+    
     init(){
 this.setJPopupMenu(new JPopupMenu());
     
@@ -183,7 +214,7 @@ this.getJPopupMenu()!.add(jMenuItemDelete);
 
     public actionPerformed(actionEvent: ActionEvent){
 
-                        if(actionEvent!.getActionCommand()!.compareTo(ProfileActionScriptItem.EDIT) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.EDIT) == 0)
                         
                                     {
                                     this.showDialog();

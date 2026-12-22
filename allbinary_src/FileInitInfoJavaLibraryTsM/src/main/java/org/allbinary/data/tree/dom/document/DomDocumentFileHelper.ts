@@ -134,7 +134,7 @@ export class DomDocumentFileHelper
                                 
 file.createNewFile();
     
-dataOutputStream= DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(file);
+dataOutputStream= DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(file);
     
 
     let streamResult: StreamResult = new StreamResult(dataOutputStream);;

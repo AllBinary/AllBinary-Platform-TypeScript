@@ -102,19 +102,19 @@ export class ImageCaptionIndexedAnimationFactory
 
     private spriteMovieImage: Image;
 
-    private frameWidth: number;
+    private frameWidth: number= 0;
 
-    private frameHeight: number;
+    private frameHeight: number= 0;
 
-    private captionDx: number;
+    private captionDx: number= 0;
 
-    private captionDy: number;
+    private captionDy: number= 0;
 
-    private dx: number;
+    private dx: number= 0;
 
-    private dy: number;
+    private dy: number= 0;
 
-    private time: number;
+    private time: number= 0;
 
     private soundInterface: Sound;
 

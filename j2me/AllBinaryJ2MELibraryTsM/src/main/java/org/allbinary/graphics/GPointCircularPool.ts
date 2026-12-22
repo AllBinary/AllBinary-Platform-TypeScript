@@ -54,7 +54,7 @@ public constructor (size: number){
             super();
         this.circularIndexUtil= CircularIndexUtil.createInstance(size);
     
-this.OBJECT_ARRAY= new Array(size);
+this.OBJECT_ARRAY= new Array(size).fill(null);
     
 
 

@@ -111,7 +111,7 @@ export class DisplaysUtil
                 ;;
     
 
-    let rectangleArray: Rectangle[] = new Array(size);;
+    let rectangleArray: Rectangle[] = new Array(size).fill(null);;
     
 
 

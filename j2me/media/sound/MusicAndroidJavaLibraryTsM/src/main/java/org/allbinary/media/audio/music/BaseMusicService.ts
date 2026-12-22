@@ -342,7 +342,7 @@ this.rightVolume= intent.getIntExtra(musicStrings!.RIGHT_VOLUME,  -1);
 this.logUtil!.putF(this.ALREADY_PLAYING, this, this.commonStateStrings!.ON_START_COMMAND);
     
 
-    let runnable: Runnable = new this.MusicRunnable(this, player, intent);;
+    let runnable: Runnable = new BaseMusicService.MusicRunnable(this, player, intent);;
     
 
     let thread: Thread = new Thread(runnable);;

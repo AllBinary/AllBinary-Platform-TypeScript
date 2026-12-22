@@ -77,6 +77,8 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class OrderHistoryTag extends StoreValidationTransformTag {
         
 
@@ -175,7 +177,7 @@ this.setObjectFile("views.generic.order.history.ValidationView");
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(OrderHistoryData.SETSTATUS) == 0)
+                        if(jr$scmp(this.getCommand(), OrderHistoryData.SETSTATUS) == 0)
                         
                                     {
                                     this.getPropertiesHashMap()!.put(OrderHistoryData.STATUS, this.status);
@@ -186,7 +188,7 @@ pageContext!.getOut()!.print(this.setOrderStatus());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.VIEW) == 0)
                         
                                     {
                                     

@@ -147,7 +147,7 @@ private constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return LicenseTypeFactory.getInstance()!.UNKNOWN;
+                        return LicenseTypeFactory.getInstance$overload1()!.UNKNOWN;
     
 }
 

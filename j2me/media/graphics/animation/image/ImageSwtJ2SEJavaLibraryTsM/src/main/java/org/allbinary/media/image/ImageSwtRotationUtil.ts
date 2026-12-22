@@ -68,6 +68,7 @@ import { Image } from '../../../../org/eclipse/swt/graphics/Image.js';
 //sameFolderImports - not GWT import - same folder const ImageUtil
 
 function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$fround = globalThis.Math.fround;
 const jr$imul = globalThis.Math.imul;
 function jr$rem(a: number, b: number): number { if (b === 0) jr$zero(); return a % b | 0; }
 function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
@@ -162,7 +163,7 @@ private constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle);;
+                        return this.getRotatedImage2(originalSwtImage, newSwtImage, gc, jr$fround(totalAngle));;
     
 }
 
@@ -172,14 +173,14 @@ private constructor (){
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle);;
+                        return this.getRotatedImage2(bufferedImage, newSwtImage, gc, jr$fround(totalAngle));;
     
 }
 
 
     public getRotatedImages(bufferedImage: Image, numberOfFrames: number, totalAngle: number): Image[]{
 
-    let bufferedImageArray: Image[] = new Array(numberOfFrames);;
+    let bufferedImageArray: Image[] = new Array(numberOfFrames).fill(null);;
     
 
     let angle: number= 0;;

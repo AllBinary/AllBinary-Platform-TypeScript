@@ -455,9 +455,9 @@ image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
 
     let openGLHeight: number = openGLESImage!.openGLBitmap!.getHeight()!;;
     
-openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX2= (jr$fround((jr$fround(width)) /openGLWidth));
+openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX2= (jr$fround((jr$fround(width)) /jr$fround(openGLWidth)));
     
-openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY2= (jr$fround((jr$fround(height)) /openGLHeight));
+openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY2= (jr$fround((jr$fround(height)) /jr$fround(openGLHeight)));
     
 openGLESImageProperties!.scaleX= jr$fround(openGLESImageProperties!.scaleX *0.75);
     
@@ -467,9 +467,9 @@ openGLESImageProperties!.scaleY= jr$fround(openGLESImageProperties!.scaleY *0.75
                         if(originalImage!.getHeight() % 2 != 0)
                         
                                     {
-                                    openGLESImageProperties!.scaleX2= jr$fround(openGLESImageProperties!.scaleX2 +jr$fround(1.0 /openGLWidth));
+                                    openGLESImageProperties!.scaleX2= jr$fround(openGLESImageProperties!.scaleX2 +jr$fround(1.0 /jr$fround(openGLWidth)));
     
-openGLESImageProperties!.scaleY2= jr$fround(openGLESImageProperties!.scaleY2 +jr$fround(1.0 /openGLHeight));
+openGLESImageProperties!.scaleY2= jr$fround(openGLESImageProperties!.scaleY2 +jr$fround(1.0 /jr$fround(openGLHeight)));
     
 
                                     }
@@ -501,9 +501,9 @@ openGLESImageProperties!.scaleY= openGLESImageProperties!.scaleY2= ((jr$fround(h
 
     let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage!.openGLESImageTranslate as OpenGLESDeviceImageTranslate;;
     
-openGLESDeviceImageTranslate!.translateX= jr$fround(jr$fround(displayInfoSingleton!.getLastWidth() /1.399999976158142) /openGLESImageProperties!.scaleX);
+openGLESDeviceImageTranslate!.translateX= jr$fround(jr$fround(jr$fround(displayInfoSingleton!.getLastWidth()) /1.399999976158142) /openGLESImageProperties!.scaleX);
     
-openGLESDeviceImageTranslate!.translateY= jr$fround((displayInfoSingleton!.getLastHeight() /4 | 0) /openGLESImageProperties!.scaleY);
+openGLESDeviceImageTranslate!.translateY= jr$fround(jr$fround((displayInfoSingleton!.getLastHeight() /4 | 0)) /openGLESImageProperties!.scaleY);
     
 openGLESImageProperties!.scaleX= openGLESImageProperties!.scaleX *0.25;
     
@@ -526,7 +526,7 @@ openGLESImageProperties!.scaleY= jr$fround(openGLESImageProperties!.scaleY *0.75
 
     let openGLESDeviceImageTranslate: OpenGLESDeviceImageTranslate = openGLESImage!.openGLESImageTranslate as OpenGLESDeviceImageTranslate;;
     
-openGLESDeviceImageTranslate!.translateX= jr$fround((( -displayInfoSingleton!.getLastWidth() | 0) /40 | 0) /openGLESImageProperties!.scaleX);
+openGLESDeviceImageTranslate!.translateX= jr$fround(jr$fround((( -displayInfoSingleton!.getLastWidth() | 0) /40 | 0)) /openGLESImageProperties!.scaleX);
     
 
                                     }
@@ -654,10 +654,10 @@ image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image);
                                     }
                                 
 
-    let newWidth: number = jr$d2i(jr$fround(originalImage!.getWidth() *canvasScale));;
+    let newWidth: number = jr$d2i(jr$fround(jr$fround(originalImage!.getWidth()) *canvasScale));;
     
 
-    let newHeight: number = jr$d2i(jr$fround(originalImage!.getHeight() *canvasScale));;
+    let newHeight: number = jr$d2i(jr$fround(jr$fround(originalImage!.getHeight()) *canvasScale));;
     
 
                         if(resize)

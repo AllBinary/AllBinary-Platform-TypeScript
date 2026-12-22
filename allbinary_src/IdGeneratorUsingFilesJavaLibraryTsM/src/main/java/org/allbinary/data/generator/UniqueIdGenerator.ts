@@ -115,7 +115,7 @@ public constructor (){
  try { this.newFile!.createNewFile();
     
 
-    let idData: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(this.newFile)!;;
+    let idData: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(this.newFile)!;;
     
 idData!.writeLong(value);
     

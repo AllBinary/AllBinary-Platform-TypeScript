@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../../../../../../java/lang/Exception.js';
         
             import { Integer } from '../../../../../../../../../java/lang/Integer.js';
@@ -220,7 +222,7 @@ this.mouseActionScriptInputInterface!.log();
                         if(!StringValidationUtil.getInstance()!.isEmpty(selectedItem))
                         
                                     {
-                                    this.mouseActionScriptInputInterface!.setInputRobotInterface(InputRobotFactory.getInstance()!.get(selectedItem));
+                                    this.mouseActionScriptInputInterface!.setInputRobotInterface(InputRobotFactory.getInstance()!.get$overload2(selectedItem));
     
 
                                     }
@@ -233,7 +235,7 @@ this.mouseActionScriptInputInterface!.log();
     update(){
 this.updateInputType();
     
-this.mouseActionScriptInputInterface!.setTime(jr$int(Integer.valueOf(this.mouseDelayJTextField!.getText())));
+this.mouseActionScriptInputInterface!.setTime(jr$int(new Integer(this.mouseDelayJTextField!.getText())));
     
 this.logUtil!.putF("Button State: " +this.mouseActionScriptInputInterface!.getButtonClicks(), this, "update");
     
@@ -389,15 +391,15 @@ this.titleJLabel!.setText("Mouse Input Options");
     
 this.okJButton!.setText("OK");
     
-this.okJButton!.addActionListener(new class extends ActionListener
+this.okJButton!.addActionListener(((outer$MouseActionScriptInputJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-okJButtonActionPerformed(evt);
+outer$MouseActionScriptInputJPanel!.okJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel2!.setText("Buttons:");
     
@@ -415,15 +417,15 @@ this.button2JCheckBox!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
     
 this.button2JCheckBox!.setMargin(new Insets(0, 0, 0, 0));
     
-this.button2JCheckBox!.addActionListener(new class extends ActionListener
+this.button2JCheckBox!.addActionListener(((outer$MouseActionScriptInputJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-button2JCheckBoxActionPerformed(evt);
+outer$MouseActionScriptInputJPanel!.button2JCheckBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel4!.setText("x:");
     
@@ -452,15 +454,15 @@ setMinimumSize(new Dimension(100, 0));
     
 this.mouseActionJButton!.setText("Edit");
     
-this.mouseActionJButton!.addActionListener(new class extends ActionListener
+this.mouseActionJButton!.addActionListener(((outer$MouseActionScriptInputJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-mouseActionJButtonActionPerformed(evt);
+outer$MouseActionScriptInputJPanel!.mouseActionJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel1!.setText("Mouse:");
     

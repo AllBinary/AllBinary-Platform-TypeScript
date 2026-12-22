@@ -120,7 +120,7 @@ getInstance(...args: any[]): any {
     public getInstance$overload2(transformInfoInterface: TransformInfoInterface): PaymentProcessorInterface{
 
  try { 
-    let paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceRequestFactory.getInstance()!.getInstance(transformInfoInterface)!;;
+    let paymentTransactionInterface: PaymentTransactionInterface = PaymentTransactionInterfaceRequestFactory.getInstance$overload1()!.getInstance$overload2(transformInfoInterface)!;;
     
 
     let gatewayName: string = paymentTransactionInterface!.getOrderHistory()!.getPaymentMethod()!;;

@@ -75,9 +75,9 @@ export class NumberStringHud extends BasicHud implements PaintableInterface {
 
     private readonly PREPEND_STRING: string[];
 
-    private value: number;
+    private value: number= 0;
 
-    private max: number;
+    private max: number= 0;
 
     private offset: number= 0;
 
@@ -93,7 +93,7 @@ public constructor (prependString: string, max: number, location: number, direct
                     
 this.prependString= prependString;
     
-this.PREPEND_STRING= prependString!.split('');
+this.PREPEND_STRING= prependString.split('');
     
 this.valueString= PrimitiveLongSingleton.getInstance()!.NUMBER_CHAR_ARRAYS[0]!;
     

@@ -44,13 +44,13 @@ export class VectorInfo
          {
         
 
-    private width: number;
+    private width: number= 0;
 
-    private height: number;
+    private height: number= 0;
 
     private points: number[][];
 
-    private totalFrames: number;
+    private totalFrames: number= 0;
 
 public constructor (width: number, height: number, points: number[][], totalFrames: number){
 

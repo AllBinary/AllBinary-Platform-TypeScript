@@ -122,6 +122,7 @@ function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b ==
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class DateRangeOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface, DomNodeInterface {
         
@@ -299,7 +300,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "view");
 
                         if(this.preprocessing != 
                                     null
-                                 && this.preprocessing.compareTo(this.ON) == 0)
+                                 && jr$scmp(this.preprocessing, this.ON) == 0)
                         
                                     {
                                     
@@ -312,7 +313,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "view");
                                     }
                                 
 
-    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders(OrderHistoryData.PREPROCESSING, this.fromDate, this.toDate)!;;
+    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders$overload2(OrderHistoryData.PREPROCESSING, this.fromDate, this.toDate)!;;
     
 
     let size: number = orderHistoryVector!.size()!;;
@@ -337,7 +338,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
 
                         if(this.shipped != 
                                     null
-                                 && this.shipped.compareTo(this.ON) == 0)
+                                 && jr$scmp(this.shipped, this.ON) == 0)
                         
                                     {
                                     
@@ -350,7 +351,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
                                     }
                                 
 
-    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders(OrderHistoryData.SHIPPED, this.fromDate, this.toDate)!;;
+    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders$overload2(OrderHistoryData.SHIPPED, this.fromDate, this.toDate)!;;
     
 
     let size: number = orderHistoryVector!.size()!;;
@@ -375,7 +376,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
 
                         if(this.partiallyShipped != 
                                     null
-                                 && this.partiallyShipped!.compareTo(this.ON) == 0)
+                                 && jr$scmp(this.partiallyShipped, this.ON) == 0)
                         
                                     {
                                     
@@ -388,7 +389,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
                                     }
                                 
 
-    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders(OrderHistoryData.PARTIALLYSHIPPED, this.fromDate, this.toDate)!;;
+    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders$overload2(OrderHistoryData.PARTIALLYSHIPPED, this.fromDate, this.toDate)!;;
     
 
     let size: number = orderHistoryVector!.size()!;;
@@ -413,7 +414,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
 
                         if(this.processing != 
                                     null
-                                 && this.processing.compareTo(this.ON) == 0)
+                                 && jr$scmp(this.processing, this.ON) == 0)
                         
                                     {
                                     
@@ -426,7 +427,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
                                     }
                                 
 
-    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders(OrderHistoryData.PROCESSING, this.fromDate, this.toDate)!;;
+    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders$overload2(OrderHistoryData.PROCESSING, this.fromDate, this.toDate)!;;
     
 
     let size: number = orderHistoryVector!.size()!;;
@@ -451,7 +452,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
 
                         if(this.cancelled != 
                                     null
-                                 && this.cancelled.compareTo(this.ON) == 0)
+                                 && jr$scmp(this.cancelled, this.ON) == 0)
                         
                                     {
                                     
@@ -464,7 +465,7 @@ node.appendChild(orderHistory!.toXmlNode(document));
                                     }
                                 
 
-    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders(OrderHistoryData.CANCELLED, this.fromDate, this.toDate)!;;
+    let orderHistoryVector: BasicArrayList = OrderHistoryEntityFactory.getInstance()!.getOrders$overload2(OrderHistoryData.CANCELLED, this.fromDate, this.toDate)!;;
     
 
     let size: number = orderHistoryVector!.size()!;;
@@ -486,17 +487,17 @@ node.appendChild(orderHistory!.toXmlNode(document));
 
                                     }
                                 
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.CANCELLEDNAME, OrderHistoryData.CANCELLED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.CANCELLEDNAME, OrderHistoryData.CANCELLED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PARTIALLYSHIPPEDNAME, OrderHistoryData.PARTIALLYSHIPPED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.PARTIALLYSHIPPEDNAME, OrderHistoryData.PARTIALLYSHIPPED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.SHIPPEDNAME, OrderHistoryData.SHIPPED));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, OrderHistoryData.SHIPPEDNAME, OrderHistoryData.SHIPPED));
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, GLOBALS2.VIEWNAME, GLOBALS2.VIEW));
     
 
 
@@ -534,12 +535,12 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, 
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(this.dateType == 
                                     null
-                                 || (this.dateType!.compareTo(OrderHistoryData.TYPELONG) != 0 && this.dateType!.compareTo(OrderHistoryData.TYPECAESAR) != 0))
+                                 || (jr$scmp(this.dateType, OrderHistoryData.TYPELONG) != 0 && jr$scmp(this.dateType, OrderHistoryData.TYPECAESAR) != 0))
                         
                                     {
                                     isValid= false;
@@ -554,7 +555,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, 
                         
                                     {
                                     
-                        if(this.dateType!.compareTo(OrderHistoryData.TYPELONG) == 0)
+                        if(jr$scmp(this.dateType, OrderHistoryData.TYPELONG) == 0)
                         
                                     {
                                     
@@ -567,7 +568,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, GLOBALS2.VIEWNAME, 
     let rangeDate: string = StringUtil.getInstance()!.EMPTY_STRING;;
     
 
-                        if(this.command.compareTo(this.VIEWORDERSINLASTHOUR) == 0)
+                        if(jr$scmp(this.command, this.VIEWORDERSINLASTHOUR) == 0)
                         
                                     {
                                     
@@ -579,7 +580,7 @@ rangeDate= jr$btext(jr$num((oneHour)), jr$num, null);
                                     }
                                 
                              else 
-                        if(this.command.compareTo(this.VIEWORDERSINLASTDAY) == 0)
+                        if(jr$scmp(this.command, this.VIEWORDERSINLASTDAY) == 0)
                         
                                     {
                                     
@@ -591,7 +592,7 @@ rangeDate= jr$btext(jr$num((oneDay)), jr$num, null);
                                     }
                                 
                              else 
-                        if(this.command.compareTo(this.VIEWORDERSINLASTWEEK) == 0)
+                        if(jr$scmp(this.command, this.VIEWORDERSINLASTWEEK) == 0)
                         
                                     {
                                     
@@ -603,7 +604,7 @@ rangeDate= jr$btext(jr$num((oneWeek)), jr$num, null);
                                     }
                                 
                              else 
-                        if(this.command.compareTo(this.VIEWORDERSINLAST30DAYS) == 0)
+                        if(jr$scmp(this.command, this.VIEWORDERSINLAST30DAYS) == 0)
                         
                                     {
                                     
@@ -615,7 +616,7 @@ rangeDate= jr$btext(jr$num((thirtyDays)), jr$num, null);
                                     }
                                 
                              else 
-                        if(this.command.compareTo(this.VIEWALLORDERS) == 0)
+                        if(jr$scmp(this.command, this.VIEWALLORDERS) == 0)
                         
                                     {
                                     rangeDate= jr$btext(jr$num((currentTime)), jr$num, null);
@@ -637,7 +638,7 @@ this.toDate= time;
                                     }
                                 
                              else 
-                        if(this.dateType!.compareTo(OrderHistoryData.TYPECAESAR) == 0)
+                        if(jr$scmp(this.dateType, OrderHistoryData.TYPECAESAR) == 0)
                         
                                     {
                                     
@@ -760,7 +761,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
 
                         if(this.dateType == 
                                     null
-                                 || (this.dateType!.compareTo(OrderHistoryData.TYPELONG) != 0 && this.dateType!.compareTo(OrderHistoryData.TYPECAESAR) != 0))
+                                 || (jr$scmp(this.dateType, OrderHistoryData.TYPELONG) != 0 && jr$scmp(this.dateType, OrderHistoryData.TYPECAESAR) != 0))
                         
                                     {
                                     result.append("DATETYPE not recognized");

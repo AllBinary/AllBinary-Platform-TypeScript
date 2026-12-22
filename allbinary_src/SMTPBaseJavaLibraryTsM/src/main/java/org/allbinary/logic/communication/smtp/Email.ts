@@ -148,34 +148,34 @@ export class Email
 
     private bs: ByteArrayOutputStream;
 
-    private isDebug: boolean;
+    private isDebug: boolean= false;
 
     public constructor(...args: any[]) {
         super();if(args.length === 7) {
             
-            this.constructor$0(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
+            this.constructor$Email$0(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
             
         }
         else if(args.length === 8) {
             
-            this.constructor$1(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7]);
+            this.constructor$Email$1(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7]);
             
         }
         
     }
     
-    private constructor$0(from: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string): void {
+    private constructor$Email$0(from: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string): void {
         this.isDebug= false;
     
-this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
+this.init$overload1(from, to, subject, server, textBody, htmlAttachment, contentBase);
     
 
     }
     
-    private constructor$1(from: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: boolean): void {
+    private constructor$Email$1(from: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: boolean): void {
         this.isDebug= isDebug;
     
-this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
+this.init$overload1(from, to, subject, server, textBody, htmlAttachment, contentBase);
     
 
     }
@@ -196,7 +196,7 @@ this.init(from, to, subject, server, textBody, htmlAttachment, contentBase);
     let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()!;;
     
 
-    let mimeBodyParts: MimeBodyPart[] = new Array((!stringValidationUtil!.isEmpty(htmlAttachment) ? 2 : 1));;
+    let mimeBodyParts: MimeBodyPart[] = new Array((!stringValidationUtil!.isEmpty(htmlAttachment) ? 2 : 1)).fill(null);;
     
 mimeBodyParts[0]= new MimeBodyPart();
     
@@ -225,7 +225,7 @@ mimeBodyParts[1]= new MimeBodyPart(internetHeaders, Array.from(new TextEncoder()
 
                                     }
                                 
-this.init(server, null as Authenticator, [
+this.init$overload2(server, null as Authenticator, [
 new InternetAddress(from)
                                                 ], [
 new InternetAddress(to)
@@ -579,7 +579,7 @@ hashMap!.put(EmailData.CONTENT, content);
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, EmailData.NAME, this.toHashMap())!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, EmailData.NAME, this.toHashMap())!;;
     
 
 

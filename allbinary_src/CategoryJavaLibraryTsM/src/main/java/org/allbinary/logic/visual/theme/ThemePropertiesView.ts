@@ -76,7 +76,7 @@ public constructor (themeInterface: ThemeInterface){
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, ThemeData.getInstance()!.NAME, this.themeInterface!.toHashMap())!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, ThemeData.getInstance()!.NAME, this.themeInterface!.toHashMap())!;;
     
 
 

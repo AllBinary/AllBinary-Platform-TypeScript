@@ -52,13 +52,13 @@ import { ColorCompositeInterface } from '../../../../org/allbinary/graphics/colo
 export class RectangleAdjustedAnimation extends Animation implements ColorCompositeInterface {
         
 
-    private width: number;
+    private width: number= 0;
 
-    private height: number;
+    private height: number= 0;
 
-    private offsetX: number;
+    private offsetX: number= 0;
 
-    private offsetY: number;
+    private offsetY: number= 0;
 
 public constructor (width: number, height: number, offsetX: number, offsetY: number, basicColor: BasicColor){
 

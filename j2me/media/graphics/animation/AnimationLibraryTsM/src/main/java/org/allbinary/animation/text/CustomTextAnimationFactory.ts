@@ -100,7 +100,7 @@ customTextAnimationFactory!.dy= dy;
 
     private text: string;
 
-    private initScaleHeight: number;
+    private initScaleHeight: number= 0;
 
     dx: number = 0;
 

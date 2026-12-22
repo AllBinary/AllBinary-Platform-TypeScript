@@ -52,9 +52,9 @@ import { ColorCompositeInterface } from '../../../../org/allbinary/graphics/colo
 export class CircleFilledAnimation extends Animation implements ColorCompositeInterface {
         
 
-    private width: number;
+    private width: number= 0;
 
-    private height: number;
+    private height: number= 0;
 
 public constructor (width: number, height: number, basicColor: BasicColor){
             super();

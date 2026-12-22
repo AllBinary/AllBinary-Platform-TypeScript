@@ -96,7 +96,7 @@ export class InputFactory
 
     public readonly MAX: number = SmallIntegerSingletonFactory.getInstance()!.getMin()!;
 
-    readonly inputIntegerArray: Input[] = new Array(this.MAX);
+    readonly inputIntegerArray: Input[] = new Array(this.MAX).fill(null);
 
     public readonly NO_INPUT: Input = new Input(0, this.commonStrings!.UNKNOWN);
 

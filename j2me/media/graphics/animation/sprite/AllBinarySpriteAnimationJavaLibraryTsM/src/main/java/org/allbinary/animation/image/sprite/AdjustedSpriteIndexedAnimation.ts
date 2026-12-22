@@ -62,9 +62,9 @@ import { BasicColorUtil } from '../../../../../org/allbinary/graphics/color/Basi
 export class AdjustedSpriteIndexedAnimation extends SpriteIndexedAnimation {
         
 
-    private dx: number;
+    private dx: number= 0;
 
-    private dy: number;
+    private dy: number= 0;
 
 public constructor (sprite: Sprite, image: Image, basicColorArray: BasicColor[], dx: number, dy: number, animationBehavior: AnimationBehavior){
             super(sprite, image, basicColorArray, animationBehavior);

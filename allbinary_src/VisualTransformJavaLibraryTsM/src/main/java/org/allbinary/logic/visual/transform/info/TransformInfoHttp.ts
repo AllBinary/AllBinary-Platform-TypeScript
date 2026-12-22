@@ -99,38 +99,40 @@ export class TransformInfoHttp extends TransformInfo implements TransformInfoHtt
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly abContext: AbContext;
+    private abContext: AbContext;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 3 && args[0] instanceof HashMap && args[1] instanceof PageContext && typeof args[2] === 'boolean') {
+        
+        const index: number = args.length === 3 && args[0] instanceof HashMap && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) && typeof args[2] === 'boolean' ? 0 : args.length === 3 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof HashMap && !/number|string|boolean|bigint|undefined/.test(typeof args[2]) ? 1 : args.length === 3 && args[0] instanceof HashMap && args[1] instanceof HashMap && !/number|string|boolean|bigint|undefined/.test(typeof args[2]) ? 2 : args.length === 2 ? 3 : args.length === 1 ? 4 : args.length === 3 && (args[0] == null || args[0] instanceof HashMap) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) && typeof args[2] === 'boolean' ? 0 : args.length === 3 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof HashMap) && (args[2] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[2])) ? 1 : args.length === 3 && (args[0] == null || args[0] instanceof HashMap) && (args[1] == null || args[1] instanceof HashMap) && (args[2] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[2])) ? 2 : args.length === 3 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0], args[1], args[2]);
-            
-        }
-        else if(args.length === 3 && args[0] instanceof HttpServletRequest && args[1] instanceof HashMap && args[2] instanceof PageContext) {
-            
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$TransformInfoHttp$0(args[0], args[1], args[2]);
             
         }
-        else if(args.length === 3) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0], args[1], args[2]);
-            
-        }
-        else if(args.length === 2) {
-            
-            this.constructor$3(args[0], args[1]);
+            this.constructor$TransformInfoHttp$1(args[0], args[1], args[2]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 2) {
             
-            this.constructor$4(args[0]);
+            this.constructor$TransformInfoHttp$2(args[0], args[1], args[2]);
+            
+        }
+        else if(index === 3) {
+            
+            this.constructor$TransformInfoHttp$3(args[0], args[1]);
+            
+        }
+        else if(index === 4) {
+            
+            this.constructor$TransformInfoHttp$4(args[0]);
             
         }
         
     }
     
-    private constructor$0(propertiesHashMap: HashMap<any, any>, pageContext: PageContext, crud: boolean): void {
+    private constructor$TransformInfoHttp$0(propertiesHashMap: HashMap<any, any>, pageContext: PageContext, crud: boolean): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -151,7 +153,7 @@ this.override(propertiesHashMap);
 
     }
     
-    private constructor$1(request: HttpServletRequest, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
+    private constructor$TransformInfoHttp$1(request: HttpServletRequest, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -174,7 +176,7 @@ this.override(propertiesHashMap);
 
     }
     
-    private constructor$2(databaseHashMap: HashMap<any, any>, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
+    private constructor$TransformInfoHttp$2(databaseHashMap: HashMap<any, any>, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -195,7 +197,7 @@ this.set(databaseHashMap);
 
     }
     
-    private constructor$3(propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
+    private constructor$TransformInfoHttp$3(propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -216,7 +218,7 @@ this.set(propertiesHashMap);
 
     }
     
-    private constructor$4(parentViewOfThisTransformInfoInterface: TransformInfoHttp): void {
+    private constructor$TransformInfoHttp$4(parentViewOfThisTransformInfoInterface: TransformInfoHttp): void {
         
 
                             //For kotlin this is before the body of the constructor.

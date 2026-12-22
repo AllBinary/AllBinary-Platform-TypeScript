@@ -140,6 +140,7 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class OrderItemsEntity extends AbSqlBean implements OrderItemsEntityInterface {
         
@@ -297,7 +298,7 @@ vector.add(ZERO_STRING);
     
 vector.add(ZERO_STRING);
     
-this.insert(vector);
+this.insert$overload2(vector);
     
 }
 
@@ -345,7 +346,7 @@ whereHashMap!.put(ShippingMethodData.GROUP, groupId);
     
 updateHashMap!.put(OrderHistoryData.STATUS, status);
     
-super.updateWhere(whereHashMap, updateHashMap);
+super.updateWhere$overload2(whereHashMap, updateHashMap);
     
  }
  catch (caught: any) {
@@ -387,7 +388,7 @@ super.updateWhere(whereHashMap, updateHashMap);
     let status: string = itemStatusVector!.get(index) as string;;
     
 
-                        if(status.compareTo(OrderHistoryData.SHIPPED) != 0)
+                        if(jr$scmp(status, OrderHistoryData.SHIPPED) != 0)
                         
                                     {
                                     
@@ -445,7 +446,7 @@ super.updateWhere(whereHashMap, updateHashMap);
 keyValues!.put(OrderData.ID, orderId);
     
 
-    let items: BasicArrayList = super.getRows(keyValues)!;;
+    let items: BasicArrayList = super.getRows$overload1(keyValues)!;;
     
 
     let entryData: EntryData = EntryData.getInstance()!;;
@@ -745,7 +746,11 @@ stringBuffer!.append(") )");
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

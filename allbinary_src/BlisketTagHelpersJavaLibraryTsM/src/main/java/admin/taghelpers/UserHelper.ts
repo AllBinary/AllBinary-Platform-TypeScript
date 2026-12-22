@@ -147,7 +147,7 @@ this.portion= new Portion(hashMap);
 
     let userName: UserName = new UserName(requestHashMap);;
     
-UserEntityFactory.getInstance()!.deleteWhere(UserData.USERNAME, userName!.get());
+UserEntityFactory.getInstance()!.deleteWhere$overload1(UserData.USERNAME, userName!.get());
     
 
     let stringBuffer: StringMaker = new StringMaker();;
@@ -215,7 +215,7 @@ stringBuffer!.append(" from to the user table");
     public insert(): string{
 
  try { 
-    let userInterface: UserInterface = NewUserFactory.getInstance(this.request, this.hashMap)!;;
+    let userInterface: UserInterface = NewUserFactory.getInstance$overload3(this.request, this.hashMap)!;;
     
 
     let enable: string = this.hashMap!.get(EntryData.getInstance()!.ENABLE) as string;;
@@ -285,7 +285,7 @@ UserEntityFactory.getInstance()!.insert(values);
     public update(): string{
 
  try { 
-    let user: UserInterface = NewUserFactory.getInstance(this.request, this.hashMap)!;;
+    let user: UserInterface = NewUserFactory.getInstance$overload3(this.request, this.hashMap)!;;
     
 
     let values: HashMap<any, any> = user.toHashMap()!;;
@@ -393,7 +393,7 @@ UserEntityFactory.getInstance()!.update(user.getUserName(), values);
     public create(): string{
 
  try { 
-    let success: string = UserEntityFactory.getInstance()!.createTable()!;;
+    let success: string = UserEntityFactory.getInstance()!.createTable$overload1()!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))

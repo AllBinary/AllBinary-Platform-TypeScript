@@ -246,11 +246,11 @@ gx= colorModel!.getGreen(dataElements);
     
 bx= colorModel!.getBlue(dataElements);
     
-rx= jr$d2i(jr$fround(rx *r));
+rx= jr$d2i(jr$fround(jr$fround(rx) *r));
     
-gx= jr$d2i(jr$fround(gx *g));
+gx= jr$d2i(jr$fround(jr$fround(gx) *g));
     
-bx= jr$d2i(jr$fround(bx *b));
+bx= jr$d2i(jr$fround(jr$fround(bx) *b));
     
 newBufferedImage!.setRGB(index, index2, (ax<<24) | (rx<<16) | (gx<<8) | (bx));
     
@@ -307,7 +307,7 @@ raster.setPixel(index, index2, this.colorArray);
     public getImageArray(originalImageArray: Image[]): Image[]{
 
  try { 
-    let newImageArray: Image[] = new Array(originalImageArray!.length);;
+    let newImageArray: Image[] = new Array(originalImageArray!.length).fill(null);;
     
 
     let size: number = newImageArray!.length

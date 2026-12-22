@@ -147,7 +147,7 @@ hashtable.put(RemoteHighScoresData.getInstance()!.SCORE, (highScore!.getScore())
                         
                                     {
                                     
-    let resultHashtable: ABHashtable<any, any> = new XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").get(hashtable, this.noCrypt) as ABHashtable<any, any>;;
+    let resultHashtable: ABHashtable<any, any> = new XmlRpcRemoteHighScoresClient(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process").get$overload1(hashtable, this.noCrypt) as ABHashtable<any, any>;;
     
 remoteHighScores!.update(resultHashtable);
     

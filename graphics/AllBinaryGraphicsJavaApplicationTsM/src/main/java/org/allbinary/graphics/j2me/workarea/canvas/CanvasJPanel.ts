@@ -231,23 +231,23 @@ export class CanvasJPanel extends JPanel implements MouseListener, MouseMotionLi
 
     private workAreaJTreeJPanel: WorkAreaJTreeJPanel;
 
-    private readonly grid: Grid;
+    private grid: Grid;
 
     public constructor(...args: any[]) {
         super();if(args.length === 4) {
             
-            this.constructor$0(args[0], args[1], args[2], args[3]);
+            this.constructor$CanvasJPanel$0(args[0], args[1], args[2], args[3]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$CanvasJPanel$1(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: number, y: number): void {
+    private constructor$CanvasJPanel$0(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: number, y: number): void {
         this.grid= new Grid();
     
 
@@ -282,7 +282,7 @@ this.setCanvasSize(x, y);
 
     }
     
-    private constructor$1(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom): void {
+    private constructor$CanvasJPanel$1(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom): void {
         this.grid= new Grid(canvasDom!.getGrid());
     
 
@@ -325,7 +325,7 @@ this.setAngle(canvasDom!.getAngle());
     
 this.workAreaJTreeJPanel!.updateTree();
     
-this.workAreaJTreeJPanel!.expand();
+this.workAreaJTreeJPanel!.expand$overload1();
     
 this.workAreaJTreeJPanel!.repaint();
     
@@ -465,7 +465,7 @@ setGrid(...args: any[]): any {
    throw new TypeError('No matching overload: setGrid'); }
   
     public setGrid$overload1(point: GPoint){
-this.setGrid(point.getX(), point.getY());
+this.setGrid$overload2(point.getX(), point.getY());
     
 }
 
@@ -521,7 +521,7 @@ this.grid.isChanged= true;
 
     let yPixelsPerWorkAreaPixel: number = this.getHeight() /this.getCanvasDimension()!.getHeight();;
     
-this.setGrid(1, 1);
+this.setGrid$overload2(1, 1);
     
 this.grid.isChanged= true;
     
@@ -582,7 +582,7 @@ this.setAngle(this.angle +angle);
         while(graphicItem!.getPointsInterface()!.getSize() > 2)
         {
 
-    let newGraphicItem: GraphicItemInterface = GraphicItemFactory.getInstance()!.getInstance(graphicItem!.getName())!.getInstance(this)!;;
+    let newGraphicItem: GraphicItemInterface = GraphicItemFactory.getInstance$overload1()!.getInstance$overload2(graphicItem!.getName())!.getInstance(this)!;;
     
 
     let pointOne: GPoint = GPoint.getInstance(graphicItem!.removePoint())!;;
@@ -635,7 +635,7 @@ this.getGraphicItemHashMap()!.put(newGraphicItem!.getTreeNode(), newGraphicItem)
 
 this.workAreaJTreeJPanel!.updateTree();
     
-this.workAreaJTreeJPanel!.expand();
+this.workAreaJTreeJPanel!.expand$overload1();
     
 this.workAreaJTreeJPanel!.repaint();
     
@@ -663,7 +663,7 @@ this.workAreaJTreeJPanel!.repaint();
     let item: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemArray[index]!) as GraphicItemInterface;;
     
 
-    let basicArrayList: BasicArrayList = VectorExplosionGenerator.getInstance()!.createList(item.getPointsInterface()!.getPoints(), howMuch, VectorExplosionGenerator.getInstance()!.RANDOM)!;;
+    let basicArrayList: BasicArrayList = VectorExplosionGenerator.getInstance$overload1()!.createList(item.getPointsInterface()!.getPoints(), howMuch, VectorExplosionGenerator.getInstance$overload1()!.RANDOM)!;;
     
 
     let newPoints: Points = new Points();;
@@ -708,7 +708,7 @@ this.repaint();
     let item: GraphicItemInterface = this.getGraphicItemHashMap()!.get(graphicItemArray[index]!) as GraphicItemInterface;;
     
 
-    let basicArrayList: BasicArrayList = VectorMirrorGenerator.getInstance()!.getInstance(item.getPointsInterface()!.getPoints(), width)!;;
+    let basicArrayList: BasicArrayList = VectorMirrorGenerator.getInstance$overload1()!.getInstance$overload3(item.getPointsInterface()!.getPoints(), width)!;;
     
 
     let newPoints: Points = new Points();;
@@ -1090,7 +1090,7 @@ this.repaint();
     
 this.workAreaJTreeJPanel!.updateTree();
     
-this.workAreaJTreeJPanel!.expand();
+this.workAreaJTreeJPanel!.expand$overload1();
     
 this.workAreaJTreeJPanel!.repaint();
     
@@ -1361,7 +1361,7 @@ this.getGraphicItemHashMap()!.remove(evt.getTreeNode());
     
 this.workAreaJTreeJPanel!.updateTree();
     
-this.workAreaJTreeJPanel!.expand();
+this.workAreaJTreeJPanel!.expand$overload1();
     
 this.workAreaJTreeJPanel!.repaint();
     
@@ -1426,7 +1426,7 @@ duplicate(...args: any[]): any {
 
     let newCanvasJPanel: CanvasJPanel = new CanvasJPanel(this.workAreaJTreeJPanel, this.getSize(), this.getCanvasDimension()!.getWidth(), this.getCanvasDimension()!.getHeight());;
     
-newCanvasJPanel!.setGrid(this.getGrid()!.getGrid());
+newCanvasJPanel!.setGrid$overload1(this.getGrid()!.getGrid());
     
 newCanvasJPanel!.setAngle(this.getAngle());
     
@@ -1434,7 +1434,7 @@ newCanvasJPanel!.duplicateGraphicItemHashMap(this.getGraphicItemHashMap());
     
 this.workAreaJTreeJPanel!.updateTree();
     
-this.workAreaJTreeJPanel!.expand();
+this.workAreaJTreeJPanel!.expand$overload1();
     
 this.workAreaJTreeJPanel!.repaint();
     
@@ -1466,7 +1466,7 @@ this.workAreaJTreeJPanel!.repaint();
     
 this.workAreaJTreeJPanel!.updateTree();
     
-this.workAreaJTreeJPanel!.expand();
+this.workAreaJTreeJPanel!.expand$overload1();
     
 this.workAreaJTreeJPanel!.repaint();
     

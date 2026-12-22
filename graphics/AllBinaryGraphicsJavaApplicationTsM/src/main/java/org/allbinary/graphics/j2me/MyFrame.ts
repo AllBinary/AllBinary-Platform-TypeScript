@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { System } from '../../../../java/lang/System.js';
@@ -368,69 +370,69 @@ this.autoShrinkJMenuItem= new JMenuItem();
     
 this.jMenu1= new JMenu();
     
-addWindowListener(new class extends WindowAdapter
+addWindowListener(((outer$MyFrame: any) => new class extends WindowAdapter
                                 {
                                 
     public windowClosing(evt: WindowEvent){
-exitForm(evt);
+outer$MyFrame!.exitForm(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jButton2!.setText("New");
     
-this.jButton2!.addActionListener(new class extends ActionListener
+this.jButton2!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jButton2ActionPerformed(evt);
+outer$MyFrame!.jButton2ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jToolBar1!.add(this.jButton2);
     
 this.saveJButton!.setText("Save");
     
-this.saveJButton!.addActionListener(new class extends ActionListener
+this.saveJButton!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-saveJButtonActionPerformed(evt);
+outer$MyFrame!.saveJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jToolBar1!.add(this.saveJButton);
     
 this.jButton1!.setText("Export");
     
-this.jButton1!.addActionListener(new class extends ActionListener
+this.jButton1!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jButton1ActionPerformed(evt);
+outer$MyFrame!.jButton1ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jToolBar1!.add(this.jButton1);
     
 this.openJButton!.setText("Open");
     
-this.openJButton!.addActionListener(new class extends ActionListener
+this.openJButton!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-openJButtonActionPerformed(evt);
+outer$MyFrame!.openJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jToolBar1!.add(this.openJButton);
     
@@ -456,29 +458,29 @@ this.jToolBar1!.add(this.animateJButton);
     
 this.playJButton!.setText("Play");
     
-this.playJButton!.addMouseListener(new class extends MouseAdapter
+this.playJButton!.addMouseListener(((outer$MyFrame: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-playJButtonMousePressed(evt);
+outer$MyFrame!.playJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jToolBar1!.add(this.playJButton);
     
 this.stopJjButton!.setText("Stop");
     
-this.stopJjButton!.addMouseListener(new class extends MouseAdapter
+this.stopJjButton!.addMouseListener(((outer$MyFrame: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-stopJjButtonMousePressed(evt);
+outer$MyFrame!.stopJjButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jToolBar1!.add(this.stopJjButton);
     
@@ -490,15 +492,15 @@ this.mainJPanel!.setLayout(new GridLayout(1, 0));
     
 this.jTabbedPane!.setMinimumSize(new Dimension(550, 400));
     
-this.jTabbedPane!.addChangeListener(new class extends ChangeListener
+this.jTabbedPane!.addChangeListener(((outer$MyFrame: any) => new class extends ChangeListener
                                 {
                                 
     public stateChanged(evt: ChangeEvent){
-jTabbedPaneStateChanged(evt);
+outer$MyFrame!.jTabbedPaneStateChanged(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.mainJPanel!.add(this.jTabbedPane);
     
@@ -516,55 +518,55 @@ getContentPane()!.add(this.statusJPanel, BorderLayout.SOUTH);
     
 this.fileJMenu!.setText("File");
     
-this.fileJMenu!.addActionListener(new class extends ActionListener
+this.fileJMenu!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-fileJMenuActionPerformed(evt);
+outer$MyFrame!.fileJMenuActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.newJMenuItem!.setText("New");
     
-this.newJMenuItem!.addActionListener(new class extends ActionListener
+this.newJMenuItem!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-newJMenuItemActionPerformed(evt);
+outer$MyFrame!.newJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.fileJMenu!.add(this.newJMenuItem);
     
 this.openJMenuItem!.setText("Open");
     
-this.openJMenuItem!.addActionListener(new class extends ActionListener
+this.openJMenuItem!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-openJMenuItemActionPerformed(evt);
+outer$MyFrame!.openJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.fileJMenu!.add(this.openJMenuItem);
     
 this.saveJMenuItem!.setText("Save");
     
-this.saveJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.saveJMenuItem!.addMouseListener(((outer$MyFrame: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-saveJMenuItemMousePressed(evt);
+outer$MyFrame!.saveJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.fileJMenu!.add(this.saveJMenuItem);
     
@@ -574,29 +576,29 @@ this.fileJMenu!.add(this.saveAsJMenuItem);
     
 this.exportJMenuItem1!.setText("Export");
     
-this.exportJMenuItem1!.addActionListener(new class extends ActionListener
+this.exportJMenuItem1!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-exportJMenuItem1ActionPerformed(evt);
+outer$MyFrame!.exportJMenuItem1ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.fileJMenu!.add(this.exportJMenuItem1);
     
 this.exitJMenuItem!.setText("Exit");
     
-this.exitJMenuItem!.addActionListener(new class extends ActionListener
+this.exitJMenuItem!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-exitJMenuItemActionPerformed(evt);
+outer$MyFrame!.exitJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.fileJMenu!.add(this.exitJMenuItem);
     
@@ -606,29 +608,29 @@ this.viewJMenu!.setText("View");
     
 this.zoomInJMenuItem!.setText("Zoom In");
     
-this.zoomInJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.zoomInJMenuItem!.addMouseListener(((outer$MyFrame: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-zoomInJMenuItemMousePressed(evt);
+outer$MyFrame!.zoomInJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.viewJMenu!.add(this.zoomInJMenuItem);
     
 this.zoomOutJMenuItem!.setText("Zoom Out");
     
-this.zoomOutJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.zoomOutJMenuItem!.addMouseListener(((outer$MyFrame: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-zoomOutJMenuItemMousePressed(evt);
+outer$MyFrame!.zoomOutJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.viewJMenu!.add(this.zoomOutJMenuItem);
     
@@ -638,15 +640,15 @@ this.objectJMenu!.setText("Objects");
     
 this.explodeAllJMenuItem!.setText("Explode All");
     
-this.explodeAllJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.explodeAllJMenuItem!.addMouseListener(((outer$MyFrame: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-explodeAllJMenuItemMousePressed(evt);
+outer$MyFrame!.explodeAllJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.objectJMenu!.add(this.explodeAllJMenuItem);
     
@@ -654,15 +656,15 @@ this.menuJMenuBar!.add(this.objectJMenu);
     
 this.frameJMenu!.setText("Frame");
     
-this.frameJMenu!.addActionListener(new class extends ActionListener
+this.frameJMenu!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-frameJMenuActionPerformed(evt);
+outer$MyFrame!.frameJMenuActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.previousFrameJMenuItem!.setText("Previous");
     
@@ -694,15 +696,15 @@ this.generateJMenu!.setText("Generate");
     
 this.centerJMenuItem!.setText("Center");
     
-this.centerJMenuItem!.addActionListener(new class extends ActionListener
+this.centerJMenuItem!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-centerJMenuItemActionPerformed(evt);
+outer$MyFrame!.centerJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.generateJMenu!.add(this.centerJMenuItem);
     
@@ -712,15 +714,15 @@ this.generateJMenu!.add(this.autoDamageJMenuItem);
     
 this.autoExplodeJMenuItem!.setText("Explode");
     
-this.autoExplodeJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.autoExplodeJMenuItem!.addMouseListener(((outer$MyFrame: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-autoExplodeJMenuItemMousePressed(evt);
+outer$MyFrame!.autoExplodeJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.generateJMenu!.add(this.autoExplodeJMenuItem);
     
@@ -730,29 +732,29 @@ this.generateJMenu!.add(this.autoGrowJMenuItem);
     
 this.jMenuItem1!.setText("Mirror");
     
-this.jMenuItem1!.addActionListener(new class extends ActionListener
+this.jMenuItem1!.addActionListener(((outer$MyFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jMenuItem1ActionPerformed(evt);
+outer$MyFrame!.jMenuItem1ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.generateJMenu!.add(this.jMenuItem1);
     
 this.autoRotateGenerationJMenuItem!.setText("Rotate");
     
-this.autoRotateGenerationJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.autoRotateGenerationJMenuItem!.addMouseListener(((outer$MyFrame: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-autoRotateGenerationJMenuItemMousePressed(evt);
+outer$MyFrame!.autoRotateGenerationJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.generateJMenu!.add(this.autoRotateGenerationJMenuItem);
     
@@ -968,7 +970,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "centerJMenuItemActionPer
     let index: number = 0;index < files.length; index++)
         {
 
-    let document: Document = DomHelper.getInstance()!.createDocument(files[index]!)!;;
+    let document: Document = DomHelper.getInstance()!.createDocument$overload2(files[index]!)!;;
     
 
     let workAreaJPanel: WorkAreaJPanel = new WorkAreaJPanel(new WorkAreaDom(document), this.getSize());;
@@ -1060,7 +1062,7 @@ this.fileJDialog!.setVisible(true);
     let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;;
     
 
-    let file: File = new File(this.SAVE_PATH +"/" +workAreaJPanel!.getName() +this.JAVAEXTENSION);;
+    let file: File = new File(MyFrame.SAVE_PATH +"/" +workAreaJPanel!.getName() +this.JAVAEXTENSION);;
     
 
     let document: Document = workAreaJPanel!.toDocument()!;;
@@ -1095,7 +1097,7 @@ this.xslHelper!.export(file, MyFrame.TEMPLATE_EXPORT_PATH +"/" +this.JAVA_TEMPLA
  try { 
     let workAreaJPanel: WorkAreaJPanelInterface = this.jTabbedPane!.getSelectedComponent() as WorkAreaJPanelInterface;;
     
-DomHelper.getInstance()!.save(new File(this.SAVE_PATH +"/" +workAreaJPanel!.getName() +this.SAVEEXTENSION), workAreaJPanel!.toDocument());
+DomHelper.getInstance()!.save(new File(MyFrame.SAVE_PATH +"/" +workAreaJPanel!.getName() +this.SAVEEXTENSION), workAreaJPanel!.toDocument());
     
  }
  catch (caught: any) {
@@ -1122,10 +1124,10 @@ DomHelper.getInstance()!.save(new File(this.SAVE_PATH +"/" +workAreaJPanel!.getN
             
     public onHashMap(hashMap: HashMap<any, any>){
 
-    let angleIncrementInteger: Integer = hashMap!.get(Integer.valueOf(0)) as Integer;;
+    let angleIncrementInteger: Integer = hashMap!.get(new Integer(0)) as Integer;;
     
 
-    let totalRotationInteger: Integer = hashMap!.get(Integer.valueOf(1)) as Integer;;
+    let totalRotationInteger: Integer = hashMap!.get(new Integer(1)) as Integer;;
     
 this.getSelectedWorkArea()!.autoRotate(jr$int(angleIncrementInteger), jr$int(totalRotationInteger));
     
@@ -1181,10 +1183,10 @@ workAreaJPanel!.deselect();
             
     public add(newCanvasInterface: WorkAreaJPanelInterface){
 
- try { this.numberOfWorkAreas= this.numberOfWorkAreas +1 | 0;
+ try { MyFrame.numberOfWorkAreas= MyFrame.numberOfWorkAreas +1 | 0;
     
 
-                        if(this.numberOfWorkAreas == MyFrame.MAXWORKAREAS)
+                        if(MyFrame.numberOfWorkAreas == MyFrame.MAXWORKAREAS)
                         
                                     {
                                     

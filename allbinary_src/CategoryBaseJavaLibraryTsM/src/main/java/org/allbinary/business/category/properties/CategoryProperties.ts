@@ -119,37 +119,39 @@ export class CategoryProperties
     private category: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && typeof args[0] === 'string') {
+        
+        const index: number = args.length === 1 && typeof args[0] === 'string' ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Node) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$CategoryProperties$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$CategoryProperties$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$CategoryProperties$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(name: string): void {
+    private constructor$CategoryProperties$0(name: string): void {
         this.category= name;
     
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$CategoryProperties$1(node: Node): void {
         this.category= CategoryUtil.getNameFromNode(node);
     
 
     }
     
-    private constructor$2(categoryPropertiesHashMap: HashMap<any, any>): void {
+    private constructor$CategoryProperties$2(categoryPropertiesHashMap: HashMap<any, any>): void {
         this.category= (categoryPropertiesHashMap!.get(CategoryData.getInstance()!.NAME) as string);
     
 
@@ -347,7 +349,7 @@ this.category= value;
 
     public isValid(): Boolean{
 
-    let returnBoolean: Boolean = Boolean.FALSE;;
+    let returnBoolean: Boolean = false;;
     
 
                         if(StringValidationUtil.getInstance()!.isValidRequired(this.category, 1, AbSqlData.MAXSTRING))

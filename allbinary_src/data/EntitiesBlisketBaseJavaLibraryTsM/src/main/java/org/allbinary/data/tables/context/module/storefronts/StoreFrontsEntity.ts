@@ -139,7 +139,7 @@ this.setTableName(this.tableName);
 
     public delete(value: string){
 
- try { super.deleteWhere(StoreFrontData.getInstance()!.NAME, value);
+ try { super.deleteWhere$overload1(StoreFrontData.getInstance()!.NAME, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -224,7 +224,7 @@ keysAndValues!.put(StoreFrontData.getInstance()!.NAME, name);
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(StoreFrontData.getInstance()!.NAME, updatedValues!.get(StoreFrontData.getInstance()!.NAME) as string, updatedValues);
+super.updateWhere$overload1(StoreFrontData.getInstance()!.NAME, updatedValues!.get(StoreFrontData.getInstance()!.NAME) as string, updatedValues);
     
 }
 
@@ -365,7 +365,11 @@ stringBuffer!.append(this.sqlStrings!.END);
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

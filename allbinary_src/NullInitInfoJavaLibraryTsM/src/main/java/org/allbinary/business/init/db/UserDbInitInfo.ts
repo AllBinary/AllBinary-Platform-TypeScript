@@ -46,20 +46,20 @@ export class UserDbInitInfo extends DbInitInfo {
         if(args.length === 0) {
             super(
                             null, false);
-            this.constructor$0();
+            this.constructor$UserDbInitInfo$0();
             
         }
         else if(args.length === 1) {
             const read = args[0];
             super(
                             null, false);
-            this.constructor$1(read);
+            this.constructor$UserDbInitInfo$1(read);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$UserDbInitInfo$0(): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -67,7 +67,7 @@ export class UserDbInitInfo extends DbInitInfo {
 
     }
     
-    private constructor$1(read: boolean): void {
+    private constructor$UserDbInitInfo$1(read: boolean): void {
         
 
                             //For kotlin this is before the body of the constructor.

@@ -135,18 +135,18 @@ export class CssElementView
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$CssElementView$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$CssElementView$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$CssElementView$0(): void {
         this.cssPropertyVector= new BasicArrayListD();
     
 
@@ -161,12 +161,12 @@ this.value= stringUtil!.EMPTY_STRING;
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$CssElementView$1(node: Node): void {
         
  try { 
     let valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes())!;;
     
-this.value= DomNodeHelper.getTextNodeValue(valueNode);
+this.value= DomNodeHelper.getTextNodeValue$overload1(valueNode);
     
 
     let titleValueNode: Node = DomSearchHelper.getNodeNoThrow(this.TITLE, node.getChildNodes())!;;
@@ -177,7 +177,7 @@ this.value= DomNodeHelper.getTextNodeValue(valueNode);
                                 )
                         
                                     {
-                                    this.title= DomNodeHelper.getTextNodeValue(titleValueNode);
+                                    this.title= DomNodeHelper.getTextNodeValue$overload1(titleValueNode);
     
 
                                     }
@@ -200,7 +200,7 @@ this.title= stringUtil!.EMPTY_STRING;
                                 )
                         
                                     {
-                                    this.description= DomNodeHelper.getTextNodeValue(descriptionValueNode);
+                                    this.description= DomNodeHelper.getTextNodeValue$overload1(descriptionValueNode);
     
 
                                     }
@@ -232,12 +232,12 @@ this.title= stringUtil!.EMPTY_STRING;
 
                                     }
                                 
-this.cssElementVector= CssElementsValidationFactory.getInstance(cssElementStyleNodeVector);
+this.cssElementVector= CssElementsValidationFactory.getInstance$overload1(cssElementStyleNodeVector);
     
 
     let nodeList: NodeList = node.getChildNodes()!;;
     
-this.cssPropertyVector= CssPropertiesValidationFactory.getInstance(nodeList);
+this.cssPropertyVector= CssPropertiesValidationFactory.getInstance$overload1(nodeList);
     
  }
  catch (caught: any) {
@@ -310,7 +310,7 @@ hashMap!.put(this.DESCRIPTION, this.description);
                                     }
                                 
 
-    let node: Node = ModDomHelper.createNodeWithValueNodes(document, CssElementData.getInstance()!.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNodeWithValueNodes$overload1(document, CssElementData.getInstance()!.NAME, hashMap)!;;
     
 
     let size: number = this.cssPropertyVector!.size()!;;

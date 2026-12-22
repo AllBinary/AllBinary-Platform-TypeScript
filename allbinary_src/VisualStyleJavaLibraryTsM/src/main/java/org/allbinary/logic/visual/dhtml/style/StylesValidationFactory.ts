@@ -129,7 +129,7 @@ static getInstance(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return StylesValidationFactory.getInstance()!.getInstance(stylesDocument);;
+                        return StylesValidationFactory.getInstance$overload1()!.getInstance$overload2(stylesDocument);;
     
 }
 
@@ -223,7 +223,7 @@ getInstance(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return CssElementsValidationFactory.getInstance(cssElementStyleNodeList);;
+                        return CssElementsValidationFactory.getInstance$overload1(cssElementStyleNodeList);;
     
 }
 

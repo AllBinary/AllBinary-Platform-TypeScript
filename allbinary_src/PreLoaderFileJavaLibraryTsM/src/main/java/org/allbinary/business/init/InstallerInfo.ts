@@ -85,6 +85,9 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class InstallerInfo
             extends Object
          {
@@ -131,7 +134,7 @@ public constructor (){
 newFile!.createNewFile();
     
 
-    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(newFile)!;;
+    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(newFile)!;;
     
 
     let cryptedUserName: number[] = Array.from(new TextEncoder().encode(new WeakCrypt(1).encrypt(this.getUserName())!), byte => (byte << 24) >> 24)!;;
@@ -193,10 +196,10 @@ InstallerInfo.hasRead= false;
     let iData: AbDataInputStream = new AbDataInputStream(iFile);;
     
 
-    let decryptedUserName: string = decode.toCharArray();;
+    let decryptedUserName: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 
-    let decryptedPassword: string = decode.toCharArray();;
+    let decryptedPassword: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 this.setUserName(new WeakCrypt(1).decrypt(decryptedUserName));
     
@@ -323,11 +326,11 @@ this.updateIfNeeded();
 this.updateIfNeeded();
     
 
-                        if(this.userName != 
+                        if(InstallerInfo.userName != 
                                     null
-                                 && this.userName!.compareTo(userName) == 0 && this.password != 
+                                 && jr$scmp(InstallerInfo.userName, userName) == 0 && InstallerInfo.password != 
                                     null
-                                 && this.password.compareTo(password) == 0)
+                                 && jr$scmp(InstallerInfo.password, password) == 0)
                         
                                     {
                                     

@@ -48,7 +48,7 @@ export class PlayerType
          {
         
 
-    private id: number;
+    private id: number= 0;
 
     private name: string = StringUtil.getInstance()!.EMPTY_STRING;
 

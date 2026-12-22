@@ -56,7 +56,7 @@ import { AllBinaryLayerManager } from '../../../../../../org/allbinary/layer/All
 export class NumberLayersSequenceAI extends SequenceAI {
         
 
-    private numberOfLayersLeft: number;
+    private numberOfLayersLeft: number= 0;
 
 public constructor (numberOfEnemiesLeft: number, artificialIntelligenceInterface: ArtificialIntelligenceInterface[], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput){
             super(artificialIntelligenceInterface, ownerLayerInterface, gameInput);

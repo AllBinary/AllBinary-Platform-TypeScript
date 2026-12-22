@@ -59,19 +59,19 @@ export class SubscriberUser extends User {
     public constructor(...args: any[]) {
         if(args.length === 0) {
             super();
-            this.constructor$0();
+            this.constructor$SubscriberUser$0();
             
         }
         else if(args.length === 1) {
             const userHashMap = args[0];
             super(userHashMap);
-            this.constructor$1(userHashMap);
+            this.constructor$SubscriberUser$1(userHashMap);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$SubscriberUser$0(): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -81,7 +81,7 @@ this.subscription= new Subscription();
 
     }
     
-    private constructor$1(userHashMap: HashMap<any, any>): void {
+    private constructor$SubscriberUser$1(userHashMap: HashMap<any, any>): void {
         
 
                             //For kotlin this is before the body of the constructor.

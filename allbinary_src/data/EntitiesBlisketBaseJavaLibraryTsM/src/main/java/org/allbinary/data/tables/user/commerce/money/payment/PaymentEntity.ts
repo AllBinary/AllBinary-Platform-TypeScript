@@ -165,7 +165,7 @@ whereKeyAndValue!.put(UserData.USERNAME, userName);
     
 whereKeyAndValue!.put(PaymentData.ID, paymentInterface!.getId());
     
-super.updateWhere(whereKeyAndValue, updateKeyAndValue);
+super.updateWhere$overload2(whereKeyAndValue, updateKeyAndValue);
     
 
                                     }
@@ -174,7 +174,7 @@ updateKeyAndValue!.put(EntryData.getInstance()!.DEFAULT, EntryData.getInstance()
     
 whereKeyAndValue!.put(PaymentData.ID, jr$btext(jr$int(index), jr$int, null));
     
-super.updateWhere(whereKeyAndValue, updateKeyAndValue);
+super.updateWhere$overload2(whereKeyAndValue, updateKeyAndValue);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -217,7 +217,7 @@ super.updateWhere(whereKeyAndValue, updateKeyAndValue);
 keyAndValue!.put(UserData.USERNAME, userName);
     
 
-    let paymentList: BasicArrayList = super.getRows(keyAndValue)!;;
+    let paymentList: BasicArrayList = super.getRows$overload1(keyAndValue)!;;
     
 
     let size: number = paymentList!.size()!;;
@@ -368,7 +368,7 @@ whereHashMap!.put(UserData.USERNAME, userName);
     
 whereHashMap!.put(PaymentData.ID, jr$btext(jr$int(index), jr$int, null) as string);
     
-super.deleteWhere(whereHashMap);
+super.deleteWhere$overload2(whereHashMap);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -482,7 +482,11 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.app
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

@@ -247,7 +247,7 @@ private constructor (){
     let allViewsToBeModified: BasicArrayList = this.getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)!;;
     
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 document.appendChild(domNodeInterface!.toXmlNode(document));
     

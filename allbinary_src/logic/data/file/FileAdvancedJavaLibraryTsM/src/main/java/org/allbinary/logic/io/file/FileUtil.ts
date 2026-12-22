@@ -132,6 +132,7 @@ const jr$imul = globalThis.Math.imul;
 function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
 function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
 function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 //data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
 export class FileUtil
@@ -226,9 +227,9 @@ write(...args: any[]): any {
             
     public write$overload1(inputStream: InputStream, file: AbFile){
 
-    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(file)!;;
+    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(file)!;;
     
-this.write(inputStream, dataOutputStream);
+this.write$overload2(inputStream, dataOutputStream);
     
 }
 
@@ -311,7 +312,7 @@ StreamUtil.getInstance()!.close(dataInputStream);
 
     let fixedPath: AbPath = new AbPath(fixedPathString, StringUtil.getInstance()!.EMPTY_STRING);;
     
-this.directory.create(fixedPath);
+this.directory.create$overload1(fixedPath);
     
 
     let string: string = fixedPath!.toFileSystemString()!;;
@@ -356,7 +357,7 @@ copyToCloud(...args: any[]): any {
                 //@Throws(Exception.constructor)
             
     public copyToCloud$overload1(file: AbFile, path: AbPath, realPath: AbPath, cloud: string){
-this.copyToCloud(file, path, realPath, cloud, false, false);
+this.copyToCloud$overload2(file, path, realPath, cloud, false, false);
     
 }
 
@@ -411,12 +412,12 @@ this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyToClou
                         }
                             
 
-    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(outFile)!;;
+    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(outFile)!;;
     
 
     let fileInputStream: AbFileInputStream = new AbFileLocalInputStream(file);;
     
-this.copy(fileInputStream, dataOutputStream);
+this.copy$overload1(fileInputStream, dataOutputStream);
     
  }
  catch (caught: any) {
@@ -456,7 +457,7 @@ this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyToCloud
                 //@Throws(Exception.constructor)
             
     public copyToCloud$overload3(file: AbFile, outFile: AbFile){
-this.copyToCloud(file, outFile, false, false);
+this.copyToCloud$overload4(file, outFile, false, false);
     
 }
 
@@ -507,12 +508,12 @@ this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyToClou
                         }
                             
 
-    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(outFile)!;;
+    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(outFile)!;;
     
 
     let fileInputStream: AbFileInputStream = new AbFileLocalInputStream(file);;
     
-this.copy(fileInputStream, dataOutputStream);
+this.copy$overload1(fileInputStream, dataOutputStream);
     
  }
  catch (caught: any) {
@@ -688,7 +689,7 @@ copyFile(...args: any[]): any {
                 //@Throws(Exception.constructor)
             
     copyFile$overload1(fromFile: AbFile, toFile: AbFile){
-this.copyFile(fromFile, toFile, false, false);
+this.copyFile$overload2(fromFile, toFile, false, false);
     
 }
 
@@ -735,12 +736,12 @@ this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile")
                                     }
                                 
 
-    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(toFile)!;;
+    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(toFile)!;;
     
 
     let fileInputStream: AbFileInputStream = AbFileInputStream.createFromAbFile(fromFile)!;;
     
-this.copy(fileInputStream, dataOutputStream);
+this.copy$overload1(fileInputStream, dataOutputStream);
     
  }
  catch (caught: any) {
@@ -798,7 +799,7 @@ this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), "copyFile", 
                                     }
                                 
 
-    let fileList: BasicArrayList = this.directory.search(file, true)!;;
+    let fileList: BasicArrayList = this.directory.search$overload4(file, true)!;;
     
 
     let size: number = fileList!.size()!;;
@@ -890,7 +891,7 @@ nextFile= fileList!.get(index) as AbFile;
 
     let toFile: AbFile = AbFile.createAbFileFromAbPath(new AbPath(newPath, StringUtil.getInstance()!.EMPTY_STRING))!;;
     
-this.copyFile(nextFile, toFile, overwriteNewer, overwriteAll);
+this.copyFile$overload2(nextFile, toFile, overwriteNewer, overwriteAll);
     
 
                         }
@@ -931,7 +932,7 @@ this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), "copyDirect
     let newDirectoryAbPath: AbPath = new AbPath(to.getPath() +AbPathData.getInstance()!.SEPARATOR +newDirectory, StringUtil.getInstance()!.EMPTY_STRING);;
     
 
-                        if(!this.directory.create(newDirectoryAbPath))
+                        if(!this.directory.create$overload1(newDirectoryAbPath))
                         
                                     {
                                     
@@ -989,7 +990,7 @@ file= fileArray[index]!;
                         if(file.isFile())
                         
                                     {
-                                    this.copyFile(file, AbFile.createAbFilePathAndName(newDirectoryAbPath!.toString(), file.getName()));
+                                    this.copyFile$overload1(file, AbFile.createAbFilePathAndName(newDirectoryAbPath!.toString(), file.getName()));
     
 
                                     }
@@ -1124,7 +1125,7 @@ this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
                                     
     let file: AbFile = AbFile.createAbFileWithChild(toLocationFile, fromLocationFile!.getName())!;;
     
-this.copyFile(fromLocationFile, file);
+this.copyFile$overload1(fromLocationFile, file);
     
 
                         if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
@@ -1154,7 +1155,7 @@ this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
                                     }
                                 
                         else {
-                            this.copyFile(fromLocationFile, toLocationFile);
+                            this.copyFile$overload1(fromLocationFile, toLocationFile);
     
 
                         if(LogConfigTypes.LOGGING.contains(this.logConfigTypeFactory!.FILE))
@@ -1221,7 +1222,7 @@ this.logUtil!.putF(stringBuffer!.toString(), FileUtil.getInstance(), COPY);
                                     
     let aFile: AbFile = AbFile.createAbFileWithChild(toLocationFile, file.getName())!;;
     
-this.copyFile(file, aFile);
+this.copyFile$overload1(file, aFile);
     
 
                                     }
@@ -1346,7 +1347,7 @@ this.logUtil!.put(stringBuffer!.toString(), FileUtil.getInstance(), COPY, e);
 skipFile= skipFiles[index]!;
     
 
-                        if(file.getPath()!.compareTo(skipFile) == 0)
+                        if(jr$scmp(file.getPath(), skipFile) == 0)
                         
                                     {
                                     

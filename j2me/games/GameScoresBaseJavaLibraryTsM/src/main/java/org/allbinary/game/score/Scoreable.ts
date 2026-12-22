@@ -53,7 +53,7 @@ export class Scoreable
 
     public static ID: Integer = SmallIntegerSingletonFactory.getInstance()!.getAt(3)!;
 
-    private points: number;
+    private points: number= 0;
 
 public constructor (points: number){
 

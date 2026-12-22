@@ -256,7 +256,7 @@ currentIgnoreDeclaration= this.ignoreDeclaration;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.createTransformer(currentIndent, currentIgnoreDeclaration);;
+                        return this.createTransformer$overload1(currentIndent, currentIgnoreDeclaration);;
     
 }
 
@@ -268,7 +268,7 @@ currentIgnoreDeclaration= this.ignoreDeclaration;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.formatWithTransformer(xmlString, this.createTransformer());;
+                        return this.formatWithTransformer(xmlString, this.createTransformer$overload2());;
     
 }
 

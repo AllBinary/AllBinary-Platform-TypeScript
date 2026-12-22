@@ -83,7 +83,7 @@ private constructor (){
     let totalFrames: number = jr$div(totalAngle, angleIncrement);;
     
 
-    let imageArray: Image[] = new Array(totalFrames);;
+    let imageArray: Image[] = new Array(totalFrames).fill(null);;
     
 imageArray[0]= image;
     

@@ -53,6 +53,8 @@ import { StringValidationUtil } from '../../../../../org/allbinary/logic/string/
         import { BooleanFactory } from './BooleanFactory.js';
 //sameFolderImports - not GWT import - same folder const BooleanFactory
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class BooleanUtil
             extends Object
          {
@@ -151,7 +153,7 @@ private constructor (){
     let booleanStringLowerCase: string = booleanString!.toLowerCase()!;;
     
 
-                        if(booleanStringLowerCase!.compareTo(booleanFactory!.TRUE_STRING) == 0 || booleanStringLowerCase!.compareTo(booleanFactory!.FALSE_STRING) == 0)
+                        if(jr$scmp(booleanStringLowerCase, booleanFactory!.TRUE_STRING) == 0 || jr$scmp(booleanStringLowerCase, booleanFactory!.FALSE_STRING) == 0)
                         
                                     {
                                     

@@ -247,7 +247,7 @@ choiceGroup!.setSelectedIndex(id, true);
     let choiceGroup: ChoiceGroup = this.get(0) as ChoiceGroup;;
     
 
-    let value: number = jr$int(Integer.valueOf(choiceGroup!.getString(choiceGroup!.getSelectedIndex())));;
+    let value: number = jr$int(new Integer(choiceGroup!.getString(choiceGroup!.getSelectedIndex())));;
     
 
 

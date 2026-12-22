@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../../../../../../../java/lang/Exception.js';
         
 //not plain js import { BasicArrayList } 
@@ -303,15 +305,15 @@ this.titleJLabel!.setText("Image Output Options");
     
 this.okJButton!.setText("OK");
     
-this.okJButton!.addActionListener(new class extends ActionListener
+this.okJButton!.addActionListener(((outer$ImageActionScriptOutputJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-okJButtonActionPerformed(evt);
+outer$ImageActionScriptOutputJPanel!.okJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.saveJCheckBox!.setText("Save To File");
     
@@ -325,15 +327,15 @@ this.displayJCheckBox!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
     
 this.displayJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
     
-this.displayJCheckBox!.addActionListener(new class extends ActionListener
+this.displayJCheckBox!.addActionListener(((outer$ImageActionScriptOutputJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-displayJCheckBoxActionPerformed(evt);
+outer$ImageActionScriptOutputJPanel!.displayJCheckBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.itemTypesJList!.setModel(new class extends AbstractListModel
                                 {
@@ -377,15 +379,15 @@ setMinimumSize(new Dimension(100, 0));
     
 this.capturedImageActionJButton!.setText("Edit");
     
-this.capturedImageActionJButton!.addActionListener(new class extends ActionListener
+this.capturedImageActionJButton!.addActionListener(((outer$ImageActionScriptOutputJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-capturedImageActionJButtonActionPerformed(evt);
+outer$ImageActionScriptOutputJPanel!.capturedImageActionJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel1!.setText("Capture Image:");
     

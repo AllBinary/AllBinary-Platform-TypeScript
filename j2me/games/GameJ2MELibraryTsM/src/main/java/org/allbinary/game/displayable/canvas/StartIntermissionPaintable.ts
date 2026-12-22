@@ -110,7 +110,7 @@ export class StartIntermissionPaintable extends InitUpdatePaintable implements U
 
     private basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
 
-    private color: number;
+    private color: number= 0;
 
     lineYOffsetArray: number[] = NullUtil.getInstance()!.NULL_INT_ARRAY;
 

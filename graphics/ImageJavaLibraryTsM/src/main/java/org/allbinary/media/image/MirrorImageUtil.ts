@@ -183,7 +183,7 @@ g.dispose();
 this.logUtil!.putF("numberOfFramesPerOrientation: " +numberOfFramesPerOrientation +" numberOfFrames: " +numberOfFrames, this, "getImages");
     
 
-    let bufferedImageArray: BufferedImage[] = new Array(numberOfFrames);;
+    let bufferedImageArray: BufferedImage[] = new Array(numberOfFrames).fill(null);;
     
 
     let y: number = 0;;

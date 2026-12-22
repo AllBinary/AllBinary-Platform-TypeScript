@@ -70,6 +70,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { WindowsOS } from './WindowsOS.js';
 //sameFolderImports - not GWT import - same folder const WindowsOS
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class WindowsOperatingSystemFactory
             extends Object
          {
@@ -107,7 +109,7 @@ private constructor (){
     let operatingSystemInterface: GenericOperatingSystem;;
     
 
-                        if(osName!.compareTo(operatingSystems!.WINDOWS_NT) == 0)
+                        if(jr$scmp(osName, operatingSystems!.WINDOWS_NT) == 0)
                         
                                     {
                                     operatingSystemInterface= new WindowsOS();
@@ -116,7 +118,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(osName!.compareTo(operatingSystems!.WINDOWS_10) == 0)
+                        if(jr$scmp(osName, operatingSystems!.WINDOWS_10) == 0)
                         
                                     {
                                     operatingSystemInterface= new WindowsOS();
@@ -125,7 +127,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(osName!.compareTo(operatingSystems!.WINDOWS_11) == 0)
+                        if(jr$scmp(osName, operatingSystems!.WINDOWS_11) == 0)
                         
                                     {
                                     operatingSystemInterface= new WindowsOS();
@@ -134,7 +136,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(osName!.compareTo(operatingSystems!.WINDOWS2000) == 0)
+                        if(jr$scmp(osName, operatingSystems!.WINDOWS2000) == 0)
                         
                                     {
                                     operatingSystemInterface= new WindowsOS();
@@ -143,7 +145,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(osName!.compareTo(operatingSystems!.WINDOWS_XP) == 0)
+                        if(jr$scmp(osName, operatingSystems!.WINDOWS_XP) == 0)
                         
                                     {
                                     operatingSystemInterface= new WindowsOS();
@@ -152,7 +154,7 @@ private constructor (){
                                     }
                                 
                              else 
-                        if(osName!.compareTo(operatingSystems!.WINDOWS_VISTA) == 0)
+                        if(jr$scmp(osName, operatingSystems!.WINDOWS_VISTA) == 0)
                         
                                     {
                                     operatingSystemInterface= new WindowsOS();

@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../../java/lang/Exception.js';
         
             import { Integer } from '../../../../../java/lang/Integer.js';
@@ -141,12 +143,12 @@ this.dimension= dimension;
 
     let submitButton: JButton = new JButton("Ok");;
     
-submitButton!.addActionListener(new class extends ActionListener
+submitButton!.addActionListener(((outer$NewWorkAreaJDialog: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
 
- try { disposeNewDialog();
+ try { outer$NewWorkAreaJDialog!.disposeNewDialog();
     
  }
  catch (caught: any) {
@@ -159,7 +161,7 @@ submitButton!.addActionListener(new class extends ActionListener
  
 }
 
-                                }());
+                                }())(this));
     
 this.setSize(150, 100);
     
@@ -249,15 +251,15 @@ this.dispose();
 
 
     initComponents(){
-addWindowListener(new class extends WindowAdapter
+addWindowListener(((outer$NewWorkAreaJDialog: any) => new class extends WindowAdapter
                                 {
                                 
     public windowClosing(evt: WindowEvent){
-closeDialog(evt);
+outer$NewWorkAreaJDialog!.closeDialog(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 pack();
     

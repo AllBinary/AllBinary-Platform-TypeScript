@@ -98,7 +98,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
     let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
     
-this.workFlowInterface= NewWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, httpTransformInfoInterface!.getPropertiesHashMap()!.get(DynamicObjectData.NAME) as string);
+this.workFlowInterface= NewWorkFlowFactory.getInstance$overload1()!.getInstance$overload3(this.abeClientInformation, httpTransformInfoInterface!.getPropertiesHashMap()!.get(DynamicObjectData.NAME) as string);
     
 }
 

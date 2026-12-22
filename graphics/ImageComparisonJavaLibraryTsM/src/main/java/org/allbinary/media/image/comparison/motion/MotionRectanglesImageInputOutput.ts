@@ -168,19 +168,19 @@ save(...args: any[]): any {
                                     
     let motionRectangles: MotionRectangles = motionRectanglesResultsFrameCacheable!.getMotionRectangles()!;;
     
-this.save(motionRectangles, frame);
+this.save$overload2(motionRectangles, frame);
     
 motionRectanglesResultsFrameCacheable= (ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance() as AutomaticCacheInterface).get(frame) as MotionRectanglesResultsFrameCacheable;
     
 motionRectangles= motionRectanglesResultsFrameCacheable!.getMotionRectangles();
     
-this.save(motionRectangles, frame);
+this.save$overload2(motionRectangles, frame);
     
 motionRectanglesResultsFrameCacheable= (ConstrainedMotionRectanglesResultsCacheSingleton.getInstance() as AutomaticCacheInterface).get(frame) as MotionRectanglesResultsFrameCacheable;
     
 motionRectangles= motionRectanglesResultsFrameCacheable!.getMotionRectangles();
     
-this.save(motionRectangles, frame);
+this.save$overload2(motionRectangles, frame);
     
 
                                     }
@@ -243,7 +243,7 @@ this.logUtil!.putF("Motion Image File Path 2: " +filePathStringBuffer2!.toString
 this.logUtil!.putF("Motion Image File Path 2: " +filePathStringBuffer3!.toString(), this, commonStrings!.SAVE);
     
 
-    let bufferedImageCacheables: BufferedImageCacheable[] = new Array(this.NUMBER_OF_IMAGES);;
+    let bufferedImageCacheables: BufferedImageCacheable[] = new Array(this.NUMBER_OF_IMAGES).fill(null);;
     
 
     let imageComparisonInfo: ImageComparisonResult = motionRectangles!.getImageComparisonResult()!;;
@@ -282,7 +282,7 @@ bufferedImageCacheables[0]!.getBufferedImage()!.setData(imageComparisonInfo!.get
 
     let bufferedImageGraphicsArray: Graphics[];;
     
-bufferedImageGraphicsArray= new Array(this.NUMBER_OF_IMAGES);
+bufferedImageGraphicsArray= new Array(this.NUMBER_OF_IMAGES).fill(null);
     
 
 
@@ -336,18 +336,18 @@ bufferedImageGraphicsArray[index]!.drawRect(rectangle.x, rectangle.y, rectangle.
                         if(this.NUMBER_OF_IMAGES > 1)
                         
                                     {
-                                    imagePersistanceUtil!.saveWithImageIO(filePathStringBuffer1!.toString(), bufferedImageCacheables[1]!.getBufferedImage());
+                                    imagePersistanceUtil!.saveWithImageIO$overload1(filePathStringBuffer1!.toString(), bufferedImageCacheables[1]!.getBufferedImage());
     
 
                                     }
                                 
-imagePersistanceUtil!.saveWithImageIO(filePathStringBuffer2!.toString(), bufferedImageCacheables[0]!.getBufferedImage());
+imagePersistanceUtil!.saveWithImageIO$overload1(filePathStringBuffer2!.toString(), bufferedImageCacheables[0]!.getBufferedImage());
     
 
                         if(this.NUMBER_OF_IMAGES > 2)
                         
                                     {
-                                    imagePersistanceUtil!.saveWithImageIO(filePathStringBuffer3!.toString(), bufferedImageCacheables[2]!.getBufferedImage());
+                                    imagePersistanceUtil!.saveWithImageIO$overload1(filePathStringBuffer3!.toString(), bufferedImageCacheables[2]!.getBufferedImage());
     
 
                                     }

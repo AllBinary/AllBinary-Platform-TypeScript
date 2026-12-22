@@ -145,30 +145,32 @@ export class OrderHistory extends Order implements OrderHistoryInterface {
     private total: Money;
 
     public constructor(...args: any[]) {
-        if(args.length === 1) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof OrderHistory ? 1 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof HashMap ? 2 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof OrderHistory) ? 1 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof HashMap) ? 2 : args.length === 2 ? 1 : -1;
+    if(index === 0) {
             const basketInterface = args[0];
             super(basketInterface);
-            this.constructor$0(basketInterface);
+            this.constructor$OrderHistory$0(basketInterface);
             
         }
-        else if(args.length === 2 && args[0] instanceof BasketInterface && args[1] instanceof OrderHistory) {
+        else if(index === 1) {
             const basketInterface = args[0];
             const orderHistory = args[1];
             super(orderHistory!.getStoreName(), basketInterface, orderHistory!.getId(), orderHistory!.getShippingMethod(), orderHistory!.getSpecial(), orderHistory!.getPaymentMethod());
-            this.constructor$1(basketInterface, orderHistory);
+            this.constructor$OrderHistory$1(basketInterface, orderHistory);
             
         }
-        else if(args.length === 2) {
+        else if(index === 2) {
             const basketInterface = args[0];
             const orderHistoryHashMap = args[1];
             super(orderHistoryHashMap!.get(StoreFrontData.getInstance()!.NAME) as string, basketInterface, orderHistoryHashMap!.get(OrderData.ID) as string, orderHistoryHashMap!.get(ShippingMethodData.NAME) as string, orderHistoryHashMap!.get(EntryData.getInstance()!.SPECIAL) as string, orderHistoryHashMap!.get(PaymentData.METHOD) as string);
-            this.constructor$2(basketInterface, orderHistoryHashMap);
+            this.constructor$OrderHistory$2(basketInterface, orderHistoryHashMap);
             
         }
         
     }
     
-    private constructor$0(basketInterface: BasketInterface): void {
+    private constructor$OrderHistory$0(basketInterface: BasketInterface): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -176,7 +178,7 @@ export class OrderHistory extends Order implements OrderHistoryInterface {
 
     }
     
-    private constructor$1(basketInterface: BasketInterface, orderHistory: OrderHistory): void {
+    private constructor$OrderHistory$1(basketInterface: BasketInterface, orderHistory: OrderHistory): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -218,7 +220,7 @@ super.setStoreCancelComments(orderHistory!.getStoreCancelComments() as string);
 
     }
     
-    private constructor$2(basketInterface: BasketInterface, orderHistoryHashMap: HashMap<any, any>): void {
+    private constructor$OrderHistory$2(basketInterface: BasketInterface, orderHistoryHashMap: HashMap<any, any>): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -561,7 +563,7 @@ node.appendChild(this.payment.toXmlNode(document));
     
 value= StringUtil.getInstance()!.getNonNull(value);
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 }
 

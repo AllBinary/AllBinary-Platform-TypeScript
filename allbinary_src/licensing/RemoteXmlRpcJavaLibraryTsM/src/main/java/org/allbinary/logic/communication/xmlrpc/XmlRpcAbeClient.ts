@@ -102,13 +102,13 @@ export class XmlRpcAbeClient
 
     private client: XmlRpcHandler = NullXmlRpcHandler.NULL_XML_RPC_HANDLER;
 
-    private server: number;
+    private server: number= 0;
 
     private start: number= 0;
 
     private maxServers: number= 0;
 
-    private isDone: boolean;
+    private isDone: boolean= false;
 
     private readonly START_SERVER: string = "Start With Server #";
 

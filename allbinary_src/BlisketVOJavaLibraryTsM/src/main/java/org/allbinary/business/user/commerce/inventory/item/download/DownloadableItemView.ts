@@ -171,17 +171,17 @@ calendar.setTimeInMillis(Number(jr$ladd(calendar.getTimeInMillis(), totalTime)))
 
     let secondDelta: number = calendar.get(Calendar.SECOND)!;;
     
-hashMap!.put(DownloadItemData.VALID_TIME_YEARS, Integer.valueOf((yearDelta -year | 0)));
+hashMap!.put(DownloadItemData.VALID_TIME_YEARS, new Integer((yearDelta -year | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_MONTHS, Integer.valueOf((monthDelta -month | 0)));
+hashMap!.put(DownloadItemData.VALID_TIME_MONTHS, new Integer((monthDelta -month | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_DAYS, Integer.valueOf((dayDelta -day | 0)));
+hashMap!.put(DownloadItemData.VALID_TIME_DAYS, new Integer((dayDelta -day | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_HOURS, Integer.valueOf((hourDelta -hour | 0)));
+hashMap!.put(DownloadItemData.VALID_TIME_HOURS, new Integer((hourDelta -hour | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_MINUTES, Integer.valueOf((minuteDelta -minute | 0)));
+hashMap!.put(DownloadItemData.VALID_TIME_MINUTES, new Integer((minuteDelta -minute | 0)));
     
-hashMap!.put(DownloadItemData.VALID_TIME_SECONDS, Integer.valueOf((secondDelta -second | 0)));
+hashMap!.put(DownloadItemData.VALID_TIME_SECONDS, new Integer((secondDelta -second | 0)));
     
 
     let keySet: Set = hashMap!.keys()!;;
@@ -214,7 +214,7 @@ hashMap!.put(DownloadItemData.VALID_TIME_SECONDS, Integer.valueOf((secondDelta -
     
 value= stringUtil!.getNonNull(value);
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 }
 

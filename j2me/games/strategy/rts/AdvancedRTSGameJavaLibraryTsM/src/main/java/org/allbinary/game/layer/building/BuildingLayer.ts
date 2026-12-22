@@ -229,9 +229,9 @@ export class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
 
     private productivity: number= 0;
 
-    private efficiency: number;
+    private efficiency: number= 0;
 
-    private efficiencyPerLevel: number;
+    private efficiencyPerLevel: number= 0;
 
     private readonly trackingEvent: TrackingEvent;
 

@@ -58,7 +58,7 @@ export class OverrideStoreTransformInfoObjectConfig extends GenericStoreTransfor
             const abeClientInformation = args[0];
             const transformInfoInterface = args[1];
             super(abeClientInformation, transformInfoInterface);
-            this.constructor$0(abeClientInformation, transformInfoInterface);
+            this.constructor$OverrideStoreTransformInfoObjectConfig$0(abeClientInformation, transformInfoInterface);
             
         }
         else if(args.length === 3) {
@@ -66,7 +66,7 @@ export class OverrideStoreTransformInfoObjectConfig extends GenericStoreTransfor
             const transformInfoInterface = args[1];
             const document = args[2];
             super(abeClientInformation, transformInfoInterface, document);
-            this.constructor$1(abeClientInformation, transformInfoInterface, document);
+            this.constructor$OverrideStoreTransformInfoObjectConfig$1(abeClientInformation, transformInfoInterface, document);
             
         }
         else if(args.length === 4) {
@@ -75,13 +75,13 @@ export class OverrideStoreTransformInfoObjectConfig extends GenericStoreTransfor
             const name = args[2];
             const type = args[3];
             super(abeClientInformation, transformInfoInterface, name, type);
-            this.constructor$2(abeClientInformation, transformInfoInterface, name, type);
+            this.constructor$OverrideStoreTransformInfoObjectConfig$2(abeClientInformation, transformInfoInterface, name, type);
             
         }
         
     }
     
-    private constructor$0(abeClientInformation: Object, transformInfoInterface: Object): void {
+    private constructor$OverrideStoreTransformInfoObjectConfig$0(abeClientInformation: Object, transformInfoInterface: Object): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -89,31 +89,32 @@ export class OverrideStoreTransformInfoObjectConfig extends GenericStoreTransfor
 
     }
     
-    private constructor$1(abeClientInformation: Object, transformInfoInterface: Object, document: Object): void {
+    private constructor$OverrideStoreTransformInfoObjectConfig$1(abeClientInformation: Object, transformInfoInterface: Object, document: Object): void {
         
 
                             //For kotlin this is before the body of the constructor.
                     
-this.setDocument(this.generate(this.toXmlDoc()));
+this.setDocument(this.generate$overload1(this.toXmlDoc()));
     
 
     }
     
-    private constructor$2(abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string): void {
+    private constructor$OverrideStoreTransformInfoObjectConfig$2(abeClientInformation: Object, transformInfoInterface: Object, name: string, type: string): void {
         
 
                             //For kotlin this is before the body of the constructor.
                     
-this.setDocument(this.generate(this.toXmlDoc()));
+this.setDocument(this.generate$overload1(this.toXmlDoc()));
     
 
     }
     
+ 
                 //@Throws(Exception.constructor)
             
-    generate(objectConfigDocument: Document): Document{
+    generate$overload1(objectConfigDocument: Document): Document{
 
-    let newObjectConfigDocument: Document = super.generate(objectConfigDocument)!;;
+    let newObjectConfigDocument: Document = super.generate$overload1(objectConfigDocument)!;;
     
 
 

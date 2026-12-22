@@ -128,13 +128,13 @@ private constructor (){
                         if(cached)
                         
                                     {
-                                    image= imageCache!.get(this.constructor.name.toString()!, jr$d2i(jr$fround(width *scaleX)), jr$d2i(jr$fround(height *scaleY)));
+                                    image= imageCache!.get(this.constructor.name.toString()!, jr$d2i(jr$fround(jr$fround(width) *scaleX)), jr$d2i(jr$fround(jr$fround(height) *scaleY)));
     
 
                                     }
                                 
                         else {
-                            image= imageCache!.get("createImage", jr$d2i(jr$fround(width *scaleX)), jr$d2i(jr$fround(height *scaleY)));
+                            image= imageCache!.get("createImage", jr$d2i(jr$fround(jr$fround(width) *scaleX)), jr$d2i(jr$fround(jr$fround(height) *scaleY)));
     
 
                         }
@@ -154,7 +154,7 @@ this.scale(originalImage, image, scaleX, scaleY, true);
             
     public scale2(originalImage: Image, originalImageArray: Image[], ximageToShowArray: Image[], unused: number, scaleX: number, scaleY: number, maxScaleX: number, maxScaleY: number){
 
-                        if(jr$fround(maxScaleX *originalImage!.getWidth()) > originalImageArray[0]!.getWidth() || jr$fround(maxScaleY *originalImage!.getHeight()) > originalImageArray[0]!.getHeight())
+                        if(jr$fround(maxScaleX *jr$fround(originalImage!.getWidth())) > jr$fround(originalImageArray[0]!.getWidth()) || jr$fround(maxScaleY *jr$fround(originalImage!.getHeight())) > jr$fround(originalImageArray[0]!.getHeight()))
                         
                                     {
                                     originalImageArray[0]= this.imageCreationUtil!.createImage(originalImage!.getWidth(), originalImage!.getHeight(), maxScaleX, maxScaleY);

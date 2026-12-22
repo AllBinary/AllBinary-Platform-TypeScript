@@ -61,11 +61,11 @@ export class RaceTrackInfo
 
     private backgroundBasicColor: BasicColor;
 
-    private qualifyTime: number;
+    private qualifyTime: number= 0;
 
-    private worstContinuePosition: number;
+    private worstContinuePosition: number= 0;
 
-    private totalLaps: number;
+    private totalLaps: number= 0;
 
 public constructor (id: Integer, name: string, raceTrackFrictionProperties: RaceTrackFrictionProperties, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, qualifyTime: number, worstContinuePosition: number, totalLaps: number){
 

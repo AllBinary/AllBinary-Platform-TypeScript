@@ -151,7 +151,7 @@ stringBuffer!.appendint(countedBasicArrayList!.size());
 this.logUtil!.putF(stringBuffer!.toString(), this, commonStrings!.GET_INSTANCE);
     
 
-    let newPartInterfaceArray: PartInterface[] = new Array(this.list.size());;
+    let newPartInterfaceArray: PartInterface[] = new Array(this.list.size()).fill(null);;
     
 
     let newSize: number = newPartInterfaceArray!.length

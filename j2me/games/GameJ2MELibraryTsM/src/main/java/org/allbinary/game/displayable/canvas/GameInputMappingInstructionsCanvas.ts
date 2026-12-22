@@ -99,7 +99,7 @@ public constructor (commandListener: CommandListener, allBinaryGameLayerManager:
                     
 this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
     
-this.colorFillPaintable= ColorFillPaintableFactory.getInstance()!.getInstance(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
+this.colorFillPaintable= ColorFillPaintableFactory.getInstance$overload1()!.getInstance$overload2(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
     
 }
 

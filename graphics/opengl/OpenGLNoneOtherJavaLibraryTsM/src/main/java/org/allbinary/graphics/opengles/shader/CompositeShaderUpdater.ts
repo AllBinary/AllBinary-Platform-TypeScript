@@ -80,7 +80,11 @@ public constructor (uniformBlockArray: string[], uniformArray: string[], attribu
         }
 
 
-    public onSurfaceCreated(gl: GL10, eglConfig: EGLConfig, programHandle: number){
+ onSurfaceCreated(...args: any[]): any {
+    if (args.length === 3) return this.onSurfaceCreated$overload1(args[0], args[1], args[2]);
+    return (super.onSurfaceCreated as any)(...args); }
+
+    public onSurfaceCreated$overload1(gl: GL10, eglConfig: EGLConfig, programHandle: number){
 }
 
 

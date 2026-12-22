@@ -114,7 +114,7 @@ arrayImageRotationAnimationFactory!.initDXY(dx, dy);
 
     private imageArray: Image[] = NullImage.NULL_IMAGE_ARRAY;
 
-    private angleIncrement: number;
+    private angleIncrement: number= 0;
 
 public constructor (image: Image, width: number, height: number, angleIncrement: number, animationBehaviorFactory: AnimationBehaviorFactory){
             super(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
@@ -153,7 +153,7 @@ this.animationFactoryInitializationVisitor!.originalDy= dy;
             
     public getInstance(instanceId: number): Animation{
 
-    let scaledImageArray: Image[] = new Array(this.imageArray!.length);;
+    let scaledImageArray: Image[] = new Array(this.imageArray!.length).fill(null);;
     
 
     let size: number = scaledImageArray!.length

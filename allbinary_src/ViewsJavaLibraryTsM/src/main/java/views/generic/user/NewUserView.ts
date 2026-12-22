@@ -81,7 +81,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
                             //For kotlin this is before the body of the constructor.
                     
-this.user= NewUserFactory.getInstance();
+this.user= NewUserFactory.getInstance$overload1();
     
 }
 

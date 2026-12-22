@@ -92,31 +92,33 @@ export class PageValidation extends Validation implements DomNodeInterface {
     private title: TitleValidation;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Document) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$PageValidation$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$PageValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$PageValidation$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$PageValidation$0(): void {
         this.title= new TitleValidation();
     
 
     }
     
-    private constructor$1(document: Document): void {
+    private constructor$PageValidation$1(document: Document): void {
         
     let node: Node = DomSearchHelper.getNode(TitleData.getInstance()!.NAME, document.getElementsByTagName(PageData.getInstance()!.NAME))!;;
     
@@ -125,7 +127,7 @@ this.title= new TitleValidation(node);
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$PageValidation$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
     
 
@@ -140,7 +142,7 @@ this.title= new TitleValidation(hashMap);
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))

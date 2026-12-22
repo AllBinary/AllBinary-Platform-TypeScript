@@ -94,24 +94,24 @@ export class UserEmailEventsConfiguration
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$UserEmailEventsConfiguration$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$UserEmailEventsConfiguration$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$UserEmailEventsConfiguration$0(): void {
         this.init();
     
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$UserEmailEventsConfiguration$1(hashMap: HashMap<any, any>): void {
         this.init();
     
 

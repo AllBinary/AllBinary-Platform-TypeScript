@@ -158,7 +158,7 @@ static getTextNodeValue(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return DomNodeHelper.getTextNodeValue(node);;
+                        return DomNodeHelper.getTextNodeValue$overload1(node);;
     
 }
 

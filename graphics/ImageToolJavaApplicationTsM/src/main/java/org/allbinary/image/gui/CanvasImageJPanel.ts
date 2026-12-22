@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { Integer } from '../../../../java/lang/Integer.js';
@@ -161,7 +163,7 @@ this.imageProcessorInput= imageProcessorInput;
 
 
     public process(){
-new class extends Thread
+((outer$CanvasImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -176,16 +178,16 @@ new class extends Thread
     let canvasExpandUtil: CanvasExpandUtil = CanvasExpandUtil.getInstance()!;;
     
 
-    let leftReduction: number = jr$int(Integer.valueOf(widthReductionTextField1!.getText()));;
+    let leftReduction: number = jr$int(new Integer(outer$CanvasImageJPanel!.widthReductionTextField1!.getText()));;
     
 
-    let topReduction: number = jr$int(Integer.valueOf(heightReductionTextField1!.getText()));;
+    let topReduction: number = jr$int(new Integer(outer$CanvasImageJPanel!.heightReductionTextField1!.getText()));;
     
 
-    let widthReduction: number = jr$int(Integer.valueOf(widthReductionTextField!.getText()));;
+    let widthReduction: number = jr$int(new Integer(outer$CanvasImageJPanel!.widthReductionTextField!.getText()));;
     
 
-    let heightReduction: number = jr$int(Integer.valueOf(heightReductionTextField!.getText()));;
+    let heightReduction: number = jr$int(new Integer(outer$CanvasImageJPanel!.heightReductionTextField!.getText()));;
     
 
                         if(leftReduction <= 0 || topReduction <= 0 || widthReduction <= 0 || heightReduction <= 0)
@@ -207,7 +209,7 @@ new class extends Thread
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$CanvasImageJPanel!.commonStrings!.EXCEPTION, this, outer$CanvasImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -215,7 +217,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
@@ -223,7 +225,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
     initComponents(){
 this.writeOverOriginalJCheckBox= new JCheckBox();
     
-this.jPanel1= new class extends JPanel
+this.jPanel1= ((outer$CanvasImageJPanel: any) => new class extends JPanel
                                 {
                                 
     public paint(graphics: Graphics){
@@ -243,7 +245,7 @@ this.jPanel1= new class extends JPanel
                                 
 }
 
-                                }();
+                                }())(this);
     
 this.generateJButton= new JButton();
     
@@ -271,15 +273,15 @@ this.writeOverOriginalJCheckBox!.setSelected(true);
     
 this.writeOverOriginalJCheckBox!.setText("Write Over Original");
     
-this.writeOverOriginalJCheckBox!.addActionListener(new class extends ActionListener
+this.writeOverOriginalJCheckBox!.addActionListener(((outer$CanvasImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-writeOverOriginalJCheckBoxActionPerformed(evt);
+outer$CanvasImageJPanel!.writeOverOriginalJCheckBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
@@ -292,15 +294,15 @@ jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.A
     
 this.generateJButton!.setText("Generate");
     
-this.generateJButton!.addActionListener(new class extends ActionListener
+this.generateJButton!.addActionListener(((outer$CanvasImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateJButtonActionPerformed(evt);
+outer$CanvasImageJPanel!.generateJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel4!.setText("Results:");
     
@@ -308,15 +310,15 @@ this.jLabel5!.setText("Right:");
     
 this.widthReductionTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
     
-this.widthReductionTextField!.addActionListener(new class extends ActionListener
+this.widthReductionTextField!.addActionListener(((outer$CanvasImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-widthReductionTextFieldActionPerformed(evt);
+outer$CanvasImageJPanel!.widthReductionTextFieldActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel6!.setText("Bottom");
     
@@ -324,15 +326,15 @@ this.heightReductionTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
     
 this.widthReductionTextField1!.setText(CommonPhoneStrings.getInstance()!.ZERO);
     
-this.widthReductionTextField1!.addActionListener(new class extends ActionListener
+this.widthReductionTextField1!.addActionListener(((outer$CanvasImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-widthReductionTextField1ActionPerformed(evt);
+outer$CanvasImageJPanel!.widthReductionTextField1ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel7!.setText("Top");
     

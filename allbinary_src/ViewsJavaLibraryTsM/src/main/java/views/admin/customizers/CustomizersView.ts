@@ -181,7 +181,7 @@ Arrays.sort(objectArray, new StringComparator());
     let viewName: string = objectArray[index]! as string;;
     
 
-    let viewNameNode: Node = ModDomHelper.createNameValueNodes(document, TransformTemplateCustomizerData.NAME, viewName, TransformTemplateCustomizerUtil.getInstance()!.getPageNameHack(viewName, this.getWeblisketSession()!.getStoreName()))!;;
+    let viewNameNode: Node = ModDomHelper.createNameValueNodes$overload1(document, TransformTemplateCustomizerData.NAME, viewName, TransformTemplateCustomizerUtil.getInstance()!.getPageNameHack(viewName, this.getWeblisketSession()!.getStoreName()))!;;
     
 node.appendChild(viewNameNode);
     

@@ -94,6 +94,9 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
         import { TopBarView } from './TopBarView.js';
 //sameFolderImports - not GWT import - same folder const TopBarView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InsertHeaderValidationView extends TopBarView implements ValidationComponentInterface {
         
 
@@ -150,7 +153,7 @@ this.heading= new HeadingValidation(multipartRequestHashMap);
     let isValid: Boolean = this.heading.isValid()!;;
     
 
-                        if(isValid == true)
+                        if(jr$bool(isValid) == true)
                         
                                     {
                                     CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this as DomNodeInterface);

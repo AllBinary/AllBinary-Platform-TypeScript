@@ -136,7 +136,7 @@ save(...args: any[]): any {
                                     
     let imageComparisonResult: ImageComparisonResult = imageComparisonResultFrameCacheable!.getImageComparisonResult()!;;
     
-this.save(imageComparisonResult, imageComparisonResultFrameCacheable!.getFrame());
+this.save$overload2(imageComparisonResult, imageComparisonResultFrameCacheable!.getFrame());
     
 
                                     }
@@ -206,7 +206,7 @@ this.logUtil!.putF("Comparison Image File Path 1: " +filePath1, this, commonStri
 this.logUtil!.putF("Comparison Image File Path 2: " +filePath2, this, commonStrings!.SAVE);
     
 
-    let bufferedImageArray: BufferedImage[] = new Array(2);;
+    let bufferedImageArray: BufferedImage[] = new Array(2).fill(null);;
     
 bufferedImageArray[0]= bufferedImageCacheables[0]!.getBufferedImage();
     
@@ -215,9 +215,9 @@ bufferedImageArray[1]= bufferedImageCacheables[1]!.getBufferedImage();
 
     let imagePersistanceUtil: ImagePersistanceUtil = ImagePersistanceUtil.getInstance()!;;
     
-imagePersistanceUtil!.saveWithImageIO(filePath1, bufferedImageArray[0]!);
+imagePersistanceUtil!.saveWithImageIO$overload1(filePath1, bufferedImageArray[0]!);
     
-imagePersistanceUtil!.saveWithImageIO(filePath2, bufferedImageArray[1]!);
+imagePersistanceUtil!.saveWithImageIO$overload1(filePath2, bufferedImageArray[1]!);
     
 }
 

@@ -66,9 +66,9 @@ export class DirectionUtil
 }
 
 
-    private directionArray: Angle[] = new Array(10);
+    private directionArray: Angle[] = new Array(10).fill(null);
 
-    private directionArray2: Angle[] = new Array(10);
+    private directionArray2: Angle[] = new Array(10).fill(null);
 
 private constructor (){
 

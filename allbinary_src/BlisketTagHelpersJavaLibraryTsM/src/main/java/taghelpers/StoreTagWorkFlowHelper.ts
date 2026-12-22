@@ -93,7 +93,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
 
                                     }
                                 
-this.storeWorkFlowInterface= StoreTagWorkFlowFactory.getInstance()!.getInstance(this.abeClientInformation, hashMap, pageContext);
+this.storeWorkFlowInterface= StoreTagWorkFlowFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, hashMap, pageContext);
     
 }
 

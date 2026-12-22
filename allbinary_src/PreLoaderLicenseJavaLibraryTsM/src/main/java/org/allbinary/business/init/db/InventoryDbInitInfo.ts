@@ -47,19 +47,19 @@ export class InventoryDbInitInfo extends DbInitInfo {
     public constructor(...args: any[]) {
         if(args.length === 0) {
             super(InventoryDbInitInfo.INITFILE, true);
-            this.constructor$0();
+            this.constructor$InventoryDbInitInfo$0();
             
         }
         else if(args.length === 1) {
             const read = args[0];
             super(InventoryDbInitInfo.INITFILE, read);
-            this.constructor$1(read);
+            this.constructor$InventoryDbInitInfo$1(read);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$InventoryDbInitInfo$0(): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -67,7 +67,7 @@ export class InventoryDbInitInfo extends DbInitInfo {
 
     }
     
-    private constructor$1(read: boolean): void {
+    private constructor$InventoryDbInitInfo$1(read: boolean): void {
         
 
                             //For kotlin this is before the body of the constructor.

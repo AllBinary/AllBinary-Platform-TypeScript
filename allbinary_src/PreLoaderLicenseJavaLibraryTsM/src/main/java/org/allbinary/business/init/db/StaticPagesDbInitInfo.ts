@@ -47,19 +47,19 @@ export class StaticPagesDbInitInfo extends DbInitInfo {
     public constructor(...args: any[]) {
         if(args.length === 0) {
             super(StaticPagesDbInitInfo.INITFILE, true);
-            this.constructor$0();
+            this.constructor$StaticPagesDbInitInfo$0();
             
         }
         else if(args.length === 1) {
             const read = args[0];
             super(StaticPagesDbInitInfo.INITFILE, read);
-            this.constructor$1(read);
+            this.constructor$StaticPagesDbInitInfo$1(read);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$StaticPagesDbInitInfo$0(): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -67,7 +67,7 @@ export class StaticPagesDbInitInfo extends DbInitInfo {
 
     }
     
-    private constructor$1(read: boolean): void {
+    private constructor$StaticPagesDbInitInfo$1(read: boolean): void {
         
 
                             //For kotlin this is before the body of the constructor.

@@ -146,7 +146,7 @@ private constructor (){
             
     public createImageInternal(originalImage: Image, scaleX: number, scaleY: number): Image{
 
-    let image: Image = ImageCreationUtil.getInstance()!.getInstance(jr$d2i(jr$fround(originalImage!.getWidth() *scaleX)), jr$d2i(jr$fround(originalImage!.getHeight() *scaleY)))!;;
+    let image: Image = ImageCreationUtil.getInstance()!.getInstance(jr$d2i(jr$fround(jr$fround(originalImage!.getWidth()) *scaleX)), jr$d2i(jr$fround(jr$fround(originalImage!.getHeight()) *scaleY)))!;;
     
 
                         if(image.isMutable())

@@ -90,9 +90,13 @@ export class NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior 
 
     private readonly CLIFF: BasicTerrainInfo = new BasicTerrainInfo(AngleFactory.getInstance()!.DOWN);
 
+ terrainEvent(...args: any[]): any {
+    if (args.length === 7) return this.terrainEvent$overload1(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
+    return (super.terrainEvent as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    public terrainEvent(layer: AllBinaryLayer, direction: Direction, x: number, y: number, geographicMapInterfaceArray: BasicGeographicMap[], geographicMapCellTypeArray: GeographicMapCellType[], geographicMapCellPosition: GeographicMapCellPosition){
+    public terrainEvent$overload1(layer: AllBinaryLayer, direction: Direction, x: number, y: number, geographicMapInterfaceArray: BasicGeographicMap[], geographicMapCellTypeArray: GeographicMapCellType[], geographicMapCellPosition: GeographicMapCellPosition){
 
     let maxColumns: number = geographicMapInterfaceArray[0]!.getAllBinaryTiledLayer()!.getColumns()!;;
     

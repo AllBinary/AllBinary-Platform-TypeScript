@@ -193,9 +193,10 @@ row.put(QuoteRequestData.getInstance()!.ID, id.toString());
 }
 
 
-    public deleteWhere(key: string, value: string){
+ 
+    public deleteWhere$overload1(key: string, value: string){
 
- try { super.deleteWhere(key, value);
+ try { super.deleteWhere$overload1(key, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -285,7 +286,11 @@ stringBuffer!.append(this.sqlStrings!.END);
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 
@@ -309,7 +314,7 @@ stringBuffer!.append(this.sqlStrings!.END);
 
 
     public update(userName: string, updatedValues: HashMap<any, any>){
-super.updateWhere(UserData.USERNAME, userName, updatedValues);
+super.updateWhere$overload1(UserData.USERNAME, userName, updatedValues);
     
 }
 

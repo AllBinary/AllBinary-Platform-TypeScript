@@ -61,6 +61,8 @@ import { Node } from '../../../../../../../../org/w3c/dom/Node.js';
 import { GenericProfileActionScriptProcessorData } from './GenericProfileActionScriptProcessorData.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileActionScriptProcessorData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class BasicProfileActionScriptProcessor extends ProfileActionScriptItem implements ProfileActionScriptProcessorInterface {
         
 
@@ -69,19 +71,19 @@ export class BasicProfileActionScriptProcessor extends ProfileActionScriptItem i
             const label = args[0];
             const node = args[1];
             super(label, node);
-            this.constructor$0(label, node);
+            this.constructor$BasicProfileActionScriptProcessor$0(label, node);
             
         }
         else if(args.length === 1) {
             const label = args[0];
             super(label);
-            this.constructor$1(label);
+            this.constructor$BasicProfileActionScriptProcessor$1(label);
             
         }
         
     }
     
-    private constructor$0(label: string, node: Node): void {
+    private constructor$BasicProfileActionScriptProcessor$0(label: string, node: Node): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -89,7 +91,7 @@ export class BasicProfileActionScriptProcessor extends ProfileActionScriptItem i
 
     }
     
-    private constructor$1(label: string): void {
+    private constructor$BasicProfileActionScriptProcessor$1(label: string): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -101,7 +103,7 @@ export class BasicProfileActionScriptProcessor extends ProfileActionScriptItem i
 super.actionPerformed(actionEvent);
     
 
-                        if(actionEvent!.getActionCommand()!.compareTo(DELETE) == 0)
+                        if(jr$scmp(actionEvent!.getActionCommand(), ProfileActionScriptItem.DELETE) == 0)
                         
                                     {
                                     

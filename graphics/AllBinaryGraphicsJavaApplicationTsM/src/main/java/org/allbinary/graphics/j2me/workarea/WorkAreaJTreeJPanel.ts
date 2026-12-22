@@ -155,15 +155,15 @@ this.rootTreeNode!.add(treeNode);
     public updateTree(){
 this.workAreaJTree= new JTree(this.rootTreeNode);
     
-this.workAreaJTree!.addMouseListener(new class extends MouseAdapter
+this.workAreaJTree!.addMouseListener(((outer$WorkAreaJTreeJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-workAreaJTreeMousePressed(evt);
+outer$WorkAreaJTreeJPanel!.workAreaJTreeMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.workAreaPropertiesJPanel!.removeAll();
     
@@ -197,7 +197,7 @@ getNode(...args: any[]): any {
                         for (
     let index: number = 0;index < treePathArray!.length; index++)
         {
-basicArrayList!.add(this.getNode(treePathArray[index]!));
+basicArrayList!.add(this.getNode$overload2(treePathArray[index]!));
     
 }
 
@@ -310,7 +310,7 @@ MyCanvasEventService.fire(new MyCanvasEvent(new MyCanvasEventSource(MyCanvasEven
             
     public remove(treePath: TreePath){
 
-    let node: DefaultMutableTreeNode = this.getNode(treePath)!;;
+    let node: DefaultMutableTreeNode = this.getNode$overload2(treePath)!;;
     
 
                         if(node != 
@@ -358,11 +358,11 @@ copy(...args: any[]): any {
 
     let treePath: TreePath = this.workAreaJTree!.getSelectionPath()!;;
     
-this.copy(treePath);
+this.copy$overload2(treePath);
     
 this.updateTree();
     
-this.expand();
+this.expand$overload1();
     
 this.repaint();
     
@@ -373,7 +373,7 @@ this.repaint();
             
     copy$overload2(treePath: TreePath){
 
-    let node: DefaultMutableTreeNode = this.getNode(treePath)!;;
+    let node: DefaultMutableTreeNode = this.getNode$overload2(treePath)!;;
     
 
                         if(node != 
@@ -406,7 +406,7 @@ this.repaint();
             
     public rotate(treePath: TreePath, angle: number){
 
-    let node: DefaultMutableTreeNode = this.getNode(treePath)!;;
+    let node: DefaultMutableTreeNode = this.getNode$overload2(treePath)!;;
     
 
                         if(node != 
@@ -480,77 +480,77 @@ this.itemJScrollPane1= new JScrollPane();
     
 this.workAreaPropertiesJPanel= new JPanel();
     
-this.itemJPopupMenu!.addPopupMenuListener(new class extends PopupMenuListener
+this.itemJPopupMenu!.addPopupMenuListener(((outer$WorkAreaJTreeJPanel: any) => new class extends PopupMenuListener
                                 {
                                 
     public popupMenuCanceled(evt: PopupMenuEvent){
 }
 
     public popupMenuWillBecomeInvisible(evt: PopupMenuEvent){
-itemJPopupMenuPopupMenuWillBecomeInvisible(evt);
+outer$WorkAreaJTreeJPanel!.itemJPopupMenuPopupMenuWillBecomeInvisible(evt);
     
 }
 
     public popupMenuWillBecomeVisible(evt: PopupMenuEvent){
-itemJPopupMenuPopupMenuWillBecomeVisible(evt);
+outer$WorkAreaJTreeJPanel!.itemJPopupMenuPopupMenuWillBecomeVisible(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.deleteJMenuItem!.setText("Delete");
     
-this.deleteJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.deleteJMenuItem!.addMouseListener(((outer$WorkAreaJTreeJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-deleteJMenuItemMousePressed(evt);
+outer$WorkAreaJTreeJPanel!.deleteJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.itemJPopupMenu!.add(this.deleteJMenuItem);
     
 this.copyJMenuItem!.setText("Copy");
     
-this.copyJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.copyJMenuItem!.addMouseListener(((outer$WorkAreaJTreeJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-copyJMenuItemMousePressed(evt);
+outer$WorkAreaJTreeJPanel!.copyJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.itemJPopupMenu!.add(this.copyJMenuItem);
     
 this.rotateJMenuItem!.setText("Rotate 45*");
     
-this.rotateJMenuItem!.addMouseListener(new class extends MouseAdapter
+this.rotateJMenuItem!.addMouseListener(((outer$WorkAreaJTreeJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-rotateJMenuItemMousePressed(evt);
+outer$WorkAreaJTreeJPanel!.rotateJMenuItemMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.itemJPopupMenu!.add(this.rotateJMenuItem);
     
 setLayout(new GridLayout(1, 1));
     
-this.workAreaPropertiesJPanel!.addMouseListener(new class extends MouseAdapter
+this.workAreaPropertiesJPanel!.addMouseListener(((outer$WorkAreaJTreeJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-workAreaPropertiesJPanelMousePressed(evt);
+outer$WorkAreaJTreeJPanel!.workAreaPropertiesJPanelMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.workAreaPropertiesJPanel!.setLayout(new GridLayout(1, 0));
     
@@ -570,7 +570,7 @@ this.rotate(treePath, 45);
     
 this.updateTree();
     
-this.expand();
+this.expand$overload1();
     
 this.repaint();
     
@@ -594,7 +594,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "rotateJMenuItemMousePres
     let selectedTreePathArray: TreePath[] = this.workAreaJTree!.getSelectionPaths()!;;
     
 
-    let list: BasicArrayList = this.getNode(selectedTreePathArray)!;;
+    let list: BasicArrayList = this.getNode$overload1(selectedTreePathArray)!;;
     
 
                         if(list.size() > 0)
@@ -697,7 +697,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "workAreaJTreeMousePresse
 
     copyJMenuItemMousePressed(evt: MouseEvent){
 
- try { this.copy();
+ try { this.copy$overload1();
     
  }
  catch (caught: any) {
@@ -732,7 +732,7 @@ this.remove(treePath);
     
 this.updateTree();
     
-this.expand();
+this.expand$overload1();
     
 this.repaint();
     

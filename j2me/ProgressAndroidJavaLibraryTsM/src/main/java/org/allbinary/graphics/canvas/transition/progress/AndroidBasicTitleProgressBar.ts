@@ -166,7 +166,7 @@ AndroidBasicTitleProgressBar.background= background;
 
     private portion: number = 0;
 
-    private readonly IMAGE: Image[] = new Array(4);
+    private readonly IMAGE: Image[] = new Array(4).fill(null);
 
     private image: Image = NullImage.NULL_IMAGE;
 
@@ -178,7 +178,7 @@ AndroidBasicTitleProgressBar.background= background;
 
                             //For kotlin this is before the body of the constructor.
                     
-this.init();
+this.init$overload1();
     
 DisplayChangeEventHandler.getInstance()!.addListenerInterface(this);
     
@@ -200,7 +200,11 @@ this.IMAGE[index]= NullImage.NULL_IMAGE;
 }
 
 
-    init(){
+ init(...args: any[]): any {
+    if (args.length === 0) return this.init$overload1();
+    return (super.init as any)(...args); }
+
+    init$overload1(){
 
  try { 
                         if(AndroidBasicTitleProgressBar.background != 0)

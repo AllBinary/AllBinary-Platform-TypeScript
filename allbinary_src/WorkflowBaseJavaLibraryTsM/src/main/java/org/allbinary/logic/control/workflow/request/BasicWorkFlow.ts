@@ -139,26 +139,26 @@ export class BasicWorkFlow
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$BasicWorkFlow$0();
             
         }
         else if(args.length === 2) {
             
-            this.constructor$1(args[0], args[1]);
+            this.constructor$BasicWorkFlow$1(args[0], args[1]);
             
         }
         else if(args.length === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$BasicWorkFlow$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$BasicWorkFlow$0(): void {
         this.workFlowName= StringUtil.getInstance()!.EMPTY_STRING;
     
-this.workFlowDoc= DomDocumentHelper.create();
+this.workFlowDoc= DomDocumentHelper.create$overload1();
     
 
     let workFlowNode: Node = this.workFlowDoc!.createElement(WorkFlowData.getInstance()!.WORKFLOW)!;;
@@ -168,7 +168,7 @@ this.workFlowDoc!.appendChild(workFlowNode);
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>, pageContext: PageContext): void {
+    private constructor$BasicWorkFlow$1(hashMap: HashMap<any, any>, pageContext: PageContext): void {
         
     let weblisketSession: WeblisketSession = new WeblisketSession(hashMap, pageContext);;
     
@@ -184,7 +184,7 @@ this.workFlowDoc= DomDocumentHelper.create$overload3(requestHashMap!.get(WorkFlo
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$BasicWorkFlow$2(hashMap: HashMap<any, any>): void {
         this.workFlowName= hashMap!.get(WorkFlowData.getInstance()!.NAME) as string;
     
 this.storeName= hashMap!.get(StoreFrontData.getInstance()!.NAME) as string;
@@ -315,7 +315,7 @@ hashMap!.put(EntryData.getInstance()!.LASTMODIFIED, time);
 
     let value: string = hashMap!.get(name) as string;;
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 }
 
@@ -390,7 +390,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
     public isValid(): Boolean{
 
  try { 
-    let returnBoolean: Boolean = Boolean.TRUE;;
+    let returnBoolean: Boolean = true;;
     
 
                         if(this.workFlowName == 

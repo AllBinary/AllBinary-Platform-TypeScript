@@ -65,9 +65,9 @@ export class PathFindingNodeCostInfo
 
     private readonly pathFindingNodeCostInfoData: PathFindingNodeCostInfoData = PathFindingNodeCostInfoData.getInstance()!;
 
-    public costFromStartP: number;
+    public costFromStartP: number= 0;
 
-    public costToEndP: number;
+    public costToEndP: number= 0;
 
     public totalCostP: number= 0;
 

@@ -151,14 +151,14 @@ this.logUtil!.putF(stringBuffer!.toString(), this, commonStrings!.GET_INSTANCE);
                                     }
                                 
 
-    let params: any[] = new Array(2);;
+    let params: any[] = new Array(2).fill(null);;
     
 
-    let classes: Function[] = new Array(2);;
+    let classes: Function[] = new Array(2).fill(null);;
     
 classes[0]= propertiesHashMap!.constructor;
     
-classes[1]= AbeFactory.getInstance()!.constructor;
+classes[1]= AbeFactory.getInstance$overload1()!.constructor;
     
 params[0]= propertiesHashMap;
     
@@ -168,7 +168,7 @@ params[1]= pageContext;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return AbeFactory.getInstance()!.getInstance(abeClientInformation, workFlowClassName, classes, params) as StoreWorkFlowInterface;
+                        return AbeFactory.getInstance$overload1()!.getInstance$overload3(abeClientInformation, workFlowClassName, classes, params) as StoreWorkFlowInterface;
     
  }
  catch (caught: any) {

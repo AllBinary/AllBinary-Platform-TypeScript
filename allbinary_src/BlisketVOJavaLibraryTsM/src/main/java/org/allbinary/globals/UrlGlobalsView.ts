@@ -84,7 +84,7 @@ public constructor (){
 hashMap!.put(UrlGlobalsData.WEBAPPPATH, URLGLOBALS.getWebappPath());
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, UrlGlobalsData.NAME, hashMap)!;;
     
 
 

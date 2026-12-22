@@ -104,6 +104,9 @@ import { GenericProfileData } from './GenericProfileData.js';
 import { GenericProfile } from './GenericProfile.js';
 //sameFolderImports - not GWT import - same folder const GenericProfile
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class GenericProfiles
             extends Object
          implements DomNodeInterface, DomDocumentMappingInterface {
@@ -146,13 +149,13 @@ this.hashMap= StdUtil.getInstance()!.createHashMap();
     let length: number = idFile!.read(bytes)!;;
     
 
-    let data: string = String.fromCharCode(...bytes);;
+    let data: string = jr$bstr(bytes)!;;
     
 
     let endIndex: number = data.lastIndexOf('>')!;;
     
 
-    let document: Document = DomDocumentHelper.create(data.substring(0, (endIndex +1 | 0)))!;;
+    let document: Document = DomDocumentHelper.create$overload3(data.substring(0, (endIndex +1 | 0)))!;;
     
 
     let nodeList: NodeList = document.getElementsByTagName(GenericProfilesData.NAME)!;;
@@ -212,7 +215,7 @@ this.getDefaultListModelHelper()!.initDefaultModelList();
     let profileNameNode: Node = nodeList!.item(index)!;;
     
 
-                        if(profileNameNode!.getNodeName()!.compareTo(GenericProfileData.NAME) == 0)
+                        if(jr$scmp(profileNameNode!.getNodeName(), GenericProfileData.NAME) == 0)
                         
                                     {
                                     
@@ -255,7 +258,7 @@ this.getDefaultListModelHelper()!.add(genericProfile!.getName());
                                     
     let commonStrings: CommonStrings = CommonStrings.getInstance()!;;
     
-this.logUtil!.putF("No Generic Profile Named: " +name +" availability was: " +this.hashMap, this, commonStrings!.GET);
+this.logUtil!.putF("No Generic Profile Named: " +name +" availability was: " +(this.hashMap ?? null), this, commonStrings!.GET);
     
 
                                     }
@@ -340,7 +343,7 @@ node.appendChild(genericProfile!.toXmlNode(document));
             
     public toXmlDoc(): Document{
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 
     let node: Node = this.toXmlNode(document)!;;

@@ -183,7 +183,7 @@ timeHelper!.setStartTimeTNT();
                         
                                     {
                                     
-    let capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent[] = new Array(2);;
+    let capturedImageWorkerResultsEvent: CapturedImageWorkerResultsEvent[] = new Array(2).fill(null);;
     
 capturedImageWorkerResultsEvent[0]= this.bufferedImageVector!.get(0) as CapturedImageWorkerResultsEvent;
     
@@ -194,7 +194,7 @@ capturedImageWorkerResultsEvent[1]= this.bufferedImageVector!.get(1) as Captured
                         
                                     {
                                     
-    let imageComparisonResult: ImageComparisonResult = this.imageComparator!.compare(capturedImageWorkerResultsEvent[0]!.getBufferedImage(), capturedImageWorkerResultsEvent[1]!.getBufferedImage(), capturedImageWorkerResultsEvent[0]!.getFrame(), capturedImageWorkerResultsEvent[1]!.getFrame(), 0)!;;
+    let imageComparisonResult: ImageComparisonResult = this.imageComparator!.compare$overload1(capturedImageWorkerResultsEvent[0]!.getBufferedImage(), capturedImageWorkerResultsEvent[1]!.getBufferedImage(), capturedImageWorkerResultsEvent[0]!.getFrame(), capturedImageWorkerResultsEvent[1]!.getFrame(), 0)!;;
     
 
     let frame: Long = capturedImageWorkerResultsEvent[1]!.getFrame()!;;

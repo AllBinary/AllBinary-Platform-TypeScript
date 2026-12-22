@@ -78,38 +78,40 @@ export class EmailServerConfigurationView
     private emailServerConfigurationInterface: EmailServerConfigurationInterface;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Node) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$EmailServerConfigurationView$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$EmailServerConfigurationView$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(node: Node): void {
+    private constructor$EmailServerConfigurationView$0(node: Node): void {
         
     let childNodeList: NodeList = node.getChildNodes()!;;
     
 
-    let server: string = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.SERVER, childNodeList)!;;
+    let server: string = DomNodeHelper.getTextNodeValue$overload2(EmailServerConfigurationData.SERVER, childNodeList)!;;
     
 
-    let accountName: string = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.ACCOUNT, childNodeList)!;;
+    let accountName: string = DomNodeHelper.getTextNodeValue$overload2(EmailServerConfigurationData.ACCOUNT, childNodeList)!;;
     
 
-    let password: string = DomNodeHelper.getTextNodeValue(EmailServerConfigurationData.PASSWORD, childNodeList)!;;
+    let password: string = DomNodeHelper.getTextNodeValue$overload2(EmailServerConfigurationData.PASSWORD, childNodeList)!;;
     
 this.emailServerConfigurationInterface= new EmailServerConfiguration(accountName, password, server) as EmailServerConfigurationInterface;
     
 
     }
     
-    private constructor$1(emailServerConfigurationInterface: EmailServerConfigurationInterface): void {
+    private constructor$EmailServerConfigurationView$1(emailServerConfigurationInterface: EmailServerConfigurationInterface): void {
         this.emailServerConfigurationInterface= emailServerConfigurationInterface;
     
 
@@ -135,7 +137,7 @@ this.emailServerConfigurationInterface= new EmailServerConfiguration(accountName
     let hashMap: HashMap<any, any> = emailConfigurationMapping!.toHashMap()!;;
     
 
-    let node: Node = ModDomHelper.createNodeWithValueNodes(document, EmailServerConfigurationData.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNodeWithValueNodes$overload1(document, EmailServerConfigurationData.NAME, hashMap)!;;
     
 
 

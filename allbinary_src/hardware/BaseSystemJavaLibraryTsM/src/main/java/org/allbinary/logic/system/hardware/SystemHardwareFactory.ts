@@ -91,7 +91,7 @@ static getInstance(...args: any[]): any {
 
     public static static_toString(): string{
 
-    let systemHardwareFactory: SystemHardwareFactory = SystemHardwareFactory.getInstance()!;;
+    let systemHardwareFactory: SystemHardwareFactory = SystemHardwareFactory.getInstance$overload1()!;;
     
 
     let osBuffer: StringMaker = new StringMaker();;

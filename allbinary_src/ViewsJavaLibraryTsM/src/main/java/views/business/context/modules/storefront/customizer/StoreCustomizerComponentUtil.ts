@@ -153,7 +153,7 @@ generate(...args: any[]): any {
 
                                     }
                                 
-this.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified);
+this.generate$overload2(abeClientInformation, transformInfoInterface, allViewsToBeModified);
     
 }
 
@@ -197,7 +197,7 @@ this.generate(abeClientInformation, transformInfoInterface, allViewsToBeModified
 
                                     }
                                 
-TransformGeneratorUtil.getInstance()!.generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface);
+TransformGeneratorUtil.getInstance()!.generate$overload1(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface);
     
 }
 

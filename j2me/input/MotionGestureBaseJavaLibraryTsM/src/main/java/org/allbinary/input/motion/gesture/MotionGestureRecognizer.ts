@@ -236,7 +236,7 @@ this.line.setP2(current);
     let minimumMotionGesture: number = MotionGestureConfigurationFactory.getInstance()!.getMinimumMotionGesture()!;;
     
 
-                        if(this.j2seMath!.abs(jr$fround(this.line.getDeltaX())) < minimumMotionGesture && this.j2seMath!.abs(jr$fround(this.line.getDeltaY())) < minimumMotionGesture)
+                        if(this.j2seMath!.abs(jr$fround(this.line.getDeltaX())) < jr$fround(minimumMotionGesture) && this.j2seMath!.abs(jr$fround(this.line.getDeltaY())) < jr$fround(minimumMotionGesture))
                         
                                     {
                                     this.intermediate= current;

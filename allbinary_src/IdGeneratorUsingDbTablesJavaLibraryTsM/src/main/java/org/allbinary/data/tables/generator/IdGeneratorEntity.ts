@@ -78,6 +78,7 @@ function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, 
 function jr$lparse(a: string): any { return /^[+-]?\d+$/.test(a) ? jr$long(jr$big(a.charAt(0) === '+' ? a.substring(1) : a)) : Number(a); }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class IdGeneratorEntity extends AbSqlBean implements IdGeneratorEntityInterface {
         
@@ -117,7 +118,7 @@ keysAndValues!.put(this.NAME, name);
     let hashMap: HashMap<any, any> = super.getRow(keysAndValues)!;;
     
 
-                        if((hashMap!.get(this.NAME) as string).compareTo(name) != 0)
+                        if(jr$scmp((hashMap!.get(this.NAME) as string), name) != 0)
                         
                                     {
                                     
@@ -162,7 +163,7 @@ this.logUtil!.put(this.commonStrings!.FAILURE, this, this.INSERT, e);
 
     public delete(value: string){
 
- try { super.deleteWhere(this.NAME, value);
+ try { super.deleteWhere$overload1(this.NAME, value);
     
 this.logUtil!.putF(this.commonStrings!.SUCCESS, this, this.commonStrings!.delete);
     
@@ -196,18 +197,22 @@ map.put(this.NAME, name);
     
 map.put(this.VALUE, jr$btext(jr$num(value), jr$num, null));
     
-this.update(map);
+this.update$overload2(map);
     
 }
 
 
     public update$overload2(hashMap: HashMap<any, any>){
-super.updateWhere(this.NAME, hashMap!.get(this.NAME) as string, hashMap);
+super.updateWhere$overload1(this.NAME, hashMap!.get(this.NAME) as string, hashMap);
     
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
     let returnStr: string = super.createTable(this.tableData)!;;
     
@@ -230,8 +235,9 @@ super.updateWhere(this.NAME, hashMap!.get(this.NAME) as string, hashMap);
 }
 
 
-    public deleteWhere(key: string, value: string){
-super.deleteWhere(key, value);
+ 
+    public deleteWhere$overload1(key: string, value: string){
+super.deleteWhere$overload1(key, value);
     
 }
 

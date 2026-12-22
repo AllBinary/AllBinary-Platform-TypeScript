@@ -150,7 +150,7 @@ TitleProgressBarPortionSetProgressRunnable = (() => { const outer$AndroidTitlePr
     
 
  try { 
-    let value: number = jr$d2i(jr$fround(this.androidTitleProgressBar!.getValue() +jr$fround(this.androidTitleProgressBar!.getMaxValue() /this.androidTitleProgressBar!.portion)));;
+    let value: number = jr$d2i(jr$fround(this.androidTitleProgressBar!.getValue() +jr$fround(this.androidTitleProgressBar!.getMaxValue() /jr$fround(this.androidTitleProgressBar!.portion))));;
     
 this.androidTitleProgressBar!.progressActivity!.onTitleProgressBarSetProgress(value);
     
@@ -275,7 +275,11 @@ protected constructor (title: string, backgroundBasicColor: BasicColor, foregrou
 }
 
 
-    public init(activity: ProgressActivityInterface){
+ init(...args: any[]): any {
+    if (args.length === 1) return this.init$overload1(args[0]);
+    return (super.init as any)(...args); }
+
+    public init$overload1(activity: ProgressActivityInterface){
 this.progressActivity= activity;
     
 }

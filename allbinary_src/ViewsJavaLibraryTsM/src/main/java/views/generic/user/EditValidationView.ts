@@ -73,6 +73,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         import { UserView } from './UserView.js';
 //sameFolderImports - not GWT import - same folder const UserView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class EditValidationView extends UserView implements ValidationComponentInterface {
         
 
@@ -90,7 +93,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public isValid(): Boolean{
 
  try { 
-                        if(UserName.getInstance()!.isValid(this.getWeblisketSession()!.getUserName()) == false)
+                        if(jr$bool(UserName.getInstance()!.isValid$overload2(this.getWeblisketSession()!.getUserName())) == false)
                         
                                     {
                                     
@@ -138,7 +141,7 @@ this.user= UserEntityFactory.getInstance()!.getUser(this.getWeblisketSession()!.
                                     }
                                 
 
-                        if(this.user.isValid() == false)
+                        if(jr$bool(this.user.isValid()) == false)
                         
                                     {
                                     
@@ -198,7 +201,7 @@ this.user= UserEntityFactory.getInstance()!.getUser(this.getWeblisketSession()!.
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(UserName.getInstance()!.isValid(this.getWeblisketSession()!.getUserName()) == false)
+                        if(jr$bool(UserName.getInstance()!.isValid$overload2(this.getWeblisketSession()!.getUserName())) == false)
                         
                                     {
                                     
@@ -236,7 +239,7 @@ stringBuffer!.append("User profile does not exist - Your session data has been l
                                     }
                                 
 
-                        if(this.user.isValid() == false)
+                        if(jr$bool(this.user.isValid()) == false)
                         
                                     {
                                     

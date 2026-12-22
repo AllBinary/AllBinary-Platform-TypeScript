@@ -76,6 +76,7 @@ function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b ==
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
 function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.ArithmeticException; if (type) throw new type("/ by zero"); const e: any = new Error("/ by zero"); e.name = "java.lang.ArithmeticException"; throw e; }
 
 export class Money
@@ -88,42 +89,44 @@ export class Money
     private readonly DEFAULT_CURRENCY: string = "USD";
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Money) {
+        
+        const index: number = args.length === 1 && args[0] instanceof Money ? 0 : args.length === 0 ? 1 : args.length === 1 && typeof args[0] === 'string' ? 2 : args.length === 1 && typeof args[0] === 'number' ? 3 : args.length === 1 && (args[0] == null || args[0] instanceof Money) ? 0 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 2 : args.length === 1 && typeof args[0] === 'number' ? 3 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
-            
-        }
-        else if(args.length === 0) {
-            
-            this.constructor$1();
+            this.constructor$Money$0(args[0]);
             
         }
-        else if(args.length === 1 && typeof args[0] === 'string') {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$Money$1();
             
         }
-        else if(args.length === 1) {
+        else if(index === 2) {
             
-            this.constructor$3(args[0]);
+            this.constructor$Money$2(args[0]);
+            
+        }
+        else if(index === 3) {
+            
+            this.constructor$Money$3(args[0]);
             
         }
         
     }
     
-    private constructor$0(money: Money): void {
+    private constructor$Money$0(money: Money): void {
         this.units= (money.getUnits());
     
 
     }
     
-    private constructor$1(): void {
+    private constructor$Money$1(): void {
         this.units= (0);
     
 
     }
     
-    private constructor$2(usDollarStr: string): void {
+    private constructor$Money$2(usDollarStr: string): void {
         
                         if(usDollarStr != 
                                     null
@@ -138,7 +141,7 @@ export class Money
 
     }
     
-    private constructor$3(units: number): void {
+    private constructor$Money$3(units: number): void {
         this.units= (units);
     
 
@@ -182,7 +185,7 @@ add(...args: any[]): any {
    throw new TypeError('No matching overload: add'); }
   
     public add$overload1(moreMoney: Money){
-this.add(moreMoney!.toString());
+this.add$overload2(moreMoney!.toString());
     
 }
 
@@ -208,7 +211,7 @@ multiply(...args: any[]): any {
    throw new TypeError('No matching overload: multiply'); }
   
     public multiply$overload1(multiplier: number){
-this.units= (jr$d2l(jr$num((jr$fround(Number(jr$num(this.units)) *jr$num(multiplier))))));
+this.units= (jr$d2l(jr$num((jr$fround(jr$fround(Number(jr$num(this.units))) *jr$num(multiplier))))));
     
 }
 
@@ -224,7 +227,7 @@ this.units= (jr$lmul(jr$num(this.units), multiplier));
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(currency.compareTo(this.DEFAULT_CURRENCY) == 0)
+                        if(jr$scmp(currency, this.DEFAULT_CURRENCY) == 0)
                         
                                     {
                                     

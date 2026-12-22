@@ -155,7 +155,7 @@ this.weblisketSession= new WeblisketSession(this.propertiesHashMap, this.pageCon
     public setPaymentGateway(): Boolean{
 
  try { 
-    let paymentGatewayBoolean: Boolean = Boolean.FALSE;;
+    let paymentGatewayBoolean: Boolean = false;;
     
 
     let orderInterface: OrderInterface = this.weblisketSession!.getOrder()!;;

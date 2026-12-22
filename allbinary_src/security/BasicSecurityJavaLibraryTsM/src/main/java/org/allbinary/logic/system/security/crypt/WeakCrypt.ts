@@ -64,6 +64,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { DatabaseEncoder } from './DatabaseEncoder.js';
 //sameFolderImports - not GWT import - same folder const DatabaseEncoder
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class WeakCrypt
             extends Object
          {
@@ -79,7 +81,7 @@ export class WeakCrypt
 
     private readonly tsUtil: TsUtil = TsUtil.getInstance()!;
 
-    private abCrypt: AbCrypt = new AbCrypt(KeySpecFactory.getInstance()!.DES);
+    private abCrypt: AbCrypt = new AbCrypt(KeySpecFactory.getInstance$overload1()!.DES);
 
 public constructor (key: number){
 
@@ -144,7 +146,7 @@ PreLogUtil.putOE("Encrypt Failed", this, "encrypt", e);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return String.fromCharCode(...decrypted);
+                        return jr$bstr(decrypted);;
     
  }
  catch (caught: any) {

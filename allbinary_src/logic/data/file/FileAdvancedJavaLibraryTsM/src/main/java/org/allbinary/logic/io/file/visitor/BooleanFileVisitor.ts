@@ -98,7 +98,7 @@ visit(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.visit(anyType as AbFile);
+                        return this.visit$overload2(anyType as AbFile);
     
 }
 
@@ -123,7 +123,7 @@ visit(...args: any[]): any {
 nextFileFilterString= list.get(index) as string;
     
 
-                        if(jr$bool(this.visit(file, nextFileFilterString)))
+                        if(jr$bool(this.visit$overload3(file, nextFileFilterString)))
                         
                                     {
                                     

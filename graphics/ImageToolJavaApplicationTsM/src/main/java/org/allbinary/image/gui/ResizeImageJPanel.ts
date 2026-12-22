@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { System } from '../../../../java/lang/System.js';
@@ -113,9 +115,12 @@ import { LayoutStyle } from '../../../../javax/swing/LayoutStyle.js';
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
+const jr$fround = globalThis.Math.fround;
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
+function jr$nfe(a: any): never { const e: any = new Error(a === null || a === undefined ? 'Cannot parse null string' : a === '' ? 'empty String' : 'For input string: "' + a + '"'); e.name = 'java.lang.NumberFormatException'; throw e; }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$pd(a: any): number { if (a === null || a === undefined) jr$null(); const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)[fFdD]?$/.exec(a.trim()); if (m) return Number(m[1]); const b = a.trim(); return /^[+-]?NaN$/.test(b) ? NaN : /^[+-]?Infinity$/.test(b) ? Number(b) : jr$nfe(b); }
 
 export class ResizeImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface {
         
@@ -137,7 +142,7 @@ this.initComponents();
 this.imageProcessorInput= imageProcessorInput;
     
 
-    let numberStringArray: string[] = new Array(101);;
+    let numberStringArray: string[] = new Array(101).fill(null);;
     
 numberStringArray[0]= Integer.toString( -1);
     
@@ -178,7 +183,7 @@ this.jComboBox1!.setModel(new DefaultComboBoxModel(numberStringArray));
 
 
     public process(){
-new class extends Thread
+((outer$ResizeImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -190,10 +195,10 @@ new class extends Thread
     let imageUtil: ImageUtil = ImageUtil.getInstance()!;;
     
 
-    let percent: Integer = Integer.valueOf(outer$ResizeImageJPanel.jComboBox1!.getSelectedItem() as string)!;;
+    let percent: Integer = new Integer(outer$ResizeImageJPanel.jComboBox1!.getSelectedItem() as string);;
     
 
-    let percentAsFloat: number = Float.parseFloat(outer$ResizeImageJPanel.floatPercentJTextField!.getText())!;;
+    let percentAsFloat: number = jr$fround(jr$pd(outer$ResizeImageJPanel.floatPercentJTextField!.getText()));;
     
 
     let imageProcessorInput: ImageProcessorInput = outer$ResizeImageJPanel.getImageProcessorInput()!;;
@@ -226,10 +231,10 @@ new class extends Thread
                                 
                         else {
                             
-    let width: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField1!.getText() as string)!;;
+    let width: Integer = new Integer(outer$ResizeImageJPanel.jTextField1!.getText() as string);;
     
 
-    let height: Integer = Integer.valueOf(outer$ResizeImageJPanel.jTextField2!.getText() as string)!;;
+    let height: Integer = new Integer(outer$ResizeImageJPanel.jTextField2!.getText() as string);;
     
 generatedBufferedImageArray= imageUtil!.createBufferedImage3(imageProcessorInput!.getBufferedImageArray(), jr$int(width), jr$int(height), true);
     
@@ -277,7 +282,7 @@ outer$ResizeImageJPanel.getParent()!.repaint();
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$ResizeImageJPanel!.commonStrings!.EXCEPTION, this, outer$ResizeImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -285,13 +290,13 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
 
     public update(){
-new class extends Thread
+((outer$ResizeImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -333,7 +338,7 @@ outer$ResizeImageJPanel.getParent()!.repaint();
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$ResizeImageJPanel!.commonStrings!.EXCEPTION, this, outer$ResizeImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -341,13 +346,13 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
 
     public updateFor16Above(){
-new class extends Thread
+((outer$ResizeImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -389,7 +394,7 @@ outer$ResizeImageJPanel.getParent()!.repaint();
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$ResizeImageJPanel!.commonStrings!.EXCEPTION, this, outer$ResizeImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -397,13 +402,13 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
 
     public updateFor16Below(){
-new class extends Thread
+((outer$ResizeImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -445,7 +450,7 @@ outer$ResizeImageJPanel.getParent()!.repaint();
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$ResizeImageJPanel!.commonStrings!.EXCEPTION, this, outer$ResizeImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -453,7 +458,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
@@ -505,15 +510,15 @@ this.jComboBox1!.setModel(new DefaultComboBoxModel([
     
 this.aboveJButton!.setText("Process");
     
-this.aboveJButton!.addActionListener(new class extends ActionListener
+this.aboveJButton!.addActionListener(((outer$ResizeImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-aboveJButtonActionPerformed(evt);
+outer$ResizeImageJPanel!.aboveJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel2!.setText("Width:");
     
@@ -521,15 +526,15 @@ this.jLabel3!.setText("Height:");
     
 this.updateJButton!.setText("Update");
     
-this.updateJButton!.addActionListener(new class extends ActionListener
+this.updateJButton!.addActionListener(((outer$ResizeImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-updateJButtonActionPerformed(evt);
+outer$ResizeImageJPanel!.updateJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.floatPercentJTextField!.setText("-1.000000");
     
@@ -537,27 +542,27 @@ this.floatPercentJTextField!.setMinimumSize(new Dimension(120, 22));
     
 this.adjustFor16AboveJButton!.setText("Adjust for 16 Above");
     
-this.adjustFor16AboveJButton!.addActionListener(new class extends ActionListener
+this.adjustFor16AboveJButton!.addActionListener(((outer$ResizeImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-adjustFor16AboveJButtonActionPerformed(evt);
+outer$ResizeImageJPanel!.adjustFor16AboveJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.adjustFor16BelowJButton!.setText("Adjust for 16 Below");
     
-this.adjustFor16BelowJButton!.addActionListener(new class extends ActionListener
+this.adjustFor16BelowJButton!.addActionListener(((outer$ResizeImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-adjustFor16BelowJButtonActionPerformed(evt);
+outer$ResizeImageJPanel!.adjustFor16BelowJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let layout: GroupLayout = new GroupLayout(this);;

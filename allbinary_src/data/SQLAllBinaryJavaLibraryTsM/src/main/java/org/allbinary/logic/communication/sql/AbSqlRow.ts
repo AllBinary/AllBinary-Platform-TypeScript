@@ -854,7 +854,7 @@ getRows(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getRows(keysAndValues, StringUtil.getInstance()!.EMPTY_STRING);;
+                        return this.getRows$overload2(keysAndValues, StringUtil.getInstance()!.EMPTY_STRING);;
     
 }
 

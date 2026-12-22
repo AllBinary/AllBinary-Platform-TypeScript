@@ -59,6 +59,9 @@ import { Node } from '../../../../org/w3c/dom/Node.js';
         import { ShippingAddressesView } from './ShippingAddressesView.js';
 //sameFolderImports - not GWT import - same folder const ShippingAddressesView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class ValidationView extends ShippingAddressesView implements ValidationComponentInterface {
         
 
@@ -75,7 +78,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
     let billingAddressesEntity: ShippingAddressesEntity = new ShippingAddressesEntity(this.getWeblisketSession()!.getUserName());;
     
-this.streetAddressList= billingAddressesEntity!.get();
+this.streetAddressList= billingAddressesEntity!.get$overload1();
     
 
                         if(this.streetAddressList == 
@@ -106,7 +109,7 @@ this.streetAddressList= billingAddressesEntity!.get();
     let streetAddress: StreetAddress = this.streetAddressList!.get(index) as StreetAddress;;
     
 
-                        if(streetAddress!.isValid() == false)
+                        if(jr$bool(streetAddress!.isValid()) == false)
                         
                                     {
                                     this.streetAddressList!.remove(streetAddress);

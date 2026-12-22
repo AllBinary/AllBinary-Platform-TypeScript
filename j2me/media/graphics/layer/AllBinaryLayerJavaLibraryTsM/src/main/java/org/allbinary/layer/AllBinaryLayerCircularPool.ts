@@ -62,7 +62,7 @@ protected constructor (){
     public initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: number){
 this.circularIndexUtil= CircularIndexUtil.createInstance(total);
     
-this.OBJECT_ARRAY= new Array(total);
+this.OBJECT_ARRAY= new Array(total).fill(null);
     
 
 

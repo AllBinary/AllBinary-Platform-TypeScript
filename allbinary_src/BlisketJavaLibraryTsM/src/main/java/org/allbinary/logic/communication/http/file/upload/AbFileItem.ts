@@ -96,6 +96,8 @@ import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communi
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class AbFileItem
             extends Object
          implements FileItem {
@@ -199,7 +201,7 @@ getString(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.byteArray;
+                        return jr$bstr(this.byteArray, undefined, undefined, encoding);;
     
 }
 
@@ -210,7 +212,7 @@ getString(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return FileItemUtil.getInstance()!.getString(this.byteArray);;
+                        return FileItemUtil.getInstance()!.getString$overload1(this.byteArray);;
     
  }
  catch (caught: any) {

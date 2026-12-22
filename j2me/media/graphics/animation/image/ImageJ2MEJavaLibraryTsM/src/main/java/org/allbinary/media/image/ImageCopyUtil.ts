@@ -185,10 +185,10 @@ private constructor (){
                                     }
                                 
 
-    let newWidth: number = jr$d2i(jr$fround(originalImage!.getWidth() *canvasScale));;
+    let newWidth: number = jr$d2i(jr$fround(jr$fround(originalImage!.getWidth()) *canvasScale));;
     
 
-    let newHeight: number = jr$d2i(jr$fround(originalImage!.getHeight() *canvasScale));;
+    let newHeight: number = jr$d2i(jr$fround(jr$fround(originalImage!.getHeight()) *canvasScale));;
     
 
                         if(resize)

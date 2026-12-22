@@ -48,7 +48,7 @@ export class Direction
          {
         
 
-    private static directionArray: Direction[] = new Array(13);
+    private static directionArray: Direction[] = new Array(13).fill(null);
 
     public static getInstance(direction: number): Direction{
 
@@ -64,9 +64,9 @@ export class Direction
 
     private otherName: string;
 
-    private value: number;
+    private value: number= 0;
 
-    private frameFactor: number;
+    private frameFactor: number= 0;
 
  constructor (name: string, otherName: string, value: number, frameFactor: number){
 

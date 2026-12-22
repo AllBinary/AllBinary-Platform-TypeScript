@@ -177,7 +177,7 @@ this.setSpecial(stringUtil!.getNonNull(hashtable.get(abeClientInformationData!.S
 
     let licenseTypeString: string = stringUtil!.getNonNull(hashtable.get(abeClientInformationData!.LICENSE_TYPE) as string)!;;
     
-this.licenseType= LicenseTypeFactory.getInstance()!.getInstance(licenseTypeString);
+this.licenseType= LicenseTypeFactory.getInstance$overload1()!.getInstance$overload2(licenseTypeString);
     
 }
 

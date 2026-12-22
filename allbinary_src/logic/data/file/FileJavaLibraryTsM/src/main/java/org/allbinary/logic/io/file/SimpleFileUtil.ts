@@ -93,6 +93,8 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class SimpleFileUtil
             extends Object
          {
@@ -268,7 +270,7 @@ index= index +1 | 0;
                                     }
                                 
 
-    let s: string = ((data: any[], offset: number, count: number) => data.slice(offset, offset + count).map(value => typeof value === 'number' ? String.fromCharCode(value & 255) : value).join(''))(byteArray, startIndex, (index +includeReturnLine -returnLine -startIndex | 0));;
+    let s: string = jr$bstr(byteArray, startIndex, (index +includeReturnLine -returnLine -startIndex | 0))!;;
     
 stringList!.add(s);
     

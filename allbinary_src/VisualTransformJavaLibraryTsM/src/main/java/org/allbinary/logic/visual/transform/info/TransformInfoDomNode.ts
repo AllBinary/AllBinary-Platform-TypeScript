@@ -91,30 +91,32 @@ export class TransformInfoDomNode
     private mappedName: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Node) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && typeof args[1] === 'string' ? 2 : args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string' ? 3 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || typeof args[1] === 'string') ? 2 : args.length === 2 && (args[0] == null || typeof args[0] === 'string') && (args[1] == null || typeof args[1] === 'string') ? 3 : args.length === 1 ? 0 : args.length === 2 ? 2 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
-            
-        }
-        else if(args.length === 1) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$TransformInfoDomNode$0(args[0]);
             
         }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && typeof args[1] === 'string') {
+        else if(index === 1) {
             
-            this.constructor$2(args[0], args[1]);
+            this.constructor$TransformInfoDomNode$1(args[0]);
             
         }
-        else if(args.length === 2) {
+        else if(index === 2) {
             
-            this.constructor$3(args[0], args[1]);
+            this.constructor$TransformInfoDomNode$2(args[0], args[1]);
+            
+        }
+        else if(index === 3) {
+            
+            this.constructor$TransformInfoDomNode$3(args[0], args[1]);
             
         }
         
     }
     
-    private constructor$0(node: Node): void {
+    private constructor$TransformInfoDomNode$0(node: Node): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
@@ -169,25 +171,25 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "TransformInfoObjectConfigCom
     let objectFileNameNode: Node = DomSearchHelper.getNode(transformInfoData!.OBJECTFILENAME, nodeList)!;;
     
 
-    let objectFileName: string = DomNodeHelper.getTextNodeValue(objectFileNameNode)!;;
+    let objectFileName: string = DomNodeHelper.getTextNodeValue$overload1(objectFileNameNode)!;;
     
 
     let objectConfigFileNameNode: Node = DomSearchHelper.getNode(transformInfoData!.OBJECTCONFIGFILENAME, nodeList)!;;
     
 
-    let objectConfigFileName: string = DomNodeHelper.getTextNodeValue(objectConfigFileNameNode)!;;
+    let objectConfigFileName: string = DomNodeHelper.getTextNodeValue$overload1(objectConfigFileNameNode)!;;
     
 
     let templateFileNameNode: Node = DomSearchHelper.getNode(transformInfoData!.TEMPLATEFILENAME, nodeList)!;;
     
 
-    let templateFileName: string = DomNodeHelper.getTextNodeValue(templateFileNameNode)!;;
+    let templateFileName: string = DomNodeHelper.getTextNodeValue$overload1(templateFileNameNode)!;;
     
 
     let dataFileNameNode: Node = DomSearchHelper.getNode(transformInfoData!.DATAFILENAME, nodeList)!;;
     
 
-    let dataFileName: string = DomNodeHelper.getTextNodeValue(dataFileNameNode)!;;
+    let dataFileName: string = DomNodeHelper.getTextNodeValue$overload1(dataFileNameNode)!;;
     
 this.transformInfoInterface= new TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName) as TransformInfoInterface;
     
@@ -245,7 +247,7 @@ this.transformInfoInterface= new TransformInfo(name) as TransformInfoInterface;
 
     }
     
-    private constructor$1(transformInfoInterface: TransformInfoInterface): void {
+    private constructor$TransformInfoDomNode$1(transformInfoInterface: TransformInfoInterface): void {
         this.transformInfoInterface= transformInfoInterface;
     
 this.mappedName= transformInfoInterface!.getName();
@@ -253,7 +255,7 @@ this.mappedName= transformInfoInterface!.getName();
 
     }
     
-    private constructor$2(transformInfoInterface: TransformInfoInterface, mappedName: string): void {
+    private constructor$TransformInfoDomNode$2(transformInfoInterface: TransformInfoInterface, mappedName: string): void {
         this.transformInfoInterface= transformInfoInterface;
     
 this.mappedName= mappedName;
@@ -261,7 +263,7 @@ this.mappedName= mappedName;
 
     }
     
-    private constructor$3(name: string, mappedName: string): void {
+    private constructor$TransformInfoDomNode$3(name: string, mappedName: string): void {
         this.transformInfoInterface= new TransformInfo(name);
     
 this.mappedName= mappedName;

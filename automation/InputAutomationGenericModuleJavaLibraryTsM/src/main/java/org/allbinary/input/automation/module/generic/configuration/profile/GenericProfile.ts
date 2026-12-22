@@ -81,6 +81,8 @@ import { GenericProfileDataWorkerType } from './GenericProfileDataWorkerType.js'
 import { GenericProfileData } from './GenericProfileData.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class GenericProfile
             extends Object
          {
@@ -95,21 +97,23 @@ export class GenericProfile
     private genericProfileActions: GenericProfileActions;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Node) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && typeof args[0] === 'string' ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$GenericProfile$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$GenericProfile$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(node: Node): void {
-        this.setName(DomNodeHelper.getTextNodeValue(node));
+    private constructor$GenericProfile$0(node: Node): void {
+        this.setName(DomNodeHelper.getTextNodeValue$overload1(node));
     
 this.vector= new BasicArrayListD();
     
@@ -129,7 +133,7 @@ this.logUtil!.putF("Name: " +this.getName() +" Child Nodes: " +nodeList!.getLeng
     let profileNode: Node = nodeList!.item(index)!;;
     
 
-                        if(profileNode!.getNodeName()!.compareTo(GenericProfileDataWorkerData.NAME) == 0)
+                        if(jr$scmp(profileNode!.getNodeName(), GenericProfileDataWorkerData.NAME) == 0)
                         
                                     {
                                     
@@ -147,7 +151,7 @@ this.vector.add(genericProfileDataWorkerType);
 
     }
     
-    private constructor$1(name: string): void {
+    private constructor$GenericProfile$1(name: string): void {
         this.setName(name);
     
 this.vector= new BasicArrayListD();

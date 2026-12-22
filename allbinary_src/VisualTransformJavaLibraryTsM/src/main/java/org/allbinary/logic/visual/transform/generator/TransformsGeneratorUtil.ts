@@ -126,7 +126,7 @@ generateComponentsFromObjectConfig(...args: any[]): any {
     let transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = transformInfoInterface!.getObjectConfigInterface()!;;
     
 
-    let result: string = this.generateComponentsFromObjectConfig(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)!;;
+    let result: string = this.generateComponentsFromObjectConfig$overload2(abeClientInformation, transformInfoObjectConfigInterface, transformInfoInterface, group)!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -206,7 +206,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "generateComponentsFromObject
 
     let transformInfoObjectConfigComponent: TransformInfoDomNode = transformInfoObjectConfigComponentVector!.get(index) as TransformInfoDomNode;;
     
-TransformGeneratorUtil.getInstance()!.generate(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface);
+TransformGeneratorUtil.getInstance()!.generate$overload2(abeClientInformation, transformInfoObjectConfigComponent, transformInfoInterface);
     
 }
 

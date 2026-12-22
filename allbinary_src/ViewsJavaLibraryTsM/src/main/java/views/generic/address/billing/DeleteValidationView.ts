@@ -102,7 +102,7 @@ this.value= httpTransformInfoInterface!.getPageContext()!.getRequest()!.getParam
 
     let billingAddressesEntity: BillingAddressesEntity = new BillingAddressesEntity(this.getWeblisketSession()!.getUserName());;
     
-this.streetAddress= billingAddressesEntity!.get(new Integer(this.value));
+this.streetAddress= billingAddressesEntity!.get$overload2(new Integer(this.value));
     
 
                         if(this.streetAddress == 

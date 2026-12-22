@@ -78,7 +78,7 @@ public constructor (midletActivity: Activity, progressCanvas: ProgressCanvas){
  try { 
     let progressCanvas: AndroidBasicTitleProgressBar = this.progressCanvas as AndroidBasicTitleProgressBar;;
     
-this.midletActivity!.onSetProgress(jr$d2i(jr$fround(this.progressCanvas!.getValue() +jr$fround(this.progressCanvas!.getMaxValue() /progressCanvas!.getPortion()))), this.progressCanvas!.getText());
+this.midletActivity!.onSetProgress(jr$d2i(jr$fround(this.progressCanvas!.getValue() +jr$fround(this.progressCanvas!.getMaxValue() /jr$fround(progressCanvas!.getPortion())))), this.progressCanvas!.getText());
     
  }
  catch (caught: any) {

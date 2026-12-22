@@ -182,19 +182,19 @@ stringBuffer!.append(CommonSeps.getInstance()!.SPACE);
                                     }
                                 
 
-    let transformFactory: TransformFactory = TransformFactory.getInstance()!;;
+    let transformFactory: TransformFactory = TransformFactory.getInstance$overload1()!;;
     
 
-    let rootComponentInterface: TransformInterface = transformFactory!.getInstance(this.abeClientInformation, rootTransformInfoInterface!.getName(), rootTransformInfoInterface)!;;
+    let rootComponentInterface: TransformInterface = transformFactory!.getInstance$overload2(this.abeClientInformation, rootTransformInfoInterface!.getName(), rootTransformInfoInterface)!;;
     
 
     let transformTemplateInterface: TransformTemplateInterface = rootComponentInterface as TransformTemplateInterface;;
     
 
-    let componentInterface: TransformInterface = transformFactory!.getInstance(this.abeClientInformation, transformTemplateInterface!.getName(), rootComponentInterface!.getTransformInfoInterface())!;;
+    let componentInterface: TransformInterface = transformFactory!.getInstance$overload2(this.abeClientInformation, transformTemplateInterface!.getName(), rootComponentInterface!.getTransformInfoInterface())!;;
     
 
-    let transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance()!.getInstance(this.abeClientInformation, componentInterface!.getTransformInfoInterface(), overrideObjectConfigDocument)!;;
+    let transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance$overload1()!.getInstance$overload3(this.abeClientInformation, componentInterface!.getTransformInfoInterface(), overrideObjectConfigDocument)!;;
     
 componentInterface!.getTransformInfoInterface()!.setObjectConfigInterface(transformInfoObjectConfigInterface);
     

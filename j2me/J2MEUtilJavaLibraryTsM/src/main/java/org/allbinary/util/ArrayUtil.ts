@@ -82,7 +82,7 @@ export class ArrayUtil
 
     public copyOfType(original: any[], newLength: number, newType: Function): any[]{
 
-    let copy: any[] = new Array(newLength);;
+    let copy: any[] = new Array(newLength).fill(null);;
     
 System.arraycopy(original, 0, copy, 0, this.mathUtil!.min(original.length, newLength));
     

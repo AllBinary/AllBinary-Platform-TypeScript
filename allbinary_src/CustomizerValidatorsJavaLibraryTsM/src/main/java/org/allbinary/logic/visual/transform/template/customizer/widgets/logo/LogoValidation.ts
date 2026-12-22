@@ -116,28 +116,30 @@ export class LogoValidation extends Validation implements DomNodeInterface {
 
     private logoFile: string;
 
-    private isFile: boolean;
+    private isFile: boolean= false;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Node) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$LogoValidation$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$LogoValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$LogoValidation$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$LogoValidation$0(): void {
         this.isFile= false;
     
 this.logoAbPath= 
@@ -151,7 +153,7 @@ this.logoFile=
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$LogoValidation$1(node: Node): void {
         this.isFile= false;
     
 this.logoAbPath= new AbPath(DomSearchHelper.getNode(LogoData.getInstance()!.IMAGEPATH, node.getChildNodes())!.getNodeValue(), StringUtil.getInstance()!.EMPTY_STRING);
@@ -161,7 +163,7 @@ this.logoFile= DomSearchHelper.getNode(LogoData.getInstance()!.IMAGEFILENAME, no
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$LogoValidation$2(hashMap: HashMap<any, any>): void {
         this.isFile= true;
     
 this.getFormData(hashMap);
@@ -213,7 +215,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getFormData()");
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
     let fileData: FileData = FileData.getInstance()!;;
@@ -257,7 +259,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "getFormData()");
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("logoFile is invalid: " +this.logoFile, this, this.commonStrings!.IS_VALID);
+                                    this.logUtil!.putF("logoFile is invalid: " +(this.logoFile ?? null), this, this.commonStrings!.IS_VALID);
     
 
                                     }
@@ -467,7 +469,7 @@ hashMap!.put(LogoData.getInstance()!.IMAGEFILENAME, this.logoFile);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueNodes(document, LogoData.getInstance()!.NAME, hashMap);;
+                        return ModDomHelper.createNameValueNodes$overload3(document, LogoData.getInstance()!.NAME, hashMap);;
     
 }
 

@@ -95,20 +95,22 @@ export class CssProperty
     private cssPropertyValues: CssPropertyValues;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && typeof args[0] === 'string') {
+        
+        const index: number = args.length === 1 && typeof args[0] === 'string' ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$CssProperty$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$CssProperty$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(name: string): void {
+    private constructor$CssProperty$0(name: string): void {
         this.propertyName= name;
     
 this.cssPropertyValues= new CssPropertyValues();
@@ -116,11 +118,11 @@ this.cssPropertyValues= new CssPropertyValues();
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$CssProperty$1(node: Node): void {
         
     let propertyNode: Node = DomSearchHelper.getNode(DomData.VALUE, node.getChildNodes())!;;
     
-this.propertyName= DomNodeHelper.getTextNodeValue(propertyNode);
+this.propertyName= DomNodeHelper.getTextNodeValue$overload1(propertyNode);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.STYLE))
@@ -180,7 +182,7 @@ hashMap!.put(CssPropertyData.getInstance()!.NAME, this.propertyName);
                                     }
                                 
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, CssPropertyData.getInstance()!.NAME, this.propertyName)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload2(document, CssPropertyData.getInstance()!.NAME, this.propertyName)!;;
     
 node.appendChild(this.cssPropertyValues!.toXmlNode(document));
     

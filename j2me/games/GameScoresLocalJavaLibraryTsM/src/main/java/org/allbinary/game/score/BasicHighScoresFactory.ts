@@ -90,7 +90,7 @@ public constructor (abeClientInformation: AbeClientInformationInterface, softwar
 }
 
 
-    private readonly highScoresArray: HighScores[] = new Array(1);
+    private readonly highScoresArray: HighScores[] = new Array(1).fill(null);
 
     private readonly TOP: string = "Top";
 

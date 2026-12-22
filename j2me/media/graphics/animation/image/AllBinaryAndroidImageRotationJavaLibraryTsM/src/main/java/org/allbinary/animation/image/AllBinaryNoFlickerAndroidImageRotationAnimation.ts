@@ -87,7 +87,7 @@ export class AllBinaryNoFlickerAndroidImageRotationAnimation extends ImageBaseRo
 
     private readonly originalImage: Image;
 
-    private readonly twoImages: Image[] = new Array(2);
+    private readonly twoImages: Image[] = new Array(2).fill(null);
 
     private imageToShow: Image;
 

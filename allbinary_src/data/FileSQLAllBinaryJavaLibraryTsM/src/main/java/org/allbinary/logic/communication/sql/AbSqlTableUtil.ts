@@ -22,6 +22,8 @@
         
             import { Exception } from '../../../../../java/lang/Exception.js';
         
+            import { StringBuilder } from '../../../../../java/lang/StringBuilder.js';
+        
             import { Long } from '../../../../../java/lang/Long.js';
         
 //not plain js import { StringMaker } 
@@ -116,8 +118,6 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
         //Current folder imports from return types, extended types, and scope (deduplicated)
         import { SqlStrings } from './SqlStrings.js';
 //sameFolderImports - not GWT import - same folder const SqlStrings
-import { StringBuilder } from './StringBuilder.js';
-//sameFolderImports - not GWT import - same folder const StringBuilder
 import { AbSqlTable } from './AbSqlTable.js';
 //sameFolderImports - not GWT import - same folder const AbSqlTable
 
@@ -318,14 +318,14 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.METHOD_BACKUP_FILE);
 
                                     }
                                 
-Directory.create(backupAbPath);
+Directory.create$overload1(backupAbPath);
     
 
     let backupFileBak: AbFile = AbFile.createAbFile(backupAbPath!.toFileSystemString())!;;
     
 backupFileBak!.createNewFile();
     
-FileUtil.getInstance()!.copy(path, backupAbPath);
+FileUtil.getInstance()!.copy$overload2(path, backupAbPath);
     
 
 
@@ -434,7 +434,7 @@ lastIndex= index +1 | 0;
     let path: string = URLGLOBALS.getMainPath() +PATH_GLOBALS.getInstance()!.BACKUP_PATH;;
     
 
-                        if(!Directory.create(new AbPath(path)))
+                        if(!Directory.create$overload1(new AbPath(path)))
                         
                                     {
                                     
@@ -562,7 +562,7 @@ StreamUtil.getInstance()!.close(outputStream);
                         
                                     {
                                     
-                        if(Directory.create(new AbPath(path)))
+                        if(Directory.create$overload1(new AbPath(path)))
                         
                                     {
                                     

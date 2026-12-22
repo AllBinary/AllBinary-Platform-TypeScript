@@ -82,7 +82,7 @@ export class OrderedObjectArrayPermutationUtil
     let TOTAL: number = 7;;
     
 
-    let data: any[] = new Array(TOTAL);;
+    let data: any[] = new Array(TOTAL).fill(null);;
     
 
 

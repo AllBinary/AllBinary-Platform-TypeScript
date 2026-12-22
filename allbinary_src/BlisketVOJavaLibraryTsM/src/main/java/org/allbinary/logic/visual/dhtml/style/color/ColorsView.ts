@@ -126,7 +126,7 @@ hexColorStringBuffer!.append(greenIndex, this.HEXRADIX.toString());
 hexColorStringBuffer!.append(blueIndex, this.HEXRADIX.toString());
     
 
-    let colorNode: Node = ModDomHelper.createNameValueNodes(document, ColorData.getInstance()!.NAME, hexColorStringBuffer!.toString())!;;
+    let colorNode: Node = ModDomHelper.createNameValueNodes$overload2(document, ColorData.getInstance()!.NAME, hexColorStringBuffer!.toString())!;;
     
 
 
@@ -141,10 +141,10 @@ hexColorStringBuffer!.append(blueIndex, this.HEXRADIX.toString());
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, ColorsData.getInstance()!.NAME, "RGB Colors In Hex")!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload2(document, ColorsData.getInstance()!.NAME, "RGB Colors In Hex")!;;
     
 
-    let blackNode: Node = ModDomHelper.createNameValueNodes(document, ColorData.getInstance()!.NAME, "000000")!;;
+    let blackNode: Node = ModDomHelper.createNameValueNodes$overload2(document, ColorData.getInstance()!.NAME, "000000")!;;
     
 node.appendChild(blackNode);
     
@@ -192,14 +192,14 @@ hexColorStringBuffer!.append(index, this.HEXRADIX.toString());
 hexColorStringBuffer!.append(index, this.HEXRADIX.toString());
     
 
-    let colorNode: Node = ModDomHelper.createNameValueNodes(document, ColorData.getInstance()!.NAME, hexColorStringBuffer!.toString())!;;
+    let colorNode: Node = ModDomHelper.createNameValueNodes$overload2(document, ColorData.getInstance()!.NAME, hexColorStringBuffer!.toString())!;;
     
 node.appendChild(colorNode);
     
 }
 
 
-    let whiteNode: Node = ModDomHelper.createNameValueNodes(document, ColorData.getInstance()!.NAME, "FFFFFF")!;;
+    let whiteNode: Node = ModDomHelper.createNameValueNodes$overload2(document, ColorData.getInstance()!.NAME, "FFFFFF")!;;
     
 node.appendChild(whiteNode);
     

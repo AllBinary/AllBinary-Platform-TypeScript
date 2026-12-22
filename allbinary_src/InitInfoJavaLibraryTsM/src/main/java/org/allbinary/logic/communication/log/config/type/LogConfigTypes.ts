@@ -71,6 +71,8 @@ import { LogConfigTypeData } from './LogConfigTypeData.js';
 import { LogConfigType } from './LogConfigType.js';
 //sameFolderImports - not GWT import - same folder const LogConfigType
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class LogConfigTypes
             extends Object
          {
@@ -80,8 +82,8 @@ export class LogConfigTypes
 
     public static LOGGING: BasicArrayList = new BasicArrayListD();
 
-                private static initResult: number = LogConfigTypes.init();
-                private static init(): number { 
+                private static initResult$0: number = LogConfigTypes.init$0();
+                private static init$0(): number { 
                     
 LogConfigTypes.init();
     
@@ -101,7 +103,7 @@ LogConfigTypeFactory.getInstance();
     let loggingInitInfo: LoggingInitInfo = new LoggingInitInfo();;
     
 
-    let logConfigTypeVector: BasicArrayList = loggingInitInfo!.getTypeList()!;;
+    let logConfigTypeVector: BasicArrayList = LoggingInitInfo.getTypeList()!;;
     
 PreLogUtil.put("Number Of Log Configs: " +loggingInitInfo!.getNumberOfLogConfigs(), "LogConfigTypes", "init()");
     
@@ -132,7 +134,7 @@ PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init(
     let nameValueNode: Node = DomSearchHelper.getNode(LogConfigTypeData.getInstance()!.NAME, node.getChildNodes())!;;
     
 
-    let name: string = DomNodeHelper.getTextNodeValue(nameValueNode)!;;
+    let name: string = DomNodeHelper.getTextNodeValue$overload1(nameValueNode)!;;
     
 
     let descriptionValueNode: Node = DomSearchHelper.getNodeNoThrow(LogConfigTypeData.getInstance()!.DESCRIPTION, node.getChildNodes())!;;
@@ -144,7 +146,7 @@ PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init(
                         
                                     {
                                     
-    let description: string = DomNodeHelper.getTextNodeValue(descriptionValueNode)!;;
+    let description: string = DomNodeHelper.getTextNodeValue$overload1(descriptionValueNode)!;;
     
 
                                     }
@@ -168,7 +170,7 @@ PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init(
 logConfigType= availableLogConfigTypes!.get(index) as LogConfigType;
     
 
-                        if(logConfigType!.getName()!.compareTo(name) == 0)
+                        if(jr$scmp(logConfigType!.getName(), name) == 0)
                         
                                     {
                                     

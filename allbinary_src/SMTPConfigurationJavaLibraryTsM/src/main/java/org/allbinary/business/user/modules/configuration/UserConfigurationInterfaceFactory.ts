@@ -126,13 +126,13 @@ static getInstance(...args: any[]): any {
     let documentString: string = new CryptFileReader(UserConfigurationData.UNCRYPTED_EXTENSION, UserConfigurationData.ENCRYPTED_EXTENSION).get(abPath)!;;
     
 
-    let document: Document = DomDocumentHelper.create(documentString)!;;
+    let document: Document = DomDocumentHelper.create$overload3(documentString)!;;
     
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return UserConfigurationInterfaceFactory.getInstance(document);;
+                        return UserConfigurationInterfaceFactory.getInstance$overload1(document);;
     
 }
 

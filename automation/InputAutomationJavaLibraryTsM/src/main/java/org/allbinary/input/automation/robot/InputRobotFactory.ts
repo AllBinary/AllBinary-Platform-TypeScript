@@ -195,7 +195,7 @@ inputRobotInterface= new InputRobot(screens[i]!) as InputRobotInterface;
     
 this.logUtil!.putF("Adding Robot: " +inputRobotInterface!.getName(), this, "getRobots");
     
-this.get()!.put(inputRobotInterface!.getName(), inputRobotInterface);
+this.get$overload1()!.put(inputRobotInterface!.getName(), inputRobotInterface);
     
 }
 
@@ -226,7 +226,7 @@ this.helpSetListenerInterface= helpSetListenerInterface;
     public add(inputRobotInterface: InputRobotInterface){
 this.logUtil!.putF("Adding InputRobotInterface: " +inputRobotInterface!.getName(), this, "add");
     
-this.get()!.put(inputRobotInterface!.getName(), inputRobotInterface);
+this.get$overload1()!.put(inputRobotInterface!.getName(), inputRobotInterface);
     
 
     let helpSet: HelpSet = inputRobotInterface!.getHelpSet()!;;
@@ -286,7 +286,7 @@ loadLibraries(...args: any[]): any {
             
     public loadLibraries$overload1(){
 
-    let set: Set = this.get()!.keySet()!;;
+    let set: Set = this.get$overload1()!.keySet()!;;
     
 this.logUtil!.putF("Loading Libraries", this, "loadLibraries");
     
@@ -305,7 +305,7 @@ this.logUtil!.putF("Loading Libraries", this, "loadLibraries");
     let index: number = 0;index < size; index++)
         {
 
-    let inputRobotInterface: InputRobotInterface = InputRobotFactory.getInstance()!.get(nameArray[index]! as string)!;;
+    let inputRobotInterface: InputRobotInterface = InputRobotFactory.getInstance()!.get$overload2(nameArray[index]! as string)!;;
     
 InputRobotFactory.loadLibrary(inputRobotInterface);
     
@@ -320,7 +320,7 @@ InputRobotFactory.loadLibrary(inputRobotInterface);
 this.logUtil!.putF("Unloading Libraries", this, "unloadLibraries");
     
 
-    let set: Set = this.get()!.keySet()!;;
+    let set: Set = this.get$overload1()!.keySet()!;;
     
 
     let inputRobotInterface: InputRobotInterface;;
@@ -339,7 +339,7 @@ this.logUtil!.putF("Unloading Libraries", this, "unloadLibraries");
                         for (
     let index: number = 0;index < size; index++)
         {
-inputRobotInterface= this.get(inputRobotArray[index]! as string);
+inputRobotInterface= this.get$overload2(inputRobotArray[index]! as string);
     
 
                         if(InterfaceUtil.isImplemented(SecuredNativeLibraryInterface, inputRobotInterface))

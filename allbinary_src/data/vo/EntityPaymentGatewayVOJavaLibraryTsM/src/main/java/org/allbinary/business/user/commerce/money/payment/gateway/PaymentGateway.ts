@@ -929,7 +929,7 @@ toHashMap(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.toHashMap(true);;
+                        return this.toHashMap$overload2(true);;
     
 }
 
@@ -1076,7 +1076,7 @@ toVector(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.toVector(true);;
+                        return this.toVector$overload2(true);;
     
 }
 

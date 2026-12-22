@@ -107,31 +107,33 @@ export class GenericBodyValidation extends Validation implements DomNodeInterfac
     private body: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Document) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$GenericBodyValidation$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$GenericBodyValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$GenericBodyValidation$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$GenericBodyValidation$0(): void {
         this.body= StringUtil.getInstance()!.EMPTY_STRING;
     
 
     }
     
-    private constructor$1(document: Document): void {
+    private constructor$GenericBodyValidation$1(document: Document): void {
         
     let nodeList: NodeList = document.getElementsByTagName(BodyData.getInstance()!.NAME)!;;
     
@@ -148,14 +150,14 @@ export class GenericBodyValidation extends Validation implements DomNodeInterfac
 
     let aBodyValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, aBodyNode!.getChildNodes())!;;
     
-this.body= DomNodeHelper.getTextNodeValue(aBodyValueNode);
+this.body= DomNodeHelper.getTextNodeValue$overload1(aBodyValueNode);
     
 }
 
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$GenericBodyValidation$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
     
 
@@ -172,7 +174,7 @@ this.body= hashMap!.get(BodyData.getInstance()!.NAME) as string;
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -310,7 +312,7 @@ stringBuffer!.appendint(AbSqlData.MAXBLOB);
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance()!.NAME, this.body)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload2(document, BodyData.getInstance()!.NAME, this.body)!;;
     
 
 

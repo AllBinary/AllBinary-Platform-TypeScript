@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { System } from '../../../../java/lang/System.js';
@@ -130,7 +132,7 @@ this.initComponents();
 this.imageProcessorInput= imageProcessorInput;
     
 
-    let numberStringArray: string[] = new Array(101);;
+    let numberStringArray: string[] = new Array(101).fill(null);;
     
 numberStringArray[0]= Integer.toString( -1);
     
@@ -169,7 +171,7 @@ numberStringArray[index]= index.toString();
 
 
     public process(){
-new class extends Thread
+((outer$CreateIconImagesJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -275,7 +277,7 @@ outer$CreateIconImagesJPanel.getParent()!.repaint();
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$CreateIconImagesJPanel!.commonStrings!.EXCEPTION, this, outer$CreateIconImagesJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -283,7 +285,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
@@ -309,15 +311,15 @@ this.aboveJButton= new JButton();
     
 this.aboveJButton!.setText("Process");
     
-this.aboveJButton!.addActionListener(new class extends ActionListener
+this.aboveJButton!.addActionListener(((outer$CreateIconImagesJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-aboveJButtonActionPerformed(evt);
+outer$CreateIconImagesJPanel!.aboveJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let layout: GroupLayout = new GroupLayout(this);;

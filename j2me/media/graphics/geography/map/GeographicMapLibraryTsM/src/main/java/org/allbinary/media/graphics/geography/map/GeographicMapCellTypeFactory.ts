@@ -66,7 +66,7 @@ export class GeographicMapCellTypeFactory
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private readonly geographicMapCellTypeArray: GeographicMapCellType[] = new Array(512);
+    private readonly geographicMapCellTypeArray: GeographicMapCellType[] = new Array(512).fill(null);
 
     public get(type: number): GeographicMapCellType{
 

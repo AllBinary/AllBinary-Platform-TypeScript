@@ -76,7 +76,7 @@ public constructor (document: Document){
 
             super();
         
-    let workAreaNodeList: NodeList = document.getElementsByTagName(this.WORKAREA)!;;
+    let workAreaNodeList: NodeList = document.getElementsByTagName(WorkAreaDom.WORKAREA)!;;
     
 
                         if(workAreaNodeList != 
@@ -95,7 +95,7 @@ public constructor (document: Document){
     let numberOfNodes: number = workAreaNodeList!.getLength()!;;
     
 
-    let nameNode: Node = DomHelper.getInstance()!.searchNodeList(this.NAME, workAreaNodeList!.item(0)!.getChildNodes())!;;
+    let nameNode: Node = DomHelper.getInstance()!.searchNodeList$overload1(WorkAreaDom.NAME, workAreaNodeList!.item(0)!.getChildNodes())!;;
     
 
     let nameTextNode: Node = nameNode!.getFirstChild()!;;

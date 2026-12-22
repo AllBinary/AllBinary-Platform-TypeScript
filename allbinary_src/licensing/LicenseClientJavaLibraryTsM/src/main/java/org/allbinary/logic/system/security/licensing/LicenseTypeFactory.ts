@@ -45,6 +45,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { LicenseType } from './LicenseType.js';
 //sameFolderImports - not GWT import - same folder const LicenseType
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class LicenseTypeFactory
             extends Object
          {
@@ -82,7 +84,7 @@ getInstance(...args: any[]): any {
   
     public getInstance$overload2(name: string): LicenseType{
 
-                        if(this.DEMO.getName()!.compareTo(name) == 0)
+                        if(jr$scmp(this.DEMO.getName(), name) == 0)
                         
                                     {
                                     
@@ -95,7 +97,7 @@ getInstance(...args: any[]): any {
                                     }
                                 
                              else 
-                        if(this.NORMAL.getName()!.compareTo(name) == 0)
+                        if(jr$scmp(this.NORMAL.getName(), name) == 0)
                         
                                     {
                                     

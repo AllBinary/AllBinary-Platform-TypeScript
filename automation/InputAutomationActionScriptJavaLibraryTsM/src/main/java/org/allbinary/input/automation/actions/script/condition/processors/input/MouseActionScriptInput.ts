@@ -99,6 +99,7 @@ import { MouseInputAutomationProcessor } from './MouseInputAutomationProcessor.j
 
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class MouseActionScriptInput extends BasicProfileActionScriptInput implements MouseActionScriptInputInterface {
         
@@ -113,9 +114,37 @@ export class MouseActionScriptInput extends BasicProfileActionScriptInput implem
 
     private mouseActionScriptInputJPanel: MouseActionScriptInputJPanel;
 
-public constructor (node: Node){
-            super(MouseActionScriptInput.NAME, node);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 0 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const node = args[0];
+            return [MouseActionScriptInput.NAME, node];
+            }
+        
+            if(index === 1) {
+            return [MouseActionScriptInput.NAME];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$MouseActionScriptInput$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$MouseActionScriptInput$1();
+            
+        }
+        
+    }
+    
+    private constructor$MouseActionScriptInput$0(node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -146,38 +175,38 @@ this.point= new Point();
     let childNode: Node = nodeList!.item(index)!;;
     
 
-                        if(childNode!.getNodeName()!.compareTo(MouseActionScriptInputData.BUTTONS) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), MouseActionScriptInputData.BUTTONS) == 0)
                         
                                     {
                                     
-    let buttons: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let buttons: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.setButtonClicks(jr$int(Integer.valueOf(buttons)));
+this.setButtonClicks(jr$int(new Integer(buttons)));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(MouseActionScriptInputData.MOVE) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), MouseActionScriptInputData.MOVE) == 0)
                         
                                     {
                                     
     let mouseXNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_X, childNode!.getChildNodes())!;;
     
 
-    let mouseXString: string = DomNodeHelper.getTextNodeValue(mouseXNode)!;;
+    let mouseXString: string = DomNodeHelper.getTextNodeValue$overload1(mouseXNode)!;;
     
 
-    let mouseXInteger: Integer = Integer.valueOf(mouseXString)!;;
+    let mouseXInteger: Integer = new Integer(mouseXString);;
     
 
     let mouseYNode: Node = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_Y, childNode!.getChildNodes())!;;
     
 
-    let mouseYString: string = DomNodeHelper.getTextNodeValue(mouseYNode)!;;
+    let mouseYString: string = DomNodeHelper.getTextNodeValue$overload1(mouseYNode)!;;
     
 
-    let mouseYInteger: Integer = Integer.valueOf(mouseYString)!;;
+    let mouseYInteger: Integer = new Integer(mouseYString);;
     
 
     let newPoint: Point = new Point(jr$int(mouseXInteger), jr$int(mouseYInteger));;
@@ -214,12 +243,11 @@ this.setAllowsChildren(false);
     
 this.mouseActionScriptInputJPanel= new MouseActionScriptInputJPanel(this);
     
-}
 
-
-public constructor (){
-            super(MouseActionScriptInput.NAME);
-                    
+    }
+    
+    private constructor$MouseActionScriptInput$1(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -229,9 +257,9 @@ this.setAllowsChildren(false);
     
 this.mouseActionScriptInputJPanel= new MouseActionScriptInputJPanel(this);
     
-}
 
-
+    }
+    
     public setPoint(point: Point){
 this.point= point;
     
@@ -294,7 +322,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
     let node: Node = super.toXmlNode(document)!;;
     
 
-    let mouseNode: Node = ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.NAME, this.toHashMap())!;;
+    let mouseNode: Node = ModDomHelper.createNodeWithValueNodes$overload1(document, MouseActionScriptInputData.NAME, this.toHashMap())!;;
     
 node.appendChild(mouseNode);
     
@@ -305,7 +333,7 @@ hashMap!.put(MouseActionScriptInputData.MOVE_X, Integer.toString(this.getPoint()
     
 hashMap!.put(MouseActionScriptInputData.MOVE_Y, Integer.toString(this.getPoint()!.y));
     
-mouseNode!.appendChild(ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.MOVE, hashMap));
+mouseNode!.appendChild(ModDomHelper.createNodeWithValueNodes$overload1(document, MouseActionScriptInputData.MOVE, hashMap));
     
 
 

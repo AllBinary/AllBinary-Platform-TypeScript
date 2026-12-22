@@ -73,6 +73,8 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
         import { TableTag } from './TableTag.js';
 //sameFolderImports - not GWT import - same folder const TableTag
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class BillingAddressTag extends TableTag {
         
 
@@ -239,7 +241,7 @@ this.value= value;
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(BillingAddressData.SELECT) == 0)
+                        if(jr$scmp(this.getCommand(), BillingAddressData.SELECT) == 0)
                         
                                     {
                                     this.set();
@@ -254,7 +256,7 @@ this.value= value;
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(BillingAddressData.SETTOSHIPPINGADDRESS) == 0)
+                        if(jr$scmp(this.getCommand(), BillingAddressData.SETTOSHIPPINGADDRESS) == 0)
                         
                                     {
                                     this.setToShippingAddress();

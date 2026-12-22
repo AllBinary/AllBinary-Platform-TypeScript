@@ -69,31 +69,33 @@ export class EditCssStyleValidation extends CssStyleValidation implements Valida
         
 
     public constructor(...args: any[]) {
-        if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    if(index === 0) {
             super();
-            this.constructor$0();
+            this.constructor$EditCssStyleValidation$0();
             
         }
-        else if(args.length === 1 && args[0] instanceof Document) {
+        else if(index === 1) {
             const document = args[0];
             super(document);
-            this.constructor$1(document);
+            this.constructor$EditCssStyleValidation$1(document);
             
         }
-        else if(args.length === 1) {
+        else if(index === 2) {
             const hashMap = args[0];
             super(hashMap);
-            this.constructor$2(hashMap);
+            this.constructor$EditCssStyleValidation$2(hashMap);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$EditCssStyleValidation$0(): void {
         
     }
     
-    private constructor$1(document: Document): void {
+    private constructor$EditCssStyleValidation$1(document: Document): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -101,7 +103,7 @@ export class EditCssStyleValidation extends CssStyleValidation implements Valida
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$EditCssStyleValidation$2(hashMap: HashMap<any, any>): void {
         
 
                             //For kotlin this is before the body of the constructor.

@@ -63,7 +63,7 @@ function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.Ar
 export class LeftToRightImageAnimation extends ImageSegmentAnimation {
         
 
-    private currentWidth: number;
+    private currentWidth: number= 0;
 
 public constructor (image: Image, sequenceArray: number[], animationBehavior: AnimationBehavior){
             super(image, sequenceArray, animationBehavior);

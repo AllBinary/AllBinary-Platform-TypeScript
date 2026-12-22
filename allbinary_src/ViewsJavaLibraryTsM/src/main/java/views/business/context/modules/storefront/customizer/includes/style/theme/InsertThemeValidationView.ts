@@ -85,6 +85,9 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
         import { ThemeCustomizerView } from './ThemeCustomizerView.js';
 //sameFolderImports - not GWT import - same folder const ThemeCustomizerView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InsertThemeValidationView extends ThemeCustomizerView implements ValidationComponentInterface {
         
 
@@ -136,7 +139,7 @@ this.requestHashMap= new NameSpaceRequestParams(this.getPageContext()).toHashMap
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -151,7 +154,7 @@ this.requestHashMap= new NameSpaceRequestParams(this.getPageContext()).toHashMap
     let themeValidation: ThemeValidation = new ThemeValidation(this.getTransformInfoInterface(), this.requestHashMap);;
     
 
-                        if(themeValidation!.isValid() == false)
+                        if(jr$bool(themeValidation!.isValid()) == false)
                         
                                     {
                                     isValid= false;
@@ -164,7 +167,7 @@ this.validationInterface= themeValidation!.getCssStyleValidation();
 isValid= this.validationInterface!.isValid();
     
 
-                        if(isValid == true)
+                        if(jr$bool(isValid) == true)
                         
                                     {
                                     CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this.validationInterface as DomNodeInterface);
@@ -271,7 +274,7 @@ isValid= this.validationInterface!.isValid();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return StoreCustomizerComponentUtil.getInstance()!.generate(this.abeClientInformation, this.getTransformInfoInterface());;
+                        return StoreCustomizerComponentUtil.getInstance()!.generate$overload1(this.abeClientInformation, this.getTransformInfoInterface());;
     
  }
  catch (caught: any) {

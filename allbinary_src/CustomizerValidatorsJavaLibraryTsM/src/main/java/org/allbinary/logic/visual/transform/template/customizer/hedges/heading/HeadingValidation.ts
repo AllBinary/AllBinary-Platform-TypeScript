@@ -102,25 +102,27 @@ export class HeadingValidation extends Validation implements DomNodeInterface {
     private logo: LogoValidation;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Document) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$HeadingValidation$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$HeadingValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$HeadingValidation$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$HeadingValidation$0(): void {
         this.title= new TitleValidation();
     
 this.logo= new LogoValidation();
@@ -128,7 +130,7 @@ this.logo= new LogoValidation();
 
     }
     
-    private constructor$1(document: Document): void {
+    private constructor$HeadingValidation$1(document: Document): void {
         
     let headingNodeList: NodeList = document.getElementsByTagName(HeadingData.NAME)!;;
     
@@ -145,7 +147,7 @@ this.logo= new LogoValidation(logoNode);
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$HeadingValidation$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
     
 
@@ -164,13 +166,13 @@ this.logo= new LogoValidation(hashMap);
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
-    let titleValid: Boolean = Boolean.TRUE;;
+    let titleValid: Boolean = true;;
     
 
-    let logoValid: Boolean = Boolean.TRUE;;
+    let logoValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -259,13 +261,13 @@ this.logo= new LogoValidation(hashMap);
     public validationInfo(): string{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
-    let titleValid: Boolean = Boolean.TRUE;;
+    let titleValid: Boolean = true;;
     
 
-    let logoValid: Boolean = Boolean.TRUE;;
+    let logoValid: Boolean = true;;
     
 
     let stringBuffer: StringMaker = new StringMaker();;

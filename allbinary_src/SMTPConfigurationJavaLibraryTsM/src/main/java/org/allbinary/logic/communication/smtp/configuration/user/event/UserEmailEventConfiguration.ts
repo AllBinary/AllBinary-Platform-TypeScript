@@ -74,18 +74,18 @@ export class UserEmailEventConfiguration
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$UserEmailEventConfiguration$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$UserEmailEventConfiguration$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$UserEmailEventConfiguration$0(): void {
         this.setName(StringUtil.getInstance()!.EMPTY_STRING);
     
 this.setEventListenerClassPath(StringUtil.getInstance()!.EMPTY_STRING);
@@ -102,7 +102,7 @@ this.setEventListenerClassPath(StringUtil.getInstance()!.EMPTY_STRING);
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$UserEmailEventConfiguration$1(hashMap: HashMap<any, any>): void {
         this.setName(hashMap!.get(UserEmailEventConfigurationData.NAME) as string);
     
 this.setEventListenerClassPath(hashMap!.get(UserEmailEventConfigurationData.LISTENER_CLASSPATH) as string);

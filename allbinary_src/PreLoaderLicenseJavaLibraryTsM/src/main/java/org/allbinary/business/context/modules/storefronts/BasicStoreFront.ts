@@ -137,22 +137,22 @@ export class BasicStoreFront
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$BasicStoreFront$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$BasicStoreFront$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$BasicStoreFront$0(): void {
         
     }
     
-    private constructor$1(storeHashMap: HashMap<any, any>): void {
+    private constructor$BasicStoreFront$1(storeHashMap: HashMap<any, any>): void {
         
     let storeFrontData: StoreFrontData = StoreFrontData.getInstance()!;;
     

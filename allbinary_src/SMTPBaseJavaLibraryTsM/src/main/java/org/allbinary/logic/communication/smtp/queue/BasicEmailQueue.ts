@@ -97,10 +97,14 @@ private constructor (){
         }
 
 
+ offer(...args: any[]): any {
+    if (args.length === 1) return this.offer$overload1(args[0]);
+    return (super.offer as any)(...args); }
+
                 //@Throws(Exception.constructor)
             //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
-    public offer(emailInterface: EmailInterface): boolean{
+    public offer$overload1(emailInterface: EmailInterface): boolean{
 this.offer(emailInterface);
     
 this.post(emailInterface);
@@ -113,22 +117,20 @@ this.post(emailInterface);
     
 }
 
-remove(...args: any[]): any {
-   
-   
+
+ remove(...args: any[]): any {
     if (args.length === 1) return this.remove$overload1(args[0]);
-   
     if (args.length === 0) return this.remove$overload2();
-   
-   throw new TypeError('No matching overload: remove'); }
-  //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+    return (super.remove as any)(...args); }
+//@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     remove$overload1(emailInterface: EmailInterface){
 this.remove(emailInterface);
     
 }
 
-//@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
+
+ //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public remove$overload2(): EmailInterface{
 
@@ -148,7 +150,7 @@ this.remove(emailInterface);
                         if(this.send(emailInterface))
                         
                                     {
-                                    this.remove(emailInterface);
+                                    this.remove$overload1(emailInterface);
     
 this.processAllUnsent();
     
@@ -179,7 +181,7 @@ this.processAllUnsent();
                         if(this.send(emailInterface))
                         
                                     {
-                                    this.remove(emailInterface);
+                                    this.remove$overload1(emailInterface);
     
 this.processAllUnsent();
     

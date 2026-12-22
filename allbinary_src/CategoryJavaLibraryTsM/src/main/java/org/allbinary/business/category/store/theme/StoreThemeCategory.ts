@@ -88,6 +88,7 @@ import { NodeList } from '../../../../../../org/w3c/dom/NodeList.js';
 
 function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class StoreThemeCategory extends Category implements StoreThemeCategoryInterface {
         
@@ -97,46 +98,48 @@ export class StoreThemeCategory extends Category implements StoreThemeCategoryIn
     private themeVector: BasicArrayList;
 
     public constructor(...args: any[]) {
-        if(args.length === 3) {
+        
+        const index: number = args.length === 3 ? 0 : args.length === 4 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) && !/number|string|boolean|bigint|undefined/.test(typeof args[2]) && !/number|string|boolean|bigint|undefined/.test(typeof args[3]) ? 1 : args.length === 4 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) && !/number|string|boolean|bigint|undefined/.test(typeof args[2]) && typeof args[3] === 'number' ? 2 : args.length === 5 ? 3 : args.length === 4 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) && (args[2] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[2])) && (args[3] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[3])) ? 1 : args.length === 4 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) && (args[2] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[2])) && typeof args[3] === 'number' ? 2 : args.length === 4 ? 1 : -1;
+    if(index === 0) {
             const transformInfoInterface = args[0];
             const categoryPropertiesFactoryInterface = args[1];
             const level = args[2];
             super(categoryPropertiesFactoryInterface, level);
-            this.constructor$0(transformInfoInterface, categoryPropertiesFactoryInterface, level);
+            this.constructor$StoreThemeCategory$0(transformInfoInterface, categoryPropertiesFactoryInterface, level);
             
         }
-        else if(args.length === 4 && args[0] instanceof TransformInfoInterface && args[1] instanceof CategoryInterface && args[2] instanceof CategoryInterface && args[3] instanceof CategoryPropertiesFactoryInterface) {
+        else if(index === 1) {
             const transformInfoInterface = args[0];
             const rootCategoryInterface = args[1];
             const parentCategoryInterface = args[2];
             const categoryPropertiesFactoryInterface = args[3];
             super(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface);
-            this.constructor$1(transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface);
+            this.constructor$StoreThemeCategory$1(transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface);
             
         }
-        else if(args.length === 4) {
+        else if(index === 2) {
             const transformInfoInterface = args[0];
             const node = args[1];
             const categoryPropertiesFactoryInterface = args[2];
             const level = args[3];
             super(categoryPropertiesFactoryInterface, level);
-            this.constructor$2(transformInfoInterface, node, categoryPropertiesFactoryInterface, level);
+            this.constructor$StoreThemeCategory$2(transformInfoInterface, node, categoryPropertiesFactoryInterface, level);
             
         }
-        else if(args.length === 5) {
+        else if(index === 3) {
             const transformInfoInterface = args[0];
             const node = args[1];
             const rootCategoryInterface = args[2];
             const parentCategoryInterface = args[3];
             const categoryPropertiesFactoryInterface = args[4];
             super(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface);
-            this.constructor$3(transformInfoInterface, node, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface);
+            this.constructor$StoreThemeCategory$3(transformInfoInterface, node, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface);
             
         }
         
     }
     
-    private constructor$0(transformInfoInterface: TransformInfoInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: number): void {
+    private constructor$StoreThemeCategory$0(transformInfoInterface: TransformInfoInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: number): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -148,7 +151,7 @@ this.themeVector= new BasicArrayListD();
 
     }
     
-    private constructor$1(transformInfoInterface: TransformInfoInterface, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
+    private constructor$StoreThemeCategory$1(transformInfoInterface: TransformInfoInterface, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -160,7 +163,7 @@ this.themeVector= new BasicArrayListD();
 
     }
     
-    private constructor$2(transformInfoInterface: TransformInfoInterface, node: Node, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: number): void {
+    private constructor$StoreThemeCategory$2(transformInfoInterface: TransformInfoInterface, node: Node, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: number): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -174,7 +177,7 @@ this.addThemes(node);
 
     }
     
-    private constructor$3(transformInfoInterface: TransformInfoInterface, node: Node, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
+    private constructor$StoreThemeCategory$3(transformInfoInterface: TransformInfoInterface, node: Node, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -218,7 +221,7 @@ this.addThemes(node);
     let themeNode: Node = nodeList!.item(index)!;;
     
 
-                        if(themeNode!.getNodeName()!.compareTo(ThemeData.getInstance()!.NAME) == 0)
+                        if(jr$scmp(themeNode!.getNodeName(), ThemeData.getInstance()!.NAME) == 0)
                         
                                     {
                                     this.themeVector!.add(new ThemeValidation(this, themeNode));

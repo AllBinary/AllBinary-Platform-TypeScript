@@ -237,7 +237,7 @@ index= index +1 | 0;
                         
                                     {
                                     
-    let textArray: string[] = new Array(list.size());;
+    let textArray: string[] = new Array(list.size()).fill(null);;
     
 
     let size: number = list.size()!;;

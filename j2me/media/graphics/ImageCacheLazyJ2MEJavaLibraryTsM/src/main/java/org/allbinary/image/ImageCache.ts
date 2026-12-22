@@ -163,7 +163,7 @@ NotHTMLProcessor = (() => { const outer$ImageCache = this; return class extends 
 
 
     public process(){
-concurrentImageLoadingProcessor!.runTask();
+outer$ImageCache!.concurrentImageLoadingProcessor!.runTask();
     
 }
 
@@ -193,7 +193,7 @@ HTMLEndProcessor = (() => { const outer$ImageCache = this; return class extends 
 
     public process(){
 
-    let size: number = gdResources!.currentLayoutRequiredTotal;;
+    let size: number = outer$ImageCache!.gdResources!.currentLayoutRequiredTotal;;
     
 ;
 
@@ -209,7 +209,7 @@ progressCanvas!.endIfPaintedSinceStart();
                                     }
                                 
                              else 
-                        if(totalLoaded > (size /12 | 0))
+                        if(outer$ImageCache!.totalLoaded > (size /12 | 0))
                         
                                     {
                                     
@@ -217,7 +217,7 @@ progressCanvas!.endIfPaintedSinceStart();
     
 progressCanvas!.endIfPaintedSinceStart();
     
-endProcessor= new outer$ImageCache.NotHTMLEndProcessor();
+outer$ImageCache!.endProcessor= new outer$ImageCache.NotHTMLEndProcessor();
     
 
                                     }
@@ -742,7 +742,7 @@ this.loadImage(image);
                         if(image2.isReady())
                         
                                     {
-                                    this.init(image, image2);
+                                    this.init$overload1(image, image2);
     
 
 
@@ -774,9 +774,13 @@ this.loadImage(image);
 }
 
 
+ init(...args: any[]): any {
+    if (args.length === 2) return this.init$overload1(args[0], args[1]);
+    return (super.init as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    init(image: Image, image2: Image){
+    init$overload1(image: Image, image2: Image){
 image.init(image2.getImage());
     
 }
@@ -789,7 +793,7 @@ image.init(image2.getImage());
     let inputStream: InputStream = this.resourceUtil!.getResourceAsStream(key)!;;
     
 
-    let image: Image = ImageFactory.getInstance()!.createImageFromInputStream(inputStream)!;;
+    let image: Image = ImageFactory.getInstance()!.createImageFromInputStream$overload2(inputStream)!;;
     
 image.setName(key);
     

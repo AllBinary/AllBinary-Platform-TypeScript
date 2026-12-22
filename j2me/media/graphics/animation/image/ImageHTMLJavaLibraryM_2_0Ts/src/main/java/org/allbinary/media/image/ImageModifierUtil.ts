@@ -195,7 +195,7 @@ logUtil!.put(new StringMaker().append(this.imageModifierUtil!.commonStrings!.EXC
 
     public setAlpha(originalImage: Image, image: Image, imageIndex: number, alpha: number){
 
-    let alphaF: number = alpha;;
+    let alphaF: number = jr$fround(alpha);;
     
 
     let alphaFloat: number = jr$fround(alphaF /255);;
@@ -271,7 +271,7 @@ canvas.setAlpha(alphaFloat);
 this.alphaArray= new Array(size).fill(false);
     
 
-    let imageArray: Image[] = new Array(size);;
+    let imageArray: Image[] = new Array(size).fill(null);;
     
 
 

@@ -93,12 +93,12 @@ this.init();
                 //@Throws(Exception.constructor)
             
     init(){
-this.framePoints= VectorRotationGenerator.getInstance()!.getInstance(this.vectorInfo);
+this.framePoints= VectorRotationGenerator.getInstance$overload1()!.getInstance$overload2(this.vectorInfo);
     
 }
 
 
-    private readonly vectorExplosionGenerator: VectorExplosionGenerator = VectorExplosionGenerator.getInstance()!;
+    private readonly vectorExplosionGenerator: VectorExplosionGenerator = VectorExplosionGenerator.getInstance$overload1()!;
 
                 //@Throws(Exception.constructor)
             
@@ -121,7 +121,7 @@ frame= rotationAnimationInterface!.getFrame();
                                     }
                                 
 
-    let points: number[][][] = this.vectorExplosionGenerator!.getInstance(this.framePoints[frame]!, 6, this.vectorExplosionGenerator!.ROTATION)!;;
+    let points: number[][][] = this.vectorExplosionGenerator!.getInstance$overload2(this.framePoints[frame]!, 6, this.vectorExplosionGenerator!.ROTATION)!;;
     
 
 

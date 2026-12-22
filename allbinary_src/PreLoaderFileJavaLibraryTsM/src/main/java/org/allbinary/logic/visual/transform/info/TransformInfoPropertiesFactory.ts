@@ -168,19 +168,19 @@ getInstance(...args: any[]): any {
     let objectFileNode: Node = DomSearchHelper.getNode(transformInfoData!.OBJECTFILENAME, transformInfoChildNodeList)!;;
     
 
-    let objectFileName: string = DomNodeHelper.getTextNodeValue(objectFileNode)!;;
+    let objectFileName: string = DomNodeHelper.getTextNodeValue$overload1(objectFileNode)!;;
     
 
     let objectConfigFileNode: Node = DomSearchHelper.getNode(transformInfoData!.OBJECTCONFIGFILENAME, transformInfoChildNodeList)!;;
     
 
-    let objectConfigFileName: string = DomNodeHelper.getTextNodeValue(objectConfigFileNode)!;;
+    let objectConfigFileName: string = DomNodeHelper.getTextNodeValue$overload1(objectConfigFileNode)!;;
     
 
     let templateFileNode: Node = DomSearchHelper.getNode(transformInfoData!.TEMPLATEFILENAME, transformInfoChildNodeList)!;;
     
 
-    let templateFileName: string = DomNodeHelper.getTextNodeValue(templateFileNode)!;;
+    let templateFileName: string = DomNodeHelper.getTextNodeValue$overload1(templateFileNode)!;;
     
 
     let transformInfoProperties: TransformInfoProperties = new TransformInfoProperties(name, label, description, objectFileName, objectConfigFileName, templateFileName);;

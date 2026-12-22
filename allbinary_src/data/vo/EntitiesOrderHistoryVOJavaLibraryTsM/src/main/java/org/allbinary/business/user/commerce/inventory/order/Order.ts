@@ -94,12 +94,14 @@ import { OrderHistoryData } from './OrderHistoryData.js';
 import { OrderData } from './OrderData.js';
 //sameFolderImports - not GWT import - same folder const OrderData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class Order
             extends Object
          implements OrderInterface, Serializable {
         
 
-    private readonly basket: BasketInterface;
+    private basket: BasketInterface;
 
     private paymentMethod: string;
 
@@ -122,18 +124,18 @@ export class Order
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$Order$0(args[0]);
             
         }
         else if(args.length === 6) {
             
-            this.constructor$1(args[0], args[1], args[2], args[3], args[4], args[5]);
+            this.constructor$Order$1(args[0], args[1], args[2], args[3], args[4], args[5]);
             
         }
         
     }
     
-    private constructor$0(basket: BasketInterface): void {
+    private constructor$Order$0(basket: BasketInterface): void {
         this.basket= basket;
     
 this.id= 
@@ -145,7 +147,7 @@ this.shippingType= StringUtil.getInstance()!.EMPTY_STRING;
 
     }
     
-    private constructor$1(storeName: string, basket: BasketInterface, id: string, shippingType: string, special: string, paymentMethod: string): void {
+    private constructor$Order$1(storeName: string, basket: BasketInterface, id: string, shippingType: string, special: string, paymentMethod: string): void {
         this.storeName= storeName;
     
 this.basket= basket;
@@ -165,7 +167,7 @@ this.paymentMethod= paymentMethod;
 
                         if(this.getId() == 
                                     null
-                                 || this.getId()!.compareTo(StringUtil.getInstance()!.EMPTY_STRING) == 0 || this.getId()!.length > OrderHistoryData.MAXIDLEN ||  !StringValidationUtil.getInstance()!.isNumber(this.getId()))
+                                 || jr$scmp(this.getId(), StringUtil.getInstance()!.EMPTY_STRING) == 0 || this.getId()!.length > OrderHistoryData.MAXIDLEN ||  !StringValidationUtil.getInstance()!.isNumber(this.getId()))
                         
                                     {
                                     
@@ -203,7 +205,7 @@ this.paymentMethod= paymentMethod;
 
                         if(this.getId() == 
                                     null
-                                 || this.getId()!.compareTo(EMPTY_STRING) == 0 || this.getId()!.length > OrderHistoryData.MAXIDLEN ||  !StringValidationUtil.getInstance()!.isNumber(this.getId()))
+                                 || jr$scmp(this.getId(), EMPTY_STRING) == 0 || this.getId()!.length > OrderHistoryData.MAXIDLEN ||  !StringValidationUtil.getInstance()!.isNumber(this.getId()))
                         
                                     {
                                     
@@ -473,7 +475,7 @@ hashMap!.put(OrderData.STORECANCELCOMMENT, this.storeCancelComment);
     
 value= StringUtil.getInstance()!.getNonNull(value);
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 }
 

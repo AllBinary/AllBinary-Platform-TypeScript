@@ -181,18 +181,18 @@ export class BasicItem
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$BasicItem$0(args[0]);
             
         }
         else if(args.length === 0) {
             
-            this.constructor$1();
+            this.constructor$BasicItem$1();
             
         }
         
     }
     
-    private constructor$0(itemHashMap: HashMap<any, any>): void {
+    private constructor$BasicItem$0(itemHashMap: HashMap<any, any>): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
@@ -263,7 +263,7 @@ this.specials= itemHashMap!.get(this.basicItemData!.SPECIALS) as string;
 
     }
     
-    private constructor$1(): void {
+    private constructor$BasicItem$1(): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PRODUCTSEARCHLOGGING))
                         
@@ -483,7 +483,7 @@ this.downloads= value;
                         
                                     {
                                     
-    let downloadInteger: Integer = Integer.valueOf(this.downloads)!;;
+    let downloadInteger: Integer = new Integer(this.downloads);;
     
 
                         if(jr$int(downloadInteger) != 0)
@@ -840,7 +840,7 @@ this.downloadable= downloadable;
 
     let itemTotal: Money = new Money(this.price);;
     
-itemTotal!.multiply(jr$int(new Integer(this.number)));
+itemTotal!.multiply$overload2(jr$int(new Integer(this.number)));
     
 
 

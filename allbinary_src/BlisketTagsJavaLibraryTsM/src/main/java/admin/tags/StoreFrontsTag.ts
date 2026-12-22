@@ -77,6 +77,7 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class StoreFrontsTag extends TableTag {
         
@@ -294,7 +295,7 @@ this.setTagRequestHelperFactory(new StoreFrontsRequestHelperFactory());
     let storeFrontData: StoreFrontData = StoreFrontData.getInstance()!;;
     
 
-                        if(this.getCommand()!.compareTo(storeFrontData!.SELECT) == 0)
+                        if(jr$scmp(this.getCommand(), storeFrontData!.SELECT) == 0)
                         
                                     {
                                     this.pageContext!.getOut()!.print(this.generateSelect());
@@ -303,7 +304,7 @@ this.setTagRequestHelperFactory(new StoreFrontsRequestHelperFactory());
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(storeFrontData!.INSTALL) == 0)
+                        if(jr$scmp(this.getCommand(), storeFrontData!.INSTALL) == 0)
                         
                                     {
                                     this.getPropertiesHashMap()!.put("current", this.getCurrent());
@@ -329,7 +330,7 @@ this.install();
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(storeFrontData!.INSTALL_COMPLETE) == 0)
+                        if(jr$scmp(this.getCommand(), storeFrontData!.INSTALL_COMPLETE) == 0)
                         
                                     {
                                     this.sendStoreCreatedEmails();

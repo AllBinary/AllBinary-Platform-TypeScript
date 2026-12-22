@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { Thread } from '../../../../java/lang/Thread.js';
@@ -146,7 +148,7 @@ this.imageProcessorInput= imageProcessorInput;
 
 
     public process(){
-new class extends Thread
+((outer$RotationImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -164,7 +166,7 @@ ImageArrayRotationUtil.getInstance()!.process(outer$RotationImageJPanel.getImage
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$RotationImageJPanel!.commonStrings!.EXCEPTION, this, outer$RotationImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -172,13 +174,13 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
 
     initComponents(){
-this.jPanel1= new class extends JPanel
+this.jPanel1= ((outer$RotationImageJPanel: any) => new class extends JPanel
                                 {
                                 
     public paint(graphics: Graphics){
@@ -198,7 +200,7 @@ this.jPanel1= new class extends JPanel
                                 
 }
 
-                                }();
+                                }())(this);
     
 this.jPanel2= new JPanel();
     
@@ -227,29 +229,29 @@ jPanel1Layout!.setVerticalGroup(jPanel1Layout!.createParallelGroup(GroupLayout.L
     
 this.generateJButton!.setText("Generate");
     
-this.generateJButton!.addActionListener(new class extends ActionListener
+this.generateJButton!.addActionListener(((outer$RotationImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateJButtonActionPerformed(evt);
+outer$RotationImageJPanel!.generateJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.totalAngleJComboBox!.setModel(new DefaultComboBoxModel([
 this.commonStrings!.UP,this.commonStrings!.DOWN,"-90","90"
                                                 ]));
     
-this.totalAngleJComboBox!.addActionListener(new class extends ActionListener
+this.totalAngleJComboBox!.addActionListener(((outer$RotationImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-totalAngleJComboBoxActionPerformed(evt);
+outer$RotationImageJPanel!.totalAngleJComboBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel3!.setText("Total Angle:");
     

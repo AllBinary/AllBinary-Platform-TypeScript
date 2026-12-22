@@ -125,9 +125,9 @@ public constructor (){
  try { 
     let shippingMethodNode: Node = document.createElement(ShippingMethodData.NAME)!;;
     
-shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.NAME, this.getName()));
+shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, ShippingMethodData.NAME, this.getName()));
     
-shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.DESCRIPTION, this.getDescription()));
+shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes$overload2(document, ShippingMethodData.DESCRIPTION, this.getDescription()));
     
 
 
@@ -165,7 +165,7 @@ shippingMethodNode!.appendChild(ModDomHelper.createNameValueNodes(document, Ship
     public toXmlDoc(): Document{
 
  try { 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 
 

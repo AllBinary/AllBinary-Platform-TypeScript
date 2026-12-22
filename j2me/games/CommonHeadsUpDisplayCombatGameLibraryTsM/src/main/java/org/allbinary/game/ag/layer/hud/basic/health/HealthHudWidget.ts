@@ -78,7 +78,7 @@ function jr$zero(): never { const type: any = (globalThis as any).java?.lang?.Ar
 export class HealthHudWidget extends BasicHud implements PaintableInterface, HealthListenerInterface {
         
 
-    private healthScale: number;
+    private healthScale: number= 0;
 
     animationInterface: Animation;
 

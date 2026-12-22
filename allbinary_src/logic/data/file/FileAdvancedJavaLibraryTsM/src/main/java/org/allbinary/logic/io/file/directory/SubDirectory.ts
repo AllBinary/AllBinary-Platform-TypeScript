@@ -136,7 +136,7 @@ search(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.directory.search(fileFilter, file, true);;
+                        return this.directory.search$overload2(fileFilter, file, true);;
     
 }
 
@@ -146,7 +146,7 @@ search(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.directory.search(file, true);;
+                        return this.directory.search$overload4(file, true);;
     
 }
 
@@ -156,7 +156,7 @@ search(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.directory.search(searchValue, file, true);;
+                        return this.directory.search$overload6(searchValue, file, true);;
     
 }
 
@@ -166,7 +166,7 @@ search(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.directory.search(level, file, true);;
+                        return this.directory.search$overload8(level, file, true);;
     
 }
 

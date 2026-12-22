@@ -84,6 +84,7 @@ import { PaymentData } from './PaymentData.js';
 
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class Payment
             extends Object
@@ -125,25 +126,27 @@ export class Payment
     private isDefault: boolean = false;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof HashMap) {
+        
+        const index: number = args.length === 1 && args[0] instanceof HashMap ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 0 ? 2 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
-            
-        }
-        else if(args.length === 1) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$Payment$0(args[0]);
             
         }
-        else if(args.length === 0) {
+        else if(index === 1) {
             
-            this.constructor$2();
+            this.constructor$Payment$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$Payment$2();
             
         }
         
     }
     
-    private constructor$0(payment: HashMap<any, any>): void {
+    private constructor$Payment$0(payment: HashMap<any, any>): void {
         this.name= payment.get(PaymentData.NAME) as string;
     
 this.type= payment.get(PaymentData.TYPE) as string;
@@ -162,7 +165,7 @@ this.id= payment.get(PaymentData.ID) as string;
 
                         if(def != 
                                     null
-                                 && def.compareTo(EntryData.getInstance()!.DEFAULT) == 0)
+                                 && jr$scmp(def, EntryData.getInstance()!.DEFAULT) == 0)
                         
                                     {
                                     this.isDefault= true;
@@ -199,7 +202,7 @@ this.magneticInkCheckReader= payment.get(PaymentData.MAGNETICINKCHECKREADER) as 
 
     }
     
-    private constructor$1(request: ServletRequest): void {
+    private constructor$Payment$1(request: ServletRequest): void {
         this.name= request.getParameter(PaymentData.NAME);
     
 this.type= request.getParameter(PaymentData.TYPE);
@@ -231,7 +234,7 @@ this.magneticInkCheckReader= request.getParameter(PaymentData.MAGNETICINKCHECKRE
 
     }
     
-    private constructor$2(): void {
+    private constructor$Payment$2(): void {
         
     }
     
@@ -240,12 +243,12 @@ this.magneticInkCheckReader= request.getParameter(PaymentData.MAGNETICINKCHECKRE
     let stringUtil: StringUtil = StringUtil.getInstance()!;;
     
 
-    let aFalse: Boolean = Boolean.FALSE;;
+    let aFalse: Boolean = false;;
     
 
                         if(this.name == 
                                     null
-                                 || this.name.compareTo(stringUtil!.EMPTY_STRING) == 0)
+                                 || jr$scmp(this.name, stringUtil!.EMPTY_STRING) == 0)
                         
                                     {
                                     
@@ -260,7 +263,7 @@ this.magneticInkCheckReader= request.getParameter(PaymentData.MAGNETICINKCHECKRE
 
                         if(this.type == 
                                     null
-                                 || this.type.compareTo(stringUtil!.EMPTY_STRING) == 0)
+                                 || jr$scmp(this.type, stringUtil!.EMPTY_STRING) == 0)
                         
                                     {
                                     
@@ -275,7 +278,7 @@ this.magneticInkCheckReader= request.getParameter(PaymentData.MAGNETICINKCHECKRE
 
                         if(this.expiration == 
                                     null
-                                 || this.expiration.compareTo(stringUtil!.EMPTY_STRING) == 0)
+                                 || jr$scmp(this.expiration, stringUtil!.EMPTY_STRING) == 0)
                         
                                     {
                                     
@@ -290,7 +293,7 @@ this.magneticInkCheckReader= request.getParameter(PaymentData.MAGNETICINKCHECKRE
 
                         if(this.number == 
                                     null
-                                 || this.number.compareTo(stringUtil!.EMPTY_STRING) == 0)
+                                 || jr$scmp(this.number, stringUtil!.EMPTY_STRING) == 0)
                         
                                     {
                                     
@@ -660,7 +663,7 @@ hashMap!.put(PaymentData.MAGNETICINKCHECKREADER, this.magneticInkCheckReader);
     let hashMap: HashMap<any, any> = this.toHashMap()!;;
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, PaymentData.PAYMENT, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, PaymentData.PAYMENT, hashMap)!;;
     
 
 

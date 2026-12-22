@@ -173,7 +173,7 @@ getInstance(...args: any[]): any {
 transformInfoInterface!.setChild();
     
 
-    let anyType: any = TransformInfoObjectFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface)!;;
+    let anyType: any = TransformInfoObjectFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, transformInfoInterface)!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORY))
@@ -256,7 +256,7 @@ transformInfoInterface!.setChild();
                         }
                             
 
-    let anyType: any = TransformInfoObjectFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface)!;;
+    let anyType: any = TransformInfoObjectFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, transformInfoInterface)!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORY))
@@ -322,7 +322,7 @@ this.logUtil!.put(stringBuffer!.toString(), this, this.commonStrings!.GET_INSTAN
                                     }
                                 
 
-    let anyType: any = TransformInfoObjectFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface)!;;
+    let anyType: any = TransformInfoObjectFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, transformInfoInterface)!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERFACTORY))

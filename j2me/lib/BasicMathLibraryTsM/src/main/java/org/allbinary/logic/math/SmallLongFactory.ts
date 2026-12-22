@@ -71,9 +71,9 @@ export class SmallLongFactory
 
     public readonly POSITIVE_MAX: number = 0x2D1;
 
-    private readonly INTEGER_ARRAY: Long[] = new Array(this.NEGATIVE_MAX +this.POSITIVE_MAX);
+    private readonly INTEGER_ARRAY: Long[] = new Array(this.NEGATIVE_MAX +this.POSITIVE_MAX).fill(null);
 
-    private readonly STRING_ARRAY: string[] = new Array(this.NEGATIVE_MAX +this.POSITIVE_MAX);
+    private readonly STRING_ARRAY: string[] = new Array(this.NEGATIVE_MAX +this.POSITIVE_MAX).fill(null);
 
     public MIN: number = 0;
 

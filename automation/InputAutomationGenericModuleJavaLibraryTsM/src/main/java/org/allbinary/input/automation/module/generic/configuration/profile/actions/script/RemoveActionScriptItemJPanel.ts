@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../../../../java/lang/Object.js';
+        
 import { ProfileActionScriptConditionInterface } from '../../../../../../../../../../org/allbinary/input/automation/actions/script/condition/ProfileActionScriptConditionInterface.js';
 //not GWT import const ProfileActionScriptConditionInterface
 
@@ -93,15 +95,15 @@ this.setLayout(new GridLayout());
     
 this.removeJButton!.setText("Remove");
     
-this.removeJButton!.addActionListener(new class extends ActionListener
+this.removeJButton!.addActionListener(((outer$RemoveActionScriptItemJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-removeJButtonActionPerformed(evt);
+outer$RemoveActionScriptItemJPanel!.removeJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.add(this.removeJButton);
     

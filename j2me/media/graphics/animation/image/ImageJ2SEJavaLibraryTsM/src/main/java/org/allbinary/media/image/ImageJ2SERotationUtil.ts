@@ -166,7 +166,7 @@ g.clearRect(0, 0, newBufferedImage!.getWidth(), newBufferedImage!.getHeight());
 
     public getRotatedImages(bufferedImage: Image, numberOfFrames: number, totalAngle: number): BufferedImage[]{
 
-    let bufferedImageArray: BufferedImage[] = new Array(numberOfFrames);;
+    let bufferedImageArray: BufferedImage[] = new Array(numberOfFrames).fill(null);;
     
 
     let arc: number = (this.TWO_PIE) *totalAngle /360;;

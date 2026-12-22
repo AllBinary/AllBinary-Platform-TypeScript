@@ -164,7 +164,7 @@ put(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.put(specialMessage, anyType, functionName, 
+                        return this.put$overload2(specialMessage, anyType, functionName, 
                             null);;
     
 }
@@ -212,7 +212,7 @@ PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, "put", e);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.put(specialMessage, className, functionName, 
+                        return this.put$overload4(specialMessage, className, functionName, 
                             null);;
     
 }

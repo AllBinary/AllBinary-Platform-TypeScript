@@ -70,6 +70,8 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
         import { AbSqlRow } from './AbSqlRow.js';
 //sameFolderImports - not GWT import - same folder const AbSqlRow
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class AbSqlBean extends AbSqlRow {
         
 
@@ -410,7 +412,7 @@ columnName= keyArray2[i]!.toString();
 field= rset.getObject(columnName)!.toString();
     
 
-                        if(field.compareTo(columnsAndValues!.get(columnName) as string) != 0)
+                        if(jr$scmp(field, columnsAndValues!.get(columnName) as string) != 0)
                         
                                     {
                                     

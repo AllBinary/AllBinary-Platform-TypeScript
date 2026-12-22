@@ -54,6 +54,8 @@ import { GLOBALS2 } from '../../../org/allbinary/globals/GLOBALS2.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class UserTag extends StoreValidationTransformTag {
         
 
@@ -84,7 +86,7 @@ this.getPropertiesHashMap()!.put(UserRoleData.NAME, this.role);
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(GLOBALS2.EDIT +GLOBALS2.EDIT) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.EDIT +GLOBALS2.EDIT) == 0)
                         
                                     {
                                     this.setName("Edit Session Validation User View - i.e. User Profile Edit");
@@ -95,7 +97,7 @@ this.setObjectFile("views.generic.user.EditValidationView");
                                     }
                                 
 
-                        if(this.getCommand()!.compareTo(GLOBALS2.NEW) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.NEW) == 0)
                         
                                     {
                                     this.setName("New User View");
@@ -106,7 +108,7 @@ this.setObjectFile("views.generic.user.NewUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.INSERT) == 0)
                         
                                     {
                                     this.setName("Add Validation User View");
@@ -117,7 +119,7 @@ this.setObjectFile("views.generic.user.AddValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.VIEW) == 0)
                         
                                     {
                                     this.setName("Validation User View");
@@ -128,7 +130,7 @@ this.setObjectFile("views.generic.user.ViewValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.EDIT) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.EDIT) == 0)
                         
                                     {
                                     this.setName("Validation User View");
@@ -139,7 +141,7 @@ this.setObjectFile("views.generic.user.EditValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.UPDATE) == 0)
                         
                                     {
                                     this.setName("Update Validation User View");
@@ -150,7 +152,7 @@ this.setObjectFile("views.generic.user.UpdateValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.DELETE) == 0)
                         
                                     {
                                     this.setName("Delete Validation User View");
@@ -161,7 +163,7 @@ this.setObjectFile("views.generic.user.DeleteValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.BACKUP) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.BACKUP) == 0)
                         
                                     {
                                     
@@ -173,7 +175,7 @@ this.setObjectFile("views.generic.user.DeleteValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.RESTORE) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.RESTORE) == 0)
                         
                                     {
                                     
@@ -185,7 +187,7 @@ this.setObjectFile("views.generic.user.DeleteValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.DROP) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.DROP) == 0)
                         
                                     {
                                     
@@ -197,7 +199,7 @@ this.setObjectFile("views.generic.user.DeleteValidationUserView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.CREATE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.CREATE) == 0)
                         
                                     {
                                     

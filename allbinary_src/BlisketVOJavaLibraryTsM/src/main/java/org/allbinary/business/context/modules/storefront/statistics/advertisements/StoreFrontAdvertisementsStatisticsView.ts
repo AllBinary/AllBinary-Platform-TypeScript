@@ -82,7 +82,7 @@ public constructor (storeFrontAdvertisementsStatisticsInterface: StoreFrontAdver
     let hashMap: HashMap<any, any> = this.storeFrontAdvertisementsStatisticsInterface!.toHashMap()!;;
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, StoreFrontAdvertisementsStatisticsData.getInstance()!.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, StoreFrontAdvertisementsStatisticsData.getInstance()!.NAME, hashMap)!;;
     
 
 

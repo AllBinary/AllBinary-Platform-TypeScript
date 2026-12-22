@@ -74,27 +74,27 @@ export class PaymentType
          {
         
 
-    private readonly basicPaymentType: BasicPaymentType;
+    private basicPaymentType: BasicPaymentType;
 
-    private readonly paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface;
+    private paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface;
 
-    private readonly paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface;
+    private paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface;
 
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$PaymentType$0(args[0]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$PaymentType$1(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(basicPaymentType: BasicPaymentType): void {
+    private constructor$PaymentType$0(basicPaymentType: BasicPaymentType): void {
         this.basicPaymentType= basicPaymentType;
     
 this.paymentTransactionInterfaceFactoryInterface= 
@@ -110,7 +110,7 @@ PaymentTypeUtil.getInstance()!.add(this);
 
     }
     
-    private constructor$1(basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface): void {
+    private constructor$PaymentType$1(basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface): void {
         this.basicPaymentType= basicPaymentType;
     
 this.paymentTransactionInterfaceFactoryInterface= paymentTransactionInterfaceFactoryInterface;

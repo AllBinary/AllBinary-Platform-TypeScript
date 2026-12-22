@@ -111,7 +111,7 @@ export class AbSqlBasic
 
     private databaseConnectionInfoInterface: DbConnectionInfo;
 
-    private connectAttemptCounter: number;
+    private connectAttemptCounter: number= 0;
 
     conn: Connection;
 

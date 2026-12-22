@@ -140,7 +140,7 @@ export class BasicHud
 
     private basicColor: BasicColor = BasicColorFactory.getInstance()!.BLACK;
 
-    private color: number;
+    private color: number= 0;
 
     updateMaxWidth: number= 0;
 

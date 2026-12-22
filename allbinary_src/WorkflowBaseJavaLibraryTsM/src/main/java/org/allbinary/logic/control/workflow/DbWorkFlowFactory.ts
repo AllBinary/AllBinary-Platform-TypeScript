@@ -123,17 +123,17 @@ getInstance(...args: any[]): any {
     let className: string = hashMap!.get(DynamicObjectData.NAME) as string;;
     
 
-    let params: any[] = new Array(1);;
+    let params: any[] = new Array(1).fill(null);;
     
 
-    let classes: Function[] = new Array(1);;
+    let classes: Function[] = new Array(1).fill(null);;
     
 classes[0]= hashMap!.constructor;
     
 params[0]= hashMap;
     
 
-    let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, className, classes, params)!;;
+    let anyType: any = AbeFactory.getInstance$overload1()!.getInstance$overload3(abeClientInformation, className, classes, params)!;;
     
 
 

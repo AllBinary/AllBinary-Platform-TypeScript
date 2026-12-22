@@ -117,9 +117,9 @@ export class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm impl
 }
 
 
-    readonly selectedAnimationArray: Animation[] = new Array(16);
+    readonly selectedAnimationArray: Animation[] = new Array(16).fill(null);
 
-    readonly unSelectedAnimationArray: Animation[] = new Array(16);
+    readonly unSelectedAnimationArray: Animation[] = new Array(16).fill(null);
 
 public constructor (title: string, items: ABCustomItem[], border: number, moveForSmallScreen: boolean, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor){
             super(title, items, ItemPaintableFactory.getInstance(), border,  -3, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);

@@ -82,7 +82,7 @@ public constructor (storeFrontInventoryStatisticsInterface: StoreFrontInventoryS
     let hashMap: HashMap<any, any> = this.storeFrontInventoryStatisticsInterface!.toHashMap()!;;
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, StoreFrontInventoryStatisticsData.getInstance()!.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, StoreFrontInventoryStatisticsData.getInstance()!.NAME, hashMap)!;;
     
 
 

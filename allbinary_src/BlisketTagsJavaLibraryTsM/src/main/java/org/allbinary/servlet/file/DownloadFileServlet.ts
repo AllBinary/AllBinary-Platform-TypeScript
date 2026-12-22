@@ -231,7 +231,7 @@ response.setBufferSize(this.DEFAULT_BUFFER_SIZE);
     
 response.setContentType(contentType);
     
-response.setHeader("Content-Length", length.slice(, ).join(''));
+response.setHeader("Content-Length", String(file.length()));
     
 
     let stringBuffer: StringMaker = new StringMaker();;

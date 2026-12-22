@@ -65,7 +65,9 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //SWTToJ2ME
+        
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+//SWTToJ2ME
 export class AbFileSystem
             extends Object
          {
@@ -156,7 +158,7 @@ readAsString(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.readAsString(fileName, bytes);;
+                        return this.readAsString$overload2(fileName, bytes);;
     
 }
 
@@ -182,7 +184,7 @@ closeable= idFile;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ((data: any[], offset: number, count: number) => data.slice(offset, offset + count).map(value => typeof value === 'number' ? String.fromCharCode(value & 255) : value).join(''))(bytes, 0, size);
+                        return jr$bstr(bytes, 0, size);;
     
 
                                     }

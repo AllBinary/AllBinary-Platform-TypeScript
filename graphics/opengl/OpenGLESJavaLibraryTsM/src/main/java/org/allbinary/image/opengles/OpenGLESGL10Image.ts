@@ -85,7 +85,7 @@ export class OpenGLESGL10Image extends OpenGLESImage {
 
     private readonly textureVertexFloatBuffer: FloatBuffer = ByteBuffer.allocateDirect(4 *4 *2)!.order(ByteOrder.nativeOrder())!.asFloatBuffer()!;
 
-    private readonly realOpenGLESImageDraw: OpenGLESImageDraw = new class extends OpenGLESImageDraw
+    private readonly realOpenGLESImageDraw: OpenGLESImageDraw = ((outer$OpenGLESGL10Image: any) => new class extends OpenGLESImageDraw
                                 {
                                 
     private readonly glUtil: GLUtil = GLUtil.getInstance()!;
@@ -115,17 +115,17 @@ this.regionRectangleFloatArray[9]= this.regionRectangleFloatArray[3]!;
     
 this.regionRectangleFloatArray[10]= this.regionRectangleFloatArray[7]!;
     
-this.regionTextureRectangleFloatArray[0]= jr$fround(x_src /imageWidth);
+this.regionTextureRectangleFloatArray[0]= jr$fround(x_src /jr$fround(imageWidth));
     
-this.regionTextureRectangleFloatArray[1]= jr$fround((jr$fround(y_src +height)) /imageHeight);
+this.regionTextureRectangleFloatArray[1]= jr$fround((jr$fround(y_src +height)) /jr$fround(imageHeight));
     
-this.regionTextureRectangleFloatArray[2]= jr$fround((jr$fround(x_src +width)) /imageWidth);
+this.regionTextureRectangleFloatArray[2]= jr$fround((jr$fround(x_src +width)) /jr$fround(imageWidth));
     
 this.regionTextureRectangleFloatArray[3]= this.regionTextureRectangleFloatArray[1]!;
     
 this.regionTextureRectangleFloatArray[4]= this.regionTextureRectangleFloatArray[0]!;
     
-this.regionTextureRectangleFloatArray[5]= jr$fround(y_src /imageHeight);
+this.regionTextureRectangleFloatArray[5]= jr$fround(y_src /jr$fround(imageHeight));
     
 this.regionTextureRectangleFloatArray[6]= this.regionTextureRectangleFloatArray[2]!;
     
@@ -193,7 +193,7 @@ gl.glPopMatrix();
     
 this.regionRectangleFloatArray[7]= jr$fround(this.displayInfoSingleton!.getLastHeight());
     
-this.regionRectangleFloatArray[1]= jr$fround(this.regionRectangleFloatArray[7] -height);
+this.regionRectangleFloatArray[1]= jr$fround(this.regionRectangleFloatArray[7] -jr$fround(height));
     
 this.regionRectangleFloatArray[3]= jr$fround(width);
     
@@ -268,7 +268,7 @@ gl.glPopMatrix();
     
 }
 
-                                }();
+                                }())(this);
 
     private openGLESImageDraw: OpenGLESImageDraw = OpenGLESImageDraw.getInstance()!;
 

@@ -255,7 +255,7 @@ static put(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return FileLog.put(specialMessage, anyType, functionName, 
+                        return FileLog.put$overload2(specialMessage, anyType, functionName, 
                             null);;
     
 }
@@ -366,7 +366,7 @@ FileLog.fileOut!.flush();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return FileLog.put(specialMessage, className, functionName, 
+                        return FileLog.put$overload4(specialMessage, className, functionName, 
                             null);;
     
 }

@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../../../java/lang/Object.js';
+        
 import { JTreeInterfaceFactory } from '../../../../../../../../../org/allbinary/input/automation/actions/script/JTreeInterfaceFactory.js';
 //not GWT import const JTreeInterfaceFactory
 
@@ -199,39 +201,39 @@ this.ifJLabel!.setText("Conditions:");
     
 this.newColorAtJButton!.setText("Color Range At");
     
-this.newColorAtJButton!.addActionListener(new class extends ActionListener
+this.newColorAtJButton!.addActionListener(((outer$GenericProfileActionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-newColorAtJButtonActionPerformed(evt);
+outer$GenericProfileActionJPanel!.newColorAtJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.newTimeIntervalJButton!.setText("Time Interval");
     
-this.newTimeIntervalJButton!.addActionListener(new class extends ActionListener
+this.newTimeIntervalJButton!.addActionListener(((outer$GenericProfileActionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-newTimeIntervalJButtonActionPerformed(evt);
+outer$GenericProfileActionJPanel!.newTimeIntervalJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.newAlwaysJButton!.setText("Always On/Off");
     
-this.newAlwaysJButton!.addActionListener(new class extends ActionListener
+this.newAlwaysJButton!.addActionListener(((outer$GenericProfileActionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-newAlwaysJButtonActionPerformed(evt);
+outer$GenericProfileActionJPanel!.newAlwaysJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let layout: GroupLayout = new GroupLayout(this);;

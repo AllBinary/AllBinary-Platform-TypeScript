@@ -56,18 +56,18 @@ export class MyCanvasEventSource
     public constructor(...args: any[]) {
         super();if(args.length === 2) {
             
-            this.constructor$0(args[0], args[1]);
+            this.constructor$MyCanvasEventSource$0(args[0], args[1]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$MyCanvasEventSource$1(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(command: string, treeNode: MutableTreeNode): void {
+    private constructor$MyCanvasEventSource$0(command: string, treeNode: MutableTreeNode): void {
         this.command= command;
     
 this.treeNode= treeNode;
@@ -75,7 +75,7 @@ this.treeNode= treeNode;
 
     }
     
-    private constructor$1(command: string, angle: number, treeNode: MutableTreeNode): void {
+    private constructor$MyCanvasEventSource$1(command: string, angle: number, treeNode: MutableTreeNode): void {
         this.command= command;
     
 this.treeNode= treeNode;

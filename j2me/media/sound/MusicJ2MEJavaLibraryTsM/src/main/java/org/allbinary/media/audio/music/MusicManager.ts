@@ -455,10 +455,10 @@ PreLogUtil.put(new StringMaker().append(this.commonStrings!.END)!.append(StringU
     let resource: string = StringUtil.getInstance()!.EMPTY_STRING;;
     
 
-                        if(currentSongSound != NoSound.getInstance())
+                        if(this.currentSongSound != NoSound.getInstance())
                         
                                     {
-                                    resource= currentSongSound!.getResource();
+                                    resource= this.currentSongSound!.getResource();
     
 
                                     }

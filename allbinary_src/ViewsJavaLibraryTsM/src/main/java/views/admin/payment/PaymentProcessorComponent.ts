@@ -85,7 +85,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
             
     public addDomNodeInterfaces(){
 
-    let paymentProcessorInterface: PaymentProcessorInterface = PaymentProcessorInterfaceFactory.getInstance()!.getInstance(this.getTransformInfoInterface())!;;
+    let paymentProcessorInterface: PaymentProcessorInterface = PaymentProcessorInterfaceFactory.getInstance$overload1()!.getInstance$overload2(this.getTransformInfoInterface())!;;
     
 paymentProcessorInterface!.process();
     

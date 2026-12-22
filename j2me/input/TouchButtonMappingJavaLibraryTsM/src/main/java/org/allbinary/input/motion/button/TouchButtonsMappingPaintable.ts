@@ -74,7 +74,7 @@ export class TouchButtonsMappingPaintable extends Paintable {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    foregroundColor: number;
+    foregroundColor: number= 0;
 
     private paintableTable: Paintable[][] = new Array(0).fill(null).map(() => new Array(0).fill(null))
                                                             ;

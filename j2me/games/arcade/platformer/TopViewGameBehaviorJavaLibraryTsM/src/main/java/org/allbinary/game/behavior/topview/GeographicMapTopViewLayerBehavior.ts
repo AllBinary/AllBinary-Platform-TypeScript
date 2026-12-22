@@ -114,9 +114,13 @@ public constructor (maxGravityActionIndex: number){
 }
 
 
+ gravity(...args: any[]): any {
+    if (args.length === 4) return this.gravity$overload1(args[0], args[1], args[2], args[3]);
+    return (super.gravity as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    public gravity(velocityProperties: VelocityProperties, geographicMapInterfaceArray: BasicGeographicMap[], geographicMapCellTypeArray: GeographicMapCellType[], geographicMapCellPosition: GeographicMapCellPosition){
+    public gravity$overload1(velocityProperties: VelocityProperties, geographicMapInterfaceArray: BasicGeographicMap[], geographicMapCellTypeArray: GeographicMapCellType[], geographicMapCellPosition: GeographicMapCellPosition){
 }
 
 

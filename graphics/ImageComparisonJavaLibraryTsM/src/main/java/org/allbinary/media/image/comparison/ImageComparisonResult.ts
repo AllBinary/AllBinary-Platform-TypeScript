@@ -86,7 +86,7 @@ export class ImageComparisonResult
 
     readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly bufferedImages: BufferedImage[] = new Array(2);
+    private readonly bufferedImages: BufferedImage[] = new Array(2).fill(null);
 
     public readonly name: string;
 
@@ -211,7 +211,7 @@ this.logUtil!.putF("2: " +imageUtil!.toString(bufferedImage2), this, this.common
                         if(this.matchingPercent ==   -1)
                         
                                     {
-                                    this.matchingPercent= jr$fround(jr$fround(this.pixelsThatMatch) /(jr$imul(this.imageWidth, this.imageHeight)));
+                                    this.matchingPercent= jr$fround(jr$fround(this.pixelsThatMatch) /jr$fround(jr$imul(this.imageWidth, this.imageHeight)));
     
 
                                     }

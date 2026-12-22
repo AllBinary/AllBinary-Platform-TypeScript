@@ -92,7 +92,7 @@ this.workFlowName= this.getPageContext()!.getRequest()!.getParameter(WorkFlowDat
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("Name: " +this.workFlowName, this, this.commonStrings!.CONSTRUCTOR);
+                                    this.logUtil!.putF("Name: " +(this.workFlowName ?? null), this, this.commonStrings!.CONSTRUCTOR);
     
 
                                     }
@@ -118,7 +118,7 @@ this.workFlowName= this.getPageContext()!.getRequest()!.getParameter(WorkFlowDat
                                     }
                                 
 
-                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get(this.workFlowName, this.getWeblisketSession()!.getStoreName()) == 
+                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get$overload1(this.workFlowName, this.getWeblisketSession()!.getStoreName()) == 
                                     null
                                 )
                         
@@ -191,7 +191,7 @@ this.workFlowName= this.getPageContext()!.getRequest()!.getParameter(WorkFlowDat
                                     }
                                 
 
-                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get(this.workFlowName, this.getWeblisketSession()!.getStoreName()) == 
+                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get$overload1(this.workFlowName, this.getWeblisketSession()!.getStoreName()) == 
                                     null
                                 )
                         

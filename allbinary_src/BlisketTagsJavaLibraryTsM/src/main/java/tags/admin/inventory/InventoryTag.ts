@@ -54,6 +54,8 @@ import { GLOBALS2 } from '../../../org/allbinary/globals/GLOBALS2.js';
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class InventoryTag extends StoreValidationTransformTag {
         
 
@@ -74,7 +76,7 @@ public constructor (){
                         
                                     {
                                     
-                        if(this.getCommand()!.compareTo(GLOBALS2.VIEW) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.VIEW) == 0)
                         
                                     {
                                     
@@ -86,7 +88,7 @@ public constructor (){
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.INSERT) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.INSERT) == 0)
                         
                                     {
                                     this.setName("Add Inventory Item Validation View");
@@ -97,7 +99,7 @@ this.setObjectFile("views.admin.inventory.AddFileValidationView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.DELETE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.DELETE) == 0)
                         
                                     {
                                     this.setName("Delete Inventory Item Validation View");
@@ -108,7 +110,7 @@ this.setObjectFile("views.admin.inventory.DeleteFileValidationView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.EDIT) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.EDIT) == 0)
                         
                                     {
                                     this.setName("Edit Inventory Item Validation View");
@@ -119,7 +121,7 @@ this.setObjectFile("views.admin.inventory.EditValidationView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(GLOBALS2.NEW) == 0)
+                        if(jr$scmp(this.getCommand(), GLOBALS2.NEW) == 0)
                         
                                     {
                                     this.setName("New Inventory Item Validation View");
@@ -130,7 +132,7 @@ this.setObjectFile("views.admin.inventory.NewValidationView");
                                     }
                                 
                              else 
-                        if(this.getCommand()!.compareTo(this.commonStrings!.UPDATE) == 0)
+                        if(jr$scmp(this.getCommand(), this.commonStrings!.UPDATE) == 0)
                         
                                     {
                                     this.setName("Update Inventory Item Validation View");

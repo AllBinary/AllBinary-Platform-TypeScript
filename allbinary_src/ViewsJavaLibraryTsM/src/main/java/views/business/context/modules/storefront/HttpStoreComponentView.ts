@@ -90,7 +90,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
                                     }
                                 
-this.setTransformDocumentInterface(TransformStoreDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()));
+this.setTransformDocumentInterface(TransformStoreDocumentFactory.getInstance$overload1(this.getPageContext(), this.getWeblisketSession()));
     
 }
 

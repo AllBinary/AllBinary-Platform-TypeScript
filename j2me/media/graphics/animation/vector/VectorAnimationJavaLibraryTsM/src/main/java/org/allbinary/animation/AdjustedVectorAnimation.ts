@@ -50,9 +50,9 @@ import { AnimationBehavior } from './AnimationBehavior.js';
 export class AdjustedVectorAnimation extends VectorAnimation {
         
 
-    private dx: number;
+    private dx: number= 0;
 
-    private dy: number;
+    private dy: number= 0;
 
 public constructor (currentPoints: number[][][], basicColor: BasicColor, dx: number, dy: number, animationBehavior: AnimationBehavior){
             super(currentPoints, basicColor, animationBehavior);

@@ -211,7 +211,7 @@ stringBuffer!.append("\n\nThank You For Your Business.");
     let emailInfo: EmailInfo = new EmailInfo(basicEmailInfo);;
     
 
-    let userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST, user)!;;
+    let userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST, user)!;;
     
 userEmailEventHandler!.receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo);
     
@@ -261,10 +261,10 @@ stringBuffer!.append(quoteRequest!.getComments());
     let emailInfo: EmailInfo = new EmailInfo(basicEmailInfo);;
     
 
-    let storeAdminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST)!;;
+    let storeAdminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST)!;;
     
 
-    let adminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(UserEmailEventNameData.QUOTEREQUEST, this.abeClientInformation, this.storeFrontInterface)!;;
+    let adminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(UserEmailEventNameData.QUOTEREQUEST, this.abeClientInformation, this.storeFrontInterface)!;;
     
 storeAdminUserEmailEventHandler!.receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo);
     
@@ -424,7 +424,7 @@ this.emailAdmins(quoteRequest);
     public create(): string{
 
  try { 
-    let success: string = QuoteRequestEntityFactory.getInstance()!.getQuoteRequestEntityInstance()!.createTable()!;;
+    let success: string = QuoteRequestEntityFactory.getInstance()!.getQuoteRequestEntityInstance()!.createTable$overload1()!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))

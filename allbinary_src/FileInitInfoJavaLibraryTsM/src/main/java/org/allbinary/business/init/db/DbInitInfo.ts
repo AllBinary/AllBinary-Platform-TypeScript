@@ -99,6 +99,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { DbConnectionInfo } from './DbConnectionInfo.js';
 //sameFolderImports - not GWT import - same folder const DbConnectionInfo
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class DbInitInfo extends DbConnectionInfo {
         
 
@@ -170,7 +172,7 @@ this.initFileName= initFileName;
 
     let PATH: AbPath = new AbPath(URLGLOBALS.getWebappPath() +this.PACKAGE, StringUtil.getInstance()!.EMPTY_STRING);;
     
-this.directory.create(PATH);
+this.directory.create$overload1(PATH);
     
 
     let FILEABPATH: AbPath = new AbPath(URLGLOBALS.getWebappPath() +this.PACKAGE, this.initFileName);;
@@ -182,7 +184,7 @@ this.directory.create(PATH);
 newFile!.createNewFile();
     
 
-    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(newFile)!;;
+    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstanceForAbFile(newFile)!;;
     
 
  try { 
@@ -269,25 +271,25 @@ this.hasRead= false;
     
 
  try { 
-    let decryptedJdbcDriver: string = decode.toCharArray();;
+    let decryptedJdbcDriver: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 
-    let decryptedName: string = decode.toCharArray();;
+    let decryptedName: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 
-    let decryptedUserName: string = decode.toCharArray();;
+    let decryptedUserName: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 
-    let decryptedPassword: string = decode.toCharArray();;
+    let decryptedPassword: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 
-    let decryptedSchema: string = decode.toCharArray();;
+    let decryptedSchema: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 
-    let decryptedServer: string = decode.toCharArray();;
+    let decryptedServer: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 
-    let decryptedPort: string = decode.toCharArray();;
+    let decryptedPort: string = jr$bstr(DatabaseEncoder.decode(iData!.readUTF()))!;;
     
 this.setJdbcDriver(new WeakCrypt(1).decrypt(decryptedJdbcDriver));
     

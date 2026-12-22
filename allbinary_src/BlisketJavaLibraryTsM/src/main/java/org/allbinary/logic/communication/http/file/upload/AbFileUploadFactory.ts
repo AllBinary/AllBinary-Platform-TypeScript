@@ -126,7 +126,7 @@ private constructor (){
 
     let fileItemStream: FileItemStream = iterator.next()!;;
     
-HttpFileUploadUtil.log(fileItemStream);
+HttpFileUploadUtil.log$overload1(fileItemStream);
     
 
     let fileItem: AbFileItem = new AbFileItem(fileItemStream!.getName(), fileItemStream!.getFieldName(), FileItemUtil.getInstance()!.getBytes(fileItemStream));;

@@ -214,13 +214,13 @@ private constructor (){
 
     let y: number = this.y;;
     
-productivityHud= new this.BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
+productivityHud= new BuildingInfoHudPaintable.BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
     
-efficiencyHud= new this.BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
+efficiencyHud= new BuildingInfoHudPaintable.BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
     
-healthHud= new this.BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
+healthHud= new BuildingInfoHudPaintable.BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
     
-maxHealthHud= new this.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, (this.HEALTH.length +1 | 0), false);
+maxHealthHud= new BuildingInfoHudPaintable.BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, (this.HEALTH.length +1 | 0), false);
     
  }
  catch (caught: any) {

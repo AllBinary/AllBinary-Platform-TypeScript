@@ -85,6 +85,8 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
 import { WorkFlowInterface } from './WorkFlowInterface.js';
 //sameFolderImports - not GWT import - same folder const WorkFlowInterface
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class NewWorkFlowFactory
             extends Object
          {
@@ -132,21 +134,21 @@ getInstance(...args: any[]): any {
     let className: string = hashMap!.get(DynamicObjectData.NAME) as string;;
     
 
-    let params: any[] = new Array(2);;
+    let params: any[] = new Array(2).fill(null);;
     
 
-    let classes: Function[] = new Array(2);;
+    let classes: Function[] = new Array(2).fill(null);;
     
 classes[0]= hashMap!.constructor;
     
-classes[1]= AbeFactory.getInstance()!.constructor;
+classes[1]= AbeFactory.getInstance$overload1()!.constructor;
     
 params[0]= hashMap;
     
 params[1]= pageContext;
     
 
-    let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, className, classes, params)!;;
+    let anyType: any = AbeFactory.getInstance$overload1()!.getInstance$overload3(abeClientInformation, className, classes, params)!;;
     
 
 
@@ -215,11 +217,11 @@ this.logUtil!.put(commonStrings!.EXCEPTION, this, "getInstance(HashMap)", e);
 
                         if(className != 
                                     null
-                                 && className!.compareTo(stringUtil!.EMPTY_STRING) != 0)
+                                 && jr$scmp(className, stringUtil!.EMPTY_STRING) != 0)
                         
                                     {
                                     
-    let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, className, 
+    let anyType: any = AbeFactory.getInstance$overload1()!.getInstance$overload3(abeClientInformation, className, 
                             null, 
                             null)!;;
     

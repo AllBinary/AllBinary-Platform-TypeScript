@@ -77,7 +77,7 @@ public constructor (hashtable: ABHashtable<any, any>, ownerLayerInterface: AllBi
 
                             //For kotlin this is before the body of the constructor.
                     
-this.keys= new Array(hashtable.size());
+this.keys= new Array(hashtable.size()).fill(null);
     
 
     let objectArray: any[] = HashtableUtil.getInstance()!.getKeysAsArray(hashtable)!;;

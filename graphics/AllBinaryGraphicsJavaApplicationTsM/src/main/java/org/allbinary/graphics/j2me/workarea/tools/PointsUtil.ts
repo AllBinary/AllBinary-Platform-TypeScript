@@ -85,7 +85,7 @@ export class PointsUtil
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return VectorRotationGenerator.getInstance()!.getListAtAngle(fulcrumPoint!.getX(), fulcrumPoint!.getY(), pointVector, AngleFactory.getInstance()!.getAt(jr$d2i(jr$num(angle))));;
+                        return VectorRotationGenerator.getInstance$overload1()!.getListAtAngle(fulcrumPoint!.getX(), fulcrumPoint!.getY(), pointVector, AngleFactory.getInstance()!.getAt(jr$d2i(jr$num(angle))));;
     
 }
 

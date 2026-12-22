@@ -28,9 +28,6 @@
         
             import { Math } from '../../../java/lang/Math.js';
         
-            //import { Double } from '../../../java/lang/Double.js';
-            const Double = (globalThis.java?.lang?.Double ?? class {}) as typeof globalThis.java.lang.Double;
-        
 import { GraphicsStrings } from '../../../org/allbinary/graphics/GraphicsStrings.js';
 //not GWT import const GraphicsStrings
 
@@ -93,9 +90,12 @@ import { Number } from './Number.js';
 
 function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
 function jr$d2l(a: number): any { return jr$safe(a) ? globalThis.Math.trunc(a) + 0 : a !== a ? 0 : a >= 9223372036854775807 ? jr$big('9223372036854775807') : a <= -9223372036854775808 ? jr$big('-9223372036854775808') : jr$big(globalThis.Math.trunc(a)); }
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
 function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number((globalThis as any).BigInt.asIntN(32, a)); }
+function jr$nfe(a: any): never { const e: any = new Error(a === null || a === undefined ? 'Cannot parse null string' : a === '' ? 'empty String' : 'For input string: "' + a + '"'); e.name = 'java.lang.NumberFormatException'; throw e; }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$pd(a: any): number { if (a === null || a === undefined) jr$null(); const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)[fFdD]?$/.exec(a.trim()); if (m) return Number(m[1]); const b = a.trim(); return /^[+-]?NaN$/.test(b) ? NaN : /^[+-]?Infinity$/.test(b) ? Number(b) : jr$nfe(b); }
 function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
 
 export class SVGAsJSONSimpleLoader
@@ -263,7 +263,7 @@ console.log(stringBuilder!.toString());
                                     }
                                 
                              else 
-                        if((this.shapeTypeFactory === key))
+                        if(jr$eq(this.shapeTypeFactory, key))
                         
                                     {
                                     this.addShapes(pointVector, value, this.shapeTypeFactory!.CIRCLE);
@@ -377,9 +377,9 @@ this.addShape(pointVector, array.opt(index), shapeType);
                 //@Throws(Exception.constructor)
             
     addLine(pointVector: BasicArrayList, line: JSONObject){
-this.addPoint(pointVector, this.readInt(line, this.KEY_X1), this.readInt(line, this.KEY_Y1));
+this.addPoint(pointVector, this.readInt$overload1(line, this.KEY_X1), this.readInt$overload1(line, this.KEY_Y1));
     
-this.addPoint(pointVector, this.readInt(line, this.KEY_X2), this.readInt(line, this.KEY_Y2));
+this.addPoint(pointVector, this.readInt$overload1(line, this.KEY_X2), this.readInt$overload1(line, this.KEY_Y2));
     
 this.addSeparator(pointVector);
     
@@ -390,13 +390,13 @@ this.addSeparator(pointVector);
             
     addCircle(pointVector: BasicArrayList, circle: JSONObject){
 
-    let cx: number = this.readInt(circle, this.KEY_CX)!;;
+    let cx: number = this.readInt$overload1(circle, this.KEY_CX)!;;
     
 
-    let cy: number = this.readInt(circle, this.KEY_CY)!;;
+    let cy: number = this.readInt$overload1(circle, this.KEY_CY)!;;
     
 
-    let radius: number = this.readInt(circle, this.KEY_R)!;;
+    let radius: number = this.readInt$overload1(circle, this.KEY_R)!;;
     
 
 
@@ -427,16 +427,16 @@ this.addSeparator(pointVector);
             
     addRectangle(pointVector: BasicArrayList, rectangle: JSONObject){
 
-    let x: number = this.readInt(rectangle, this.KEY_X, 0)!;;
+    let x: number = this.readInt$overload2(rectangle, this.KEY_X, 0)!;;
     
 
-    let y: number = this.readInt(rectangle, this.KEY_Y, 0)!;;
+    let y: number = this.readInt$overload2(rectangle, this.KEY_Y, 0)!;;
     
 
-    let width: number = this.readInt(rectangle, this.graphicsStrings!.WIDTH)!;;
+    let width: number = this.readInt$overload1(rectangle, this.graphicsStrings!.WIDTH)!;;
     
 
-    let height: number = this.readInt(rectangle, this.graphicsStrings!.HEIGHT)!;;
+    let height: number = this.readInt$overload1(rectangle, this.graphicsStrings!.HEIGHT)!;;
     
 this.addPoint(pointVector, x, y);
     
@@ -562,7 +562,7 @@ e.printStackTrace();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$l2i(jr$d2l(Math.round(Double.parseDouble(value as string))));
+                        return jr$l2i(jr$d2l(Math.round(jr$pd(value as string))));
     
 
                                     }

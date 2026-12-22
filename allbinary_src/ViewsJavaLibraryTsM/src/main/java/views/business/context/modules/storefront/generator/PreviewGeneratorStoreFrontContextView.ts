@@ -81,9 +81,10 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 }
 
 
+ 
                 //@Throws(Exception.constructor)
             
-    public view(): string{
+    public view$overload2(): string{
 
  try { 
     let httpTransformInfoInterface: TransformInfoHttpInterface = this.getTransformInfoInterface() as TransformInfoHttpInterface;;
@@ -94,7 +95,7 @@ httpTransformInfoInterface!.getPropertiesHashMap()!.put(TransformInfoData.getIns
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.view(TransformInfosData.getInstance()!.PREVIEW);;
+                        return this.view$overload1(TransformInfosData.getInstance()!.PREVIEW);;
     
  }
  catch (caught: any) {

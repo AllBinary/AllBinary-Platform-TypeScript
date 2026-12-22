@@ -112,6 +112,8 @@ import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communicat
         import { TransformInfoEntityInterface } from './TransformInfoEntityInterface.js';
 //sameFolderImports - not GWT import - same folder const TransformInfoEntityInterface
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class TransformInfoEntity extends AbSqlBean implements TransformInfoEntityInterface {
         
 
@@ -180,7 +182,7 @@ this.transformInfoFactoryInterface= transformInfoFactoryInterface;
 
     public delete(value: string){
 
- try { super.deleteWhere(TransformInfoData.getInstance()!.NAME, value);
+ try { super.deleteWhere$overload1(TransformInfoData.getInstance()!.NAME, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -244,7 +246,7 @@ keysAndValues!.put(transformInfoData!.NAME, name);
                                     
     let string: string = anyType as string;;
     
-hashMap!.put(transformInfoData!.OBJECTCONFIG, decode.toCharArray());
+hashMap!.put(transformInfoData!.OBJECTCONFIG, jr$bstr(Encoder.decode(string)));
     
 
                                     }
@@ -261,7 +263,7 @@ hashMap!.put(transformInfoData!.OBJECTCONFIG, decode.toCharArray());
                                     
     let string: string = objectData as string;;
     
-hashMap!.put(transformInfoData!.DATA, decode.toCharArray());
+hashMap!.put(transformInfoData!.DATA, jr$bstr(Encoder.decode(string)));
     
 
                                     }
@@ -310,9 +312,9 @@ hashMap!.put(transformInfoData!.DATA, decode.toCharArray());
 
     let objectConfigString: string = objectConfigColumnVector!.get(i) as string;;
     
-objectConfigString= decode.toCharArray();
+objectConfigString= jr$bstr(Encoder.decode(objectConfigString));
     
-objectConfigVector!.add(this.transformInfoObjectConfigAndManipulatorFactoryInterface!.getInstance(this.abeClientInformation, this as TransformInfoInterface, DomDocumentHelper.create(objectConfigString)));
+objectConfigVector!.add(this.transformInfoObjectConfigAndManipulatorFactoryInterface!.getInstance$overload3(this.abeClientInformation, this as TransformInfoInterface, DomDocumentHelper.create$overload3(objectConfigString)));
     
 }
 
@@ -434,7 +436,11 @@ stringBuffer!.append(this.sqlStrings!.END);
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 
@@ -445,7 +451,7 @@ stringBuffer!.append(this.sqlStrings!.END);
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(TransformInfoData.getInstance()!.NAME, updatedValues!.get(TransformInfoData.getInstance()!.NAME) as string, updatedValues);
+super.updateWhere$overload1(TransformInfoData.getInstance()!.NAME, updatedValues!.get(TransformInfoData.getInstance()!.NAME) as string, updatedValues);
     
 }
 

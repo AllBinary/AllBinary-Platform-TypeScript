@@ -59,6 +59,8 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
         import { CryptInterface } from './CryptInterface.js';
 //sameFolderImports - not GWT import - same folder const CryptInterface
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class BasicCryptUtil
             extends Object
          {
@@ -97,7 +99,7 @@ export class BasicCryptUtil
 ch= inputStream!.read();
     
 
-                        if(ch ==  -1)
+                        if(ch ==   -1)
                         
                                     {
                                     break;
@@ -114,7 +116,7 @@ buffer.write(ch);
     let decrypted: number[] = cryptInterface!.decrypt(buffer.toByteArray())!;;
     
 
-    let decryptedString: string = String.fromCharCode(...decrypted);;
+    let decryptedString: string = jr$bstr(decrypted)!;;
     
 
     let index: number = decryptedString!.indexOf(this.XML_START)!;;

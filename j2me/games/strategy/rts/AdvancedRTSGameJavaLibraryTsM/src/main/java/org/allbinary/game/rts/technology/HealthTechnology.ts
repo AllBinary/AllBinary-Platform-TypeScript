@@ -53,7 +53,7 @@ export class HealthTechnology
 
     private level: number= 0;
 
-    private maxLevel: number;
+    private maxLevel: number= 0;
 
 public constructor (maxLevel: number){
 

@@ -46,6 +46,8 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
         import { BooleanFileVisitor } from './BooleanFileVisitor.js';
 //sameFolderImports - not GWT import - same folder const BooleanFileVisitor
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class IncludeFileExtensionsBooleanFileVisitor extends BooleanFileVisitor {
         
 
@@ -57,16 +59,9 @@ public constructor (filterStringBasicArrayList: BasicArrayList){
                     
 }
 
-visit(...args: any[]): any {
-   
-   
-    if (args.length === 2 && typeof args[1] === 'string') return this.visit$overload2(args[0], args[1]);
-   
-    if (args.length === 1) return this.visit$overload1(args[0]);
-   
-   throw new TypeError('No matching overload: visit'); }
-  
-    public visit$overload1(file: AbFile): Boolean{
+
+ 
+    public visit$overload2(file: AbFile): Boolean{
 
                         if(this.getFilterStringBasicArrayList()!.size() == 0)
                         
@@ -84,12 +79,13 @@ visit(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.visit(file);;
+                        return super.visit$overload2(file);;
     
 }
 
 
-    public visit$overload2(file: AbFile, fileNameString: string): Boolean{
+ 
+    public visit$overload3(file: AbFile, fileNameString: string): Boolean{
 
     let fileNameAndExtension: string = file.getPath()!;;
     
@@ -104,7 +100,7 @@ visit(...args: any[]): any {
     let fileName: string = fileNameAndExtension!.substring(startIndex)!;;
     
 
-                        if(fileName!.compareTo(fileNameString) == 0)
+                        if(jr$scmp(fileName, fileNameString) == 0)
                         
                                     {
                                     

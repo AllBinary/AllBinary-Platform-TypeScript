@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
 //not plain js import { ARunnable } 
 const ARunnable = globalThis.org.allbinary.thread.ARunnable;
 type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ARunnable;
@@ -98,19 +100,19 @@ new BasicTextJDialog(new JFrame(), true, "Test").setVisible(true);
             const modal = args[1];
             const text = args[2];
             super(parent, modal);
-            this.constructor$0(parent, modal, text);
+            this.constructor$BasicTextJDialog$0(parent, modal, text);
             
         }
         else if(args.length === 1) {
             const text = args[0];
             super();
-            this.constructor$1(text);
+            this.constructor$BasicTextJDialog$1(text);
             
         }
         
     }
     
-    private constructor$0(parent: Frame, modal: boolean, text: string): void {
+    private constructor$BasicTextJDialog$0(parent: Frame, modal: boolean, text: string): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -134,7 +136,7 @@ this.closeListenerInterface= closeListenerInterface;
 }
 
 
-    private constructor$1(text: string): void {
+    private constructor$BasicTextJDialog$1(text: string): void {
         this.initComponents();
     
 this.textJLabel!.setText(text);
@@ -151,15 +153,15 @@ setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     
 this.jButton1!.setText("OK");
     
-this.jButton1!.addActionListener(new class extends ActionListener
+this.jButton1!.addActionListener(((outer$BasicTextJDialog: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jButton1ActionPerformed(evt);
+outer$BasicTextJDialog!.jButton1ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.textJLabel!.setText("No Text Set");
     

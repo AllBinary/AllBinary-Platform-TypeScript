@@ -215,7 +215,7 @@ stringBuffer!.append(mediaData!.getName());
                                 
 originalImageFile!.createNewFile();
     
-fileUtil!.write(new ByteArrayInputStream(byteArray), originalImageFile);
+fileUtil!.write$overload1(new ByteArrayInputStream(byteArray), originalImageFile);
     
 
     let uploadMedia: UploadMediaSingleton = UploadMediaSingleton.getInstance()!;;
@@ -354,21 +354,21 @@ this.mediaUtil!.saveImageFile(originalImageFile, this.itemInterface!.getLargeIma
     
 smallImageFile!.createNewFile();
     
-fileUtil!.write(new ByteArrayInputStream(byteArray), smallImageFile);
+fileUtil!.write$overload1(new ByteArrayInputStream(byteArray), smallImageFile);
     
 
     let mediumImageFile: AbFile = AbFile.createAbFile(this.itemInterface!.getMediumImage())!;;
     
 smallImageFile!.createNewFile();
     
-fileUtil!.write(new ByteArrayInputStream(byteArray), mediumImageFile);
+fileUtil!.write$overload1(new ByteArrayInputStream(byteArray), mediumImageFile);
     
 
     let largeImageFile: AbFile = AbFile.createAbFile(this.itemInterface!.getSmallImage())!;;
     
 largeImageFile!.createNewFile();
     
-fileUtil!.write(new ByteArrayInputStream(byteArray), largeImageFile);
+fileUtil!.write$overload1(new ByteArrayInputStream(byteArray), largeImageFile);
     
 
                         }

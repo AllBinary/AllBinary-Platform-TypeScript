@@ -96,6 +96,8 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
         import { StreetAddressData } from './StreetAddressData.js';
 //sameFolderImports - not GWT import - same folder const StreetAddressData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class StreetAddress
             extends Object
          {
@@ -120,80 +122,82 @@ export class StreetAddress
     private isDefault: boolean = false;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof StreetAddress ? 2 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 3 : args.length === 6 ? 4 : args.length === 1 && args[0] instanceof HashMap ? 5 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof StreetAddress) ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 3 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 5 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Node) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$StreetAddress$0();
             
         }
-        else if(args.length === 1 && args[0] instanceof StreetAddress) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
-            
-        }
-        else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
-            
-            this.constructor$3(args[0]);
+            this.constructor$StreetAddress$1(args[0]);
             
         }
-        else if(args.length === 6) {
+        else if(index === 2) {
             
-            this.constructor$4(args[0], args[1], args[2], args[3], args[4], args[5]);
+            this.constructor$StreetAddress$2(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 3) {
             
-            this.constructor$5(args[0]);
+            this.constructor$StreetAddress$3(args[0]);
+            
+        }
+        else if(index === 4) {
+            
+            this.constructor$StreetAddress$4(args[0], args[1], args[2], args[3], args[4], args[5]);
+            
+        }
+        else if(index === 5) {
+            
+            this.constructor$StreetAddress$5(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$StreetAddress$0(): void {
         
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$StreetAddress$1(node: Node): void {
         
     let nameNode: Node = DomSearchHelper.getNode(StreetAddressData.NAME, node.getChildNodes())!;;
     
-this.name= DomNodeHelper.getTextNodeValue(nameNode);
+this.name= DomNodeHelper.getTextNodeValue$overload1(nameNode);
     
 
     let streetNode: Node = DomSearchHelper.getNode(StreetAddressData.STREET, node.getChildNodes())!;;
     
-this.street= DomNodeHelper.getTextNodeValue(streetNode);
+this.street= DomNodeHelper.getTextNodeValue$overload1(streetNode);
     
 
     let cityNode: Node = DomSearchHelper.getNode(StreetAddressData.CITY, node.getChildNodes())!;;
     
-this.city= DomNodeHelper.getTextNodeValue(cityNode);
+this.city= DomNodeHelper.getTextNodeValue$overload1(cityNode);
     
 
     let stateNode: Node = DomSearchHelper.getNode(StreetAddressData.STATE, node.getChildNodes())!;;
     
-this.state= DomNodeHelper.getTextNodeValue(stateNode);
+this.state= DomNodeHelper.getTextNodeValue$overload1(stateNode);
     
 
     let codeNode: Node = DomSearchHelper.getNode(StreetAddressData.CODE, node.getChildNodes())!;;
     
-this.code= DomNodeHelper.getTextNodeValue(codeNode);
+this.code= DomNodeHelper.getTextNodeValue$overload1(codeNode);
     
 
     let countryNode: Node = DomSearchHelper.getNode(StreetAddressData.COUNTRY, node.getChildNodes())!;;
     
-this.country= DomNodeHelper.getTextNodeValue(countryNode);
+this.country= DomNodeHelper.getTextNodeValue$overload1(countryNode);
     
 this.log();
     
 
     }
     
-    private constructor$2(streetAddress: StreetAddress): void {
+    private constructor$StreetAddress$2(streetAddress: StreetAddress): void {
         this.id= streetAddress!.getId();
     
 this.name= streetAddress!.getName();
@@ -215,7 +219,7 @@ this.log();
 
     }
     
-    private constructor$3(request: HttpServletRequest): void {
+    private constructor$StreetAddress$3(request: HttpServletRequest): void {
         this.setId(request.getParameter(StreetAddressData.ID));
     
 this.setName(request.getParameter(StreetAddressData.NAME));
@@ -235,7 +239,7 @@ this.log();
 
     }
     
-    private constructor$4(name: string, street: string, city: string, state: string, code: string, country: string): void {
+    private constructor$StreetAddress$4(name: string, street: string, city: string, state: string, code: string, country: string): void {
         this.name= name;
     
 this.street= street;
@@ -253,7 +257,7 @@ this.log();
 
     }
     
-    private constructor$5(address: HashMap<any, any>): void {
+    private constructor$StreetAddress$5(address: HashMap<any, any>): void {
         this.id= address.get(StreetAddressData.ID) as string;
     
 this.name= address.get(StreetAddressData.NAME) as string;
@@ -274,7 +278,7 @@ this.country= address.get(StreetAddressData.COUNTRY) as string;
 
                         if(def != 
                                     null
-                                 && def.compareTo(StreetAddressData.DEFAULT) == 0)
+                                 && jr$scmp(def, StreetAddressData.DEFAULT) == 0)
                         
                                     {
                                     this.isDefault= true;
@@ -435,17 +439,17 @@ this.country= value;
 
                         if(this.getName() == 
                                     null
-                                 && this.getName()!.compareTo(EMPTY_STRING) == 0 && this.getStreet() == 
+                                 && jr$scmp(this.getName(), EMPTY_STRING) == 0 && this.getStreet() == 
                                     null
-                                 && this.getStreet()!.compareTo(EMPTY_STRING) == 0 && this.getCity() == 
+                                 && jr$scmp(this.getStreet(), EMPTY_STRING) == 0 && this.getCity() == 
                                     null
-                                 && this.getCity()!.compareTo(EMPTY_STRING) == 0 && this.getState() == 
+                                 && jr$scmp(this.getCity(), EMPTY_STRING) == 0 && this.getState() == 
                                     null
-                                 && this.getState()!.compareTo(EMPTY_STRING) == 0 && this.getCode() == 
+                                 && jr$scmp(this.getState(), EMPTY_STRING) == 0 && this.getCode() == 
                                     null
-                                 && this.getCode()!.compareTo(EMPTY_STRING) == 0 && this.getCountry() == 
+                                 && jr$scmp(this.getCode(), EMPTY_STRING) == 0 && this.getCountry() == 
                                     null
-                                 && this.getCountry()!.compareTo(EMPTY_STRING) == 0)
+                                 && jr$scmp(this.getCountry(), EMPTY_STRING) == 0)
                         
                                     {
                                     
@@ -473,17 +477,17 @@ this.country= value;
 
                         if(this.getName() == 
                                     null
-                                 || this.getName()!.compareTo(EMPTY_STRING) == 0 || this.getStreet() == 
+                                 || jr$scmp(this.getName(), EMPTY_STRING) == 0 || this.getStreet() == 
                                     null
-                                 || this.getStreet()!.compareTo(EMPTY_STRING) == 0 || this.getCity() == 
+                                 || jr$scmp(this.getStreet(), EMPTY_STRING) == 0 || this.getCity() == 
                                     null
-                                 || this.getCity()!.compareTo(EMPTY_STRING) == 0 || this.getState() == 
+                                 || jr$scmp(this.getCity(), EMPTY_STRING) == 0 || this.getState() == 
                                     null
-                                 || this.getState()!.compareTo(EMPTY_STRING) == 0 || this.getCode() == 
+                                 || jr$scmp(this.getState(), EMPTY_STRING) == 0 || this.getCode() == 
                                     null
-                                 || this.getCode()!.compareTo(EMPTY_STRING) == 0 || this.getCountry() == 
+                                 || jr$scmp(this.getCode(), EMPTY_STRING) == 0 || this.getCountry() == 
                                     null
-                                 || this.getCountry()!.compareTo(EMPTY_STRING) == 0)
+                                 || jr$scmp(this.getCountry(), EMPTY_STRING) == 0)
                         
                                     {
                                     
@@ -703,7 +707,7 @@ hashMap!.put(StreetAddressData.COUNTRY, this.country);
 
     let value: string = stringUtil!.getNonNull(hashMap!.get(name) as string)!;;
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 }
 

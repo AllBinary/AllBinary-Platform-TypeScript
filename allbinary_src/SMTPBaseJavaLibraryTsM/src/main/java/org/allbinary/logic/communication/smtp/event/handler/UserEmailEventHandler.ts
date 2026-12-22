@@ -124,7 +124,7 @@ addListener(...args: any[]): any {
 
     let userEmailEventListenerInterface: UserEmailEventListenerInterface = vector.get(index) as UserEmailEventListenerInterface;;
     
-this.addListener(userEmailEventListenerInterface);
+this.addListener$overload2(userEmailEventListenerInterface);
     
 }
 

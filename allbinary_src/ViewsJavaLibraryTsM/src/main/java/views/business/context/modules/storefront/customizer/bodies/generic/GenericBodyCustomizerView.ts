@@ -135,7 +135,7 @@ this.addDomNodeInterface(this as DomNodeInterface);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueNodes(document, PageData.getInstance()!.NAME, pageName);;
+                        return ModDomHelper.createNameValueNodes$overload2(document, PageData.getInstance()!.NAME, pageName);;
     
 }
 

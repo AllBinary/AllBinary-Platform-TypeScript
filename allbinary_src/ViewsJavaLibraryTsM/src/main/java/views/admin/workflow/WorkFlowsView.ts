@@ -97,7 +97,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 
                             //For kotlin this is before the body of the constructor.
                     
-this.workFlowsVector= WorkFlowEntityFactory.getInstance()!.create2()!.get(this.getWeblisketSession()!.getStoreName());
+this.workFlowsVector= WorkFlowEntityFactory.getInstance()!.create2()!.get$overload2(this.getWeblisketSession()!.getStoreName());
     
 }
 

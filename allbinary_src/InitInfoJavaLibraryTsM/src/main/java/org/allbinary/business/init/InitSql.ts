@@ -241,7 +241,7 @@ this.executeSQLStatement(tableData);
 
     public dropTable(): boolean{
 
-    let sqlStatement: string = this.sqlStrings!.DROP_TABLE +this.tableName;;
+    let sqlStatement: string = this.sqlStrings!.DROP_TABLE +(this.tableName ?? null);;
     
 
  try { this.executeSQLStatement(sqlStatement);

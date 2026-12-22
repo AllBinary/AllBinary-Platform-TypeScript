@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { Thread } from '../../../../java/lang/Thread.js';
@@ -140,7 +142,7 @@ this.imageProcessorInput= imageProcessorInput;
 
 
     public process(){
-new class extends Thread
+((outer$MirrorImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -181,11 +183,11 @@ outer$MirrorImageJPanel.result= MirrorImageUtil.getInstance()!.getImage(buffered
     let filePath: string = file.getAbsolutePath()!;;
     
 
-    let extensionIndex: number = filePath!.indexOf(imageStrings!.PNG_EXTENSION)!;;
+    let extensionIndex: number = filePath!.indexOf(outer$MirrorImageJPanel!.imageStrings!.PNG_EXTENSION)!;;
     
-filePath= filePath!.substring(0, extensionIndex) +"_mirror" +imageStrings!.PNG_EXTENSION;
+filePath= filePath!.substring(0, extensionIndex) +"_mirror" +outer$MirrorImageJPanel!.imageStrings!.PNG_EXTENSION;
     
-logUtil!.putF("Renamed File: " +filePath, this, commonStrings!.RUN);
+logUtil!.putF("Renamed File: " +filePath, this, outer$MirrorImageJPanel!.commonStrings!.RUN);
     
 file= new File(filePath);
     
@@ -193,9 +195,9 @@ file= new File(filePath);
                                     }
                                 
 
-    let isWritten: boolean = ImageIO.write(outer$MirrorImageJPanel.result as RenderedImage, imageStrings!.PNG, file)!;;
+    let isWritten: boolean = ImageIO.write(outer$MirrorImageJPanel.result as RenderedImage, outer$MirrorImageJPanel!.imageStrings!.PNG, file)!;;
     
-logUtil!.putF("File: " +file +" Wrote: " +isWritten, this, commonStrings!.RUN);
+logUtil!.putF("File: " +file +" Wrote: " +isWritten, this, outer$MirrorImageJPanel!.commonStrings!.RUN);
     
 outer$MirrorImageJPanel.getParent()!.repaint();
     
@@ -206,7 +208,7 @@ outer$MirrorImageJPanel.getParent()!.repaint();
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$MirrorImageJPanel!.commonStrings!.EXCEPTION, this, outer$MirrorImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -214,7 +216,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
@@ -224,7 +226,7 @@ this.jLayeredPane1= new JLayeredPane();
     
 this.buttonGroup= new ButtonGroup();
     
-this.jPanel1= new class extends JPanel
+this.jPanel1= ((outer$MirrorImageJPanel: any) => new class extends JPanel
                                 {
                                 
     public paint(graphics: Graphics){
@@ -244,7 +246,7 @@ this.jPanel1= new class extends JPanel
                                 
 }
 
-                                }();
+                                }())(this);
     
 this.jPanel2= new JPanel();
     
@@ -283,27 +285,27 @@ this.verticleJCheckBox!.setEnabled(false);
     
 this.generateJButton!.setText("Generate");
     
-this.generateJButton!.addActionListener(new class extends ActionListener
+this.generateJButton!.addActionListener(((outer$MirrorImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateJButtonActionPerformed(evt);
+outer$MirrorImageJPanel!.generateJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.renameJRadioButton!.setText("Save As filename_mirror");
     
-this.renameJRadioButton!.addActionListener(new class extends ActionListener
+this.renameJRadioButton!.addActionListener(((outer$MirrorImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-renameJRadioButtonActionPerformed(evt);
+outer$MirrorImageJPanel!.renameJRadioButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.writeOverOriginalJRadioButton!.setText("Write Over Original");
     

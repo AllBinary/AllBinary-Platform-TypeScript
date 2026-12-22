@@ -102,13 +102,13 @@ static getInstance(...args: any[]): any {
     
 
  try { 
-    let params: any[] = new Array(2);;
+    let params: any[] = new Array(2).fill(null);;
     
 
-    let classes: Function[] = new Array(2);;
+    let classes: Function[] = new Array(2).fill(null);;
     
 
-    let abeFactory: AbeFactory = AbeFactory.getInstance()!;;
+    let abeFactory: AbeFactory = AbeFactory.getInstance$overload1()!;;
     
 classes[0]= hashMap!.constructor;
     
@@ -119,7 +119,7 @@ params[0]= hashMap;
 params[1]= httpServletRequest;
     
 
-    let anyType: any = abeFactory!.getInstance(abeClientInformation, className, classes, params)!;;
+    let anyType: any = abeFactory!.getInstance$overload3(abeClientInformation, className, classes, params)!;;
     
 
 
@@ -187,13 +187,13 @@ params[1]= httpServletRequest;
     
 
  try { 
-    let params: any[] = new Array(2);;
+    let params: any[] = new Array(2).fill(null);;
     
 
-    let classes: Function[] = new Array(2);;
+    let classes: Function[] = new Array(2).fill(null);;
     
 
-    let abeFactory: AbeFactory = AbeFactory.getInstance()!;;
+    let abeFactory: AbeFactory = AbeFactory.getInstance$overload1()!;;
     
 classes[0]= hashMap!.constructor;
     
@@ -204,7 +204,7 @@ params[0]= hashMap;
 params[1]= pageContext;
     
 
-    let anyType: any = abeFactory!.getInstance(abeClientInformation, className, classes, params)!;;
+    let anyType: any = abeFactory!.getInstance$overload3(abeClientInformation, className, classes, params)!;;
     
 
 
@@ -272,13 +272,13 @@ logUtil!.put(commonStrings!.EXCEPTION, factoryName +"->HelperFactory", "getInsta
     
 
  try { 
-    let params: any[] = new Array(3);;
+    let params: any[] = new Array(3).fill(null);;
     
 
-    let classes: Function[] = new Array(3);;
+    let classes: Function[] = new Array(3).fill(null);;
     
 
-    let abeFactory: AbeFactory = AbeFactory.getInstance()!;;
+    let abeFactory: AbeFactory = AbeFactory.getInstance$overload1()!;;
     
 classes[0]= hashMap!.constructor;
     
@@ -293,7 +293,7 @@ params[1]= specialhashMap;
 params[2]= pageContext;
     
 
-    let anyType: any = abeFactory!.getInstance(abeClientInformation, className, classes, params)!;;
+    let anyType: any = abeFactory!.getInstance$overload3(abeClientInformation, className, classes, params)!;;
     
 
 
@@ -361,7 +361,7 @@ logUtil!.put(commonStrings!.EXCEPTION, factoryName +"->HelperFactory", "getInsta
     
 
  try { 
-    let anyType: any = AbeFactory.getInstance()!.getInstance(abeClientInformation, className)!;;
+    let anyType: any = AbeFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, className)!;;
     
 
 

@@ -62,7 +62,8 @@ static TestableTimeTypeUtil = class TestableTimeTypeUtil extends TimeTypeUtil {
 }
 
 
-    public getHourOfDay(): number{
+ 
+    public getHourOfDay$overload1(): number{
 
 
 
@@ -99,9 +100,9 @@ cal.set(Calendar.MILLISECOND, 0);
                         for (const h of [0,1,2,3,4,5])
         {
 
-    let util: TimeTypeUtil = new this.TestableTimeTypeUtil(h);;
+    let util: TimeTypeUtil = new TimeTypeTest.TestableTimeTypeUtil(h);;
     
-Assertions.assertTrue(util.isNight(), "Expected night for hour=" +h);
+Assertions.assertTrue(util.isNight$overload1(), "Expected night for hour=" +h);
     
 }
 
@@ -113,9 +114,9 @@ Assertions.assertTrue(util.isNight(), "Expected night for hour=" +h);
                         for (const h of [19,20,21,22,23])
         {
 
-    let util: TimeTypeUtil = new this.TestableTimeTypeUtil(h);;
+    let util: TimeTypeUtil = new TimeTypeTest.TestableTimeTypeUtil(h);;
     
-Assertions.assertTrue(util.isNight(), "Expected night for hour=" +h);
+Assertions.assertTrue(util.isNight$overload1(), "Expected night for hour=" +h);
     
 }
 
@@ -127,9 +128,9 @@ Assertions.assertTrue(util.isNight(), "Expected night for hour=" +h);
                         for (const h of [6,18])
         {
 
-    let util: TimeTypeUtil = new this.TestableTimeTypeUtil(h);;
+    let util: TimeTypeUtil = new TimeTypeTest.TestableTimeTypeUtil(h);;
     
-Assertions.assertFalse(util.isNight(), "Expected day for boundary hour=" +h);
+Assertions.assertFalse(util.isNight$overload1(), "Expected day for boundary hour=" +h);
     
 }
 
@@ -138,14 +139,14 @@ Assertions.assertFalse(util.isNight(), "Expected day for boundary hour=" +h);
 
     getNightOrDay_returns_expected_label(){
 
-    let nightUtil: TimeTypeUtil = new this.TestableTimeTypeUtil(0);;
+    let nightUtil: TimeTypeUtil = new TimeTypeTest.TestableTimeTypeUtil(0);;
     
-Assertions.assertEquals(nightUtil!.NIGHT, nightUtil!.getNightOrDay());
+Assertions.assertEquals(nightUtil!.NIGHT, nightUtil!.getNightOrDay$overload1());
     
 
-    let dayUtil: TimeTypeUtil = new this.TestableTimeTypeUtil(12);;
+    let dayUtil: TimeTypeUtil = new TimeTypeTest.TestableTimeTypeUtil(12);;
     
-Assertions.assertEquals(dayUtil!.DAY, dayUtil!.getNightOrDay());
+Assertions.assertEquals(dayUtil!.DAY, dayUtil!.getNightOrDay$overload1());
     
 }
 
@@ -160,7 +161,7 @@ Assertions.assertEquals(dayUtil!.DAY, dayUtil!.getNightOrDay());
 
     let millis: number = TimeTypeTest.millisForHourLocal(h)!;;
     
-Assertions.assertEquals(h, util.getHourOfDay(millis), "Hour mismatch for h=" +h);
+Assertions.assertEquals(h, util.getHourOfDay$overload2(millis), "Hour mismatch for h=" +h);
     
 }
 
@@ -177,7 +178,7 @@ Assertions.assertEquals(h, util.getHourOfDay(millis), "Hour mismatch for h=" +h)
 
     let millis: number = TimeTypeTest.millisForHourLocal(h)!;;
     
-Assertions.assertTrue(util.isNight(millis), "Expected night for hour=" +h);
+Assertions.assertTrue(util.isNight$overload2(millis), "Expected night for hour=" +h);
     
 }
 
@@ -187,7 +188,7 @@ Assertions.assertTrue(util.isNight(millis), "Expected night for hour=" +h);
 
     let millis: number = TimeTypeTest.millisForHourLocal(h)!;;
     
-Assertions.assertFalse(util.isNight(millis), "Expected day for hour=" +h);
+Assertions.assertFalse(util.isNight$overload2(millis), "Expected day for hour=" +h);
     
 }
 
@@ -204,9 +205,9 @@ Assertions.assertFalse(util.isNight(millis), "Expected day for hour=" +h);
 
     let dayMillis: number = TimeTypeTest.millisForHourLocal(12)!;;
     
-Assertions.assertEquals(util.NIGHT, util.getNightOrDay(nightMillis));
+Assertions.assertEquals(util.NIGHT, util.getNightOrDay$overload2(nightMillis));
     
-Assertions.assertEquals(util.DAY, util.getNightOrDay(dayMillis));
+Assertions.assertEquals(util.DAY, util.getNightOrDay$overload2(dayMillis));
     
 }
 
@@ -221,9 +222,9 @@ Assertions.assertEquals(util.DAY, util.getNightOrDay(dayMillis));
 
     let millis: number = TimeTypeTest.millisForHourLocal(h)!;;
     
-Assertions.assertFalse(util.isNight(millis));
+Assertions.assertFalse(util.isNight$overload2(millis));
     
-Assertions.assertEquals(util.DAY, util.getNightOrDay(millis));
+Assertions.assertEquals(util.DAY, util.getNightOrDay$overload2(millis));
     
 }
 

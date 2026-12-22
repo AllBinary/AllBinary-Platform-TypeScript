@@ -137,13 +137,13 @@ orderHistoryInterface= orderHistoryInterfaceVector!.get(index) as OrderHistoryIn
     
 numberOfOrders= jr$ladd(numberOfOrders, 1);
     
-this.subTotalMoney!.add(orderHistoryInterface!.getSubTotal());
+this.subTotalMoney!.add$overload1(orderHistoryInterface!.getSubTotal());
     
-this.shippingCostMoney!.add(orderHistoryInterface!.getShippingCost());
+this.shippingCostMoney!.add$overload1(orderHistoryInterface!.getShippingCost());
     
-this.taxesMoney!.add(orderHistoryInterface!.getTaxes());
+this.taxesMoney!.add$overload1(orderHistoryInterface!.getTaxes());
     
-this.totalMoney!.add(orderHistoryInterface!.getTotal());
+this.totalMoney!.add$overload1(orderHistoryInterface!.getTotal());
     
 }
 

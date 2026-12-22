@@ -342,7 +342,7 @@ this.inGameProcessor= this.IN_GAME_PROCESSOR;
     public addEarlyPortion(value: number, text: string, index: number){
 this.setText(new StringMaker().append(text)!.append(jr$btext(jr$int(SmallIntegerSingletonFactory.getInstance()!.getAt(index)), jr$int, null))!.toString());
     
-this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /value)));
+this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /jr$fround(value))));
     
 }
 
@@ -352,7 +352,7 @@ this.setText(new StringMaker().append(text)!.append(jr$btext(jr$int(SmallInteger
     
 PreLogUtil.put(this.text, this, this.ADD_PORTION);
     
-this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /value)));
+this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /jr$fround(value))));
     
 }
 
@@ -369,7 +369,7 @@ this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue(
                                 
 this.setText(text);
     
-this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /value)));
+this.gauge.setValue(jr$fround(this.gauge.getValue() +jr$fround(this.getMaxValue() /jr$fround(value))));
     
 }
 

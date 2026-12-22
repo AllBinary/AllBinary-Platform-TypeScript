@@ -181,25 +181,25 @@ export class LinuxHardware
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$LinuxHardware$0(args[0]);
             
         }
         else if(args.length === 0) {
             
-            this.constructor$1();
+            this.constructor$LinuxHardware$1();
             
         }
         
     }
     
-    private constructor$0(path: string): void {
-        this.init(path);
+    private constructor$LinuxHardware$0(path: string): void {
+        this.init$overload1(path);
     
 
     }
     
-    private constructor$1(): void {
-        this.init(LinuxHardware.PCIFILE);
+    private constructor$LinuxHardware$1(): void {
+        this.init$overload1(LinuxHardware.PCIFILE);
     
 
                         if(this.componentInterfaceVector!.size() < this.MINHARDWARE)
@@ -258,7 +258,7 @@ this.componentInterfaceVector!.add(cpu);
             ;;
     
 
- try { this.init(lineNumberReader, filePath);
+ try { this.init$overload2(lineNumberReader, filePath);
     
  }
  catch (caught: any) {
@@ -326,7 +326,7 @@ lineNumberReader= new LineNumberReader(pciFile);
                         
                                     {
                                     
-    let fileVector: BasicArrayList = SubDirectory.getInstance()!.search(filePath, AbFile.createAbFile(FilePathData.getInstance()!.PATH_START))!;;
+    let fileVector: BasicArrayList = SubDirectory.getInstance()!.search$overload3(filePath, AbFile.createAbFile(FilePathData.getInstance()!.PATH_START))!;;
     
 
                         if(!fileVector!.isEmpty())
@@ -416,7 +416,7 @@ componentData!.append(CommonSeps.getInstance()!.NEW_LINE);
 nextLine= lineNumberReader!.readLine();
     
 
-    let componentType: string = PCComponentFactory.getInstance()!.java.componentType!;;
+    let componentType: string = PCComponentFactory.getInstance$overload1()!.java.componentType!;;
     
 
         while(true)
@@ -442,7 +442,7 @@ nextLine= lineNumberReader!.readLine();
 }
 
 
-    let componentInterface: HardwareComponentInterface = PCComponentFactory.getInstance()!.getInstance(componentType, componentData!.toString())!;;
+    let componentInterface: HardwareComponentInterface = PCComponentFactory.getInstance$overload1()!.getInstance$overload2(componentType, componentData!.toString())!;;
     
 
                         if(componentInterface != 

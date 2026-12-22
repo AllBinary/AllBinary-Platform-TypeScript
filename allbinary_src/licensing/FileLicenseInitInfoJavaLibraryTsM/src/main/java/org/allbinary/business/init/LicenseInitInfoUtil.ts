@@ -89,6 +89,8 @@ type CommonLabels<T = any, U = any> = typeof CommonLabels extends abstract new (
         import { LicenseInitInfo } from './LicenseInitInfo.js';
 //sameFolderImports - not GWT import - same folder const LicenseInitInfo
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class LicenseInitInfoUtil
             extends Object
          {
@@ -143,7 +145,7 @@ this.filePath= filePath;
     let tsUtil: TsUtil = TsUtil.getInstance()!;;
     
 
-    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance()!.getInstance(this.filePath, this.INITFILENAME)!;;
+    let dataOutputStream: AbDataOutputStream = DataOutputStreamFactory.getInstance$overload1()!.getInstance$overload2(this.filePath, this.INITFILENAME)!;;
     
 
     let licenseIdCrypted: number[] = tsUtil!.getByteArray(new WeakCrypt(1).encrypt(initData!.getLicenseId()))!;;
@@ -246,7 +248,7 @@ FileStreamFactory.getInstance()!.delete(this.filePath, this.INITFILENAME);
     let decodedByteArray: number[] = DatabaseEncoder.decode(iData!.readUTF())!;;
     
 
-    let licenseIdDecoded: string = String.fromCharCode(...decodedByteArray);;
+    let licenseIdDecoded: string = jr$bstr(decodedByteArray)!;;
     
 initInfo!.setLicenseId(new WeakCrypt(1).decrypt(licenseIdDecoded));
     
@@ -268,7 +270,7 @@ initInfo!.setLicenseId(new WeakCrypt(1).decrypt(licenseIdDecoded));
         {
 decodedByteArray= DatabaseEncoder.decode(iData!.readUTF());
     
-licenseServerDecoded= String.fromCharCode(...decodedByteArray);
+licenseServerDecoded= jr$bstr(decodedByteArray);
     
 initInfo!.setServer(new WeakCrypt(3).decrypt(licenseServerDecoded), index);
     

@@ -78,49 +78,51 @@ export class FtpConfigurationView
     private ftpConfigurationInterface: FtpConfigurationInterface;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Node) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$FtpConfigurationView$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$FtpConfigurationView$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(node: Node): void {
+    private constructor$FtpConfigurationView$0(node: Node): void {
         this.setFtpConfigurationInterface(new FtpConfiguration() as FtpConfigurationInterface);
     
 
     let chileNodeList: NodeList = node.getChildNodes()!;;
     
 
-    let server: string = DomNodeHelper.getTextNodeValue(FtpConfigurationData.SERVER, chileNodeList)!;;
+    let server: string = DomNodeHelper.getTextNodeValue$overload2(FtpConfigurationData.SERVER, chileNodeList)!;;
     
 this.getFtpConfigurationInterface()!.setServer(server);
     
 
-    let userName: string = DomNodeHelper.getTextNodeValue(FtpConfigurationData.USERNAME, chileNodeList)!;;
+    let userName: string = DomNodeHelper.getTextNodeValue$overload2(FtpConfigurationData.USERNAME, chileNodeList)!;;
     
 this.getFtpConfigurationInterface()!.setUserName(userName);
     
 
-    let password: string = DomNodeHelper.getTextNodeValue(FtpConfigurationData.PASSWORD, chileNodeList)!;;
+    let password: string = DomNodeHelper.getTextNodeValue$overload2(FtpConfigurationData.PASSWORD, chileNodeList)!;;
     
 this.getFtpConfigurationInterface()!.setPassword(password);
     
 
-    let path: string = DomNodeHelper.getTextNodeValue(FtpConfigurationData.PATH, chileNodeList)!;;
+    let path: string = DomNodeHelper.getTextNodeValue$overload2(FtpConfigurationData.PATH, chileNodeList)!;;
     
 this.getFtpConfigurationInterface()!.setPath(path);
     
 
     }
     
-    private constructor$1(ftpConfigurationInterface: FtpConfigurationInterface): void {
+    private constructor$FtpConfigurationView$1(ftpConfigurationInterface: FtpConfigurationInterface): void {
         this.setFtpConfigurationInterface(ftpConfigurationInterface);
     
 
@@ -136,7 +138,7 @@ this.getFtpConfigurationInterface()!.setPath(path);
     let hashMap: HashMap<any, any> = ftpConfigurationMapping!.toHashMap()!;;
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, FtpConfigurationData.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, FtpConfigurationData.NAME, hashMap)!;;
     
 
 

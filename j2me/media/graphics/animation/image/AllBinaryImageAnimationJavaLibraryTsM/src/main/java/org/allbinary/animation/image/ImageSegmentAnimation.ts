@@ -57,13 +57,13 @@ type CircularIndexUtil<T = any, U = any> = typeof CircularIndexUtil extends abst
 export class ImageSegmentAnimation extends ImageAnimation {
         
 
-    private startX: number;
+    private startX: number= 0;
 
-    private startY: number;
+    private startY: number= 0;
 
-    private drawWidth: number;
+    private drawWidth: number= 0;
 
-    private drawHeight: number;
+    private drawHeight: number= 0;
 
     private circularIndexUtil: CircularIndexUtil;
 

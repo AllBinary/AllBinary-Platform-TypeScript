@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { Thread } from '../../../../java/lang/Thread.js';
@@ -137,7 +139,7 @@ this.imageProcessorInput= imageProcessorInput;
 
 
     public process(){
-new class extends Thread
+((outer$MirrorSpriteImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -178,11 +180,11 @@ outer$MirrorSpriteImageJPanel.getParent()!.repaint();
     let filePath: string = file.getAbsolutePath()!;;
     
 
-    let extensionIndex: number = filePath!.indexOf(imageStrings!.PNG_EXTENSION)!;;
+    let extensionIndex: number = filePath!.indexOf(outer$MirrorSpriteImageJPanel!.imageStrings!.PNG_EXTENSION)!;;
     
-filePath= filePath!.substring(0, extensionIndex) +"_mirror" +imageStrings!.PNG_EXTENSION;
+filePath= filePath!.substring(0, extensionIndex) +"_mirror" +outer$MirrorSpriteImageJPanel!.imageStrings!.PNG_EXTENSION;
     
-logUtil!.putF("Renamed File: " +filePath, this, commonStrings!.RUN);
+logUtil!.putF("Renamed File: " +filePath, this, outer$MirrorSpriteImageJPanel!.commonStrings!.RUN);
     
 file= new File(filePath);
     
@@ -190,9 +192,9 @@ file= new File(filePath);
                                     }
                                 
 
-    let isWritten: boolean = ImageIO.write(outer$MirrorSpriteImageJPanel.result as RenderedImage, imageStrings!.PNG, file)!;;
+    let isWritten: boolean = ImageIO.write(outer$MirrorSpriteImageJPanel.result as RenderedImage, outer$MirrorSpriteImageJPanel!.imageStrings!.PNG, file)!;;
     
-logUtil!.putF("File: " +file +" Wrote: " +isWritten, this, commonStrings!.RUN);
+logUtil!.putF("File: " +file +" Wrote: " +isWritten, this, outer$MirrorSpriteImageJPanel!.commonStrings!.RUN);
     
 }
 
@@ -201,7 +203,7 @@ logUtil!.putF("File: " +file +" Wrote: " +isWritten, this, commonStrings!.RUN);
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$MirrorSpriteImageJPanel!.commonStrings!.EXCEPTION, this, outer$MirrorSpriteImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -209,7 +211,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
@@ -217,7 +219,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
     initComponents(){
 this.jLayeredPane1= new JLayeredPane();
     
-this.jPanel1= new class extends JPanel
+this.jPanel1= ((outer$MirrorSpriteImageJPanel: any) => new class extends JPanel
                                 {
                                 
     public paint(graphics: Graphics){
@@ -237,7 +239,7 @@ this.jPanel1= new class extends JPanel
                                 
 }
 
-                                }();
+                                }())(this);
     
 this.jPanel2= new JPanel();
     
@@ -270,15 +272,15 @@ this.imageHeightIsFrameSizeJCheckBox!.setText("Image Height Is Frame Size");
     
 this.imageHeightIsFrameSizeJCheckBox!.setEnabled(false);
     
-this.imageHeightIsFrameSizeJCheckBox!.addActionListener(new class extends ActionListener
+this.imageHeightIsFrameSizeJCheckBox!.addActionListener(((outer$MirrorSpriteImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-imageHeightIsFrameSizeJCheckBoxActionPerformed(evt);
+outer$MirrorSpriteImageJPanel!.imageHeightIsFrameSizeJCheckBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.horizontalJCheckBox!.setSelected(true);
     
@@ -294,15 +296,15 @@ this.writeOverOriginalJCheckBox!.setText("Write Over Original");
     
 this.generateJButton!.setText("Generate");
     
-this.generateJButton!.addActionListener(new class extends ActionListener
+this.generateJButton!.addActionListener(((outer$MirrorSpriteImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateJButtonActionPerformed(evt);
+outer$MirrorSpriteImageJPanel!.generateJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let jPanel2Layout: GroupLayout = new GroupLayout(this.jPanel2);;

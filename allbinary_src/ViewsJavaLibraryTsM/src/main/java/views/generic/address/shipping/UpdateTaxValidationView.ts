@@ -79,6 +79,10 @@ import { Node } from '../../../../org/w3c/dom/Node.js';
         import { ShippingAddressView } from './ShippingAddressView.js';
 //sameFolderImports - not GWT import - same folder const ShippingAddressView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class UpdateTaxValidationView extends ShippingAddressView implements ValidationComponentInterface {
         
 
@@ -100,7 +104,7 @@ this.streetAddress= new StreetAddress(this.getRequest());
     let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getTransformInfoInterface()!.getStoreName())!;;
     
 
-                        if(TaxFactory.getInstance()!.getInstance(this.abeClientInformation, storeFrontInterface)!.isValid(this.streetAddress, storeFrontInterface) == false)
+                        if(jr$bool(TaxFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, storeFrontInterface)!.isValid(this.streetAddress, storeFrontInterface)) == false)
                         
                                     {
                                     
@@ -116,7 +120,7 @@ this.streetAddress= new StreetAddress(this.getRequest());
     let billingAddressesEntity: ShippingAddressesEntity = new ShippingAddressesEntity(this.getWeblisketSession()!.getUserName());;
     
 
-    let streetAddressList: BasicArrayList = billingAddressesEntity!.get()!;;
+    let streetAddressList: BasicArrayList = billingAddressesEntity!.get$overload1()!;;
     
 
                         if(streetAddressList == 
@@ -150,7 +154,7 @@ this.streetAddress= new StreetAddress(this.getRequest());
     let aStreetAddress: StreetAddress = streetAddressList!.get(index) as StreetAddress;;
     
 
-                        if(aStreetAddress!.getName()!.compareTo(ShippingAddressData.TAX) == 0)
+                        if(jr$scmp(aStreetAddress!.getName(), ShippingAddressData.TAX) == 0)
                         
                                     {
                                     count= count +1 | 0;

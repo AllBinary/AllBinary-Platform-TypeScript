@@ -89,7 +89,7 @@ export class CanvasExpandUtil
     let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
     
 
-    let subBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length);;
+    let subBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length).fill(null);;
     
 
     let size: number = bufferedImageArray!.length

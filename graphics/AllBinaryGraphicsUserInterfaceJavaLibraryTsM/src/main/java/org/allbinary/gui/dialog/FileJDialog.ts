@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
 //not plain js import { ARunnable } 
 const ARunnable = globalThis.org.allbinary.thread.ARunnable;
 type ARunnable<T = any, U = any> = typeof ARunnable extends abstract new (...args: any[]) => infer Instance ? Instance : typeof ARunnable;
@@ -98,9 +100,38 @@ new FileJDialog(new JFrame(), true).setVisible(true);
 
     private finishedListenerInterface: FileJDialogListenerInterface;
 
-public constructor (){
-            super();
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 2 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            return [];
+            }
+        
+            if(index === 1) {
+            const parent = args[0];
+            const modal = args[1];
+            return [parent, modal];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$FileJDialog$0();
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$FileJDialog$1(args[0], args[1]);
+            
+        }
+        
+    }
+    
+    private constructor$FileJDialog$0(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -108,12 +139,11 @@ this.initComponents();
     
 this.getJFileChooser1()!.setMultiSelectionEnabled(true);
     
-}
 
-
-public constructor (parent: Frame, modal: boolean){
-            super(parent, modal);
-                    
+    }
+    
+    private constructor$FileJDialog$1(parent: Frame, modal: boolean): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -121,9 +151,9 @@ this.initComponents();
     
 this.getJFileChooser1()!.setMultiSelectionEnabled(true);
     
-}
 
-
+    }
+    
     public addFinishedListener(finishedListenerInterface: FileJDialogListenerInterface){
 this.finishedListenerInterface= finishedListenerInterface;
     
@@ -135,15 +165,15 @@ this.jFileChooser1= new JFileChooser();
     
 setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     
-this.jFileChooser1!.addActionListener(new class extends ActionListener
+this.jFileChooser1!.addActionListener(((outer$FileJDialog: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jFileChooser1ActionPerformed(evt);
+outer$FileJDialog!.jFileChooser1ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let layout: GroupLayout = new GroupLayout(getContentPane());;

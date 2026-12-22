@@ -88,20 +88,22 @@ export class UserConfigurationView
     private userConfigurationInterface: UserConfigurationInterface;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Node) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$UserConfigurationView$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$UserConfigurationView$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(node: Node): void {
+    private constructor$UserConfigurationView$0(node: Node): void {
         this.userConfigurationInterface= new UserConfiguration() as UserConfigurationInterface;
     
 
@@ -137,7 +139,7 @@ this.userConfigurationInterface!.setTimeLastModified(timeLastModifiedView!.getTi
 
     }
     
-    private constructor$1(userConfigurationInterface: UserConfigurationInterface): void {
+    private constructor$UserConfigurationView$1(userConfigurationInterface: UserConfigurationInterface): void {
         this.userConfigurationInterface= userConfigurationInterface;
     
 

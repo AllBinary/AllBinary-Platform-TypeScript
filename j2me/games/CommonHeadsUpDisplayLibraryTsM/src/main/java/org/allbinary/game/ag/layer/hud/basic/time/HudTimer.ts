@@ -69,7 +69,7 @@ export class HudTimer
 
     private hundredthTime: number= 0;
 
-    private maxTime: number;
+    private maxTime: number= 0;
 
     private modifier: number= 0;
 

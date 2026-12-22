@@ -108,23 +108,23 @@ export class TransformHttpRequestDocument
     public constructor(...args: any[]) {
         super();if(args.length === 2) {
             
-            this.constructor$0(args[0], args[1]);
+            this.constructor$TransformHttpRequestDocument$0(args[0], args[1]);
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$TransformHttpRequestDocument$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(pageContext: PageContext, weblisketSession: WeblisketSession): void {
+    private constructor$TransformHttpRequestDocument$0(pageContext: PageContext, weblisketSession: WeblisketSession): void {
         
  try { 
     let contentType: string = AcceptableResponseGenerator.getInstance()!.get(pageContext!.getRequest() as HttpServletRequest)!;;
     
-this.document= DomDocumentHelper.create();
+this.document= DomDocumentHelper.create$overload1();
     
 
     let contentTypeNode: Node = this.document.createElement(contentType)!;;
@@ -178,12 +178,12 @@ this.document.appendChild(contentTypeNode);
 
     }
     
-    private constructor$1(searchRequest: SearchRequest): void {
+    private constructor$TransformHttpRequestDocument$1(searchRequest: SearchRequest): void {
         
  try { 
     let contentType: string = searchRequest!.getContentType()!;;
     
-this.document= DomDocumentHelper.create();
+this.document= DomDocumentHelper.create$overload1();
     
 
     let contentTypeNode: Node = this.document.createElement(contentType)!;;

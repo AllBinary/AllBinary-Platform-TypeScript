@@ -123,7 +123,7 @@ protected constructor (a_Name: string){
             super();
         this.name= a_Name;
     
-this.extension= "." +this.name;
+this.extension= "." +(this.name ?? null);
     
 this.type= MediaTypeData.getInstance()!.NOT_RESIZABLE_MEDIA;
     

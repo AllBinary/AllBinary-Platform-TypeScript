@@ -120,7 +120,7 @@ this.fontDebugFactory!.setFont(existingFont, graphics);
                                 
 this.hasChanged= true;
     
-this.font= Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, jr$d2i(jr$fround(this.fontSize *scaleX)));
+this.font= Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, jr$d2i(jr$fround(jr$fround(this.fontSize) *scaleX)));
     
 }
 

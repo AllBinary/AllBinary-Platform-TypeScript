@@ -102,7 +102,7 @@ import { GameInputProcessorUtil } from './GameInputProcessorUtil.js';
 export class ScrollMapPlayerGameInput extends PlayerGameInput {
         
 
-    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     private readonly border: number = 150;
 

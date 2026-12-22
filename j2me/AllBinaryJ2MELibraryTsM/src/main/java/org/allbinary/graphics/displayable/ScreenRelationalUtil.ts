@@ -96,7 +96,7 @@ export class ScreenRelationalUtil
                                     }
                                 
 
-    let scale: number = jr$fround((largestSize) /aWidth);;
+    let scale: number = jr$fround((largestSize) /jr$fround(aWidth));;
     
 
 
@@ -112,7 +112,7 @@ export class ScreenRelationalUtil
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$d2i(jr$fround(this.getScaleWH(aWidth, aHeight) *aHeight));
+                        return jr$d2i(jr$fround(this.getScaleWH(aWidth, aHeight) *jr$fround(aHeight)));
     
 }
 
@@ -122,7 +122,7 @@ export class ScreenRelationalUtil
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$d2i(jr$fround(this.getScaleWHA(aWidth, aHeight, add) *aHeight));
+                        return jr$d2i(jr$fround(this.getScaleWHA(aWidth, aHeight, add) *jr$fround(aHeight)));
     
 }
 

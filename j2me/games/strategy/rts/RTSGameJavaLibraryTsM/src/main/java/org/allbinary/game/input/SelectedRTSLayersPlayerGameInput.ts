@@ -143,7 +143,7 @@ import { GameInputProcessorUtil } from './GameInputProcessorUtil.js';
 export class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         
 
-    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     private readonly list: BasicArrayList;
 

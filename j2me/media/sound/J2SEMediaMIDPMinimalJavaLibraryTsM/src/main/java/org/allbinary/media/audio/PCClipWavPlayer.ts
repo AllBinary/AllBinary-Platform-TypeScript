@@ -109,10 +109,14 @@ import { NullClip } from './NullClip.js';
 //sameFolderImports - not GWT import - same folder const NullClip
 import { NullControl } from './NullControl.js';
 //sameFolderImports - not GWT import - same folder const NullControl
+import { Type } from './Type.js';
+//sameFolderImports - not GWT import - same folder const Type
 
 function jr$d2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); if (a === 0) return 1 / a < 0 ? '-0.0' : '0.0'; const size = globalThis.Math.abs(a); if (size >= 1e-3 && size < 1e7) { const text = String(a); return text.indexOf('.') < 0 ? text + '.0' : text; } const parts = a.toExponential().split('e'); return (parts[0]!.indexOf('.') < 0 ? parts[0] + '.0' : parts[0]) + 'E' + Number(parts[1]); }
-function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
+function jr$f2s(a: number): string { if (typeof a !== 'number' || !Number.isFinite(a)) return String(a); const value = globalThis.Math.fround(a); if (value === 0) return jr$d2s(value); for (let digits = 1; digits < 9; digits++) { const next = Number(value.toPrecision(digits)); if (globalThis.Math.fround(next) === value) return jr$d2s(next); } return jr$d2s(Number(value.toPrecision(9))); }
 const jr$fround = globalThis.Math.fround;
+function jr$null(): never { throw new TypeError('null'); }
 
 export class PCClipWavPlayer extends BasicPlayer implements LineListener {
         
@@ -172,19 +176,19 @@ this.clip= clip;
 
 
     public close(){
-MusicThreadPool.getInstance()!.runTask(new class extends ARunnable
+MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: any) => new class extends ARunnable
                                 {
                                 
     public run(){
 
- try { close2();
+ try { outer$PCClipWavPlayer!.close2();
     
  }
  catch (caught: any) {
  {
   const e = caught;
   
-PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
+PreLogUtil.putOE(outer$PCClipWavPlayer!.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer!.commonStrings!.PROCESS, e);
     
 
  }
@@ -192,7 +196,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
  
 }
 
-                                }());
+                                }())(this));
     
 }
 
@@ -223,19 +227,19 @@ this.clip.close();
             //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public start(){
-MusicThreadPool.getInstance()!.runTask(new class extends ARunnable
+MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: any) => new class extends ARunnable
                                 {
                                 
     public run(){
 
- try { start2();
+ try { outer$PCClipWavPlayer!.start2();
     
  }
  catch (caught: any) {
  {
   const e = caught;
   
-PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
+PreLogUtil.putOE(outer$PCClipWavPlayer!.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer!.commonStrings!.PROCESS, e);
     
 
  }
@@ -243,7 +247,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
  
 }
 
-                                }());
+                                }())(this));
     
 }
 
@@ -285,19 +289,19 @@ clip.open(audioInputStream);
             //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
     public stop(){
-MusicThreadPool.getInstance()!.runTask(new class extends ARunnable
+MusicThreadPool.getInstance()!.runTask(((outer$PCClipWavPlayer: any) => new class extends ARunnable
                                 {
                                 
     public run(){
 
- try { stop2();
+ try { outer$PCClipWavPlayer!.stop2();
     
  }
  catch (caught: any) {
  {
   const e = caught;
   
-PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
+PreLogUtil.putOE(outer$PCClipWavPlayer!.commonStrings!.EXCEPTION, this, outer$PCClipWavPlayer!.commonStrings!.PROCESS, e);
     
 
  }
@@ -305,7 +309,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e);
  
 }
 
-                                }());
+                                }())(this));
     
 }
 
@@ -392,7 +396,7 @@ masterGainFloatControl!.setValue(jr$fround(20 *jr$fround(Math.log10(volume))));
 
     public update(event: LineEvent){
 
-                        if((event.getType() === LineEvent.Type.STOP))
+                        if(jr$eq(event.getType(), LineEvent.Type.STOP))
                         
                                     {
                                     

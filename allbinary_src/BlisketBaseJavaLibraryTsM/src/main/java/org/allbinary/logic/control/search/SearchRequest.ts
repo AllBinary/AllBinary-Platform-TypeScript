@@ -183,7 +183,7 @@ this.contentType= value;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, this.getFileBaseName());;
+                        return ModDomHelper.createNameValueNodes$overload2(document, SearchData.FILENAME, this.getFileBaseName());;
     
 }
 

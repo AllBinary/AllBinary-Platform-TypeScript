@@ -58,6 +58,8 @@ type CommonStrings<T = any, U = any> = typeof CommonStrings extends abstract new
         import { AbFileInputStream } from './AbFileInputStream.js';
 //sameFolderImports - not GWT import - same folder const AbFileInputStream
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class LineReader
             extends Object
          {
@@ -88,9 +90,9 @@ this.fileName= fileName;
     
 this.idFile= new AbFileInputStream(fileName);
     
-this.idFile!.read(bytes);
+this.idFile!.read$overload2(bytes);
     
-this.string= String.fromCharCode(...bytes);
+this.string= jr$bstr(bytes);
     
  }
  catch (caught: any) {

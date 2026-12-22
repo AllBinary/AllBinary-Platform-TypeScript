@@ -171,7 +171,7 @@ mouseMove(...args: any[]): any {
    throw new TypeError('No matching overload: mouseMove'); }
   
     public mouseMove$overload1(point: Point){
-this.mouseMove(point.x, point.y);
+this.mouseMove$overload2(point.x, point.y);
     
 }
 
@@ -190,7 +190,7 @@ this.logUtil!.putF(message, this, "moveMouse");
                 //@Throws(Exception.constructor)
             
     public mouseMoveToTarget$overload2(rectangle: Rectangle){
-this.mouseMoveToTarget(rectangle, 0, 0);
+this.mouseMoveToTarget$overload1(rectangle, 0, 0);
     
 }
 

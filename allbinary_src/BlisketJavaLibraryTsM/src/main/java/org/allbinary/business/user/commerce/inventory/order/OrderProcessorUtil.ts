@@ -82,9 +82,9 @@ export class OrderProcessorUtil
     
 order.setId(new OrderIdGenerator().getNext());
     
-orderItems!.insert(userName, order);
+orderItems!.insert$overload1(userName, order);
     
-orderHistory!.insert(userName, order);
+orderHistory!.insert$overload1(userName, order);
     
 
 

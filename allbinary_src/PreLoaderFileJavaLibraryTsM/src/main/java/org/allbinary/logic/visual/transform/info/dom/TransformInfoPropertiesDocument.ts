@@ -161,7 +161,7 @@ this.document= DomDocumentFileHelper.createDocument(xmlFile);
         {
 node= transformInfoNodeVector!.get(index) as Node;
     
-transformInfoProperties= TransformInfoPropertiesFactory.getInstance()!.getInstance(node);
+transformInfoProperties= TransformInfoPropertiesFactory.getInstance$overload1()!.getInstance$overload2(node);
     
 transformInfoPropertiesHashMap!.put(transformInfoProperties!.getName(), transformInfoProperties);
     

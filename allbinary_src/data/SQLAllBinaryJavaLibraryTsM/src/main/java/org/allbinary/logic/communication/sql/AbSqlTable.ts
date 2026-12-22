@@ -103,7 +103,7 @@ this.tableName= tableName;
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
                         
                                     {
-                                    this.logUtil!.putF(this.TABLE_CREATION_SUCCESS +this.tableName +" with statement: " +data, this, this.METHOD_CREATED_TABLE);
+                                    this.logUtil!.putF(this.TABLE_CREATION_SUCCESS +(this.tableName ?? null) +" with statement: " +data, this, this.METHOD_CREATED_TABLE);
     
 
                                     }
@@ -112,7 +112,7 @@ this.tableName= tableName;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.tableName +this.sqlStrings!.CREATE_RETURN;
+                        return (this.tableName ?? null) +this.sqlStrings!.CREATE_RETURN;
     
  }
  catch (caught: any) {
@@ -123,7 +123,7 @@ this.tableName= tableName;
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGINGERROR))
                         
                                     {
-                                    this.logUtil!.put("Table Creation Failed: " +this.tableName +" with statement: " +data, this, this.METHOD_CREATED_TABLE, e);
+                                    this.logUtil!.put("Table Creation Failed: " +(this.tableName ?? null) +" with statement: " +data, this, this.METHOD_CREATED_TABLE, e);
     
 
                                     }
@@ -132,7 +132,7 @@ this.tableName= tableName;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return "Failed to Create " +this.tableName +" table.";
+                        return "Failed to Create " +(this.tableName ?? null) +" table.";
     
 
  }
@@ -144,7 +144,7 @@ this.tableName= tableName;
 
     public dropTable(): string{
 
-    let sqlStatement: string = this.sqlStrings!.DROP_TABLE +this.tableName;;
+    let sqlStatement: string = this.sqlStrings!.DROP_TABLE +(this.tableName ?? null);;
     
 
  try { this.executeSQLStatement(sqlStatement);
@@ -162,7 +162,7 @@ this.tableName= tableName;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.tableName +this.DROPPED_SUCCESS;
+                        return (this.tableName ?? null) +this.DROPPED_SUCCESS;
     
  }
  catch (caught: any) {
@@ -182,7 +182,7 @@ this.tableName= tableName;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return "Failed to Drop " +this.tableName +" table.";
+                        return "Failed to Drop " +(this.tableName ?? null) +" table.";
     
 
  }

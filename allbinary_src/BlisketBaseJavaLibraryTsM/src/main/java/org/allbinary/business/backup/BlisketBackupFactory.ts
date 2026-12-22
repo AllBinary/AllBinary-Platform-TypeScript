@@ -134,7 +134,7 @@ export class BlisketBackupFactory
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.directory.search(file, true);;
+                        return this.directory.search$overload4(file, true);;
     
 }
 
@@ -167,7 +167,7 @@ stringBuffer!.append(PATH_GLOBALS.getInstance()!.BACKUP_PATH);
 
     let fileBasicArrayList: BasicArrayList = this.getFileBasicArrayList(backupPath)!;;
     
-this.backup(fileBasicArrayList, path.toFileSystemString() +"backup.zip");
+this.backup$overload2(fileBasicArrayList, path.toFileSystemString() +"backup.zip");
     
  }
  catch (caught: any) {
@@ -253,7 +253,7 @@ fileBasicArrayList!.addAllList(this.getFileBasicArrayList(viewsPath));
     
 }
 
-this.backup(fileBasicArrayList, path.toFileSystemString() +"backupViews.zip");
+this.backup$overload2(fileBasicArrayList, path.toFileSystemString() +"backupViews.zip");
     
  }
  catch (caught: any) {
@@ -344,7 +344,7 @@ fileBasicArrayList!.addAllList(this.getFileBasicArrayList(resourcesPath));
     
 }
 
-this.backup(fileBasicArrayList, path.toFileSystemString() +"backupResources.zip");
+this.backup$overload2(fileBasicArrayList, path.toFileSystemString() +"backupResources.zip");
     
  }
  catch (caught: any) {
@@ -413,7 +413,7 @@ fileBasicArrayList!.addAllList(this.getFileBasicArrayList(stringBuffer!.toString
     
 }
 
-this.backup(fileBasicArrayList, path.toFileSystemString() +"backupJsps.zip");
+this.backup$overload2(fileBasicArrayList, path.toFileSystemString() +"backupJsps.zip");
     
  }
  catch (caught: any) {

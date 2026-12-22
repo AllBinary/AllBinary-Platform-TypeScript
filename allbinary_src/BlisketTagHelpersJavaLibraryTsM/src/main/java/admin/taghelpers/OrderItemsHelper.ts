@@ -134,7 +134,7 @@ public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
     public create(): string{
 
  try { 
-    let success: string = OrderItemsEntityFactory.getInstance()!.createTable()!;;
+    let success: string = OrderItemsEntityFactory.getInstance()!.createTable$overload1()!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))

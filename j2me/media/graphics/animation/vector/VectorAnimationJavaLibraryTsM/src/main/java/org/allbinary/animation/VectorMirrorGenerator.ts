@@ -170,7 +170,7 @@ pointsBasicArrayList!.add(pointBasicArrayList);
                         for (
     let index: number = 0;index < points.length; index++)
         {
-pointsBasicArrayList!.add(this.getInstance(pointsBasicArrayList!.objectArray[index]! as BasicArrayList, width));
+pointsBasicArrayList!.add(this.getInstance$overload3(pointsBasicArrayList!.objectArray[index]! as BasicArrayList, width));
     
 }
 

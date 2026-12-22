@@ -277,7 +277,7 @@ response.sendError(HttpServletResponse.SC_NOT_FOUND);
                         if(filePath!.endsWith("/") || filePath!.endsWith("\\"))
                         
                                     {
-                                    filePath= filePath +this.fileName;
+                                    filePath= filePath +(this.fileName ?? null);
     
 
                                     }
@@ -305,7 +305,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "saveFile()");
 
                                     }
                                 
-HttpFileUploadUtil.log(fileItem);
+HttpFileUploadUtil.log$overload2(fileItem);
     
 
     let byteArray: number[] = fileItem!.get()!;;
@@ -323,7 +323,7 @@ file.createNewFile();
                                 
 fileOutputStream= AbFileOutputStream.createFromAbFile(file);
     
-fileOutputStream!.write(byteArray);
+fileOutputStream!.write$overload1(byteArray);
     
 
                                     }

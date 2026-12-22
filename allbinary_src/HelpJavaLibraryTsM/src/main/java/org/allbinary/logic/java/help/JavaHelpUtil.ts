@@ -107,7 +107,7 @@ export class JavaHelpUtil
  try { 
     let javaHelpUtil: JavaHelpUtil = JavaHelpUtil.getInstance()!;;
     
-javaHelpUtil!.show(javaHelpUtil!.getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"));
+javaHelpUtil!.show(javaHelpUtil!.getHelpSet$overload1("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"));
     
  }
  catch (caught: any) {
@@ -158,7 +158,7 @@ getHelpSet(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getHelpSet(helpSetURL);;
+                        return this.getHelpSet$overload2(helpSetURL);;
     
  }
  catch (caught: any) {

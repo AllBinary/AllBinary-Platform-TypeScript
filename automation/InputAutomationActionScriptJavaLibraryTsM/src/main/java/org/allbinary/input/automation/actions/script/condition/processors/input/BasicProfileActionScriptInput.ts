@@ -110,9 +110,39 @@ export class BasicProfileActionScriptInput extends BasicProfileActionScriptProce
 
     private time: number= 0;
 
-public constructor (label: string, node: Node){
-            super(label, node);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const label = args[0];
+            const node = args[1];
+            return [label, node];
+            }
+        
+            if(index === 1) {
+            const label = args[0];
+            return [label];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$BasicProfileActionScriptInput$0(args[0], args[1]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$BasicProfileActionScriptInput$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$BasicProfileActionScriptInput$0(label: string, node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -122,7 +152,7 @@ this.logUtil!.putF(this.commonStrings!.START +label, this, this.commonStrings!.C
     let actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptInputData.TYPE, node.getChildNodes())!;;
     
 
-    let inputTypeString: string = DomNodeHelper.getTextNodeValue(actionNode)!;;
+    let inputTypeString: string = DomNodeHelper.getTextNodeValue$overload1(actionNode)!;;
     
 
     let timeNode: Node = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node.getChildNodes())!;;
@@ -134,9 +164,9 @@ this.logUtil!.putF(this.commonStrings!.START +label, this, this.commonStrings!.C
                         
                                     {
                                     
-    let delayString: string = DomNodeHelper.getTextNodeValue(timeNode)!;;
+    let delayString: string = DomNodeHelper.getTextNodeValue$overload1(timeNode)!;;
     
-this.setTime(jr$int(Integer.valueOf(delayString)));
+this.setTime(jr$int(new Integer(delayString)));
     
 
                                     }
@@ -147,14 +177,13 @@ this.setTime(jr$int(Integer.valueOf(delayString)));
 
                         }
                             
-this.setInputRobotInterface(InputRobotFactory.getInstance()!.get(inputTypeString));
+this.setInputRobotInterface(InputRobotFactory.getInstance()!.get$overload2(inputTypeString));
     
-}
 
-
-public constructor (label: string){
-            super(label);
-                    
+    }
+    
+    private constructor$BasicProfileActionScriptInput$1(label: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -164,7 +193,7 @@ this.logUtil!.putF(this.commonStrings!.START +label, this, this.commonStrings!.C
     let inputRobotFactory: InputRobotFactory = InputRobotFactory.getInstance()!;;
     
 
-    let hashtable: ABHashtable<any, any> = inputRobotFactory!.get() as ABHashtable<any, any>;;
+    let hashtable: ABHashtable<any, any> = inputRobotFactory!.get$overload1() as ABHashtable<any, any>;;
     
 
     let set: Set = hashtable.keys()!;;
@@ -172,13 +201,13 @@ this.logUtil!.putF(this.commonStrings!.START +label, this, this.commonStrings!.C
 
     let iterator: Iterator = set.iterator()!;;
     
-this.setInputRobotInterface(inputRobotFactory!.get(iterator.next() as string));
+this.setInputRobotInterface(inputRobotFactory!.get$overload2(iterator.next() as string));
     
 this.setTime(0);
     
-}
 
-
+    }
+    
     public getTime(): number{
 
 
@@ -218,7 +247,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.NAME, this.BasicProfileActionScriptInput_toHashMap())!;;
+    let node: Node = ModDomHelper.createNodeWithValueNodes$overload1(document, GenericProfileActionScriptInputData.NAME, this.BasicProfileActionScriptInput_toHashMap())!;;
     
 
 

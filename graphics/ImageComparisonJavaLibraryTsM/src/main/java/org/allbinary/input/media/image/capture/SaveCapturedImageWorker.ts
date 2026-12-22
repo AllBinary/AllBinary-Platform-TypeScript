@@ -147,7 +147,7 @@ timeHelper!.setStartTimeTNT();
 
     let screenBufferedImage: BufferedImage = capturedImageWorkerResultsEvent!.getBufferedImage()!;;
     
-new CapturedImageInputOutput().save(screenBufferedImage, capturedImageWorkerResultsEvent!.getFrame());
+new CapturedImageInputOutput().save$overload2(screenBufferedImage, capturedImageWorkerResultsEvent!.getFrame());
     
 this.capturedImageWorkerResultsEventVector!.remove(capturedImageWorkerResultsEvent);
     

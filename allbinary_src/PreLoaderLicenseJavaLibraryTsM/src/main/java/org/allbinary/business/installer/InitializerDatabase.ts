@@ -126,20 +126,22 @@ export class InitializerDatabase
     private initDb: DynamicInitDb;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 2 && args[0] instanceof AbeClientInformationInterface && args[1] instanceof Map) {
+        
+        const index: number = args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) ? 0 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof HashMap ? 1 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) ? 0 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof HashMap) ? 1 : args.length === 2 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0], args[1]);
+            this.constructor$InitializerDatabase$0(args[0], args[1]);
             
         }
-        else if(args.length === 2) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0], args[1]);
+            this.constructor$InitializerDatabase$1(args[0], args[1]);
             
         }
         
     }
     
-    private constructor$0(abeClientInformation: AbeClientInformationInterface, map: Map): void {
+    private constructor$InitializerDatabase$0(abeClientInformation: AbeClientInformationInterface, map: Map): void {
         
     let stringBuffer: StringMaker = new StringMaker();;
     
@@ -190,7 +192,7 @@ this.getFormData(abeClientInformation, hashMap);
 
     }
     
-    private constructor$1(abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap<any, any>): void {
+    private constructor$InitializerDatabase$1(abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap<any, any>): void {
         this.getFormData(abeClientInformation, initHashMap);
     
 

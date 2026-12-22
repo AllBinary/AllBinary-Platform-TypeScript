@@ -143,7 +143,7 @@ public constructor (paymentGatewayInterface: PaymentGatewayInterface){
 hashMap!.putAll(this.toHashMap());
     
 
-    let paymentGatewayNode: Node = ModDomHelper.createNodeWithValueNodes(document, PaymentGatewayData.NAME.toString(), hashMap)!;;
+    let paymentGatewayNode: Node = ModDomHelper.createNodeWithValueNodes$overload1(document, PaymentGatewayData.NAME.toString(), hashMap)!;;
     
 
 

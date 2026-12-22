@@ -85,6 +85,7 @@ import { TimeIntervalActionScriptConditionData } from './TimeIntervalActionScrip
 
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class TimeIntervalActionScriptCondition extends BasicProfileActionScriptCondition implements TimeIntervalActionScriptConditionInterface {
         
@@ -97,9 +98,37 @@ export class TimeIntervalActionScriptCondition extends BasicProfileActionScriptC
 
     private timeHelper: TimeDelayHelper;
 
-public constructor (node: Node){
-            super(TimeIntervalActionScriptCondition.NAME, node);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 0 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const node = args[0];
+            return [TimeIntervalActionScriptCondition.NAME, node];
+            }
+        
+            if(index === 1) {
+            return [TimeIntervalActionScriptCondition.NAME];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$TimeIntervalActionScriptCondition$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$TimeIntervalActionScriptCondition$1();
+            
+        }
+        
+    }
+    
+    private constructor$TimeIntervalActionScriptCondition$0(node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -126,13 +155,13 @@ public constructor (node: Node){
     let childNode: Node = nodeList!.item(index)!;;
     
 
-                        if(childNode!.getNodeName()!.compareTo(TimeIntervalActionScriptConditionData.TIME) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), TimeIntervalActionScriptConditionData.TIME) == 0)
                         
                                     {
                                     
-    let interval: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let interval: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.setTimeDelayHelper(new TimeDelayHelper(jr$int(Integer.valueOf(interval))));
+this.setTimeDelayHelper(new TimeDelayHelper(jr$int(new Integer(interval))));
     
 
                                     }
@@ -162,12 +191,11 @@ this.setTimeDelayHelper(new TimeDelayHelper(jr$int(Integer.valueOf(interval))));
                             
 this.init();
     
-}
 
-
-public constructor (){
-            super(TimeIntervalActionScriptCondition.NAME);
-                    
+    }
+    
+    private constructor$TimeIntervalActionScriptCondition$1(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -175,9 +203,9 @@ this.setTimeDelayHelper(new TimeDelayHelper(0));
     
 this.init();
     
-}
 
-
+    }
+    
     init(){
 this.timeIntervalActionScriptConditionJPanel= new TimeIntervalActionScriptConditionJPanel(this);
     
@@ -213,7 +241,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
 
     let node: Node = super.toXmlNode(document)!;;
     
-node.appendChild(ModDomHelper.createNodeWithValueNodes(document, TimeIntervalActionScriptConditionData.NAME, this.toHashMap()));
+node.appendChild(ModDomHelper.createNodeWithValueNodes$overload1(document, TimeIntervalActionScriptConditionData.NAME, this.toHashMap()));
     
 
 

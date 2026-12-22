@@ -125,7 +125,7 @@ whereHashMap!.put(OrderData.ID, orderNumber as string);
     
 whereHashMap!.put(UserData.USERNAME, userName);
     
-super.deleteWhere(whereHashMap);
+super.deleteWhere$overload2(whereHashMap);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -234,7 +234,11 @@ stringBuffer!.append(OrderData.ID)!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

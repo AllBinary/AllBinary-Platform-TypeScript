@@ -631,7 +631,7 @@ export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGame
 
     private currentTouchInputFactory: BaseTouchInput = NoButtonsTouchInputFactory.getInstance()!;
 
-    colorFillPaintable: ColorFillBasePaintable = ColorFillPaintableFactory.getInstance()!.getInstance(this.basicColorFactory!.BLACK, true)!;
+    colorFillPaintable: ColorFillBasePaintable = ColorFillPaintableFactory.getInstance$overload1()!.getInstance$overload2(this.basicColorFactory!.BLACK, true)!;
 
     private readonly baseGameStatistics: BaseGameStatistics = GameStatisticsFactory.getInstance()!;
 
@@ -2099,7 +2099,7 @@ this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.LOAD);
     let levelAsString: string = hashtable.get(GameInfo.LEVEL_NAME) as string;;
     
 
-    let level: number = jr$int(Integer.valueOf(levelAsString));;
+    let level: number = jr$int(new Integer(levelAsString));;
     
 
     let gameInfo: GameInfo = this.gameLayerManager!.getGameInfo()!;;

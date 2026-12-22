@@ -62,7 +62,7 @@ isNight(...args: any[]): any {
   
     public isNight$overload1(): boolean{
 
-    let hoursOfDay: number = this.getHourOfDay()!;;
+    let hoursOfDay: number = this.getHourOfDay$overload1()!;;
     
 
 
@@ -107,7 +107,7 @@ getNightOrDay(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (this.isNight() ? this.NIGHT : this.DAY);
+                        return (this.isNight$overload1() ? this.NIGHT : this.DAY);
     
 }
 
@@ -129,7 +129,7 @@ calendar.setTimeInMillis(Number(timeInMillis));
 
     public isNight$overload2(timeInMillis: number): boolean{
 
-    let hoursOfDay: number = this.getHourOfDay(timeInMillis)!;;
+    let hoursOfDay: number = this.getHourOfDay$overload2(timeInMillis)!;;
     
 
 
@@ -145,7 +145,7 @@ calendar.setTimeInMillis(Number(timeInMillis));
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return (this.isNight(timeInMillis) ? this.NIGHT : this.DAY);
+                        return (this.isNight$overload2(timeInMillis) ? this.NIGHT : this.DAY);
     
 }
 

@@ -108,7 +108,7 @@ export class LogConfig
          {
         
 
-    private isEnabled: boolean;
+    private isEnabled: boolean= false;
 
     private name: string;
 
@@ -121,18 +121,18 @@ export class LogConfig
     public constructor(...args: any[]) {
         super();if(args.length === 4) {
             
-            this.constructor$0(args[0], args[1], args[2], args[3]);
+            this.constructor$LogConfig$0(args[0], args[1], args[2], args[3]);
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$LogConfig$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(aName: string, aDescription: string, aPath: string, aFileName: string): void {
+    private constructor$LogConfig$0(aName: string, aDescription: string, aPath: string, aFileName: string): void {
         this.isEnabled= false;
     
 this.name= aName;
@@ -146,12 +146,12 @@ this.fileName= aFileName;
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$LogConfig$1(node: Node): void {
         
     let enabledValueNode: Node = DomSearchHelper.getNode(EntryData.getInstance()!.ENABLE, node.getChildNodes())!;;
     
 
-    let isEnabledString: string = DomNodeHelper.getTextNodeValue(enabledValueNode)!;;
+    let isEnabledString: string = DomNodeHelper.getTextNodeValue$overload1(enabledValueNode)!;;
     
 this.isEnabled= BooleanUtil.getInstance()!.getFromString(isEnabledString);
     
@@ -161,17 +161,17 @@ this.isEnabled= BooleanUtil.getInstance()!.getFromString(isEnabledString);
 
     let nameValueNode: Node = DomSearchHelper.getNode(logConfigData!.NAME, node.getChildNodes())!;;
     
-this.name= DomNodeHelper.getTextNodeValue(nameValueNode);
+this.name= DomNodeHelper.getTextNodeValue$overload1(nameValueNode);
     
 
     let descriptionValueNode: Node = DomSearchHelper.getNode(logConfigData!.DESCRIPTION, node.getChildNodes())!;;
     
-this.description= DomNodeHelper.getTextNodeValue(descriptionValueNode);
+this.description= DomNodeHelper.getTextNodeValue$overload1(descriptionValueNode);
     
 
     let fileValueNode: Node = DomSearchHelper.getNode(logConfigData!.FILE, node.getChildNodes())!;;
     
-this.fileName= DomNodeHelper.getTextNodeValue(fileValueNode);
+this.fileName= DomNodeHelper.getTextNodeValue$overload1(fileValueNode);
     
 
     }
@@ -268,7 +268,7 @@ stringBuffer!.append(this.getFileName());
     let file: AbFile = AbFile.createAbFile(stringBuffer!.toString())!;;
     
 
-    let document: Document = DomDocumentHelper.create(new AbFileLocalInputStream(file))!;;
+    let document: Document = DomDocumentHelper.create$overload2(new AbFileLocalInputStream(file))!;;
     
 
 

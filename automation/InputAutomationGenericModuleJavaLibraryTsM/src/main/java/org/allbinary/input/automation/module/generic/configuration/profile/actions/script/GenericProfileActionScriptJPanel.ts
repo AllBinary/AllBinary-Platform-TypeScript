@@ -165,20 +165,20 @@ setLayout(new GridLayout(1, 0));
     
 this.actionScriptJTree!.setPreferredSize(new Dimension(500, 500));
     
-this.actionScriptJTree!.addMouseListener(new class extends MouseAdapter
+this.actionScriptJTree!.addMouseListener(((outer$GenericProfileActionScriptJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mouseClicked(evt: MouseEvent){
-actionScriptJTreeMouseClicked(evt);
+outer$GenericProfileActionScriptJPanel!.actionScriptJTreeMouseClicked(evt);
     
 }
 
     public mouseReleased(evt: MouseEvent){
-actionScriptJTreeMouseReleased(evt);
+outer$GenericProfileActionScriptJPanel!.actionScriptJTreeMouseReleased(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jScrollPane1!.setViewportView(this.actionScriptJTree);
     

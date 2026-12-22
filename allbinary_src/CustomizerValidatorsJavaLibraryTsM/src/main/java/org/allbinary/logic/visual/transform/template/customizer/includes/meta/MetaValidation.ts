@@ -88,6 +88,9 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class MetaValidation extends Validation implements DomNodeInterface {
         
 
@@ -104,22 +107,22 @@ export class MetaValidation extends Validation implements DomNodeInterface {
     public constructor(...args: any[]) {
         super();if(args.length === 4) {
             
-            this.constructor$0(args[0], args[1], args[2], args[3]);
+            this.constructor$MetaValidation$0(args[0], args[1], args[2], args[3]);
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$MetaValidation$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(htmlMetaAttributeData: HtmlMetaAttributeData, label: string, attributeValue: string, contentValue: string): void {
+    private constructor$MetaValidation$0(htmlMetaAttributeData: HtmlMetaAttributeData, label: string, attributeValue: string, contentValue: string): void {
         this.label= label;
     
 
-                        if((htmlMetaAttributeData === HtmlMetaAttributeDataFactory.getInstance()!.HTTP_EQUIV))
+                        if(jr$eq(htmlMetaAttributeData, HtmlMetaAttributeDataFactory.getInstance()!.HTTP_EQUIV))
                         
                                     {
                                     this.httpEquiv= attributeValue;
@@ -128,7 +131,7 @@ export class MetaValidation extends Validation implements DomNodeInterface {
                                     }
                                 
                              else 
-                        if((htmlMetaAttributeData === HtmlMetaAttributeDataFactory.getInstance()!.NAME))
+                        if(jr$eq(htmlMetaAttributeData, HtmlMetaAttributeDataFactory.getInstance()!.NAME))
                         
                                     {
                                     this.name= attributeValue;
@@ -141,7 +144,7 @@ this.content= contentValue;
 
     }
     
-    private constructor$1(document: Document): void {
+    private constructor$MetaValidation$1(document: Document): void {
         
 
 
@@ -153,7 +156,7 @@ this.content= contentValue;
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
 
@@ -274,7 +277,7 @@ hashMap!.put(htmlMetaAttributeDataFactory!.CONTENT.toString(), this.content);
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, HtmlMetaData.getInstance()!.NAME.toString(), this.toHashMap())!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, HtmlMetaData.getInstance()!.NAME.toString(), this.toHashMap())!;;
     
 
 

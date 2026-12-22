@@ -55,9 +55,9 @@ function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number(
 export class OscillateVelocityMovement extends BasicConstantVelocityMovement {
         
 
-    private oscillateMin: number;
+    private oscillateMin: number= 0;
 
-    private oscillateMax: number;
+    private oscillateMax: number= 0;
 
     private oscillate: number= 0;
 

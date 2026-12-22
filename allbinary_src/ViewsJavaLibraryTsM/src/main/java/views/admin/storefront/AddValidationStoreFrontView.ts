@@ -99,6 +99,9 @@ import { ValidationOnlyTempUtil } from '../../../views/ValidationOnlyTempUtil.js
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class AddValidationStoreFrontView extends HttpContextView implements ValidationComponentInterface {
         
 
@@ -125,10 +128,10 @@ this.newStoreFrontInterface= new StoreFront(this.getPageContext()!.getRequest() 
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
-                        if(this.newStoreFrontInterface!.isValid() == false)
+                        if(jr$bool(this.newStoreFrontInterface!.isValid()) == false)
                         
                                     {
                                     valid= false;
@@ -216,7 +219,7 @@ stringBuffer!.append(this.newStoreFrontInterface!.getName());
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(this.newStoreFrontInterface!.isValid() == false)
+                        if(jr$bool(this.newStoreFrontInterface!.isValid()) == false)
                         
                                     {
                                     stringBuffer!.append(this.newStoreFrontInterface!.validationInfo());

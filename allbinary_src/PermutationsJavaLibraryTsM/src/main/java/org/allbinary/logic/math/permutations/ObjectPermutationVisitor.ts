@@ -61,7 +61,7 @@ public constructor (data: any[]){
     public visit(anyType: any): any{
 this.stringBuilder!.delete(0, this.stringBuilder!.length());
     
-this.print(this.data, this.stringBuilder);
+this.print$overload2(this.data, this.stringBuilder);
     
 
 
@@ -84,7 +84,7 @@ print(...args: any[]): any {
 
     let stringBuilder: StringMaker = new StringMaker();;
     
-this.print(data, stringBuilder);
+this.print$overload2(data, stringBuilder);
     
 }
 

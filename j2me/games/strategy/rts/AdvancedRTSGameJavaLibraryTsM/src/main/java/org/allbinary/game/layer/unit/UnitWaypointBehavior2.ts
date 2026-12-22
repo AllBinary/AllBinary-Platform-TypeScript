@@ -500,7 +500,7 @@ this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processPossibleTarget(
                                     {
                                     this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processSetTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
     
-this.setTarget(layerInterface, anotherTargetDistance);
+this.setTarget$overload1(layerInterface, anotherTargetDistance);
     
 
                                     }
@@ -511,7 +511,7 @@ this.setTarget(layerInterface, anotherTargetDistance);
                                     {
                                     this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.processPossibleTargetCloser(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
     
-this.setTarget(layerInterface, anotherTargetDistance);
+this.setTarget$overload1(layerInterface, anotherTargetDistance);
     
 
                                     }
@@ -553,9 +553,13 @@ this.associatedAdvancedRTSGameLayer!.teleportTo(geographicMapCellPosition);
 }
 
 
+ setTarget(...args: any[]): any {
+    if (args.length === 2) return this.setTarget$overload1(args[0], args[1]);
+    return (super.setTarget as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    setTarget(layerInterface: AdvancedRTSGameLayer, anotherTargetDistance: number){
+    setTarget$overload1(layerInterface: AdvancedRTSGameLayer, anotherTargetDistance: number){
 this.associatedAdvancedRTSGameLayer!.waypoint2LogHelperP!.setTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
     
 this.associatedAdvancedRTSGameLayer!.getCaptionAnimationHelper()!.update(this.unitWaypointStrings!.TARGET, BasicColorFactory.getInstance()!.GREEN);

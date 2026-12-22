@@ -70,6 +70,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         import { StoreFrontComponent } from './StoreFrontComponent.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontComponent
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class UpdateValidationStoreFrontView extends StoreFrontComponent implements ValidationComponentInterface {
         
 
@@ -87,10 +90,10 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
-                        if(this.newStoreFrontInterface!.isValid() == false)
+                        if(jr$bool(this.newStoreFrontInterface!.isValid()) == false)
                         
                                     {
                                     valid= false;
@@ -148,7 +151,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(this.newStoreFrontInterface!.isValid() == false)
+                        if(jr$bool(this.newStoreFrontInterface!.isValid()) == false)
                         
                                     {
                                     stringBuffer!.append(this.newStoreFrontInterface!.validationInfo());

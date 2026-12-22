@@ -69,7 +69,7 @@ export class InitInfo2
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.directory.create(value);;
+                        return this.directory.create$overload1(value);;
     
 }
 
@@ -79,7 +79,7 @@ export class InitInfo2
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.directory.create(value);;
+                        return this.directory.create$overload1(value);;
     
 }
 

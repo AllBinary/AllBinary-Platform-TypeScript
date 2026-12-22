@@ -68,10 +68,10 @@ export class UserEmailEventListenerFactory
             
     public static getInstance(abeClientInformation: AbeClientInformationInterface, userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface, userInterface: UserInterface): UserEmailEventListenerInterface{
 
-    let params: any[] = new Array(1);;
+    let params: any[] = new Array(1).fill(null);;
     
 
-    let classes: Function[] = new Array(1);;
+    let classes: Function[] = new Array(1).fill(null);;
     
 classes[0]= UserInterface;
     
@@ -81,7 +81,7 @@ params[0]= userInterface;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return AbeFactory.getInstance()!.getInstance(abeClientInformation, userEmailEventConfigurationInterface!.getEventListenerClassPath(), classes, params) as UserEmailEventListenerInterface;
+                        return AbeFactory.getInstance$overload1()!.getInstance$overload3(abeClientInformation, userEmailEventConfigurationInterface!.getEventListenerClassPath(), classes, params) as UserEmailEventListenerInterface;
     
 }
 

@@ -51,7 +51,7 @@ export class MathVector
 
     private magnitudeBasicDecimal: BasicDecimal;
 
-    private direction: number;
+    private direction: number= 0;
 
     resultBasicDecimal: BasicDecimal;
 

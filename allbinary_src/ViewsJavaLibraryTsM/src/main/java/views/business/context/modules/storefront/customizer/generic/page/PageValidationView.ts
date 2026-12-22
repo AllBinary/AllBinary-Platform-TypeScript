@@ -108,6 +108,10 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
         import { PageView } from './PageView.js';
 //sameFolderImports - not GWT import - same folder const PageView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class PageValidationView extends PageView implements ValidationComponentInterface {
         
 
@@ -134,7 +138,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -228,7 +232,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "insert()");
     let title: string = specifiedTransformInfoInterface!.getName()!.substring(this.getTransformInfoInterface()!.getStoreName()!.length)!;;
     
 
-                        if(title.compareTo("index") == 0)
+                        if(jr$scmp(title, "index") == 0)
                         
                                     {
                                     hashMap!.put(TitleData.getInstance()!.TEXT, this.getTransformInfoInterface()!.getStoreName() +" - Home Page");
@@ -246,7 +250,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "insert()");
     let pageValidation: PageValidation = new PageValidation(hashMap);;
     
 
-                        if(pageValidation!.isValid() == false)
+                        if(jr$bool(pageValidation!.isValid()) == false)
                         
                                     {
                                     isValid= false;
@@ -255,11 +259,11 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "insert()");
                                     }
                                 
 
-                        if(isValid == true)
+                        if(jr$bool(isValid) == true)
                         
                                     {
                                     
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 document.appendChild(pageValidation!.toXmlNode(document));
     
@@ -371,7 +375,7 @@ CustomizerUtil.getInstance()!.write(specifiedTransformInfoInterface, documentStr
     let title: string = specifiedTransformInfoInterface!.getName()!.substring(this.getTransformInfoInterface()!.getStoreName()!.length)!;;
     
 
-                        if(title.compareTo("index") == 0)
+                        if(jr$scmp(title, "index") == 0)
                         
                                     {
                                     hashMap!.put(TitleData.getInstance()!.TEXT, this.getTransformInfoInterface()!.getStoreName() +" - Home Page");
@@ -389,7 +393,7 @@ CustomizerUtil.getInstance()!.write(specifiedTransformInfoInterface, documentStr
     let pageValidation: PageValidation = new PageValidation(hashMap);;
     
 
-                        if(pageValidation!.isValid() == false)
+                        if(jr$bool(pageValidation!.isValid()) == false)
                         
                                     {
                                     stringBuffer!.append("TransformInfo Name for PageValidation:" +specifiedTransformInfoInterface!.getName());

@@ -106,15 +106,8 @@ this.transformInfoInterface= transformInfoInterface;
     
 }
 
-getRootInstance(...args: any[]): any {
-   
-   
-    if (args.length === 0) return this.getRootInstance$overload1();
-   
-    if (args.length === 1) return this.getRootInstance$overload2(args[0]);
-   
-   throw new TypeError('No matching overload: getRootInstance'); }
-  
+
+ 
     public getRootInstance$overload1(): CategoryInterface{
 
  try { 
@@ -153,6 +146,7 @@ getRootInstance(...args: any[]): any {
 }
 
 
+ 
     public getRootInstance$overload2(categoryPath: AbPath): CategoryInterface{
 
  try { 

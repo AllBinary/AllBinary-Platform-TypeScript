@@ -216,7 +216,7 @@ default: {
 
     public createAllBinaryTiledLayerArray(geographicMapInterfaceArray: BasicGeographicMap[]): Layer[]{
 
-    let tiledLayerArray: Layer[] = new Array(geographicMapInterfaceArray!.length);;
+    let tiledLayerArray: Layer[] = new Array(geographicMapInterfaceArray!.length).fill(null);;
     
 
 

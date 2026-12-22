@@ -284,7 +284,7 @@ packageIndex= packageIndex +1 | 0;
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
                         
                                     {
-                                    this.logUtil!.putF("\nValue: " +this.value, this, "getValue()");
+                                    this.logUtil!.putF("\nValue: " +(this.value ?? null), this, "getValue()");
     
 
                                     }

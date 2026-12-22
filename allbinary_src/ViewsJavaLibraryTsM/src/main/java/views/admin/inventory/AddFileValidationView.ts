@@ -121,6 +121,10 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         import { InventoryItemView } from './InventoryItemView.js';
 //sameFolderImports - not GWT import - same folder const InventoryItemView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class AddFileValidationView extends InventoryItemView implements ValidationComponentInterface {
         
 
@@ -155,7 +159,7 @@ isValid(...args: any[]): any {
     let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
     
 
-                        if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(AddFileValidationView.NEXTSTEP) != 0))
+                        if(StringValidationUtil.getInstance()!.isEmpty(command) || (jr$scmp(command, AddFileValidationView.ADDPRODUCT) != 0 && jr$scmp(command, AddFileValidationView.NEXTSTEP) != 0))
                         
                                     {
                                     
@@ -195,7 +199,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
     let basicItemValidation: BasicItemValidation = new BasicItemValidation(this.itemInterface);;
     
 
-                        if(basicItemValidation!.isValid() == false)
+                        if(jr$bool(basicItemValidation!.isValid()) == false)
                         
                                     {
                                     
@@ -289,10 +293,10 @@ this.itemInterface!.setCategory(storeFrontInterface!.getCategoryPath() +this.ite
 
     let size: number = fileItem!.getSize()!;;
     
-HttpFileUploadUtil.log(fileItem);
+HttpFileUploadUtil.log$overload2(fileItem);
     
 
-                        if(this.isValid(fileName, size) == false)
+                        if(jr$bool(this.isValid$overload2(fileName, size)) == false)
                         
                                     {
                                     
@@ -377,7 +381,7 @@ validationInfo(...args: any[]): any {
     let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
     
 
-                        if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(AddFileValidationView.NEXTSTEP) != 0))
+                        if(StringValidationUtil.getInstance()!.isEmpty(command) || (jr$scmp(command, AddFileValidationView.ADDPRODUCT) != 0 && jr$scmp(command, AddFileValidationView.NEXTSTEP) != 0))
                         
                                     {
                                     
@@ -393,7 +397,7 @@ validationInfo(...args: any[]): any {
     let basicItemValidation: BasicItemValidation = new BasicItemValidation(this.itemInterface);;
     
 
-                        if(basicItemValidation!.isValid() == false)
+                        if(jr$bool(basicItemValidation!.isValid()) == false)
                         
                                     {
                                     stringBuffer!.append(basicItemValidation!.validationInfo());
@@ -483,7 +487,7 @@ stringBuffer!.append(" does not exist.<br />");
 
     let size: number = fileItem!.getSize()!;;
     
-this.validationInfo(stringBuffer, fileName, fileItemFieldName, size);
+this.validationInfo$overload2(stringBuffer, fileName, fileItemFieldName, size);
     
 
                                     }
@@ -660,7 +664,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
                         
                                     {
                                     
-                        if(fileItemFieldName!.compareTo(this.basicItemData!.IMAGE) == 0)
+                        if(jr$scmp(fileItemFieldName, this.basicItemData!.IMAGE) == 0)
                         
                                     {
                                     

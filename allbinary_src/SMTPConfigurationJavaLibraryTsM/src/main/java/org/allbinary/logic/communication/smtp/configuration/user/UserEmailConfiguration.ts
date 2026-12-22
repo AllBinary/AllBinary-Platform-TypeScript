@@ -78,18 +78,18 @@ export class UserEmailConfiguration
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$UserEmailConfiguration$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$UserEmailConfiguration$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$UserEmailConfiguration$0(): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
@@ -104,7 +104,7 @@ this.setUserEmailEventsConfigurationInterface(new UserEmailEventsConfiguration()
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$UserEmailConfiguration$1(hashMap: HashMap<any, any>): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         

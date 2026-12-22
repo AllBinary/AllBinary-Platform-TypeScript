@@ -68,28 +68,30 @@ export class CategoryHierarchy
 
     private parentCategoryInterface: CategoryInterface;
 
-    private level: number;
+    private level: number= 0;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 2) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 3 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) && typeof args[2] === 'number' ? 1 : args.length === 3 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) && args[2] instanceof HashMap ? 2 : args.length === 3 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) && typeof args[2] === 'number' ? 1 : args.length === 3 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) && (args[2] == null || args[2] instanceof HashMap) ? 2 : args.length === 3 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0], args[1]);
-            
-        }
-        else if(args.length === 3 && args[0] instanceof CategoryInterface && args[1] instanceof CategoryInterface && typeof args[2] === 'number') {
-            
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$CategoryHierarchy$0(args[0], args[1]);
             
         }
-        else if(args.length === 3) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$CategoryHierarchy$1(args[0], args[1], args[2]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$CategoryHierarchy$2(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface): void {
+    private constructor$CategoryHierarchy$0(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface): void {
         this.level= 0;
     
 this.setRoot(rootCategoryInterface);
@@ -99,7 +101,7 @@ this.setParent(parentCategoryInterface);
 
     }
     
-    private constructor$1(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: number): void {
+    private constructor$CategoryHierarchy$1(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: number): void {
         this.level= level;
     
 this.setRoot(rootCategoryInterface);
@@ -109,11 +111,11 @@ this.setParent(parentCategoryInterface);
 
     }
     
-    private constructor$2(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
+    private constructor$CategoryHierarchy$2(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
         
     let levelString: string = StringUtil.getInstance()!.getNonNull(categoryPropertiesHashMap!.get(CategoryData.getInstance()!.LEVEL) as string)!;;
     
-this.level= jr$int(Integer.valueOf(levelString));
+this.level= jr$int(new Integer(levelString));
     
 this.setRoot(rootCategoryInterface);
     

@@ -100,7 +100,7 @@ mouseMove(...args: any[]): any {
    throw new TypeError('No matching overload: mouseMove'); }
   
     public mouseMove$overload1(point: Point){
-this.mouseMove(point.x, point.y);
+this.mouseMove$overload2(point.x, point.y);
     
 this.logUtil!.putF("Moved Mouse To: x: " +point.x +" y: " +point.y, this, "moveMouse");
     
@@ -121,7 +121,7 @@ mouseMoveToTarget(...args: any[]): any {
 
     let point: Point = PointHelper.getCenterPoint(rectangle)!;;
     
-this.mouseMove((point.x +jr$int(x) | 0), (point.y +jr$int(y) | 0));
+this.mouseMove$overload2((point.x +jr$int(x) | 0), (point.y +jr$int(y) | 0));
     
 this.logUtil!.putF("Moved Mouse To: x: " +point.x +" y: " +point.y +" in the middle of: " +rectangle, this, "moveMouseToTarget");
     
@@ -131,7 +131,7 @@ this.logUtil!.putF("Moved Mouse To: x: " +point.x +" y: " +point.y +" in the mid
                 //@Throws(Exception.constructor)
             
     public mouseMoveToTarget$overload2(rectangle: Rectangle){
-this.mouseMoveToTarget(rectangle, 0, 0);
+this.mouseMoveToTarget$overload1(rectangle, 0, 0);
     
 }
 

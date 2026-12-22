@@ -60,7 +60,7 @@ export class AngleIncrementInfoFactory
 }
 
 
-    private readonly angleIncrementInfo: AngleIncrementInfo[] = new Array(AngleFactory.getInstance()!.TOTAL_ANGLE);
+    private readonly angleIncrementInfo: AngleIncrementInfo[] = new Array(AngleFactory.getInstance()!.TOTAL_ANGLE).fill(null);
 
     public getAt(angleIncrement: number): AngleIncrementInfo{
 

@@ -117,6 +117,10 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         import { InventoryItemView } from './InventoryItemView.js';
 //sameFolderImports - not GWT import - same folder const InventoryItemView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class UpdateFileValidationView extends InventoryItemView implements ValidationComponentInterface {
         
 
@@ -149,7 +153,7 @@ isValid(...args: any[]): any {
 
                         if(command == 
                                     null
-                                 || command.compareTo(UpdateFileValidationView.UPDATEPRODUCT) != 0)
+                                 || jr$scmp(command, UpdateFileValidationView.UPDATEPRODUCT) != 0)
                         
                                     {
                                     
@@ -171,7 +175,7 @@ isValid(...args: any[]): any {
                                     }
                                 
 
-                        if(new BasicItemValidation(this.itemInterface).isValid() == false)
+                        if(jr$bool(new BasicItemValidation(this.itemInterface).isValid()) == false)
                         
                                     {
                                     
@@ -266,10 +270,10 @@ stringBuffer!.append(this.itemInterface!.getCategory());
 
     let fileName: string = fileItem!.getName()!;;
     
-HttpFileUploadUtil.log(fileItem);
+HttpFileUploadUtil.log$overload2(fileItem);
     
 
-                        if(this.isValid(fileName, size) == false)
+                        if(jr$bool(this.isValid$overload2(fileName, size)) == false)
                         
                                     {
                                     
@@ -357,7 +361,7 @@ validationInfo(...args: any[]): any {
 
                         if(command == 
                                     null
-                                 || command.compareTo(UpdateFileValidationView.UPDATEPRODUCT) != 0)
+                                 || jr$scmp(command, UpdateFileValidationView.UPDATEPRODUCT) != 0)
                         
                                     {
                                     
@@ -435,7 +439,7 @@ stringBuffer!.append(new BasicItemValidation(this.itemInterface).validationInfo(
 
     let fileItemFieldName: string = fileItem!.getFieldName()!;;
     
-this.validationInfo(stringBuffer, fileName, fileItemFieldName, size);
+this.validationInfo$overload2(stringBuffer, fileName, fileItemFieldName, size);
     
 
                                     }
@@ -532,7 +536,7 @@ this.processImageFiles();
                         
                                     {
                                     
-                        if(fileItemFieldName!.compareTo(this.basicItemData!.IMAGE) == 0)
+                        if(jr$scmp(fileItemFieldName, this.basicItemData!.IMAGE) == 0)
                         
                                     {
                                     

@@ -161,7 +161,7 @@ this.viewName= requestHashMap!.get(TransformInfoData.getInstance()!.NAME) as str
                                     }
                                 
 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(StringValidationUtil.getInstance()!.isEmpty(this.viewName))
@@ -223,7 +223,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.commonStrings!.IS_VALID)
                                     }
                                 
 
-    let componentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(this.abeClientInformation, transformInfoName, this.getTransformInfoInterface())!;;
+    let componentInterface: TransformInterface = TransformFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, transformInfoName, this.getTransformInfoInterface())!;;
     
 
     let templateViewObjectConfig: InsertTemplateCustomizerTransformInfoObjectConfig = new InsertTemplateCustomizerTransformInfoObjectConfig(componentInterface!.getTransformInfoInterface(), componentInterface!.getTransformInfoInterface()!.getObjectConfigInterface()!.toXmlDoc());;

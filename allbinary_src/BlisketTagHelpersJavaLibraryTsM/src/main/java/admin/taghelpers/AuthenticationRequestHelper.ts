@@ -112,7 +112,9 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 //sameFolderImports - not GWT import - same folder const TagHelper
 
 function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class AuthenticationRequestHelper extends TagHelper {
         
@@ -126,20 +128,22 @@ export class AuthenticationRequestHelper extends TagHelper {
     private request: HttpServletRequest;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 2 && args[0] instanceof HashMap && args[1] instanceof PageContext) {
+        
+        const index: number = args.length === 2 && args[0] instanceof HashMap && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) ? 0 : args.length === 2 && args[0] instanceof HashMap && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) ? 1 : args.length === 2 && (args[0] == null || args[0] instanceof HashMap) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) ? 0 : args.length === 2 && (args[0] == null || args[0] instanceof HashMap) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) ? 1 : args.length === 2 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0], args[1]);
+            this.constructor$AuthenticationRequestHelper$0(args[0], args[1]);
             
         }
-        else if(args.length === 2) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0], args[1]);
+            this.constructor$AuthenticationRequestHelper$1(args[0], args[1]);
             
         }
         
     }
     
-    private constructor$0(hashMap: HashMap<any, any>, pageContext: PageContext): void {
+    private constructor$AuthenticationRequestHelper$0(hashMap: HashMap<any, any>, pageContext: PageContext): void {
         this.weblisketSession= new WeblisketSession(hashMap, pageContext);
     
 this.request= pageContext!.getRequest() as HttpServletRequest;
@@ -147,7 +151,7 @@ this.request= pageContext!.getRequest() as HttpServletRequest;
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>, httpServletRequest: HttpServletRequest): void {
+    private constructor$AuthenticationRequestHelper$1(hashMap: HashMap<any, any>, httpServletRequest: HttpServletRequest): void {
         this.weblisketSession= new WeblisketSession(hashMap, httpServletRequest);
     
 this.request= httpServletRequest;
@@ -230,13 +234,13 @@ this.request= httpServletRequest;
     let userInterface: UserInterface = userEntityInterface!.getUser(userName)!;;
     
 
-                        if(userInterface!.getMainEmail()!.compareTo(email) != 0)
+                        if(jr$scmp(userInterface!.getMainEmail(), email) != 0)
                         
                                     {
                                     
                         if(userInterface!.getSecondaryEmail() != 
                                     null
-                                 && userInterface!.getSecondaryEmail()!.compareTo(email) != 0)
+                                 && jr$scmp(userInterface!.getSecondaryEmail(), email) != 0)
                         
                                     {
                                     
@@ -363,7 +367,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
                                     }
                                 
 
-                        if(newPassword!.compareTo(newReenteredPassword) != 0)
+                        if(jr$scmp(newPassword, newReenteredPassword) != 0)
                         
                                     {
                                     
@@ -397,7 +401,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
     let login: string = userEntityInterface!.login(userName, passwordString)!;;
     
 
-                        if(login.compareTo(GLOBALS2.LOGINSUCCESS) == 0)
+                        if(jr$scmp(login, GLOBALS2.LOGINSUCCESS) == 0)
                         
                                     {
                                     
@@ -518,7 +522,7 @@ new NewPasswordEmail(this.abeClientInformation, userInterface, newPassword).proc
     let nextRole: BasicUserRole = basicUserRoleArray[index]! as BasicUserRole;;
     
 
-                        if((userInterface!.getRole()!.getBasicUserRole() === nextRole))
+                        if(jr$eq(userInterface!.getRole()!.getBasicUserRole(), nextRole))
                         
                                     {
                                     userInterface!.validateSession(this.weblisketSession as WeblisketSessionInterface);

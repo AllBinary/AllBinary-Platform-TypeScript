@@ -116,15 +116,15 @@ this.lineJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.lineJButton!.setText(LinesGraphicItem.getStaticName());
     
-this.lineJButton!.addMouseListener(new class extends MouseAdapter
+this.lineJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mouseClicked(evt: MouseEvent){
-lineJButtonMouseClicked(evt);
+outer$ToolJPanel!.lineJButtonMouseClicked(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.lineJButton);
     
@@ -132,15 +132,15 @@ this.rectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.rectJButton!.setText("Rect");
     
-this.rectJButton!.addMouseListener(new class extends MouseAdapter
+this.rectJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mouseClicked(evt: MouseEvent){
-rectJButtonMouseClicked(evt);
+outer$ToolJPanel!.rectJButtonMouseClicked(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.rectJButton);
     
@@ -148,15 +148,15 @@ this.arcJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.arcJButton!.setText("Arc");
     
-this.arcJButton!.addMouseListener(new class extends MouseAdapter
+this.arcJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-arcJButtonMousePressed(evt);
+outer$ToolJPanel!.arcJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.arcJButton);
     
@@ -164,15 +164,15 @@ this.stringJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.stringJButton!.setText("String");
     
-this.stringJButton!.addMouseListener(new class extends MouseAdapter
+this.stringJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-stringJButtonMousePressed(evt);
+outer$ToolJPanel!.stringJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.stringJButton);
     
@@ -180,15 +180,15 @@ this.charJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.charJButton!.setText("Char");
     
-this.charJButton!.addMouseListener(new class extends MouseAdapter
+this.charJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-charJButtonMousePressed(evt);
+outer$ToolJPanel!.charJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.charJButton);
     
@@ -196,15 +196,15 @@ this.roundRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.roundRectJButton!.setText("Round Rect");
     
-this.roundRectJButton!.addMouseListener(new class extends MouseAdapter
+this.roundRectJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-roundRectJButtonMousePressed(evt);
+outer$ToolJPanel!.roundRectJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.roundRectJButton);
     
@@ -212,15 +212,15 @@ this.imageJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.imageJButton!.setText("Image");
     
-this.imageJButton!.addMouseListener(new class extends MouseAdapter
+this.imageJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-imageJButtonMousePressed(evt);
+outer$ToolJPanel!.imageJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.imageJButton);
     
@@ -228,15 +228,15 @@ this.fillArcJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.fillArcJButton!.setText("Fill Arc");
     
-this.fillArcJButton!.addMouseListener(new class extends MouseAdapter
+this.fillArcJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-fillArcJButtonMousePressed(evt);
+outer$ToolJPanel!.fillArcJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.fillArcJButton);
     
@@ -244,15 +244,15 @@ this.fillRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.fillRectJButton!.setText("Fill Rect");
     
-this.fillRectJButton!.addMouseListener(new class extends MouseAdapter
+this.fillRectJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-fillRectJButtonMousePressed(evt);
+outer$ToolJPanel!.fillRectJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.fillRectJButton);
     
@@ -260,15 +260,15 @@ this.fillRoundRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.fillRoundRectJButton!.setText("Fill Rnd Rect");
     
-this.fillRoundRectJButton!.addMouseListener(new class extends MouseAdapter
+this.fillRoundRectJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-fillRoundRectJButtonMousePressed(evt);
+outer$ToolJPanel!.fillRoundRectJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.fillRoundRectJButton);
     
@@ -276,15 +276,15 @@ this.dottedLineJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedLineJButton!.setText("Dot Line");
     
-this.dottedLineJButton!.addMouseListener(new class extends MouseAdapter
+this.dottedLineJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-dottedLineJButtonMousePressed(evt);
+outer$ToolJPanel!.dottedLineJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.dottedLineJButton);
     
@@ -292,15 +292,15 @@ this.dottedRectButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedRectButton!.setText("Dot Rect");
     
-this.dottedRectButton!.addMouseListener(new class extends MouseAdapter
+this.dottedRectButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-dottedRectButtonMousePressed(evt);
+outer$ToolJPanel!.dottedRectButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.dottedRectButton);
     
@@ -308,15 +308,15 @@ this.dottedArcJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedArcJButton!.setText("Dot Arc");
     
-this.dottedArcJButton!.addMouseListener(new class extends MouseAdapter
+this.dottedArcJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-dottedArcJButtonMousePressed(evt);
+outer$ToolJPanel!.dottedArcJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.dottedArcJButton);
     
@@ -324,15 +324,15 @@ this.dottedFillRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedFillRectJButton!.setText("Dot Fill Rect");
     
-this.dottedFillRectJButton!.addMouseListener(new class extends MouseAdapter
+this.dottedFillRectJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-dottedFillRectJButtonMousePressed(evt);
+outer$ToolJPanel!.dottedFillRectJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.dottedFillRectJButton);
     
@@ -340,15 +340,15 @@ this.dottedFillArcJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedFillArcJButton!.setText("Dot Fill Arc");
     
-this.dottedFillArcJButton!.addMouseListener(new class extends MouseAdapter
+this.dottedFillArcJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-dottedFillArcJButtonMousePressed(evt);
+outer$ToolJPanel!.dottedFillArcJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.dottedFillArcJButton);
     
@@ -356,15 +356,15 @@ this.dottedFillRountRectJButton!.setFont(new Font("Dialog", 0, 10));
     
 this.dottedFillRountRectJButton!.setText("Dot Fill Rnd Rect");
     
-this.dottedFillRountRectJButton!.addMouseListener(new class extends MouseAdapter
+this.dottedFillRountRectJButton!.addMouseListener(((outer$ToolJPanel: any) => new class extends MouseAdapter
                                 {
                                 
     public mousePressed(evt: MouseEvent){
-dottedFillRountRectJButtonMousePressed(evt);
+outer$ToolJPanel!.dottedFillRountRectJButtonMousePressed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.dottedFillRountRectJButton);
     

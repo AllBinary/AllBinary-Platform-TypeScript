@@ -57,6 +57,8 @@ import { AbFilePath } from './AbFilePath.js';
 //sameFolderImports - not GWT import - same folder const AbFilePath
 import { AbPath } from './AbPath.js';
 //sameFolderImports - not GWT import - same folder const AbPath
+
+function jr$srep(a: any, b: any, c: any): string { const d = String(b); const e = String(c); return d === '' ? e + a.split('').join(e) + (a === '' ? '' : e) : a.split(d).join(e); }
 //Used to correct user input for paths
 export class PathUtil
             extends Object
@@ -315,7 +317,7 @@ private constructor (){
                         if(path.indexOf("\\") >= 0)
                         
                                     {
-                                    path= path.replace('\\', this.abPathData!.SEPARATORCHAR);
+                                    path= jr$srep(path, '\\', this.abPathData!.SEPARATORCHAR);
     
 
                                     }

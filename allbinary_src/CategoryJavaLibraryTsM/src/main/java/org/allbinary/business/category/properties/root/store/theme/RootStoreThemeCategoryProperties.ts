@@ -88,37 +88,39 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
         
 
     public constructor(...args: any[]) {
-        if(args.length === 1) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof AbPath ? 1 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) ? 2 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof HashMap ? 3 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof AbPath) ? 1 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) ? 2 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof HashMap) ? 3 : args.length === 2 ? 1 : -1;
+    if(index === 0) {
             const transformInfoInterface = args[0];
             super(transformInfoInterface);
-            this.constructor$0(transformInfoInterface);
+            this.constructor$RootStoreThemeCategoryProperties$0(transformInfoInterface);
             
         }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof AbPath) {
+        else if(index === 1) {
             const transformInfoInterface = args[0];
             const abPath = args[1];
             super(transformInfoInterface, abPath);
-            this.constructor$1(transformInfoInterface, abPath);
+            this.constructor$RootStoreThemeCategoryProperties$1(transformInfoInterface, abPath);
             
         }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof Node) {
+        else if(index === 2) {
             const transformInfoInterface = args[0];
             const node = args[1];
             super(transformInfoInterface, node);
-            this.constructor$2(transformInfoInterface, node);
+            this.constructor$RootStoreThemeCategoryProperties$2(transformInfoInterface, node);
             
         }
-        else if(args.length === 2) {
+        else if(index === 3) {
             const transformInfoInterface = args[0];
             const categoryPropertiesHashMap = args[1];
             super(transformInfoInterface, categoryPropertiesHashMap);
-            this.constructor$3(transformInfoInterface, categoryPropertiesHashMap);
+            this.constructor$RootStoreThemeCategoryProperties$3(transformInfoInterface, categoryPropertiesHashMap);
             
         }
         
     }
     
-    private constructor$0(transformInfoInterface: TransformInfoInterface): void {
+    private constructor$RootStoreThemeCategoryProperties$0(transformInfoInterface: TransformInfoInterface): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -126,7 +128,7 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
 
     }
     
-    private constructor$1(transformInfoInterface: TransformInfoInterface, abPath: AbPath): void {
+    private constructor$RootStoreThemeCategoryProperties$1(transformInfoInterface: TransformInfoInterface, abPath: AbPath): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -134,7 +136,7 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
 
     }
     
-    private constructor$2(transformInfoInterface: TransformInfoInterface, node: Node): void {
+    private constructor$RootStoreThemeCategoryProperties$2(transformInfoInterface: TransformInfoInterface, node: Node): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -142,7 +144,7 @@ export class RootStoreThemeCategoryProperties extends RootStoreCategoryPropertie
 
     }
     
-    private constructor$3(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
+    private constructor$RootStoreThemeCategoryProperties$3(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
         
 
                             //For kotlin this is before the body of the constructor.

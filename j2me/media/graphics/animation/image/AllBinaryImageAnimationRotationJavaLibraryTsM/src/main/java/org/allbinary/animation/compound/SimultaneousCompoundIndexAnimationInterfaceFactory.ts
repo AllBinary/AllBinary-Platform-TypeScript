@@ -89,7 +89,7 @@ this.animationBehaviorFactory= animationBehaviorFactory;
                 ;;
     
 
-    let animationInterfaceArray: IndexedAnimation[] = new Array(size);;
+    let animationInterfaceArray: IndexedAnimation[] = new Array(size).fill(null);;
     
 
 

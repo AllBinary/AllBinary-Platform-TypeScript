@@ -110,7 +110,7 @@ this.update(this.NONE, this.NONE);
                 ;;
     
 
-    let keyInfo: string[] = new Array(size);;
+    let keyInfo: string[] = new Array(size).fill(null);;
     
 
     let gameInputMapping: GameInputMapping;;

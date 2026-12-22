@@ -85,6 +85,9 @@ import { LogConfigTypes } from '../../../../../../../../../org/allbinary/logic/c
         import { TitleBodyCustomizerView } from './TitleBodyCustomizerView.js';
 //sameFolderImports - not GWT import - same folder const TitleBodyCustomizerView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class InsertTitleBodyValidationView extends TitleBodyCustomizerView implements ValidationComponentInterface {
         
 
@@ -131,7 +134,7 @@ this.titleBody= new TitleBodyValidation(requestHashMap);
     let isValid: Boolean = this.titleBody!.isValid()!;;
     
 
-                        if(isValid == true)
+                        if(jr$bool(isValid) == true)
                         
                                     {
                                     CustomizerUtil.getInstance()!.insert(this.getTransformInfoInterface(), this.titleBody as DomNodeInterface);
@@ -240,7 +243,7 @@ stringBuffer!.append(this.titleBody!.validationInfo());
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return StoreCustomizerComponentUtil.getInstance()!.generate(this.abeClientInformation, this.getTransformInfoInterface());;
+                        return StoreCustomizerComponentUtil.getInstance()!.generate$overload1(this.abeClientInformation, this.getTransformInfoInterface());;
     
  }
  catch (caught: any) {

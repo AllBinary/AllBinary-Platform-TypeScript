@@ -55,6 +55,8 @@ import { WindowsHardware } from '../../../../../org/allbinary/logic/system/hardw
         import { HardwareInterface } from './HardwareInterface.js';
 //sameFolderImports - not GWT import - same folder const HardwareInterface
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class HardwareFactory
             extends Object
          {
@@ -88,7 +90,7 @@ static getInstance(...args: any[]): any {
     let operatingSystems: OperatingSystems = OperatingSystems.getInstance()!;;
     
 
-                        if(os.getName()!.compareTo(operatingSystems!.LINUX) == 0)
+                        if(jr$scmp(os.getName(), operatingSystems!.LINUX) == 0)
                         
                                     {
                                     

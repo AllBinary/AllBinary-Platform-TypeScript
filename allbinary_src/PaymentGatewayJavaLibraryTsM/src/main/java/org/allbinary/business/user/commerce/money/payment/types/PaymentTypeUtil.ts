@@ -119,6 +119,8 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
         import { PaymentType } from './PaymentType.js';
 //sameFolderImports - not GWT import - same folder const PaymentType
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class PaymentTypeUtil
             extends Object
          {
@@ -221,7 +223,7 @@ this.paymentTypeVector!.add(paymentType);
     let paymentType: PaymentType = this.paymentTypeVector!.get(i) as PaymentType;;
     
 
-                        if(paymentType!.getBasicPaymentType()!.getName()!.compareTo(paymentTypeString) == 0)
+                        if(jr$scmp(paymentType!.getBasicPaymentType()!.getName(), paymentTypeString) == 0)
                         
                                     {
                                     
@@ -279,7 +281,7 @@ stringBuffer!.append(this.PAYMENTGATEWAYFILEPATHSTRING);
     let data: string = new CryptFileReader(TransformInfoObjectConfigData.getInstance()!.UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance()!.ENCRYPTED_EXTENSION).get(abPath)!;;
     
 
-    let document: Document = DomDocumentHelper.create(data)!;;
+    let document: Document = DomDocumentHelper.create$overload3(data)!;;
     
 
     let nodeList: NodeList = document.getElementsByTagName(PaymentGatewaysData.NAME)!;;
@@ -298,7 +300,7 @@ stringBuffer!.append(this.PAYMENTGATEWAYFILEPATHSTRING);
     let defaultPaymentGatewayNode: Node = DomSearchHelper.getNode(EntryData.getInstance()!.DEFAULT, node.getChildNodes())!;;
     
 
-    let defaultPaymentGatewayNodeValue: string = DomNodeHelper.getTextNodeValue(defaultPaymentGatewayNode)!;;
+    let defaultPaymentGatewayNodeValue: string = DomNodeHelper.getTextNodeValue$overload1(defaultPaymentGatewayNode)!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.PAYMENT))

@@ -100,7 +100,7 @@ view(...args: any[]): any {
             
     view$overload1(group: string): string{
 
-    let result: string = TransformsGeneratorUtil.getInstance()!.generateComponentsFromObjectConfig(this.abeClientInformation, this.getTransformInfoInterface(), group)!;;
+    let result: string = TransformsGeneratorUtil.getInstance()!.generateComponentsFromObjectConfig$overload1(this.abeClientInformation, this.getTransformInfoInterface(), group)!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.JSPEXTRAOUTPUT))
@@ -136,7 +136,7 @@ view(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.view(TransformInfosData.getInstance()!.ALL);;
+                        return this.view$overload1(TransformInfosData.getInstance()!.ALL);;
     
  }
  catch (caught: any) {

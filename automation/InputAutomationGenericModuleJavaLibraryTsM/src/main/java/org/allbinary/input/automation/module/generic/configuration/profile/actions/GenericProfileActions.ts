@@ -108,6 +108,8 @@ import { GenericProfileActionData } from './GenericProfileActionData.js';
 import { GenericProfileAction } from './GenericProfileAction.js';
 //sameFolderImports - not GWT import - same folder const GenericProfileAction
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class GenericProfileActions
             extends Object
          implements DomNodeInterface, DomDocumentMappingInterface {
@@ -128,25 +130,27 @@ export class GenericProfileActions
     private hashMap: HashMap<any, any>;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 2) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 3 && args[0] instanceof GenericProfileActionsJPanel && args[1] instanceof AbPath && typeof args[2] === 'string' ? 1 : args.length === 3 && args[0] instanceof GenericProfileActionsJPanel && args[1] instanceof FileInputStream && typeof args[2] === 'string' ? 2 : args.length === 3 && (args[0] == null || args[0] instanceof GenericProfileActionsJPanel) && (args[1] == null || args[1] instanceof AbPath) && (args[2] == null || typeof args[2] === 'string') ? 1 : args.length === 3 && (args[0] == null || args[0] instanceof GenericProfileActionsJPanel) && (args[1] == null || args[1] instanceof FileInputStream) && (args[2] == null || typeof args[2] === 'string') ? 2 : args.length === 3 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0], args[1]);
-            
-        }
-        else if(args.length === 3 && args[0] instanceof GenericProfileActionsJPanel && args[1] instanceof AbPath && typeof args[2] === 'string') {
-            
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$GenericProfileActions$0(args[0], args[1]);
             
         }
-        else if(args.length === 3) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$GenericProfileActions$1(args[0], args[1], args[2]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$GenericProfileActions$2(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string): void {
+    private constructor$GenericProfileActions$0(genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string): void {
         this.setName(name);
     
 this.init(genericProfileActionsJPanel);
@@ -156,7 +160,7 @@ this.load();
 
     }
     
-    private constructor$1(genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string): void {
+    private constructor$GenericProfileActions$1(genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string): void {
         this.setName(name);
     
 this.init(genericProfileActionsJPanel);
@@ -166,7 +170,7 @@ this.load();
 
     }
     
-    private constructor$2(genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string): void {
+    private constructor$GenericProfileActions$2(genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string): void {
         this.setName(name);
     
 this.init(genericProfileActionsJPanel);
@@ -252,13 +256,13 @@ this.fileInit(idFile);
     let length: number = fileInputStream!.read(bytes)!;;
     
 
-    let data: string = String.fromCharCode(...bytes);;
+    let data: string = jr$bstr(bytes)!;;
     
 
     let endIndex: number = data.lastIndexOf('>')!;;
     
 
-    let document: Document = DomDocumentHelper.create(data.substring(0, (endIndex +1 | 0)))!;;
+    let document: Document = DomDocumentHelper.create$overload3(data.substring(0, (endIndex +1 | 0)))!;;
     
 
     let nameNodeList: NodeList = document.getElementsByTagName(GenericProfileActionsData.NAME)!;;
@@ -462,7 +466,7 @@ node.appendChild(nextGenericProfileAction!.toXmlNode(document));
             
     public toXmlDoc(): Document{
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 
     let node: Node = this.toXmlNode(document)!;;

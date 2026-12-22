@@ -79,15 +79,15 @@ export class CaptionIndexedAnimation extends IndexedAnimation {
 
     private movieIndexedAnimationInterface: IndexedAnimation;
 
-    private captionDx: number;
+    private captionDx: number= 0;
 
-    private captionDy: number;
+    private captionDy: number= 0;
 
-    private dx: number;
+    private dx: number= 0;
 
-    private dy: number;
+    private dy: number= 0;
 
-    private time: number;
+    private time: number= 0;
 
     private END_EVENT: AllBinaryEventObject;
 

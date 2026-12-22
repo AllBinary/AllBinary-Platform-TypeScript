@@ -150,9 +150,9 @@ export class CollidableDestroyableDamageableLayer extends CollidableCompositeLay
 
     private readyForExplosion: boolean= false;
 
-    private initWidth: number;
+    private initWidth: number= 0;
 
-    private initHeight: number;
+    private initHeight: number= 0;
 
     private initX: number= 0;
 

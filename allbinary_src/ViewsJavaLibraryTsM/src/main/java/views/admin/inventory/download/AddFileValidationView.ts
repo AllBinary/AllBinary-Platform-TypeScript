@@ -127,6 +127,10 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
         import { DownloadableInventoryItemView } from './DownloadableInventoryItemView.js';
 //sameFolderImports - not GWT import - same folder const DownloadableInventoryItemView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class AddFileValidationView extends DownloadableInventoryItemView implements ValidationComponentInterface {
         
 
@@ -161,7 +165,7 @@ isValid(...args: any[]): any {
     let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
     
 
-                        if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0))
+                        if(StringValidationUtil.getInstance()!.isEmpty(command) || (jr$scmp(command, AddFileValidationView.ADDPRODUCT) != 0 && jr$scmp(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0))
                         
                                     {
                                     
@@ -231,7 +235,7 @@ this.itemInterface= inventoryEntity!.getItem(this.id);
                                     }
                                 
 
-                        if(new BasicItemValidation(this.itemInterface).isValid() == false)
+                        if(jr$bool(new BasicItemValidation(this.itemInterface).isValid()) == false)
                         
                                     {
                                     
@@ -299,10 +303,10 @@ this.itemInterface= inventoryEntity!.getItem(this.id);
 
     let size: number = fileItem!.getSize()!;;
     
-HttpFileUploadUtil.log(fileItem);
+HttpFileUploadUtil.log$overload2(fileItem);
     
 
-                        if(this.isValid(fileName, size) == false)
+                        if(jr$bool(this.isValid$overload2(fileName, size)) == false)
                         
                                     {
                                     
@@ -347,10 +351,10 @@ this.getRequestHashMap()!.put(DownloadItemData.SIZE, (size).toString());
 
     let size: number = fileItem!.getSize()!;;
     
-HttpFileUploadUtil.log(fileItem);
+HttpFileUploadUtil.log$overload2(fileItem);
     
 
-                        if(this.isValid(fileName, size) == false)
+                        if(jr$bool(this.isValid$overload2(fileName, size)) == false)
                         
                                     {
                                     
@@ -387,10 +391,10 @@ HttpFileUploadUtil.log(fileItem);
 
     let size: number = fileItem!.getSize()!;;
     
-HttpFileUploadUtil.log(fileItem);
+HttpFileUploadUtil.log$overload2(fileItem);
     
 
-                        if(this.isValid(fileName, size) == false)
+                        if(jr$bool(this.isValid$overload2(fileName, size)) == false)
                         
                                     {
                                     
@@ -464,7 +468,7 @@ this.downloadableItem= new DownloadableItem(hashMap);
     let downloadableItemValidation: DownloadableItemValidation = new DownloadableItemValidation(this.downloadableItem);;
     
 
-                        if(downloadableItemValidation!.isValid() == false)
+                        if(jr$bool(downloadableItemValidation!.isValid()) == false)
                         
                                     {
                                     
@@ -555,7 +559,7 @@ validationInfo(...args: any[]): any {
     let command: string = this.getRequestHashMap()!.get(GLOBALS2.ADMINCOMMAND) as string;;
     
 
-                        if(StringValidationUtil.getInstance()!.isEmpty(command) || (command.compareTo(AddFileValidationView.ADDPRODUCT) != 0 && command.compareTo(AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0))
+                        if(StringValidationUtil.getInstance()!.isEmpty(command) || (jr$scmp(command, AddFileValidationView.ADDPRODUCT) != 0 && jr$scmp(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0))
                         
                                     {
                                     
@@ -598,7 +602,7 @@ validationInfo(...args: any[]): any {
     let basicItemValidation: BasicItemValidation = new BasicItemValidation(this.itemInterface);;
     
 
-                        if(basicItemValidation!.isValid() == false)
+                        if(jr$bool(basicItemValidation!.isValid()) == false)
                         
                                     {
                                     stringBuffer!.append(basicItemValidation!.validationInfo());
@@ -657,7 +661,7 @@ stringBuffer!.append("<br />");
 
     let size: number = fileItem!.getSize()!;;
     
-this.validationInfo(stringBuffer, fileName, size);
+this.validationInfo$overload2(stringBuffer, fileName, size);
     
 
                                     }
@@ -686,7 +690,7 @@ stringBuffer!.append("<br/>");
 
     let size: number = fileItem!.getSize()!;;
     
-this.validationInfo(stringBuffer, fileName, size);
+this.validationInfo$overload2(stringBuffer, fileName, size);
     
 
                                     }
@@ -711,7 +715,7 @@ this.validationInfo(stringBuffer, fileName, size);
 
     let size: number = fileItem!.getSize()!;;
     
-this.validationInfo(stringBuffer, fileName, size);
+this.validationInfo$overload2(stringBuffer, fileName, size);
     
 
                                     }
@@ -730,7 +734,7 @@ this.validationInfo(stringBuffer, fileName, size);
     let downloadableItemValidation: DownloadableItemValidation = new DownloadableItemValidation(this.downloadableItem);;
     
 
-                        if(downloadableItemValidation!.isValid() == false)
+                        if(jr$bool(downloadableItemValidation!.isValid()) == false)
                         
                                     {
                                     

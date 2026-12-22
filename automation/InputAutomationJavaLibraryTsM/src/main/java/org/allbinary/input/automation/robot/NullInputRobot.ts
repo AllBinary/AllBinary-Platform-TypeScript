@@ -132,16 +132,9 @@ this.logUtil!.putF("KeyCode: " +jr$btext(keycode, jr$int, null), this, "keyRelea
     
 }
 
-mouseMove(...args: any[]): any {
-   
-   
-    if (args.length === 2) return this.mouseMove$overload1(args[0], args[1]);
-   
-    if (args.length === 1) return this.mouseMove$overload2(args[0]);
-   
-   throw new TypeError('No matching overload: mouseMove'); }
-  
-    public mouseMove$overload1(x: Integer, y: Integer){
+
+ 
+    public mouseMove$overload2(x: Integer, y: Integer){
 this.logUtil!.putF("X: " +jr$btext(x, jr$int, null) +" Y: " +jr$btext(y, jr$int, null), this, "mouseMove");
     
 }
@@ -229,32 +222,27 @@ this.logUtil!.putF("Buttons: " +jr$btext(buttons, jr$int, null), this, "mouseRel
 }
 
 
-    public mouseMove$overload2(point: Point){
-super.mouseMove(point);
-    
-}
-
-mouseMoveToTarget(...args: any[]): any {
-   
-   
-    if (args.length === 1) return this.mouseMoveToTarget$overload1(args[0]);
-   
-    if (args.length === 3) return this.mouseMoveToTarget$overload2(args[0], args[1], args[2]);
-   
-   throw new TypeError('No matching overload: mouseMoveToTarget'); }
-  
-                //@Throws(Exception.constructor)
-            
-    public mouseMoveToTarget$overload1(rectangle: Rectangle){
-super.mouseMoveToTarget(rectangle);
+ 
+    public mouseMove$overload1(point: Point){
+super.mouseMove$overload1(point);
     
 }
 
 
+ 
                 //@Throws(Exception.constructor)
             
-    public mouseMoveToTarget$overload2(rectangle: Rectangle, x: Integer, y: Integer){
-super.mouseMoveToTarget(rectangle, x, y);
+    public mouseMoveToTarget$overload2(rectangle: Rectangle){
+super.mouseMoveToTarget$overload2(rectangle);
+    
+}
+
+
+ 
+                //@Throws(Exception.constructor)
+            
+    public mouseMoveToTarget$overload1(rectangle: Rectangle, x: Integer, y: Integer){
+super.mouseMoveToTarget$overload1(rectangle, x, y);
     
 }
 

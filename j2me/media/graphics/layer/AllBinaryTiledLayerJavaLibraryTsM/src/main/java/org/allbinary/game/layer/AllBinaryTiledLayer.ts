@@ -72,9 +72,9 @@ function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 900
 export class AllBinaryTiledLayer extends Layer implements NamedInterface, PaintableInterface {
         
 
-    private cellWidth: number;
+    private cellWidth: number= 0;
 
-    private cellHeight: number;
+    private cellHeight: number= 0;
 
     private readonly halfWidth: number;
 

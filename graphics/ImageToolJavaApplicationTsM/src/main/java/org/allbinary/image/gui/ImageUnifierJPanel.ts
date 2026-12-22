@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { Integer } from '../../../../java/lang/Integer.js';
@@ -204,7 +206,7 @@ this.setImageProcessorInput(imageProcessorInput);
 
     let bufferedImageArray: BufferedImage[] = imageProcessorInput!.getBufferedImageArray()!;;
     
-this.icon= new Array(bufferedImageArray!.length);
+this.icon= new Array(bufferedImageArray!.length).fill(null);
     
 
     let defaultListModel: DefaultListModel = new DefaultListModel();;
@@ -272,7 +274,7 @@ updateImage(...args: any[]): any {
     let bufferedImageArray: BufferedImage[] = this.getImageProcessorInput()!.getBufferedImageArray()!;;
     
 
-    let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length);;
+    let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length).fill(null);;
     
 
 
@@ -329,7 +331,7 @@ this.fudgeItJButton!.setEnabled(false);
 
                                     }
                                 
-this.updateImage(tempBufferedImageArray);
+this.updateImage$overload2(tempBufferedImageArray);
     
  }
  catch (caught: any) {
@@ -351,7 +353,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "updateImage", e);
     let bufferedImageArray: BufferedImage[] = this.getImageProcessorInput()!.getBufferedImageArray()!;;
     
 
-    let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length);;
+    let tempBufferedImageArray: BufferedImage[] = new Array(bufferedImageArray!.length).fill(null);;
     
 
 
@@ -377,9 +379,9 @@ tempBufferedImageArray[index]= bufferedImage;
     let averageRatio: number = this.imagesRatioUtil!.getAverage(tempBufferedImageArray, totalImages)!;;
     
 
-    let fudgedBufferedImageArray: BufferedImage[] = this.imagesRatioUtil!.fudge(tempBufferedImageArray, totalImages, averageRatio)!;;
+    let fudgedBufferedImageArray: BufferedImage[] = this.imagesRatioUtil!.fudge$overload2(tempBufferedImageArray, totalImages, averageRatio)!;;
     
-this.updateImage(fudgedBufferedImageArray);
+this.updateImage$overload2(fudgedBufferedImageArray);
     
  }
  catch (caught: any) {
@@ -444,7 +446,7 @@ this.imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
                                 
 this.cellRatioJTextField!.setText(cellRatioString);
     
-this.updateImage();
+this.updateImage$overload1();
     
 
                                     }
@@ -510,132 +512,132 @@ this.jScrollPane1!.setViewportView(this.imageJList);
     
 this.jButton1!.setText("Save");
     
-this.jButton1!.addActionListener(new class extends ActionListener
+this.jButton1!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jButton1ActionPerformed(evt);
+outer$ImageUnifierJPanel!.jButton1ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.upJButton!.setText("Up");
     
-this.upJButton!.addActionListener(new class extends ActionListener
+this.upJButton!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-upJButtonActionPerformed(evt);
+outer$ImageUnifierJPanel!.upJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.downJButton!.setText("Down");
     
-this.downJButton!.addActionListener(new class extends ActionListener
+this.downJButton!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-downJButtonActionPerformed(evt);
+outer$ImageUnifierJPanel!.downJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.fudgeItJButton!.setText("Fudge It!");
     
-this.fudgeItJButton!.addActionListener(new class extends ActionListener
+this.fudgeItJButton!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-fudgeItJButtonActionPerformed(evt);
+outer$ImageUnifierJPanel!.fudgeItJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel2!.setText("Columns:");
     
 this.columnsJTextField!.setText(commonPhoneStrings!.TWO);
     
-this.columnsJTextField!.addActionListener(new class extends ActionListener
+this.columnsJTextField!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-columnsJTextFieldActionPerformed(evt);
+outer$ImageUnifierJPanel!.columnsJTextFieldActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
-this.columnsJTextField!.addPropertyChangeListener(new class extends PropertyChangeListener
+this.columnsJTextField!.addPropertyChangeListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public propertyChange(evt: PropertyChangeEvent){
-columnsJTextFieldPropertyChange(evt);
+outer$ImageUnifierJPanel!.columnsJTextFieldPropertyChange(evt);
     
 }
 
-                                }());
+                                }())(this));
     
-this.columnsJTextField!.addKeyListener(new class extends KeyAdapter
+this.columnsJTextField!.addKeyListener(((outer$ImageUnifierJPanel: any) => new class extends KeyAdapter
                                 {
                                 
     public keyPressed(evt: KeyEvent){
-columnsJTextFieldKeyPressed(evt);
+outer$ImageUnifierJPanel!.columnsJTextFieldKeyPressed(evt);
     
 }
 
     public keyTyped(evt: KeyEvent){
-columnsJTextFieldKeyTyped(evt);
+outer$ImageUnifierJPanel!.columnsJTextFieldKeyTyped(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel1!.setText("Rows:");
     
 this.rowsJTextField!.setText(commonPhoneStrings!.TWO);
     
-this.rowsJTextField!.addActionListener(new class extends ActionListener
+this.rowsJTextField!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-rowsJTextFieldActionPerformed(evt);
+outer$ImageUnifierJPanel!.rowsJTextFieldActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel3!.setText("Cell Width:");
     
 this.cellWidthJTextField!.setText("200");
     
-this.cellWidthJTextField!.addActionListener(new class extends ActionListener
+this.cellWidthJTextField!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-cellWidthJTextFieldActionPerformed(evt);
+outer$ImageUnifierJPanel!.cellWidthJTextFieldActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel4!.setText("Cell Height:");
     
 this.cellHeightJTextField!.setText("150");
     
-this.cellHeightJTextField!.addActionListener(new class extends ActionListener
+this.cellHeightJTextField!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-cellHeightJTextFieldActionPerformed(evt);
+outer$ImageUnifierJPanel!.cellHeightJTextFieldActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel5!.setText("Cell Ratio:");
     
@@ -647,27 +649,27 @@ this.avgRatioJTextField!.setEditable(false);
     
 this.jButton2!.setText(this.commonStrings!.UPDATE);
     
-this.jButton2!.addActionListener(new class extends ActionListener
+this.jButton2!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jButton2ActionPerformed(evt);
+outer$ImageUnifierJPanel!.jButton2ActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jButtonOrder!.setText("Order");
     
-this.jButtonOrder!.addActionListener(new class extends ActionListener
+this.jButtonOrder!.addActionListener(((outer$ImageUnifierJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-jButtonOrderActionPerformed(evt);
+outer$ImageUnifierJPanel!.jButtonOrderActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let jPanel1Layout: GroupLayout = new GroupLayout(this.jPanel1);;
@@ -793,7 +795,7 @@ defaultListModel!.insertElementAt(indexedImageIcon, (index +1 | 0));
     
 this.imageJList!.setSelectedIndex((index +1 | 0));
     
-this.updateImage();
+this.updateImage$overload1();
     
 
                                     }
@@ -819,7 +821,7 @@ defaultListModel!.insertElementAt(indexedImageIcon, (index -1 | 0));
     
 this.imageJList!.setSelectedIndex((index -1 | 0));
     
-this.updateImage();
+this.updateImage$overload1();
     
 
                                     }
@@ -857,7 +859,7 @@ defaultListModel!.insertElementAt(indexedImageIcon, (last -index | 0));
                                     {
                                     this.imageJList!.setSelectedIndex(0);
     
-this.updateImage();
+this.updateImage$overload1();
     
 
                                     }

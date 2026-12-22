@@ -78,11 +78,11 @@ public constructor (){
 
     let money: Money = new Money();;
     
-money.add(basket.getTotalWeight());
+money.add$overload2(basket.getTotalWeight());
     
-money.multiply(1);
+money.multiply$overload2(1);
     
-money.add("3.50");
+money.add$overload2("3.50");
     
 
 

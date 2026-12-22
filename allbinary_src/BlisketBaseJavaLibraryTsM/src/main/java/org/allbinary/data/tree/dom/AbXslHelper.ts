@@ -100,7 +100,7 @@ translate(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.translate(xslFile!.getAbsolutePath(), xmlFile!.getAbsolutePath());;
+                        return this.translate$overload3(xslFile!.getAbsolutePath(), xmlFile!.getAbsolutePath());;
     
 }
 
@@ -112,7 +112,7 @@ translate(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.translate(xslPath!.getPath(), xmlPath!.getPath());;
+                        return this.translate$overload3(xslPath!.getPath(), xmlPath!.getPath());;
     
 }
 

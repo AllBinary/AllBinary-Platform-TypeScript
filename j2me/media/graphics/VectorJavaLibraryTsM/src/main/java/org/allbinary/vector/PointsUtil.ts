@@ -129,7 +129,7 @@ adjust(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.adjust(points, both, both);;
+                        return this.adjust$overload2(points, both, both);;
     
 }
 

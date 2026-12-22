@@ -132,7 +132,7 @@ this.softwareInformation= softwareInformation;
 }
 
 
-    private readonly highScoresArray: HighScores[] = new Array(2);
+    private readonly highScoresArray: HighScores[] = new Array(2).fill(null);
 
     private readonly TOP: string = "Top";
 
@@ -153,7 +153,7 @@ this.fetchHighScoresPreload(gameInfo, highScoresResultsListener, true);
 
 
     public fetchHighScoresPreload(gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener, preload: boolean){
-SecondaryThreadPool.getInstance()!.runTask(new class extends ARunnable
+SecondaryThreadPool.getInstance()!.runTask(((outer$BasicHighScoresFactory: any) => new class extends ARunnable
                                 {
                                 
     public run(){
@@ -161,9 +161,9 @@ SecondaryThreadPool.getInstance()!.runTask(new class extends ARunnable
     let logUtil: LogUtil = LogUtil.getInstance()!;;
     
 
- try { logUtil!.putF(outer$BasicHighScoresFactory.commonStrings!.START, this, FETCH);
+ try { logUtil!.putF(outer$BasicHighScoresFactory.commonStrings!.START, this, outer$BasicHighScoresFactory!.FETCH);
     
-highScoresArray[0]= RecordStoreHighScores.getInstance(abeClientInformation, gameInfo, TOP, PERSONAL_HIGH_SCORES, SCORES, new ScoreComparator(true));
+outer$BasicHighScoresFactory!.highScoresArray[0]= RecordStoreHighScores.getInstance(outer$BasicHighScoresFactory!.abeClientInformation, gameInfo, outer$BasicHighScoresFactory!.TOP, outer$BasicHighScoresFactory!.PERSONAL_HIGH_SCORES, outer$BasicHighScoresFactory!.SCORES, new ScoreComparator(true));
     
 
     let gameType: GameType = gameInfo!.getGameType()!;;
@@ -192,20 +192,20 @@ highScoresArray[0]= RecordStoreHighScores.getInstance(abeClientInformation, game
 
                                     }
                                 
-highScoresArray[1]= RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo2, WORLD_TOP_SCORES, SCORES, BooleanFactory.getInstance()!.FALSE, preload);
+outer$BasicHighScoresFactory!.highScoresArray[1]= RemoteHighScores.getInstancePreload(outer$BasicHighScoresFactory!.abeClientInformation, outer$BasicHighScoresFactory!.softwareInformation, gameInfo2, outer$BasicHighScoresFactory!.WORLD_TOP_SCORES, outer$BasicHighScoresFactory!.SCORES, BooleanFactory.getInstance()!.FALSE, preload);
     
-logUtil!.putF(outer$BasicHighScoresFactory.commonStrings!.END, this, FETCH);
+logUtil!.putF(outer$BasicHighScoresFactory.commonStrings!.END, this, outer$BasicHighScoresFactory!.FETCH);
     
-LastFetchHighScoresFactory.getInstance()!.highScoresArray= highScoresArray;
+LastFetchHighScoresFactory.getInstance()!.highScoresArray= outer$BasicHighScoresFactory!.highScoresArray;
     
-highScoresResultsListener!.setHighScoresArray(highScoresArray);
+highScoresResultsListener!.setHighScoresArray(outer$BasicHighScoresFactory!.highScoresArray);
     
  }
  catch (caught: any) {
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, FETCH, e);
+logUtil!.put(outer$BasicHighScoresFactory!.commonStrings!.EXCEPTION, this, outer$BasicHighScoresFactory!.FETCH, e);
     
 
  }
@@ -213,7 +213,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, FETCH, e);
  
 }
 
-                                }());
+                                }())(this));
     
 }
 

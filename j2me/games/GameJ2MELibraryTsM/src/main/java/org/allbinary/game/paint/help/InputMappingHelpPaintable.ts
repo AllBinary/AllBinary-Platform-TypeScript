@@ -191,7 +191,7 @@ updateMyFontProperties!.charHeight= font.getHeight();
     let size: number = inputInfo!.length
                 ;;
     
-updateMyFontProperties!.actionStringArray= new Array(size);
+updateMyFontProperties!.actionStringArray= new Array(size).fill(null);
     
 updateMyFontProperties!.keymappingBeginWidthArray= new Array(size).fill(0);
     
@@ -246,7 +246,7 @@ size2= list.size();
     
 updateMyFontProperties!.inputDeltaXArray[index]= new Array(size2).fill(0);
     
-updateMyFontProperties!.sepArray[index]= new Array(size2);
+updateMyFontProperties!.sepArray[index]= new Array(size2).fill(null);
     
 updateMyFontProperties!.sepWidthArray[index]= new Array(size2).fill(0);
     
@@ -332,16 +332,16 @@ this.logUtil!.putF(stringMaker!.append(CommonLabels.getInstance()!.START_LABEL)!
                 ;;
     
 
-    let keyInfo: string[] = new Array(size);;
+    let keyInfo: string[] = new Array(size).fill(null);;
     
 
-    let keyMappingArray: BasicArrayList[] = new Array(size);;
+    let keyMappingArray: BasicArrayList[] = new Array(size).fill(null);;
     
 
-    let actionBasicColor: BasicColor[] = new Array(size);;
+    let actionBasicColor: BasicColor[] = new Array(size).fill(null);;
     
 
-    let inputBasicColorArray: BasicColor[][] = new Array(size)
+    let inputBasicColorArray: BasicColor[][] = new Array(size).fill(null)
                                                             ;;
     
 
@@ -369,7 +369,7 @@ list= gameKeyMapping!.getInputMapping()!.getMappedInput(gameKey);
 
     let size2: number = list.size()!;;
     
-inputBasicColorArray[index]= new Array(size2);
+inputBasicColorArray[index]= new Array(size2).fill(null);
     
 
 

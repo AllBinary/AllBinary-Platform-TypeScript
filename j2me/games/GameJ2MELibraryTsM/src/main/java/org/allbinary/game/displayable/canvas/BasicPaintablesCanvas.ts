@@ -74,7 +74,7 @@ public constructor (cmdListener: CommandListener, name: string, allBinaryGameLay
                     
 this.paintableArray= paintableArray;
     
-this.colorFillPaintable= ColorFillPaintableFactory.getInstance()!.getInstance(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
+this.colorFillPaintable= ColorFillPaintableFactory.getInstance$overload1()!.getInstance$overload2(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
     
 }
 

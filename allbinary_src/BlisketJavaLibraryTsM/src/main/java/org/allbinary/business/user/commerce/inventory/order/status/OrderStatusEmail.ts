@@ -179,10 +179,10 @@ this.notifyUser();
     let userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.getInstance(this.orderHistory!.getStatus())!;;
     
 
-    let adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, userEmailEventNameData)!;;
+    let adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, userEmailEventNameData)!;;
     
 
-    let storeAdminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(userEmailEventNameData, this.abeClientInformation, this.storeFrontInterface)!;;
+    let storeAdminUserEmailEventHandler: UserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(userEmailEventNameData, this.abeClientInformation, this.storeFrontInterface)!;;
     
 storeAdminUserEmailEventHandler!.receiveEmailInfo(userEmailEventNameData, storeAdminEmailInfo);
     
@@ -238,7 +238,7 @@ adminUserEmailEventHandler!.receiveEmailInfo(userEmailEventNameData, adminEmailI
     let userEmailEventNameData: UserEmailEventNameData = UserEmailEventNameData.getInstance(this.orderHistory!.getStatus())!;;
     
 
-    let userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, userEmailEventNameData, this.user)!;;
+    let userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, userEmailEventNameData, this.user)!;;
     
 userEmailEventHandler!.receiveEmailInfo(userEmailEventNameData, emailInfo);
     

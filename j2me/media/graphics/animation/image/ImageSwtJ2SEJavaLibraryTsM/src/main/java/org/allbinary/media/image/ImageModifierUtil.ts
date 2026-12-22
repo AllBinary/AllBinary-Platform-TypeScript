@@ -319,11 +319,11 @@ gx= (imageData!.data[index +1]&0xFF)<<8;
     
 bx= (imageData!.data[index +2]&0xFF);
     
-rx= jr$d2i(jr$fround(rx *r));
+rx= jr$d2i(jr$fround(jr$fround(rx) *r));
     
-gx= jr$d2i(jr$fround(gx *g));
+gx= jr$d2i(jr$fround(jr$fround(gx) *g));
     
-bx= jr$d2i(jr$fround(bx *b));
+bx= jr$d2i(jr$fround(jr$fround(bx) *b));
     
 imageData!.data[index]= (rx << 24 >> 24);
     
@@ -408,7 +408,7 @@ newBufferedImage!.getImageData()!.alpha= alpha;
     public getImageArray(originalImageArray: Image[]): Image[]{
 
  try { 
-    let newImageArray: Image[] = new Array(originalImageArray!.length);;
+    let newImageArray: Image[] = new Array(originalImageArray!.length).fill(null);;
     
 
     let size: number = newImageArray!.length

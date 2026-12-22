@@ -76,6 +76,8 @@ import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communicat
 import { ShippingMethodsFactory } from './ShippingMethodsFactory.js';
 //sameFolderImports - not GWT import - same folder const ShippingMethodsFactory
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class ShippingMethods
             extends Object
          implements ShippingMethodsInterface {
@@ -128,7 +130,7 @@ this.shippingVector= new ShippingMethodsFactory(abeClientInformation, storeFront
 shipping= this.shippingVector!.get(index) as ShippingInterface;
     
 
-                        if(name.compareTo(shipping.getName()) == 0)
+                        if(jr$scmp(name, shipping.getName()) == 0)
                         
 
 

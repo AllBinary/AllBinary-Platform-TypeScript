@@ -87,7 +87,7 @@ export class ImageComparatorConstraints
 
     private maxNonMatchingPixelDeltas: number= 0;
 
-    private doImageComparisonEveryNthFrame: number;
+    private doImageComparisonEveryNthFrame: number= 0;
 
 public constructor (doImageComparisonEveryNthFrame: number){
 
@@ -151,7 +151,7 @@ isCollisionWithAvoidRectangles(...args: any[]): any {
     let avoidRectangle: Rectangle = avoidVector!.get(index) as Rectangle;;
     
 
-                        if(RectangleCollisionUtil.isCollision(avoidRectangle, rectangle))
+                        if(RectangleCollisionUtil.isCollision$overload2(avoidRectangle, rectangle))
                         
                                     {
                                     isCollsionWithAvoidRectangles= true;
@@ -191,7 +191,7 @@ isCollisionWithAvoidRectangles(...args: any[]): any {
     let avoidRectangle: Rectangle = avoidVector!.get(index) as Rectangle;;
     
 
-                        if(RectangleCollisionUtil.isCollision(avoidRectangle, point))
+                        if(RectangleCollisionUtil.isCollision$overload1(avoidRectangle, point))
                         
                                     {
                                     isCollsionWithAvoidRectangles= true;

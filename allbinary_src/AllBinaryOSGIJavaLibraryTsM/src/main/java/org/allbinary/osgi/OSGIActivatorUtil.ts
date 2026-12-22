@@ -77,7 +77,7 @@ static registerAsService(...args: any[]): any {
                 //@Throws(Exception.constructor)
             
     public static registerAsService$overload1(bundleContext: BundleContext, anyType: any, serviceName: string){
-OSGIActivatorUtil.registerAsService(bundleContext, anyType, serviceName, StdUtil.getInstance()!.createHashtable());
+OSGIActivatorUtil.registerAsService$overload2(bundleContext, anyType, serviceName, StdUtil.getInstance()!.createHashtable());
     
 }
 

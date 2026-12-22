@@ -82,7 +82,7 @@ public constructor (storeFrontUsersStatisticsInterface: StoreFrontUsersStatistic
     let hashMap: HashMap<any, any> = this.storeFrontUsersStatisticsInterface!.toHashMap()!;;
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, StoreFrontUsersStatisticsData.getInstance()!.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, StoreFrontUsersStatisticsData.getInstance()!.NAME, hashMap)!;;
     
 
 

@@ -72,7 +72,7 @@ public constructor (abeClientInformation: AbeClientInformationInterface, transfo
                             //For kotlin this is before the body of the constructor.
                     
 
-    let transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface) as TransformInfoObjectConfigInterface;;
+    let transformInfoObjectConfigInterface: TransformInfoObjectConfigInterface = TransformInfoObjectConfigAndManipulatorFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, transformInfoInterface) as TransformInfoObjectConfigInterface;;
     
 this.setURIResolver(new CustomUriResolver(transformInfoObjectConfigInterface!.getImportUriPath(), this.getURIResolver() as BasicUriResolver) as URIResolver);
     

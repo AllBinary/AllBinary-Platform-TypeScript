@@ -73,7 +73,7 @@ public constructor (){
             super();
         
  try { 
-    let inputAutomationModuleInterfaceArray: InputAutomationModuleFactoryInterface[] = new Array(1);;
+    let inputAutomationModuleInterfaceArray: InputAutomationModuleFactoryInterface[] = new Array(1).fill(null);;
     
 inputAutomationModuleInterfaceArray[0]= new GenericModuleFactory();
     

@@ -178,7 +178,7 @@ newNode!.appendChild(ModDomHelper.createValueNode(document, valueText));
             
     public static createNameValueNodes$overload2(document: Document, elementNameAndNameText: string, valueText: string): Node{
 
-    let newNode: Node = ModDomHelper.createNameValueNodes(document, elementNameAndNameText, elementNameAndNameText, valueText)!;;
+    let newNode: Node = ModDomHelper.createNameValueNodes$overload1(document, elementNameAndNameText, elementNameAndNameText, valueText)!;;
     
 
 
@@ -201,7 +201,7 @@ static createNameValueIndexNodes(...args: any[]): any {
             
     public static createNameValueIndexNodes$overload1(document: Document, elementNameAndNameText: string, index: number, valueText: string): Node{
 
-    let newNode: Node = ModDomHelper.createNameValueNodes(document, elementNameAndNameText, valueText)!;;
+    let newNode: Node = ModDomHelper.createNameValueNodes$overload2(document, elementNameAndNameText, valueText)!;;
     
 newNode!.appendChild(ModDomHelper.createIndexNode(document, index));
     
@@ -224,7 +224,7 @@ newNode!.appendChild(ModDomHelper.createIndexNode(document, index));
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNameValueNodes(document, node, hashMap);;
+                        return ModDomHelper.createNameValueNodes$overload4(document, node, hashMap);;
     
 }
 
@@ -270,7 +270,7 @@ newNode!.appendChild(ModDomHelper.createIndexNode(document, index));
                                     
     let value: string = stringUtil!.EMPTY_STRING;;
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 
                                     }
@@ -282,7 +282,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
                                     
     let value: string = stringUtil!.getNonNull(anyType as string)!;;
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 
                                     }
@@ -291,7 +291,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
                         if(anyType instanceof HashMap)
                         
                                     {
-                                    node.appendChild(ModDomHelper.createNameValueNodes(document, name, hashMap));
+                                    node.appendChild(ModDomHelper.createNameValueNodes$overload3(document, name, hashMap));
     
 
                                     }
@@ -338,7 +338,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
 
     let value: string = stringUtil!.getNonNull(valueVector!.get(i) as string)!;;
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, duplicateNodeName, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, duplicateNodeName, value));
     
 }
 
@@ -373,7 +373,7 @@ node.appendChild(ModDomHelper.createNameValueNodes(document, duplicateNodeName, 
 
     let value: string = stringUtil!.getNonNull(valueVector!.get(index) as string)!;;
     
-node.appendChild(ModDomHelper.createNameValueIndexNodes(document, duplicateNodeName, index, value));
+node.appendChild(ModDomHelper.createNameValueIndexNodes$overload1(document, duplicateNodeName, index, value));
     
 }
 
@@ -404,7 +404,7 @@ static createNodeWithValueNodes(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return ModDomHelper.createNodeWithValueNodes(document, node, hashMap);;
+                        return ModDomHelper.createNodeWithValueNodes$overload2(document, node, hashMap);;
     
 }
 

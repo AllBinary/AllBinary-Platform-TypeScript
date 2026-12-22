@@ -190,7 +190,7 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
     let data: string = new CryptFileReader(transformInfoObjectConfigData!.UNCRYPTED_EXTENSION, transformInfoObjectConfigData!.ENCRYPTED_EXTENSION).get(abPath)!;;
     
 
-    let document: Document = DomDocumentHelper.create(data)!;;
+    let document: Document = DomDocumentHelper.create$overload3(data)!;;
     
 
     let taxNameNodeList: NodeList = document.getElementsByTagName(TaxData.NAME)!;;
@@ -224,13 +224,13 @@ stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR);
                         
                                     {
                                     
-    let className: string = DomNodeHelper.getTextNodeValue(classNameNode)!;;
+    let className: string = DomNodeHelper.getTextNodeValue$overload1(classNameNode)!;;
     
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return AbeFactory.getInstance()!.getInstance(abeClientInformation, className) as TaxModuleInterface;
+                        return AbeFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, className) as TaxModuleInterface;
     
 
                                     }

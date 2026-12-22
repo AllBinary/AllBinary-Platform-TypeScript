@@ -234,7 +234,7 @@ xmlRequest= keyArray[index]! as string;
                                     }
                                 
 
-    let document: Document = DomDocumentHelper.create(xmlRequest)!;;
+    let document: Document = DomDocumentHelper.create$overload3(xmlRequest)!;;
     
 
     let requestNode: Node = DomSearchHelper.getNode(categoryData!.REQUEST, document.getChildNodes())!;;
@@ -289,7 +289,7 @@ this.logUtil!.putF("Loaded Parent Category", this, "getXmlData()");
 
                                     }
                                 
-this.childCategoryInterface= new StoreCategoryFactory(this.transformInfoInterface).getInstance(childCategoryNode) as CategoryInterface;
+this.childCategoryInterface= new StoreCategoryFactory(this.transformInfoInterface).getInstance$overload3(childCategoryNode) as CategoryInterface;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPER))
@@ -348,7 +348,7 @@ this.logUtil!.putF("Loaded Child Category", this, "getXmlData()");
                         
                                     {
                                     
-    let storeName: string = DomNodeHelper.getTextNodeValue(storeNameNode)!;;
+    let storeName: string = DomNodeHelper.getTextNodeValue$overload1(storeNameNode)!;;
     
 
                         if(storeName != 

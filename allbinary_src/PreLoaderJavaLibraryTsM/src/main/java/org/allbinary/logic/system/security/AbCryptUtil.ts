@@ -93,7 +93,7 @@ private constructor (){
  try { outputStream= this.streamUtil!.get(inputStream, new ByteArrayOutputStream(), new Array(16384).fill(0)) as ByteArrayOutputStream;
     
 
-    let abCrypt: AbCrypt = new AbCrypt(KeySpecFactory.getInstance()!.DESEDE);;
+    let abCrypt: AbCrypt = new AbCrypt(KeySpecFactory.getInstance$overload1()!.DESEDE);;
     
 abCrypt!.init(key);
     

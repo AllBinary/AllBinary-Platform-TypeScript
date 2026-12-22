@@ -113,7 +113,7 @@ this.setTableName(this.tableName);
 
     public delete(value: string){
 
- try { super.deleteWhere(EntryData.getInstance()!.ID, value);
+ try { super.deleteWhere$overload1(EntryData.getInstance()!.ID, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -160,7 +160,7 @@ get(...args: any[]): any {
 keysAndValues!.put(StoreFrontData.getInstance()!.NAME, storeName);
     
 
-    let hashMapVector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let hashMapVector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let vector: BasicArrayList = new BasicArrayListD();;
@@ -231,7 +231,11 @@ stringBuffer!.append(DynamicObjectData.NAME)!.append(this.sqlTypeStrings!.MAX_CH
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
     let returnStr: string = super.createTable(this.createTableStatement())!;;
     
@@ -245,7 +249,7 @@ stringBuffer!.append(DynamicObjectData.NAME)!.append(this.sqlTypeStrings!.MAX_CH
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(EntryData.getInstance()!.ID, updatedValues!.get(EntryData.getInstance()!.ID) as string, updatedValues);
+super.updateWhere$overload1(EntryData.getInstance()!.ID, updatedValues!.get(EntryData.getInstance()!.ID) as string, updatedValues);
     
 }
 

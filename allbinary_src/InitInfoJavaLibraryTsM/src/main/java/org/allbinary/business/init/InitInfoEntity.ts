@@ -162,7 +162,7 @@ keyAndValue!.put(this.NOTHING, this.NOTHING);
                                 )
                         
                                     {
-                                    InitInfo.getInstance()!.set(hashMap);
+                                    InitInfo.getInstance()!.set$overload2(hashMap);
     
 
 
@@ -332,7 +332,11 @@ this.insert(values);
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
                         if(super.createTable(this.tableData))
                         

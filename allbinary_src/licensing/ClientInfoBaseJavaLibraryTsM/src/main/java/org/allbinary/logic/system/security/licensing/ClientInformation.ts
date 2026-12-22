@@ -236,7 +236,7 @@ clientInfoHashtable!.put(abeClientInformationData!.OSVERSION, genericOperatingSy
 clientInfoHashtable!.put(abeClientInformationData!.OS, genericOperatingSystem!.toString());
     
 
-    let hardwareInterface: HardwareInterface = SystemHardwareFactory.getInstance()!.getInstance(genericOperatingSystem)!;;
+    let hardwareInterface: HardwareInterface = SystemHardwareFactory.getInstance$overload1()!.getInstance$overload2(genericOperatingSystem)!;;
     
 
     let hardwareString: string = hardwareInterface!.toString()!;;

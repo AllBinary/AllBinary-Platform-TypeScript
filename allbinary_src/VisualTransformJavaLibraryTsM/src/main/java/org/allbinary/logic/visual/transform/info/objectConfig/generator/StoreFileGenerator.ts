@@ -278,7 +278,7 @@ this.file= AbFile.createAbFileFromAbPath(this.fileAbPath);
                                     
     let inputStream: InputStream = new ByteArrayInputStream(Array.from(new TextEncoder().encode(input), byte => (byte << 24) >> 24));;
     
-FileUtil.getInstance()!.write(inputStream, this.file);
+FileUtil.getInstance()!.write$overload1(inputStream, this.file);
     
 
                                     }

@@ -80,6 +80,8 @@ import { NodeList } from '../../../../../../org/w3c/dom/NodeList.js';
         import { InputAutomationModuleConfiguration } from './InputAutomationModuleConfiguration.js';
 //sameFolderImports - not GWT import - same folder const InputAutomationModuleConfiguration
 
+function jr$bstr(a: any, b: number = 0, c: number = a.length, d: string = 'utf-8'): string { return new TextDecoder(d, { ignoreBOM: true }).decode(Uint8Array.from(a.slice(b, b + c))); }
+
 export class InputAutomationModuleConfigurations
             extends Object
          {
@@ -90,30 +92,32 @@ export class InputAutomationModuleConfigurations
     private hashMap: HashMap<any, any>;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 2 && args[0] instanceof AbeClientInformationInterface && args[1] instanceof File) {
+        
+        const index: number = args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof File ? 0 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) ? 1 : args.length === 1 ? 2 : args.length === 0 ? 3 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof File) ? 0 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) ? 1 : args.length === 2 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0], args[1]);
-            
-        }
-        else if(args.length === 2) {
-            
-            this.constructor$1(args[0], args[1]);
+            this.constructor$InputAutomationModuleConfigurations$0(args[0], args[1]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$InputAutomationModuleConfigurations$1(args[0], args[1]);
             
         }
-        else if(args.length === 0) {
+        else if(index === 2) {
             
-            this.constructor$3();
+            this.constructor$InputAutomationModuleConfigurations$2(args[0]);
+            
+        }
+        else if(index === 3) {
+            
+            this.constructor$InputAutomationModuleConfigurations$3();
             
         }
         
     }
     
-    private constructor$0(abeClientInformation: AbeClientInformationInterface, file: File): void {
+    private constructor$InputAutomationModuleConfigurations$0(abeClientInformation: AbeClientInformationInterface, file: File): void {
         this.setHashMap(new HashMap<any, any>());
     
 
@@ -126,13 +130,13 @@ export class InputAutomationModuleConfigurations
     let length: number = idFile!.read(bytes)!;;
     
 
-    let data: string = String.fromCharCode(...bytes);;
+    let data: string = jr$bstr(bytes)!;;
     
 
     let endIndex: number = data.lastIndexOf('>')!;;
     
 
-    let document: Document = DomDocumentHelper.create(data.substring(0, (endIndex +1 | 0)))!;;
+    let document: Document = DomDocumentHelper.create$overload3(data.substring(0, (endIndex +1 | 0)))!;;
     
 
     let nodeList: NodeList = document.getElementsByTagName(NewInputAutomationModulesData.NAME)!;;
@@ -166,7 +170,7 @@ this.add(new InputAutomationModuleConfiguration(abeClientInformation, node));
 
     }
     
-    private constructor$1(abeClientInformation: AbeClientInformationInterface, document: Document): void {
+    private constructor$InputAutomationModuleConfigurations$1(abeClientInformation: AbeClientInformationInterface, document: Document): void {
         this.setHashMap(new HashMap<any, any>());
     
 
@@ -191,7 +195,7 @@ this.add(new InputAutomationModuleConfiguration(abeClientInformation, node));
 
     }
     
-    private constructor$2(inputAutomationModuleConfigurationList: List<InputAutomationModuleConfiguration>): void {
+    private constructor$InputAutomationModuleConfigurations$2(inputAutomationModuleConfigurationList: List<InputAutomationModuleConfiguration>): void {
         this.setHashMap(new HashMap<any, any>());
     
 
@@ -216,7 +220,7 @@ this.add(inputAutomationModuleConfiguration);
 
     }
     
-    private constructor$3(): void {
+    private constructor$InputAutomationModuleConfigurations$3(): void {
         this.setHashMap(new HashMap<any, any>());
     
 

@@ -52,13 +52,13 @@ export class ImageArrayRotationAnimationInfo
 
     private imageArray: Image[];
 
-    private angleIncrement: number;
+    private angleIncrement: number= 0;
 
-    private totalAngle: number;
+    private totalAngle: number= 0;
 
-    private dx: number;
+    private dx: number= 0;
 
-    private dy: number;
+    private dy: number= 0;
 
 public constructor (imageArray: Image[], angleIncrement: number, totalAngle: number, dx: number, dy: number){
 

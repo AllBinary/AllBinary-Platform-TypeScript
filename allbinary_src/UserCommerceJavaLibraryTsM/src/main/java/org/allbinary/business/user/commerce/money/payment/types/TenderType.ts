@@ -39,6 +39,8 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class TenderType
             extends Object
          {
@@ -56,7 +58,7 @@ public constructor (name: string){
 
     public isEqual(tenderType: TenderType): boolean{
 
-                        if(this.toString()!.compareTo(tenderType!.toString()) == 0)
+                        if(jr$scmp(this.toString(), tenderType!.toString()) == 0)
                         
                                     {
                                     

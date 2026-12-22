@@ -76,9 +76,9 @@ export class LevelHudWidget extends BasicHud implements PaintableInterface {
 }
 
 
-    private level: number;
+    private level: number= 0;
 
-    private maxlevel: number;
+    private maxlevel: number= 0;
 
     private readonly levelString: string[];
 

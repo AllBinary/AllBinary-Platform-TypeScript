@@ -20,10 +20,6 @@
 
             import { Object } from '../../../../../../../../../java/lang/Object.js';
         
-            //not plain js import { Character }
-            const Character = (globalThis.java?.lang?.Character ?? class {}) as typeof globalThis.java.lang.Character;
-            type Character<T = any, U = any> = typeof Character extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Character;
-        
             import { Integer } from '../../../../../../../../../java/lang/Integer.js';
         
 import { swing } from '../../../../../../../../../javax/swing.js';
@@ -89,7 +85,7 @@ export class KeyCharDefaultComboBoxModelFactory
 
     let keyChar: string = KeyStrokeMap.getChar(keyStroke)!;;
     
-defaultComboBoxModel!.addElement(Character.toString(keyChar));
+defaultComboBoxModel!.addElement((keyChar));
     
 }
 

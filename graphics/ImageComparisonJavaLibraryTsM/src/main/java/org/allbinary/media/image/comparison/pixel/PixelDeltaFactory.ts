@@ -132,7 +132,7 @@ logUtil!.put(commonStrings!.EXCEPTION, instance, STATIC_BLOCK, e);
     let colorDelta: ColorDelta = ColorDeltaFactory.getInstance(rgb1, rgb2)!;;
     
 
-    let pixelDelta: PixelDelta = PixelDeltaFactory.cacheInterface!.get(PixelDelta.getKey(point, colorDelta)) as PixelDelta;;
+    let pixelDelta: PixelDelta = PixelDeltaFactory.cacheInterface!.get(PixelDelta.getKey$overload2(point, colorDelta)) as PixelDelta;;
     
 
                         if(pixelDelta == 

@@ -166,7 +166,7 @@ this.inputMapping= PlatformInputMappingFactory.getInstance()!.getPersistentInput
     
 this.paintable= new ProcessPaintable();
     
-this.colorFillPaintable= ColorFillPaintableFactory.getInstance()!.getInstance(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
+this.colorFillPaintable= ColorFillPaintableFactory.getInstance$overload1()!.getInstance$overload2(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
     
 }
 
@@ -381,7 +381,7 @@ this.logUtil!.putF(this.commonStrings!.START, this, METHOD_NAME);
     let isInputAlreadyMapped: boolean = this.inputMapping!.getInputMapping()!.isMapped(input)!;;
     
 
-                        if(!isInputAlreadyMapped && !this.inputMapping!.isSystemInput(input))
+                        if(!isInputAlreadyMapped &&  !this.inputMapping!.isSystemInput(input))
                         
                                     {
                                     

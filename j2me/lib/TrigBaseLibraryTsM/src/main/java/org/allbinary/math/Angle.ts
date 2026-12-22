@@ -47,7 +47,7 @@ export class Angle
          {
         
 
-    private value: number;
+    private value: number= 0;
 
 public constructor (angle: number){
 

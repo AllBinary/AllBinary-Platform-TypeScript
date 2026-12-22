@@ -50,9 +50,9 @@ export class LapInfo
 
     public static NULL_LAP_INFO: LapInfo = new LapInfo( -1);
 
-    private numberOfLaps: number;
+    private numberOfLaps: number= 0;
 
-    private totalLaps: number;
+    private totalLaps: number= 0;
 
 public constructor (totalLaps: number){
 

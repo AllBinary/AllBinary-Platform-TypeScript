@@ -158,13 +158,13 @@ this.logUtil!.putF("Installed: " +installed, this, "setIntalled");
             
     public save(){
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 ;
 
     let file: File = new File(InputAutomationConfiguration.FILENAME);;
     
-FileUtil.getInstance()!.copy(new AbPath(file.getAbsolutePath(), StringUtil.getInstance()!.EMPTY_STRING), new AbPath(file.getAbsolutePath() +".bak.xml", StringUtil.getInstance()!.EMPTY_STRING));
+FileUtil.getInstance()!.copy$overload2(new AbPath(file.getAbsolutePath(), StringUtil.getInstance()!.EMPTY_STRING), new AbPath(file.getAbsolutePath() +".bak.xml", StringUtil.getInstance()!.EMPTY_STRING));
     
 
     let jaxbContext: JAXBContext = JAXBContext.newInstance(InputAutomationConfiguration)!;;

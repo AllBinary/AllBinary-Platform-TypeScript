@@ -58,7 +58,7 @@ function jr$l2i(a: any): number { return typeof a === 'number' ? a | 0 : Number(
 export class CustomGravityConstantVelocityMovement extends BasicConstantVelocityMovement {
         
 
-    private customGravity: number;
+    private customGravity: number= 0;
 
 public constructor (speedBasicDecimal: BasicDecimal, customGravity: number){
             super(speedBasicDecimal, new VelocityProperties(jr$l2i(speedBasicDecimal!.getUnscaled()), jr$l2i(speedBasicDecimal!.getUnscaled())));

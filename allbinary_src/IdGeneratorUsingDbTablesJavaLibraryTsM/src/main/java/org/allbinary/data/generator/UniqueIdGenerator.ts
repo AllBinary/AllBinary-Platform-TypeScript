@@ -116,7 +116,7 @@ public constructor (){
     
 vector.add(this.name);
     
-vector.add(jr$btext(jr$num(Number(value)), jr$num, null));
+vector.add(jr$btext(jr$num((value)), jr$num, null));
     
 this.idGeneratorEntity!.insert(vector);
     
@@ -162,9 +162,9 @@ this.name= name;
     let idLong: Long = this.idGeneratorEntity!.get(this.name)!;;
     
 
-    let newValue: Long = Number(jr$ladd(jr$num(idLong), 1))!;;
+    let newValue: Long = (jr$ladd(jr$num(idLong), 1));;
     
-this.idGeneratorEntity!.update(this.name, newValue);
+this.idGeneratorEntity!.update$overload1(this.name, newValue);
     
 
 

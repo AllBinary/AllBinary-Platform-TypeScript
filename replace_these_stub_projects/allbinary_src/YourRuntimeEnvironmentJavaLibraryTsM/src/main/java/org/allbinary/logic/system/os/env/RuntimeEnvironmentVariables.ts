@@ -66,6 +66,8 @@ import { LogConfigTypes } from '../../../../../../org/allbinary/logic/communicat
         import { Process } from './Process.js';
 //sameFolderImports - not GWT import - same folder const Process
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class RuntimeEnvironmentVariables
             extends Object
          {
@@ -131,7 +133,7 @@ public constructor (){
     let operatingSystems: OperatingSystems = OperatingSystems.getInstance()!;;
     
 
-                        if(osName!.compareTo(operatingSystems!.LINUX) == 0)
+                        if(jr$scmp(osName, operatingSystems!.LINUX) == 0)
                         
                                     {
                                     process= Runtime.getRuntime()!.exec(linuxCommand);
@@ -149,7 +151,7 @@ public constructor (){
                                     }
                                 
                              else 
-                        if(osName!.compareTo(operatingSystems!.SOLARIS) == 0)
+                        if(jr$scmp(osName, operatingSystems!.SOLARIS) == 0)
                         
                                     {
                                     process= Runtime.getRuntime()!.exec(solarisCommand);
@@ -470,7 +472,7 @@ System.setProperty("java.library.path", libPath +":" +existingPath);
     let windowsCommand: string = "cmd.exe /c set" +var +"=" +val;;
     
 
-                        if(osName!.compareTo(operatingSystems!.LINUX) == 0)
+                        if(jr$scmp(osName, operatingSystems!.LINUX) == 0)
                         
                                     {
                                     
@@ -491,7 +493,7 @@ System.setProperty("java.library.path", libPath +":" +existingPath);
                                     }
                                 
                              else 
-                        if(osName!.compareTo(operatingSystems!.SOLARIS) == 0)
+                        if(jr$scmp(osName, operatingSystems!.SOLARIS) == 0)
                         
                                     {
                                     

@@ -72,18 +72,18 @@ export class ContextConfiguration
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$ContextConfiguration$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$ContextConfiguration$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$ContextConfiguration$0(): void {
         this.logUtil!.putF(this.commonStrings!.START, this, "ContextConfiguration");
     
 this.setEmailServerConfigurationInterface(new EmailServerConfiguration() as EmailServerConfigurationInterface);
@@ -91,7 +91,7 @@ this.setEmailServerConfigurationInterface(new EmailServerConfiguration() as Emai
 
     }
     
-    private constructor$1(hashMap: HashMap<any, any>): void {
+    private constructor$ContextConfiguration$1(hashMap: HashMap<any, any>): void {
         this.logUtil!.putF(this.commonStrings!.START, this, "ContextConfiguration(HashMap)");
     
 this.setEmailServerConfigurationInterface(new EmailServerConfiguration(hashMap) as EmailServerConfigurationInterface);

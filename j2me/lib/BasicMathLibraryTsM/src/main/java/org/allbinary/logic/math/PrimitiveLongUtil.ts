@@ -96,11 +96,11 @@ logUtil!.put(commonStrings!.EXCEPTION, primitiveLongUtil, commonStrings!.CONSTRU
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-    private powerOfTen: number;
+    private powerOfTen: number= 0;
 
-    private maxValue: number;
+    private maxValue: number= 0;
 
-    private maxDigits: number;
+    private maxDigits: number= 0;
 
     private readonly charArray: string[];
 

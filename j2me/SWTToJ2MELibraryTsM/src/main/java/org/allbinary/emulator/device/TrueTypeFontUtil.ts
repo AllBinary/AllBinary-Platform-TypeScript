@@ -469,7 +469,7 @@ this._characterWidth[index]= w;
 
                         }
                             
-this._characterWidth[index]= jr$d2i(jr$fround(this._characterWidth[index] *this.widthScale));
+this._characterWidth[index]= jr$d2i(jr$fround(jr$fround(this._characterWidth[index]) *this.widthScale));
     
 }
 

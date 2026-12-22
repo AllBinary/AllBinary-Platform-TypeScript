@@ -165,12 +165,12 @@ hashMap!.put(this.basicItemData!.IMAGE, EMPTY_STRING);
     
 value= stringUtil!.getNonNull(value);
     
-node.appendChild(ModDomHelper.createNameValueNodes(document, name, value));
+node.appendChild(ModDomHelper.createNameValueNodes$overload2(document, name, value));
     
 }
 
 
-    let totalNode: Node = ModDomHelper.createNameValueNodes(document, this.basicItemData!.TOTAL, this.itemInterface!.getTotal()!.toString())!;;
+    let totalNode: Node = ModDomHelper.createNameValueNodes$overload2(document, this.basicItemData!.TOTAL, this.itemInterface!.getTotal()!.toString())!;;
     
 node.appendChild(totalNode);
     

@@ -117,7 +117,7 @@ export class LoggingInitInfo
     let file: AbFile = AbFile.createAbFileFromAbPath(FILEABPATH)!;;
     
 
-    let document: Document = DomDocumentHelper.create(new AbFileLocalInputStream(file))!;;
+    let document: Document = DomDocumentHelper.create$overload2(new AbFileLocalInputStream(file))!;;
     
 
 

@@ -70,13 +70,13 @@ export class WeaponLayerArrayLayerCircularStaticPool
 
     private circularIndexUtil: CircularIndexUtil = CircularIndexUtil.createInstance(this.MAX)!;
 
-    private WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX *2)
+    private WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX *2).fill(null)
                                                             ;
 
-    private TWO_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX)
+    private TWO_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX).fill(null)
                                                             ;
 
-    private THREE_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX)
+    private THREE_WEAPONLAYER_ARRAY: WeaponLayer[][] = new Array(this.MAX).fill(null)
                                                             ;
 
     public init(){
@@ -87,11 +87,11 @@ export class WeaponLayerArrayLayerCircularStaticPool
                         for (
     let index: number = 0;index < this.MAX; index++)
         {
-this.WEAPONLAYER_ARRAY[index]= new Array(1);
+this.WEAPONLAYER_ARRAY[index]= new Array(1).fill(null);
     
-this.TWO_WEAPONLAYER_ARRAY[index]= new Array(2);
+this.TWO_WEAPONLAYER_ARRAY[index]= new Array(2).fill(null);
     
-this.THREE_WEAPONLAYER_ARRAY[index]= new Array(3);
+this.THREE_WEAPONLAYER_ARRAY[index]= new Array(3).fill(null);
     
 }
 

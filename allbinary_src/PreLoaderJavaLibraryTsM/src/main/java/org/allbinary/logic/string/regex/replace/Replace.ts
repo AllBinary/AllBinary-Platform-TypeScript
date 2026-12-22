@@ -144,28 +144,30 @@ console.log("New String: " +testString);
 
     private readonly FOUND_KEY: string = "found key total: ";
 
-    private readonly hashMap: HashMap<any, any>;
+    private hashMap: HashMap<any, any>;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') {
+        
+        const index: number = args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string' ? 0 : args.length === 2 && Array.isArray(args[0]) && Array.isArray(args[1]) ? 1 : args.length === 1 ? 2 : args.length === 2 && (args[0] == null || typeof args[0] === 'string') && (args[1] == null || typeof args[1] === 'string') ? 0 : args.length === 2 && (args[0] == null || Array.isArray(args[0])) && (args[1] == null || Array.isArray(args[1])) ? 1 : args.length === 2 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0], args[1]);
-            
-        }
-        else if(args.length === 2) {
-            
-            this.constructor$1(args[0], args[1]);
+            this.constructor$Replace$0(args[0], args[1]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$Replace$1(args[0], args[1]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$Replace$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(key: string, value: string): void {
+    private constructor$Replace$0(key: string, value: string): void {
         this.hashMap= StdUtil.getInstance()!.createHashMap();
     
 this.hashMap!.put([
@@ -177,7 +179,7 @@ value
 
     }
     
-    private constructor$1(keys: string[], values: string[]): void {
+    private constructor$Replace$1(keys: string[], values: string[]): void {
         this.hashMap= StdUtil.getInstance()!.createHashMap();
     
 this.hashMap!.put(keys, values);
@@ -185,7 +187,7 @@ this.hashMap!.put(keys, values);
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$Replace$2(hashMap: HashMap<any, any>): void {
         this.hashMap= hashMap;
     
 

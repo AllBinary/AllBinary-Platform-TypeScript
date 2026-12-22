@@ -94,36 +94,38 @@ export class GenericCssStyleValidation extends Validation implements DomNodeInte
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Document) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$GenericCssStyleValidation$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$GenericCssStyleValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$GenericCssStyleValidation$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$GenericCssStyleValidation$0(): void {
         
     }
     
-    private constructor$1(document: Document): void {
+    private constructor$GenericCssStyleValidation$1(document: Document): void {
         
     let nodeList: NodeList = document.getElementsByTagName(StylesData.getInstance()!.NAME)!;;
     
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
+    private constructor$GenericCssStyleValidation$2(hashMap: HashMap<any, any>): void {
         this.getFormData(hashMap);
     
 
@@ -138,7 +140,7 @@ export class GenericCssStyleValidation extends Validation implements DomNodeInte
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -253,7 +255,7 @@ export class GenericCssStyleValidation extends Validation implements DomNodeInte
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance()!.NAME, StringUtil.getInstance()!.EMPTY_STRING)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload2(document, BodyData.getInstance()!.NAME, StringUtil.getInstance()!.EMPTY_STRING)!;;
     
 
 

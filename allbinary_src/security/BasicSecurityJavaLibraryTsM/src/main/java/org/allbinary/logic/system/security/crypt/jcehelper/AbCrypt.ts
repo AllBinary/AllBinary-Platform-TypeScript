@@ -125,7 +125,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.INIT, e);
     let key: number[] = this.tsUtil!.getByteArray(keyAsString)!;;
     
 
-    let keySpec: KeySpec = KeySpecFactory.getInstance()!.getInstance(this.algorithm, key)!;;
+    let keySpec: KeySpec = KeySpecFactory.getInstance$overload1()!.getInstance$overload2(this.algorithm, key)!;;
     
 
     let keyFactory: SecretKeyFactory = SecretKeyFactory.getInstance(this.algorithm)!;;

@@ -111,6 +111,7 @@ function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined 
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class KeyboardActionScriptInput extends BasicProfileActionScriptInput implements KeyboardActionScriptInputInterface {
         
@@ -179,9 +180,37 @@ index= index +1 | 0;
 
     private delayBetweenKeys: number= 0;
 
-public constructor (node: Node){
-            super(KeyboardActionScriptInput.NAME, node);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 0 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const node = args[0];
+            return [KeyboardActionScriptInput.NAME, node];
+            }
+        
+            if(index === 1) {
+            return [KeyboardActionScriptInput.NAME];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$KeyboardActionScriptInput$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$KeyboardActionScriptInput$1();
+            
+        }
+        
+    }
+    
+    private constructor$KeyboardActionScriptInput$0(node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -217,45 +246,45 @@ this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUC
                         
                                     {
                                     
-    let keyString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let keyString: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-vector.add(keyString.valueOf());
-    
-
-                                    }
-                                
-                             else 
-                        if(childNode!.getNodeName()!.compareTo(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0)
-                        
-                                    {
-                                    
-    let time: string = DomNodeHelper.getTextNodeValue(childNode)!;;
-    
-this.setDelayBetweenKeys(jr$int(Integer.valueOf(time)));
+vector.add(new Integer(keyString));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(KeyboardActionScriptInputData.PRESS) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0)
                         
                                     {
                                     
-    let value: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let time: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.setPress(jr$bool(value.slice(, ).join('')));
+this.setDelayBetweenKeys(jr$int(new Integer(time)));
     
 
                                     }
                                 
                              else 
-                        if(childNode!.getNodeName()!.compareTo(KeyboardActionScriptInputData.RELEASE) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), KeyboardActionScriptInputData.PRESS) == 0)
                         
                                     {
                                     
-    let value: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let value: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
-this.setRelease(jr$bool(value.slice(, ).join('')));
+this.setPress(jr$bool(('true' === String(value).toLowerCase())));
+    
+
+                                    }
+                                
+                             else 
+                        if(jr$scmp(childNode!.getNodeName(), KeyboardActionScriptInputData.RELEASE) == 0)
+                        
+                                    {
+                                    
+    let value: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
+    
+this.setRelease(jr$bool(('true' === String(value).toLowerCase())));
     
 
                                     }
@@ -271,7 +300,7 @@ this.setRelease(jr$bool(value.slice(, ).join('')));
                             
 }
 
-this.setKeyArray(vector.toArrayType(new Array(vector.size())) as Integer[]);
+this.setKeyArray(vector.toArrayType(new Array(vector.size()).fill(null)) as Integer[]);
     
 
                                     }
@@ -298,12 +327,11 @@ this.setAllowsChildren(false);
                                 
 this.keyboardActionScriptInputJPanel= new KeyboardActionScriptInputJPanel(this);
     
-}
 
-
-public constructor (){
-            super(KeyboardActionScriptInput.NAME);
-                    
+    }
+    
+    private constructor$KeyboardActionScriptInput$1(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -322,9 +350,9 @@ this.setTime(120);
     
 this.keyboardActionScriptInputJPanel= new KeyboardActionScriptInputJPanel(this);
     
-}
 
-
+    }
+    
     public getDelayBetweenKeys(): number{
 
 
@@ -429,7 +457,7 @@ getText(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getText(this.getKeyArray());;
+                        return KeyboardActionScriptInput.getText$overload2(this.getKeyArray());;
     
 }
 
@@ -480,7 +508,7 @@ this.logUtil!.putF(CommonLabels.getInstance()!.START +text, this, "integerArrayV
     
 this.logUtil!.putF(CommonLabels.getInstance()!.NEXT +" Char String: " +nextCharString, this, "integerArrayValue");
     
-vector.add(substring.valueOf());
+vector.add(new Integer(nextCharString!.substring(index, nextCharString!.length)));
     
 index= index +nextCharString!.length +3 | 0;
     
@@ -496,14 +524,14 @@ index= index +nextCharString!.length +3 | 0;
 
                                     }
                                 
-vector.add(KeySingletonFactory.getHashtable()!.get(aChar.slice(, ).join('')));
+vector.add(KeySingletonFactory.getHashtable()!.get((aChar)));
     
 index= index +1 | 0;
     
 }
 
 
-    let integerArray: Integer[] = vector.toArrayType(new Array(vector.size())) as Integer[];;
+    let integerArray: Integer[] = vector.toArrayType(new Array(vector.size()).fill(null)) as Integer[];;
     
 
 
@@ -531,9 +559,9 @@ hashMap!.put(KeyboardActionScriptInputData.KEY +index, Integer.toString(jr$int(t
 
 hashMap!.put(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS, Integer.toString(this.getDelayBetweenKeys()));
     
-hashMap!.put(KeyboardActionScriptInputData.PRESS, Boolean.toString(this.isPress()));
+hashMap!.put(KeyboardActionScriptInputData.PRESS, String(this.isPress()));
     
-hashMap!.put(KeyboardActionScriptInputData.RELEASE, Boolean.toString(this.isRelease()));
+hashMap!.put(KeyboardActionScriptInputData.RELEASE, String(this.isRelease()));
     
 this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
     
@@ -552,7 +580,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
 
     let node: Node = super.toXmlNode(document)!;;
     
-node.appendChild(ModDomHelper.createNodeWithValueNodes(document, KeyboardActionScriptInputData.NAME, this.toHashMap()));
+node.appendChild(ModDomHelper.createNodeWithValueNodes$overload1(document, KeyboardActionScriptInputData.NAME, this.toHashMap()));
     
 
 
@@ -585,7 +613,7 @@ stringBuffer!.append(super.toString());
     
 stringBuffer!.append(" Text: ");
     
-stringBuffer!.append(this.getText());
+stringBuffer!.append(this.getText$overload1());
     
 stringBuffer!.append(" isPress: ");
     

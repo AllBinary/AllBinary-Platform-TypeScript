@@ -84,6 +84,8 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class ShippingTag extends CustomTagSupport {
         
 
@@ -192,7 +194,7 @@ this.storeName= value;
 this.propertiesHashMap!.put(StoreFrontData.getInstance()!.NAME, this.storeName);
     
 
-                        if(this.command.compareTo(GLOBALS2.SETSHIPPINGTYPE) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.SETSHIPPINGTYPE) == 0)
                         
                                     {
                                     this.setShippingType();

@@ -72,7 +72,7 @@ public constructor (size: number){
 
                                     }
                                 
-this.objectArray= new Array(size);
+this.objectArray= new Array(size).fill(null);
     
 }
 

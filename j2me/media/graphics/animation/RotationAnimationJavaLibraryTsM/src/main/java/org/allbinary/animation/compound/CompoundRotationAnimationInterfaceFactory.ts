@@ -83,7 +83,7 @@ public constructor (basicAnimationInterfaceFactoryInterfaceArray: AnimationInter
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new Array(size);
+                        return new Array(size).fill(null);
     
 }
 

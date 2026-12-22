@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../../../../java/lang/Exception.js';
         
 //not plain js import { BasicArrayList } 
@@ -211,15 +213,15 @@ this.newProfileJDialog!.setResizable(false);
     
 this.okNewProfileJButton!.setText("Ok");
     
-this.okNewProfileJButton!.addActionListener(new class extends ActionListener
+this.okNewProfileJButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-okNewProfileJButtonActionPerformed(evt);
+outer$GenericModuleConfigurationJPanel!.okNewProfileJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.newProfileNameJLabel!.setText("New Profile Name");
     
@@ -246,15 +248,15 @@ this.genericProfilesJPanel!.setMinimumSize(new Dimension(400, 300));
     
 this.genericProfilesJPanel!.setPreferredSize(new Dimension(0, 0));
     
-this.genericProfilesJList!.addListSelectionListener(new class extends ListSelectionListener
+this.genericProfilesJList!.addListSelectionListener(((outer$GenericModuleConfigurationJPanel: any) => new class extends ListSelectionListener
                                 {
                                 
     public valueChanged(evt: ListSelectionEvent){
-genericProfilesJListValueChanged(evt);
+outer$GenericModuleConfigurationJPanel!.genericProfilesJListValueChanged(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.genericProfilesJScrollPane!.setViewportView(this.genericProfilesJList);
     
@@ -262,29 +264,29 @@ this.newProfileJButton!.setText("New");
     
 this.newProfileJButton!.setToolTipText("Creates a new profile");
     
-this.newProfileJButton!.addActionListener(new class extends ActionListener
+this.newProfileJButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-newProfileJButtonActionPerformed(evt);
+outer$GenericModuleConfigurationJPanel!.newProfileJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.deleteProfileJButton!.setText("Delete");
     
 this.deleteProfileJButton!.setToolTipText("Deletes the selected profile");
     
-this.deleteProfileJButton!.addActionListener(new class extends ActionListener
+this.deleteProfileJButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-deleteProfileJButtonActionPerformed(evt);
+outer$GenericModuleConfigurationJPanel!.deleteProfileJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jPanel1!.setPreferredSize(new Dimension(1000, 100));
     
@@ -296,15 +298,15 @@ this.screenCaptureJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 
     
 this.screenCaptureJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
     
-this.screenCaptureJRadioButton!.addActionListener(new class extends ActionListener
+this.screenCaptureJRadioButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-screenCaptureJRadioButtonActionPerformed(evt);
+outer$GenericModuleConfigurationJPanel!.screenCaptureJRadioButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel1!.setText("Profile Options");
     
@@ -318,15 +320,15 @@ this.savedCaptureJRadioButton!.setBorder(BorderFactory.createEmptyBorder(0, 0, 0
     
 this.savedCaptureJRadioButton!.setMargin(new Insets(0, 0, 0, 0));
     
-this.savedCaptureJRadioButton!.addActionListener(new class extends ActionListener
+this.savedCaptureJRadioButton!.addActionListener(((outer$GenericModuleConfigurationJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-savedCaptureJRadioButtonActionPerformed(evt);
+outer$GenericModuleConfigurationJPanel!.savedCaptureJRadioButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.captureMotionAnalysisJCheckBox!.setText("Motion Analysis");
     
@@ -336,15 +338,15 @@ this.captureMotionAnalysisJCheckBox!.setBorder(BorderFactory.createEmptyBorder(0
     
 this.captureMotionAnalysisJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
     
-this.captureMotionAnalysisJCheckBox!.addActionListener(new class extends ActionListener
+this.captureMotionAnalysisJCheckBox!.addActionListener(((outer$GenericModuleConfigurationJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-captureMotionAnalysisJCheckBoxActionPerformed(evt);
+outer$GenericModuleConfigurationJPanel!.captureMotionAnalysisJCheckBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.captureComparisonJCheckBox!.setText("Comparison");
     
@@ -354,15 +356,15 @@ this.captureComparisonJCheckBox!.setBorder(BorderFactory.createEmptyBorder(0, 0,
     
 this.captureComparisonJCheckBox!.setMargin(new Insets(0, 0, 0, 0));
     
-this.captureComparisonJCheckBox!.addActionListener(new class extends ActionListener
+this.captureComparisonJCheckBox!.addActionListener(((outer$GenericModuleConfigurationJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-captureComparisonJCheckBoxActionPerformed(evt);
+outer$GenericModuleConfigurationJPanel!.captureComparisonJCheckBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel3!.setText("Image Processing:");
     

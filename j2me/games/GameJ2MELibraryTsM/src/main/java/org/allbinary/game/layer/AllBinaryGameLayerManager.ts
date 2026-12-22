@@ -195,7 +195,7 @@ this.gameInfo= gameInfo;
 
     public setLayerProcessorList(list: BasicArrayList){
 
-    let layerProcessorInterfaceArray: LayerProcessor[] = new Array(list.size());;
+    let layerProcessorInterfaceArray: LayerProcessor[] = new Array(list.size()).fill(null);;
     
 
     let size: number = layerProcessorInterfaceArray!.length

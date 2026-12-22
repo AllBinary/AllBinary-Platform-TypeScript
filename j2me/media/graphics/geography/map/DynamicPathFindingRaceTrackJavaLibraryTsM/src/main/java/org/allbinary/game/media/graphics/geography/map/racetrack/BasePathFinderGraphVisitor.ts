@@ -89,9 +89,13 @@ this.maxPathWeight= maxPathWeight;
 }
 
 
+ visit(...args: any[]): any {
+    if (args.length === 3) return this.visit$overload1(args[0], args[1], args[2]);
+    return (super.visit as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    public visit(graph: SimpleWeightedGraph, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList){
+    public visit$overload1(graph: SimpleWeightedGraph, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList){
 }
 
 
@@ -117,7 +121,11 @@ pathList!.addAt(0, startPathFindingNode!.geographicMapCellPosition);
 }
 
 
-    public isValid(graphPath: GraphPath): boolean{
+ isValid(...args: any[]): any {
+    if (args.length === 1 && args[0] instanceof GraphPath) return this.isValid$overload1(args[0]);
+    return (super.isValid as any)(...args); }
+
+    public isValid$overload1(graphPath: GraphPath): boolean{
 
                         if(graphPath!.getEdgeList()!.size() > this.edgeMinimum && graphPath!.getWeight() < this.maxPathWeight && graphPath!.getWeight() > this.minPathWeight)
                         
@@ -144,7 +152,11 @@ pathList!.addAt(0, startPathFindingNode!.geographicMapCellPosition);
 }
 
 
-    public getInvalidReason(graphPath: GraphPath): string{
+ getInvalidReason(...args: any[]): any {
+    if (args.length === 1 && args[0] instanceof GraphPath) return this.getInvalidReason$overload1(args[0]);
+    return (super.getInvalidReason as any)(...args); }
+
+    public getInvalidReason$overload1(graphPath: GraphPath): string{
 
     let stringBuffer: StringMaker = new StringMaker();;
     

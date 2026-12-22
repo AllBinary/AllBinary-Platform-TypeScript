@@ -134,13 +134,13 @@ this.password= value;
     
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VALIDATION))
                         
                                     {
-                                    this.logUtil!.putF("Password: " +this.password, this, commonStrings!.IS_VALID);
+                                    this.logUtil!.putF("Password: " +(this.password ?? null), this, commonStrings!.IS_VALID);
     
 
                                     }

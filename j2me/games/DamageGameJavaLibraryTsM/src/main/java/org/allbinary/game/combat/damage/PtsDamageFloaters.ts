@@ -90,7 +90,7 @@ BasicColorFactory.getInstance()!.WHITE,BasicColorFactory.getInstance()!.RED,Basi
 
     private lastDamage: number[] = new Array(5).fill(0);
 
-    private lastDamageString: string[][] = new Array(5).fill(null).map(() => new Array(0).fill(null));
+    private lastDamageString: string[][] = new Array(5).fill(null).map(() => new Array(0).fill('\0'));
 
     private lastDamageStringSizeArray: number[] = new Array(5).fill(0);
 

@@ -101,9 +101,9 @@ export class AllBinaryHTMLImageRotationAnimation extends ImageBaseRotationAnimat
 
     private readonly originalImage: Image;
 
-    private readonly twoImages: Image[] = new Array(2);
+    private readonly twoImages: Image[] = new Array(2).fill(null);
 
-    private readonly canvasSurfaceArray: CoreCanvas[] = new Array(2);
+    private readonly canvasSurfaceArray: CoreCanvas[] = new Array(2).fill(null);
 
     private imageToShow: Image;
 

@@ -114,6 +114,7 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class AuthenticationTag extends CustomTagSupport {
         
@@ -856,7 +857,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     this.propertiesHashMap= StdUtil.getInstance()!.createHashMap();
     
 
-                        if(this.command.compareTo(GLOBALS2.NEWPASSWORD) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.NEWPASSWORD) == 0)
                         
                                     {
                                     
@@ -899,7 +900,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
                              else 
-                        if(this.command.compareTo(GLOBALS2.CHANGEPASSWORD) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.CHANGEPASSWORD) == 0)
                         
                                     {
                                     
@@ -942,7 +943,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
                              else 
-                        if(this.command.compareTo(WeblisketSessionData.INVALIDATESESSION) == 0)
+                        if(jr$scmp(this.command, WeblisketSessionData.INVALIDATESESSION) == 0)
                         
                                     {
                                     
@@ -984,7 +985,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
 pageContext!.getOut()!.print("Please login again.<p>");
     
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1020,7 +1021,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                                     }
                                 
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1051,9 +1052,9 @@ pageContext!.getOut()!.print("Please login again.<p>");
 
                         if((this.userName == 
                                     null
-                                 || this.userName!.compareTo(stringUtil!.EMPTY_STRING) == 0) && (this.password == 
+                                 || jr$scmp(this.userName, stringUtil!.EMPTY_STRING) == 0) && (this.password == 
                                     null
-                                 || this.password.compareTo(stringUtil!.EMPTY_STRING) == 0) && this.roles != 
+                                 || jr$scmp(this.password, stringUtil!.EMPTY_STRING) == 0) && this.roles != 
                                     null
                                  && this.isAuthenticationSessionValid())
                         
@@ -1068,7 +1069,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                                     }
                                 
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1126,7 +1127,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
 pageContext!.getOut()!.print(this.validRole());
     
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1164,7 +1165,7 @@ pageContext!.getOut()!.print(this.validRole());
 pageContext!.getOut()!.print(this.invalidRole());
     
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1205,9 +1206,9 @@ pageContext!.getOut()!.print(this.invalidRole());
 
                         if(this.userName != 
                                     null
-                                 && this.userName!.compareTo(stringUtil!.EMPTY_STRING) != 0 && this.password != 
+                                 && jr$scmp(this.userName, stringUtil!.EMPTY_STRING) != 0 && this.password != 
                                     null
-                                 && this.password.compareTo(stringUtil!.EMPTY_STRING) != 0)
+                                 && jr$scmp(this.password, stringUtil!.EMPTY_STRING) != 0)
                         
                                     {
                                     pageContext!.getOut()!.print("Sorry your username and/or password is invalid.<p/>");
@@ -1228,7 +1229,7 @@ pageContext!.getOut()!.print(this.invalidRole());
                                     }
                                 
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     

@@ -70,7 +70,7 @@ export class BasicDecimal
 }
 
 
-    private units: number;
+    private units: number= 0;
 
 public constructor (units: number){
 

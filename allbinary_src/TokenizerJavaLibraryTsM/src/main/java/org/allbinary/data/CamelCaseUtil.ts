@@ -20,10 +20,6 @@
 
             import { Object } from '../../../java/lang/Object.js';
         
-            //not plain js import { Character }
-            const Character = (globalThis.java?.lang?.Character ?? class {}) as typeof globalThis.java.lang.Character;
-            type Character<T = any, U = any> = typeof Character extends abstract new (...args: any[]) => infer Instance ? Instance : typeof Character;
-        
             import { Exception } from '../../../java/lang/Exception.js';
         
 //not plain js import { StringMaker } 
@@ -121,7 +117,7 @@ tokenizer.getTokensFromString(string, list);
         {
 word= list.get(i) as string;
     
-word= (stringValidationUtil!.isEmpty(word) ? word : new StringMaker().appendchar(Character.toUpperCase(word[0]))!.append(word.substring(1)!.toLowerCase())!.toString());
+word= (stringValidationUtil!.isEmpty(word) ? word : new StringMaker().appendchar((word[0]).toUpperCase())!.append(word.substring(1)!.toLowerCase())!.toString());
     
 stringBuilder!.append(word);
     

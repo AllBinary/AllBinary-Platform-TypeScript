@@ -114,15 +114,55 @@ import { NameSpaceRequestParamData } from './NameSpaceRequestParamData.js';
 //sameFolderImports - not GWT import - same folder const NameSpaceRequestParamData
 import { NameSpaceRequestParam } from './NameSpaceRequestParam.js';
 //sameFolderImports - not GWT import - same folder const NameSpaceRequestParam
+
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 //containing string values and other hashmaps of the like
 export class NameSpaceRequestParams extends RequestParams {
         
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (){
-            super();
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 2 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            return [];
+            }
+        
+            if(index === 1) {
+            const httpServletRequest = args[0];
+            return [httpServletRequest];
+            }
+        
+            if(index === 2) {
+            const pageContext = args[0];
+            return [pageContext];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$NameSpaceRequestParams$0();
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$NameSpaceRequestParams$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$NameSpaceRequestParams$2(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$NameSpaceRequestParams$0(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -135,12 +175,11 @@ public constructor (){
 
                                     }
                                 
-}
 
-
-public constructor (httpServletRequest: HttpServletRequest){
-            super(httpServletRequest);
-                    
+    }
+    
+    private constructor$NameSpaceRequestParams$1(httpServletRequest: HttpServletRequest): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -153,12 +192,11 @@ public constructor (httpServletRequest: HttpServletRequest){
 
                                     }
                                 
-}
 
-
-public constructor (pageContext: PageContext){
-            super(pageContext);
-                    
+    }
+    
+    private constructor$NameSpaceRequestParams$2(pageContext: PageContext): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -171,9 +209,9 @@ public constructor (pageContext: PageContext){
 
                                     }
                                 
-}
 
-
+    }
+    
                 //@Throws(Exception.constructor)
             
     createPackageNode(document: Document, packageName: string, packagePropertiesHashMap: HashMap<any, any>): Node{
@@ -238,7 +276,7 @@ node.appendChild(propertyNode);
     let propertyValue: string = packagePropertiesHashMap!.get(DomData.VALUE) as string;;
     
 
-                        if(propertyValue!.compareTo(NameSpaceRequestParamData.VALUE) != 0)
+                        if(jr$scmp(propertyValue, NameSpaceRequestParamData.VALUE) != 0)
                         
                                     {
                                     selectedValue= propertyValue;
@@ -256,7 +294,7 @@ node.appendChild(propertyNode);
                                     }
                                 
 
-    let nextNode: Node = ModDomHelper.createNameValueNodes(document, multiElementPackage, selectedValue)!;;
+    let nextNode: Node = ModDomHelper.createNameValueNodes$overload2(document, multiElementPackage, selectedValue)!;;
     
 
     let indexNode: Node = ModDomHelper.createTextNode(document, DomData.INDEX, indexValue)!;;
@@ -383,7 +421,7 @@ document.appendChild(node);
                         
                                     {
                                     
-    let existingElementNodeTextNodeValue: string = DomNodeHelper.getTextNodeValue(valueNode)!;;
+    let existingElementNodeTextNodeValue: string = DomNodeHelper.getTextNodeValue$overload1(valueNode)!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.HTTPREQUEST))
@@ -395,7 +433,7 @@ document.appendChild(node);
                                     }
                                 
 
-                        if(propertyValue!.compareTo(existingElementNodeTextNodeValue) != 0)
+                        if(jr$scmp(propertyValue, existingElementNodeTextNodeValue) != 0)
                         
                                     {
                                     
@@ -472,10 +510,10 @@ node.appendChild(newPropertyNode);
                         
                                     {
                                     
-    let existingElementNodeTextNodeValue: string = DomNodeHelper.getTextNodeValue(valueNode)!;;
+    let existingElementNodeTextNodeValue: string = DomNodeHelper.getTextNodeValue$overload1(valueNode)!;;
     
 
-                        if(propertyValue!.compareTo(existingElementNodeTextNodeValue) == 0)
+                        if(jr$scmp(propertyValue, existingElementNodeTextNodeValue) == 0)
                         
                                     {
                                     
@@ -776,7 +814,7 @@ node= this.addNewProperties(document, nodeNameDuplicateNode, nextPackageProperti
             
     public toHashMap(): HashMap<any, any>{
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 
     let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;

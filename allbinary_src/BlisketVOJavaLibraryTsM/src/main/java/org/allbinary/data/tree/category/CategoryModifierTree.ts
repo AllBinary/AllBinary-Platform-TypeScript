@@ -124,7 +124,7 @@ public constructor (categoryFactoryInterface: CategoryFactoryInterface){
 
     let directoryToBeCreatedAbPath: AbPath = new AbPath(newChildCategoryInterface!.getRootFilePath()!.toString() +newChildCategoryInterface!.getPath()!.toString(), StringUtil.getInstance()!.EMPTY_STRING);;
     
-this.directory.create(directoryToBeCreatedAbPath);
+this.directory.create$overload1(directoryToBeCreatedAbPath);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.CATEGORY))
@@ -171,9 +171,13 @@ this.save(newChildCategoryInterface);
  
 }
 
+
+ delete(...args: any[]): any {
+    if (args.length === 2) return this.delete$overload1(args[0], args[1]);
+    return (super.delete as any)(...args); }
 //@Synchronized //TWB - This is not allowed for TypeScript native. Instead use Coroutine logic instead.
 
-    public delete(parentCategoryInterface: CategoryInterface, existingChildCategoryInterface: CategoryInterface){
+    public delete$overload1(parentCategoryInterface: CategoryInterface, existingChildCategoryInterface: CategoryInterface){
 
  try { 
                         if(jr$bool(parentCategoryInterface!.isValid()))
@@ -190,7 +194,7 @@ parentCategoryInterface!.removeChild(existingChildCategoryInterface);
     
 this.save(parentCategoryInterface);
     
-this.directory.remove(directoryToBeDeletedAbPath);
+this.directory.remove$overload1(directoryToBeDeletedAbPath);
     
 
                                     }

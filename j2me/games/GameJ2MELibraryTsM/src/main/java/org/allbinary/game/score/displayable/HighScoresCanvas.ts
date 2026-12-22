@@ -172,7 +172,7 @@ this.waitPaintable!.setBasicColorP(allBinaryGameLayerManager!.getForegroundBasic
     
 this.getHighScoresPaintable()!.setBasicColorP(allBinaryGameLayerManager!.getForegroundBasicColor());
     
-this.colorFillPaintable= ColorFillPaintableFactory.getInstance()!.getInstance(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
+this.colorFillPaintable= ColorFillPaintableFactory.getInstance$overload1()!.getInstance$overload2(allBinaryGameLayerManager!.getBackgroundBasicColor(), false);
     
 
                         if(this.highScoresHelper!.getHighScoresArray()!.length == NoHighScoresFactory.getInstance()!.NO_HIGH_SCORES.length)

@@ -87,7 +87,7 @@ export class ValidationTransformTag extends TransformTag {
 
     private xslFile: string;
 
-    private logic: boolean;
+    private logic: boolean= false;
 
 public constructor (){
             super(new ValidatedViewHelperFactory());

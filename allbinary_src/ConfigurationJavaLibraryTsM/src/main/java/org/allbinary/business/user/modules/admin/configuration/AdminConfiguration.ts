@@ -95,33 +95,35 @@ export class AdminConfiguration
     private contextConfigurationInterface: ContextConfigurationInterface;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof HttpServletRequest) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$AdminConfiguration$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$AdminConfiguration$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$AdminConfiguration$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$AdminConfiguration$0(): void {
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
     
-this.contextConfigurationInterface= ContextConfigurationInterfaceFactory.getInstance()!.getInstance(AdminConfigurationData.CONTEXTNAME);
+this.contextConfigurationInterface= ContextConfigurationInterfaceFactory.getInstance$overload1()!.getInstance$overload3(AdminConfigurationData.CONTEXTNAME);
     
 
     }
     
-    private constructor$1(request: HttpServletRequest): void {
+    private constructor$AdminConfiguration$1(request: HttpServletRequest): void {
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
     
 this.getFormData(new RequestParams(request).toHashMap());
@@ -129,7 +131,7 @@ this.getFormData(new RequestParams(request).toHashMap());
 
     }
     
-    private constructor$2(storeHashMap: HashMap<any, any>): void {
+    private constructor$AdminConfiguration$2(storeHashMap: HashMap<any, any>): void {
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR);
     
 this.getFormData(storeHashMap);

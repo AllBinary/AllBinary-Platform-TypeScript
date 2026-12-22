@@ -102,7 +102,7 @@ getFiles(...args: any[]): any {
     public getFiles$overload1(path: string): BasicArrayList{
 
  try { 
-    let files: BasicArrayList = this.subDirectory!.search(AbFile.createAbFile(path))!;;
+    let files: BasicArrayList = this.subDirectory!.search$overload2(AbFile.createAbFile(path))!;;
     
 
 
@@ -156,7 +156,7 @@ includeExtensionBasicArrayList!.add(includeExtensions[index]!);
     let visitorFileFilter: VisitorFileFilter = new VisitorFileFilter(new DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList));;
     
 
-    let files: BasicArrayList = this.subDirectory!.search(visitorFileFilter, AbFile.createAbFile(path))!;;
+    let files: BasicArrayList = this.subDirectory!.search$overload1(visitorFileFilter, AbFile.createAbFile(path))!;;
     
 
 
@@ -197,7 +197,7 @@ includeExtensionBasicArrayList!.add(includeExtension);
     let visitorFileFilter: VisitorFileFilter = new VisitorFileFilter(new DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList));;
     
 
-    let files: BasicArrayList = this.subDirectory!.search(visitorFileFilter, AbFile.createAbFile(path))!;;
+    let files: BasicArrayList = this.subDirectory!.search$overload1(visitorFileFilter, AbFile.createAbFile(path))!;;
     
 
 
@@ -238,7 +238,7 @@ includeExtensionBasicArrayList!.add(includeExtension);
     let visitorFileFilter: VisitorFileFilter = new VisitorFileFilter(new DirectoryOrIncludeFileExtensionBooleanFileVisitor(includeExtensionBasicArrayList, pathIncludes));;
     
 
-    let files: BasicArrayList = this.subDirectory!.search(visitorFileFilter, AbFile.createAbFile(path))!;;
+    let files: BasicArrayList = this.subDirectory!.search$overload1(visitorFileFilter, AbFile.createAbFile(path))!;;
     
 
 
@@ -300,7 +300,7 @@ includeExtensionBasicArrayList!.add(includeExtensions[index]!);
     let visitorFileFilter: VisitorFileFilter = new VisitorFileFilter(new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList));;
     
 
-    let files: BasicArrayList = this.subDirectory!.search(visitorFileFilter, AbFile.createAbFile(path))!;;
+    let files: BasicArrayList = this.subDirectory!.search$overload1(visitorFileFilter, AbFile.createAbFile(path))!;;
     
 
 
@@ -341,7 +341,7 @@ includeExtensionBasicArrayList!.add(includeExtension);
     let visitorFileFilter: VisitorFileFilter = new VisitorFileFilter(new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(includeExtensionBasicArrayList));;
     
 
-    let files: BasicArrayList = this.subDirectory!.search(visitorFileFilter, AbFile.createAbFile(path))!;;
+    let files: BasicArrayList = this.subDirectory!.search$overload1(visitorFileFilter, AbFile.createAbFile(path))!;;
     
 
 
@@ -377,7 +377,7 @@ console.log("Error: " +e +"\nMsg: " +e.message);
     let visitorFileFilter: VisitorFileFilter = new VisitorFileFilter(new DirectoryBooleanFileVisitor());;
     
 
-    let files: BasicArrayList = this.subDirectory!.search(visitorFileFilter, AbFile.createAbFile(path))!;;
+    let files: BasicArrayList = this.subDirectory!.search$overload1(visitorFileFilter, AbFile.createAbFile(path))!;;
     
 
 

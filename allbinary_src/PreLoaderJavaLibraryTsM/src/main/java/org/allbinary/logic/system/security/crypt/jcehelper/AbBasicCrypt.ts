@@ -123,7 +123,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, this, "AbCrypt(alg,key)", e);
 Security.addProvider(sunJce);
     
 
-    let keySpec: KeySpec = KeySpecFactory.getInstance()!.getInstance(this.algorithm, this.key)!;;
+    let keySpec: KeySpec = KeySpecFactory.getInstance$overload1()!.getInstance$overload2(this.algorithm, this.key)!;;
     
 
     let keyFactory: SecretKeyFactory = SecretKeyFactory.getInstance(this.algorithm)!;;

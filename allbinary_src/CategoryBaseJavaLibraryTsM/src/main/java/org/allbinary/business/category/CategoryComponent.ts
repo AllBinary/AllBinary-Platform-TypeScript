@@ -112,7 +112,7 @@ public constructor (categoryInterface: CategoryInterface){
             
     public toXmlDoc(): Document{
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 document.appendChild(new CategoryView(this.getCategoryInterface()).toXmlNode(document));
     

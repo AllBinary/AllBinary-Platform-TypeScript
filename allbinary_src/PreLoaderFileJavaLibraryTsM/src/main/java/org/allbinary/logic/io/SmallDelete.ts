@@ -82,7 +82,7 @@ public constructor (fileName: string){
             super();
         this.fileName= fileName;
     
-this.string= AbFileSystem.getInstance()!.readAsString(fileName);
+this.string= AbFileSystem.getInstance()!.readAsString$overload1(fileName);
     
 }
 

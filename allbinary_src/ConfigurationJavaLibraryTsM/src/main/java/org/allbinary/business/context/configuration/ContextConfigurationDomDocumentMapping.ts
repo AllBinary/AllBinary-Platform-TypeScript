@@ -79,7 +79,7 @@ public constructor (contextConfigurationInterface: ContextConfigurationInterface
             
     public toXmlDoc(): Document{
 
-    let document: Document = DomDocumentHelper.create()!;;
+    let document: Document = DomDocumentHelper.create$overload1()!;;
     
 
     let node: Node = new ContextConfigurationView(this.contextConfigurationInterface).toXmlNode(document)!;;

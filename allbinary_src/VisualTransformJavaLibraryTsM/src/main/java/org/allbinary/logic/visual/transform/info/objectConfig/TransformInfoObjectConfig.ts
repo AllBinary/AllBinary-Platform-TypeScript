@@ -119,6 +119,8 @@ import { LogConfigTypes } from '../../../../../../../org/allbinary/logic/communi
 import { TransformInfoObjectConfigData } from './TransformInfoObjectConfigData.js';
 //sameFolderImports - not GWT import - same folder const TransformInfoObjectConfigData
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class TransformInfoObjectConfig
             extends Object
          implements TransformInfoObjectConfigInterface {
@@ -128,7 +130,7 @@ export class TransformInfoObjectConfig
 
     private readonly commonStrings: CommonStrings = CommonStrings.getInstance()!;
 
-    private readonly ownerTransformInfoInterface: TransformInfoInterface;
+    private ownerTransformInfoInterface: TransformInfoInterface;
 
     private document: Document;
 
@@ -137,23 +139,23 @@ export class TransformInfoObjectConfig
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$TransformInfoObjectConfig$0(args[0]);
             
         }
         else if(args.length === 2) {
             
-            this.constructor$1(args[0], args[1]);
+            this.constructor$TransformInfoObjectConfig$1(args[0], args[1]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$2(args[0], args[1], args[2]);
+            this.constructor$TransformInfoObjectConfig$2(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(transformInfoInterface: Object): void {
+    private constructor$TransformInfoObjectConfig$0(transformInfoInterface: Object): void {
         this.ownerTransformInfoInterface= transformInfoInterface;
     
 this.createDocument();
@@ -196,7 +198,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "Constructor(TransformInfoInt
 
     }
     
-    private constructor$1(transformInfoInterface: Object, document: Object): void {
+    private constructor$TransformInfoObjectConfig$1(transformInfoInterface: Object, document: Object): void {
         this.ownerTransformInfoInterface= transformInfoInterface;
     
 this.document= document;
@@ -210,7 +212,7 @@ this.document= document;
                                 )
                         
                                     {
-                                    this.setOutputTypeName(DomNodeHelper.getTextNodeValue(node));
+                                    this.setOutputTypeName(DomNodeHelper.getTextNodeValue$overload1(node));
     
 
                                     }
@@ -253,7 +255,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "Constructor(TransformInfoInt
 
     }
     
-    private constructor$2(transformInfoInterface: Object, name: string, type: string): void {
+    private constructor$TransformInfoObjectConfig$2(transformInfoInterface: Object, name: string, type: string): void {
         this.ownerTransformInfoInterface= transformInfoInterface;
     
 this.createDocument();
@@ -307,7 +309,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "Constructor(TransformInfoInt
     }
     
     createDocument(){
-this.document= DomDocumentHelper.create();
+this.document= DomDocumentHelper.create$overload1();
     
 
     let objectConfigNode: Node = this.document.createElement(TransformInfoObjectConfigData.getInstance()!.NAME)!;;
@@ -372,7 +374,7 @@ this.document= document;
     let attrNode: Attr = viewAttributes!.getNamedItem(TransformInfoData.getInstance()!.NAME) as Attr;;
     
 
-                        if(transformInfoInterface!.getName()!.compareTo(attrNode!.getValue()) == 0)
+                        if(jr$scmp(transformInfoInterface!.getName(), attrNode!.getValue()) == 0)
                         
                                     {
                                     
@@ -631,7 +633,7 @@ viewVector!.add(new TransformInfoDomNode(viewNode).getTransformInfoInterface());
     let value: string = attrNode!.getValue()!;;
     
 
-                        if(value.compareTo(group) == 0)
+                        if(jr$scmp(value, group) == 0)
                         
                                     {
                                     componentsNode= node;
@@ -723,7 +725,7 @@ viewVector!.add(new TransformInfoDomNode(viewNode));
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getTransformDomNodes(TransformInfosData.getInstance()!.GROUP);;
+                        return this.getTransformDomNodes$overload1(TransformInfosData.getInstance()!.GROUP);;
     
 }
 
@@ -735,7 +737,7 @@ viewVector!.add(new TransformInfoDomNode(viewNode));
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getTransforms(TransformInfosData.getInstance()!.NAME);;
+                        return this.getTransforms$overload1(TransformInfosData.getInstance()!.NAME);;
     
 }
 
@@ -747,7 +749,7 @@ viewVector!.add(new TransformInfoDomNode(viewNode));
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getTransforms(TransformInfosData.getInstance()!.GROUP);;
+                        return this.getTransforms$overload1(TransformInfosData.getInstance()!.GROUP);;
     
 }
 
@@ -759,7 +761,7 @@ viewVector!.add(new TransformInfoDomNode(viewNode));
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getTransforms(TransformInfoData.getInstance()!.PARENT);;
+                        return this.getTransforms$overload1(TransformInfoData.getInstance()!.PARENT);;
     
 }
 
@@ -802,7 +804,7 @@ this.outputTypeName= outputTypeName;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return DomNodeHelper.getTextNodeValue(node);;
+                        return DomNodeHelper.getTextNodeValue$overload1(node);;
     
 }
 
@@ -817,7 +819,7 @@ this.outputTypeName= outputTypeName;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return DomNodeHelper.getTextNodeValue(node);;
+                        return DomNodeHelper.getTextNodeValue$overload1(node);;
     
 }
 
@@ -832,7 +834,7 @@ this.outputTypeName= outputTypeName;
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return DomNodeHelper.getTextNodeValue(node);;
+                        return DomNodeHelper.getTextNodeValue$overload1(node);;
     
 }
 

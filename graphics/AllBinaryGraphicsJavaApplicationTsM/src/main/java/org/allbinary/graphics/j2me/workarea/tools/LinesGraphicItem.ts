@@ -141,6 +141,7 @@ import { Graphics } from './Graphics.js';
 //sameFolderImports - not GWT import - same folder const Graphics
 
 function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
+const jr$fround = globalThis.Math.fround;
 const jr$imul = globalThis.Math.imul;
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$null(): never { throw new TypeError('null'); }
@@ -200,18 +201,18 @@ export class LinesGraphicItem
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$LinesGraphicItem$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$LinesGraphicItem$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$LinesGraphicItem$0(): void {
         this.points= new Points();
     
 
@@ -233,7 +234,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONST
 
     }
     
-    private constructor$1(linesNode: Node): void {
+    private constructor$LinesGraphicItem$1(linesNode: Node): void {
         this.points= new Points();
     
 this.init();
@@ -260,18 +261,18 @@ this.active= false;
     let pointNodes: BasicArrayList = DomHelper.getInstance()!.getWithoutTextNodes(lineNode!.getChildNodes())!;;
     
 
-    let pointOneNode: Node = DomHelper.getInstance()!.searchNodeList(PointsDomUtil.getInstance()!.POINTONE, pointNodes)!;;
+    let pointOneNode: Node = DomHelper.getInstance()!.searchNodeList$overload2(PointsDomUtil.getInstance()!.POINTONE, pointNodes)!;;
     
-this.addPoint(pointOneNode!.getChildNodes());
+this.addPoint$overload1(pointOneNode!.getChildNodes());
     
 
                         if(index == (numberOfLines -1 | 0))
                         
                                     {
                                     
-    let pointTwoNode: Node = DomHelper.getInstance()!.searchNodeList(PointsDomUtil.getInstance()!.POINTTWO, pointNodes)!;;
+    let pointTwoNode: Node = DomHelper.getInstance()!.searchNodeList$overload2(PointsDomUtil.getInstance()!.POINTTWO, pointNodes)!;;
     
-this.addPoint(pointTwoNode!.getChildNodes());
+this.addPoint$overload1(pointTwoNode!.getChildNodes());
     
 
                                     }
@@ -404,7 +405,7 @@ addPoint(...args: any[]): any {
     let list: BasicArrayList = DomHelper.getInstance()!.getWithoutTextNodes(pointNodes)!;;
     
 
-    let xNode: Node = DomHelper.getInstance()!.searchNodeList(PositionStrings.getInstance()!.X, list)!;;
+    let xNode: Node = DomHelper.getInstance()!.searchNodeList$overload2(PositionStrings.getInstance()!.X, list)!;;
     
 
     let xTextNode: Node = xNode!.getFirstChild()!;;
@@ -413,7 +414,7 @@ addPoint(...args: any[]): any {
     let xInteger: Integer = new Integer(xTextNode!.getNodeValue());;
     
 
-    let yNode: Node = DomHelper.getInstance()!.searchNodeList(PositionStrings.getInstance()!.Y, list)!;;
+    let yNode: Node = DomHelper.getInstance()!.searchNodeList$overload2(PositionStrings.getInstance()!.Y, list)!;;
     
 
     let yTextNode: Node = yNode!.getFirstChild()!;;
@@ -424,7 +425,7 @@ addPoint(...args: any[]): any {
 
     let point: GPoint = PointFactory.getInstance()!.createXY(jr$int(xInteger), jr$int(yInteger))!;;
     
-this.addPoint(point);
+this.addPoint$overload2(point);
     
 }
 
@@ -584,7 +585,7 @@ this.fulcrumPoint= point;
     
 graphics.setColor(this.getColor());
     
-graphics.setStroke(new BasicStroke(x));
+graphics.setStroke(new BasicStroke(jr$fround(x)));
     
 
                         if(this.isActive() && this.currentMousePoint != 
@@ -726,7 +727,7 @@ this.color= color;
     
 StatusFactory.getInstance()!.setStatus("Line Point Added: " +point.toString());
     
-this.addPoint(point);
+this.addPoint$overload2(point);
     
 
                                     }

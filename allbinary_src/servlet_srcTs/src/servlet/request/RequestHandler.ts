@@ -114,7 +114,7 @@ super.init(config);
     let out: PrintWriter = response.getWriter()!;;
     
 
-    let workflowInterface: WorkFlowInterface = RequestWorkFlowFactory.getInstance$overload1(request as ServletRequest, response as ServletResponse, this.getServletConfig(), this.getServletContext())!;;
+    let workflowInterface: WorkFlowInterface = RequestWorkFlowFactory.getInstance(request as ServletRequest, response as ServletResponse, this.getServletConfig(), this.getServletContext())!;;
     
 
                         if(workflowInterface != 

@@ -84,7 +84,7 @@ public constructor (fileName: string){
             super();
         this.fileName= fileName;
     
-this.string= AbFileSystem.getInstance()!.readAsString(fileName);
+this.string= AbFileSystem.getInstance()!.readAsString$overload1(fileName);
     
 }
 
@@ -97,7 +97,7 @@ this.string= AbFileSystem.getInstance()!.readAsString(fileName);
 
     let idOutData: DataOutputStream = new DataOutputStream(idFile);;
     
-idOutData!.writeBytes(text +this.string);
+idOutData!.writeBytes(text +(this.string ?? null));
     
 
 
@@ -141,7 +141,7 @@ idOutData!.writeBytes(text +this.string);
                         if(index < 0)
                         
                                     {
-                                    console.log("No such start: " +after +" in: " +this.string);
+                                    console.log("No such start: " +after +" in: " +(this.string ?? null));
     
 
 
@@ -213,7 +213,7 @@ idFile!.close();
 
     let idOutData: DataOutputStream = new DataOutputStream(idFile);;
     
-idOutData!.writeBytes(this.string +text);
+idOutData!.writeBytes((this.string ?? null) +text);
     
 
 

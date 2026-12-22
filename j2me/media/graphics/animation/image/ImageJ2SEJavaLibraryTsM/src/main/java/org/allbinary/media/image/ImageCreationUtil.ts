@@ -92,7 +92,7 @@ private constructor (){
             
     public createImage(width: number, height: number, maxScaleX: number, maxScaleY: number): Image{
 
-    let image: Image = GameFeatureImageCacheFactory.getInstance()!.get(this.constructor.name.toString()!, (jr$d2i(jr$fround(width *maxScaleX)) +1 | 0), (jr$d2i(jr$fround(height *maxScaleY)) +1 | 0))!;;
+    let image: Image = GameFeatureImageCacheFactory.getInstance()!.get(this.constructor.name.toString()!, (jr$d2i(jr$fround(jr$fround(width) *maxScaleX)) +1 | 0), (jr$d2i(jr$fround(jr$fround(height) *maxScaleY)) +1 | 0))!;;
     
 
 

@@ -87,9 +87,53 @@ export class TransformInfoHttpStore extends TransformInfoHttp implements Transfo
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
-            super(propertiesHashMap, pageContext, true);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 3 && args[0] instanceof HashMap && args[1] instanceof HashMap && !/number|string|boolean|bigint|undefined/.test(typeof args[2]) ? 1 : args.length === 3 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof HashMap && !/number|string|boolean|bigint|undefined/.test(typeof args[2]) ? 2 : args.length === 3 && (args[0] == null || args[0] instanceof HashMap) && (args[1] == null || args[1] instanceof HashMap) && (args[2] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[2])) ? 1 : args.length === 3 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof HashMap) && (args[2] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[2])) ? 2 : args.length === 3 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const propertiesHashMap = args[0];
+            const pageContext = args[1];
+            return [propertiesHashMap, pageContext, true];
+            }
+        
+            if(index === 1) {
+            const databaseHashMap = args[0];
+            const propertiesHashMap = args[1];
+            const pageContext = args[2];
+            return [databaseHashMap, propertiesHashMap, pageContext];
+            }
+        
+            if(index === 2) {
+            const storeFrontInterface = args[0];
+            const propertiesHashMap = args[1];
+            const pageContext = args[2];
+            return [propertiesHashMap, pageContext];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$TransformInfoHttpStore$0(args[0], args[1]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$TransformInfoHttpStore$1(args[0], args[1], args[2]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$TransformInfoHttpStore$2(args[0], args[1], args[2]);
+            
+        }
+        
+    }
+    
+    private constructor$TransformInfoHttpStore$0(propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -102,12 +146,11 @@ public constructor (propertiesHashMap: HashMap<any, any>, pageContext: PageConte
 
                                     }
                                 
-}
 
-
-public constructor (databaseHashMap: HashMap<any, any>, propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
-            super(databaseHashMap, propertiesHashMap, pageContext);
-                    
+    }
+    
+    private constructor$TransformInfoHttpStore$1(databaseHashMap: HashMap<any, any>, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -133,12 +176,11 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "Constructor(HashMap, HashMap
                                 
 this.setStoreName(databaseHashMap!.get(StoreFrontData.getInstance()!.NAME) as string);
     
-}
 
-
-public constructor (storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap<any, any>, pageContext: PageContext){
-            super(propertiesHashMap, pageContext);
-                    
+    }
+    
+    private constructor$TransformInfoHttpStore$2(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap<any, any>, pageContext: PageContext): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -153,9 +195,9 @@ public constructor (storeFrontInterface: StoreFrontInterface, propertiesHashMap:
                                 
 this.setStoreName(storeFrontInterface!.getName());
     
-}
 
-
+    }
+    
                 //@Throws(Exception.constructor)
             
     getPath(): string{

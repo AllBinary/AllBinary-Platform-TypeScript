@@ -97,6 +97,8 @@ import { LogConfigTypes } from '../../../../../org/allbinary/logic/communication
         import { NoClassDefFoundError } from './NoClassDefFoundError.js';
 //sameFolderImports - not GWT import - same folder const NoClassDefFoundError
 
+function jr$srep(a: any, b: any, c: any): string { const d = String(b); const e = String(c); return d === '' ? e + a.split('').join(e) + (a === '' ? '' : e) : a.split(d).join(e); }
+
 export class AbeClassLoader extends ClassLoader {
         
 
@@ -153,7 +155,7 @@ loadClass(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.loadClass(name, false);;
+                        return this.loadClass$overload2(name, false);;
     
 }
 
@@ -315,7 +317,7 @@ this.logUtil!.put("Failure loading: " +name +"\nwith: " +loadedWith, this, this.
     let cname: string = StringUtil.getInstance()!.EMPTY_STRING;;
     
 
- try { cname= AbeClassLoader.PATH +name.replace('.', AbPathData.getInstance()!.SEPARATORCHAR) +this.ENCRYPTED_EXTENSION;
+ try { cname= (AbeClassLoader.PATH ?? null) +jr$srep(name, '.', AbPathData.getInstance()!.SEPARATORCHAR) +this.ENCRYPTED_EXTENSION;
     
 in= new FileInputStream(cname);
     

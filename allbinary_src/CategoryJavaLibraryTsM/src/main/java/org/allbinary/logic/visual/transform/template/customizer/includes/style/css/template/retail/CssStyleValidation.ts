@@ -104,38 +104,40 @@ export class CssStyleValidation extends Validation implements DomNodeInterface {
     cssStyleElementVector: BasicArrayList;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 0) {
+        
+        const index: number = args.length === 0 ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof HashMap ? 2 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 2 : args.length === 1 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0();
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Document) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$CssStyleValidation$0();
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$CssStyleValidation$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$CssStyleValidation$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$CssStyleValidation$0(): void {
         this.cssStyleElementVector= new BasicArrayListD();
     
 
     }
     
-    private constructor$1(document: Document): void {
-        this.cssStyleElementVector= StylesValidationFactory.getInstance()!.getInstance(document);
+    private constructor$CssStyleValidation$1(document: Document): void {
+        this.cssStyleElementVector= StylesValidationFactory.getInstance$overload1()!.getInstance$overload2(document);
     
 
     }
     
-    private constructor$2(hashMap: HashMap<any, any>): void {
-        this.cssStyleElementVector= StylesValidationFactory.getInstance(hashMap);
+    private constructor$CssStyleValidation$2(hashMap: HashMap<any, any>): void {
+        this.cssStyleElementVector= StylesValidationFactory.getInstance$overload3(hashMap);
     
 
     }
@@ -143,7 +145,7 @@ export class CssStyleValidation extends Validation implements DomNodeInterface {
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))

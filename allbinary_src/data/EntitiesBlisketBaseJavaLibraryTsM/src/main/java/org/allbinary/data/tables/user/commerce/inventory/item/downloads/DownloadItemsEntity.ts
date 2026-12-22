@@ -144,7 +144,7 @@ this.setTableName(this.tableName);
 
     public delete(value: string){
 
- try { super.deleteWhere(DownloadItemData.ID, value);
+ try { super.deleteWhere$overload1(DownloadItemData.ID, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -177,7 +177,7 @@ this.setTableName(this.tableName);
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(DownloadItemData.ID, updatedValues!.get(DownloadItemData.ID) as string, updatedValues);
+super.updateWhere$overload1(DownloadItemData.ID, updatedValues!.get(DownloadItemData.ID) as string, updatedValues);
     
 }
 
@@ -200,7 +200,7 @@ getForItem(...args: any[]): any {
 keysAndValues!.put(this.basicItemData!.ID, id);
     
 
-    let vector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let vector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let size: number = vector.size()!;;
@@ -249,7 +249,7 @@ keysAndValues!.put(this.basicItemData!.ID, id);
 keysAndValues!.put(DownloadItemData.ID, downloadItemId);
     
 
-    let vector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let vector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let size: number = vector.size()!;;
@@ -303,7 +303,11 @@ stringBuffer!.append(DownloadItemData.FILE)!.append(this.sqlTypeStrings!.MAX_CHA
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

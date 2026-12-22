@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../java/lang/Object.js';
+        
 //not plain js import { LogUtil } 
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
@@ -182,15 +184,15 @@ this.titleJLabel!.setText("Always Condition Options");
     
 this.okJButton!.setText("OK");
     
-this.okJButton!.addActionListener(new class extends ActionListener
+this.okJButton!.addActionListener(((outer$AlwaysActionScriptConditionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-okJButtonActionPerformed(evt);
+outer$AlwaysActionScriptConditionJPanel!.okJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel2!.setText("On:");
     
@@ -211,15 +213,15 @@ setMinimumSize(new Dimension(100, 0));
     
 this.alwaysActionJButton!.setText("Edit");
     
-this.alwaysActionJButton!.addActionListener(new class extends ActionListener
+this.alwaysActionJButton!.addActionListener(((outer$AlwaysActionScriptConditionJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-alwaysActionJButtonActionPerformed(evt);
+outer$AlwaysActionScriptConditionJPanel!.alwaysActionJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel1!.setText("Always:");
     

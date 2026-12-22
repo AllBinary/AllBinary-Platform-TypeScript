@@ -190,7 +190,7 @@ this.itemInterface= InventoryEntityFactory.getInstance()!.getInventoryEntityInst
     let downloadItemsEntity: DownloadItemsEntity = DownloadItemsEntityFactory.getInstance()!.getDownloadItemsEntityInstance()!;;
     
 
-    let vector: BasicArrayList = downloadItemsEntity!.getForItem(this.id, this.downloadItemId)!;;
+    let vector: BasicArrayList = downloadItemsEntity!.getForItem$overload2(this.id, this.downloadItemId)!;;
     
 
                         if(vector.size() != 1)

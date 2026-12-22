@@ -48,22 +48,24 @@ export class TimeCreated extends Time {
         
 
     public constructor(...args: any[]) {
-        if(args.length === 1 && typeof args[0] === 'string') {
+        
+        const index: number = args.length === 1 && typeof args[0] === 'string' ? 0 : args.length === 1 && typeof args[0] === 'number' ? 1 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 0 : args.length === 1 && typeof args[0] === 'number' ? 1 : args.length === 1 ? 0 : -1;
+    if(index === 0) {
             const time = args[0];
             super(jr$lparse(time));
-            this.constructor$0(time);
+            this.constructor$TimeCreated$0(time);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             const time = args[0];
             super(time);
-            this.constructor$1(time);
+            this.constructor$TimeCreated$1(time);
             
         }
         
     }
     
-    private constructor$0(time: string): void {
+    private constructor$TimeCreated$0(time: string): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -71,7 +73,7 @@ export class TimeCreated extends Time {
 
     }
     
-    private constructor$1(time: number): void {
+    private constructor$TimeCreated$1(time: number): void {
         
 
                             //For kotlin this is before the body of the constructor.

@@ -91,6 +91,8 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
         import { TagHelper } from './TagHelper.js';
 //sameFolderImports - not GWT import - same folder const TagHelper
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class OrderHistoryRequestHelper extends TagHelper {
         
 
@@ -137,7 +139,7 @@ setOrderStatus(...args: any[]): any {
     public setOrderStatus$overload1(): string{
 
  try { 
-                        if(this.groupId!.compareTo(CommonPhoneStrings.getInstance()!.ZERO) != 0)
+                        if(jr$scmp(this.groupId, CommonPhoneStrings.getInstance()!.ZERO) != 0)
                         
                                     {
                                     
@@ -159,7 +161,7 @@ setOrderStatus(...args: any[]): any {
                                     }
                                 
 
-    let success: string = "Status successfully set to: " +this.status;;
+    let success: string = "Status successfully set to: " +(this.status ?? null);;
     
 OrderHistoryEntityFactory.getInstance()!.setStatus(this.id, this.status);
     

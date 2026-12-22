@@ -133,7 +133,7 @@ saveWithImageIO(...args: any[]): any {
    throw new TypeError('No matching overload: saveWithImageIO'); }
   
     public saveWithImageIO$overload1(filePath: string, bufferedImage: BufferedImage){
-this.saveWithImageIO(new File(filePath), bufferedImage);
+this.saveWithImageIO$overload2(new File(filePath), bufferedImage);
     
 }
 

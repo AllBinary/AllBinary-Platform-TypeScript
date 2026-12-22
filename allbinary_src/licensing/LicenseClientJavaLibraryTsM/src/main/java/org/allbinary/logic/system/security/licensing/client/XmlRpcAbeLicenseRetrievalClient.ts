@@ -109,9 +109,13 @@ public constructor (clientInfo: AbeClientInformationInterface){
 }
 
 
+ get(...args: any[]): any {
+    if (args.length === 2) return this.get$overload1(args[0], args[1]);
+    return (super.get as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    public get(anyType: any, cryptInterface: CryptInterface): any{
+    public get$overload1(anyType: any, cryptInterface: CryptInterface): any{
 
  try { 
     let server: string = this.getClientInfo()!.getLicenseServer(this.getServer())!;;
@@ -174,7 +178,7 @@ this.logUtil!.putF(this.RESULT +result.toString(), this, this.commonStrings!.GET
     
 this.logUtil!.putF(this.commonStrings!.END +stringBuffer!.toString(), this, this.commonStrings!.GET);
     
-isOnline= true;
+XmlRpcAbeClient.isOnline= true;
     
 
 
@@ -205,7 +209,7 @@ this.logUtil!.putF(this.TRYING_OTHER_SERVERS +ExceptionUtil.getInstance()!.getSt
                                     }
                                 
                         else {
-                            isOnline= false;
+                            XmlRpcAbeClient.isOnline= false;
     
 
 

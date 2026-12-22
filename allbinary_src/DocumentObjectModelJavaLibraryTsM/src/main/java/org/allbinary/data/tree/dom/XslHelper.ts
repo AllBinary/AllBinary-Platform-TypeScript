@@ -111,19 +111,19 @@ static Processor = class Processor
 /*Static stuff is not allowed for TypeScript inner classes*/
     public static readonly QUIXSLT_FACTORY_PROPERTY: string = "allbinary.xslt.quixslt.factory";
 
-    public static readonly GAE = named("GAE", "org.apache.xalan.processor.TransformerFactoryImpl")!;
+    public static readonly GAE = Processor.named("GAE", "org.apache.xalan.processor.TransformerFactoryImpl")!;
 
-    public static readonly JAXP = new outer$XslHelper.Processor("JAXP", 
+    public static readonly JAXP = new Processor("JAXP", 
   //Otherwise - argument - MethodReferenceExpr
 );
 
-    public static readonly JDK_XSLTC = named("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")!;
+    public static readonly JDK_XSLTC = Processor.named("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")!;
 
-    public static readonly SAXON = named("SAXON", "net.sf.saxon.TransformerFactoryImpl")!;
+    public static readonly SAXON = Processor.named("SAXON", "net.sf.saxon.TransformerFactoryImpl")!;
 
-    public static readonly XALAN = named("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl")!;
+    public static readonly XALAN = Processor.named("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl")!;
 
-    public static readonly QUIXSLT = new outer$XslHelper.Processor("QUIXSLT", 
+    public static readonly QUIXSLT = new Processor("QUIXSLT", 
   //Otherwise - argument - MethodReferenceExpr
 );
 
@@ -132,7 +132,7 @@ static Processor = class Processor
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new outer$XslHelper.Processor(name, 
+                        return new Processor(name, 
   //Otherwise - argument - LambdaExpr
 );
     
@@ -151,16 +151,16 @@ static Processor = class Processor
 
     static newQuiXsltFactory(): TransformerFactory{
 
-    let factoryClass: string = System.getProperty(QUIXSLT_FACTORY_PROPERTY, "")!.trim()!;;
+    let factoryClass: string = System.getProperty(Processor.QUIXSLT_FACTORY_PROPERTY, "")!.trim()!;;
     
 
-                        if(factoryClass!.isEmpty())
+                        if((factoryClass.length === 0))
                         
                                     {
                                     
 
 
-                            throw new TransformerFactoryConfigurationError("QuiXSLT requires a JAXP adapter on the classpath. Set " +QUIXSLT_FACTORY_PROPERTY +" to its TransformerFactory class name.");
+                            throw new TransformerFactoryConfigurationError("QuiXSLT requires a JAXP adapter on the classpath. Set " +Processor.QUIXSLT_FACTORY_PROPERTY +" to its TransformerFactory class name.");
                     
 
                                     }
@@ -169,7 +169,7 @@ static Processor = class Processor
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return loadFactory(factoryClass);;
+                        return Processor.loadFactory(factoryClass);;
     
 }
 
@@ -280,7 +280,7 @@ this.processor= selected;
 }
 
 
-    private processor = Processor.JAXP;
+    private processor = XslHelper.Processor.JAXP;
 
     public getProcessor(): Processor{
 
@@ -506,7 +506,7 @@ templates.newTransformer()!.transform(xmlStreamSource, streamResult);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.translate(resolver, xsltStreamSource, xmlStreamSource, new StreamResult(outputStream))!.toString();;
+                        return this.translate$overload2(resolver, xsltStreamSource, xmlStreamSource, new StreamResult(outputStream))!.toString();;
     
  }
  catch (caught: any) {

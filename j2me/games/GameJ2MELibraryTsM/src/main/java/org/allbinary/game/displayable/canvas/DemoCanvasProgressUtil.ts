@@ -71,7 +71,7 @@ DemoCanvasProgressUtil.showProgressOptionallyInTheBackground(demoCanvas, false);
 progressCanvas!.startBackground(background);
     
 
-    let paintableArray: PaintableInterface[] = new Array(2);;
+    let paintableArray: PaintableInterface[] = new Array(2).fill(null);;
     
 paintableArray[0]= progressCanvas;
     

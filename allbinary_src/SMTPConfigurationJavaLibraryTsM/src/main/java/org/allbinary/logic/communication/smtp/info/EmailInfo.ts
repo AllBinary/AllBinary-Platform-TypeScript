@@ -73,18 +73,18 @@ export class EmailInfo
     public constructor(...args: any[]) {
         super();if(args.length === 1) {
             
-            this.constructor$0(args[0]);
+            this.constructor$EmailInfo$0(args[0]);
             
         }
         else if(args.length === 3) {
             
-            this.constructor$1(args[0], args[1], args[2]);
+            this.constructor$EmailInfo$1(args[0], args[1], args[2]);
             
         }
         
     }
     
-    private constructor$0(basicEmailInfo: BasicEmailInfo): void {
+    private constructor$EmailInfo$0(basicEmailInfo: BasicEmailInfo): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
@@ -104,7 +104,7 @@ this.init(basicEmailInfo,
 
     }
     
-    private constructor$1(basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string): void {
+    private constructor$EmailInfo$1(basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         

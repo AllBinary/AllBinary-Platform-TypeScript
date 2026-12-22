@@ -92,18 +92,18 @@ export class Item extends BasicItem implements OrderItemInterface {
         if(args.length === 1) {
             const itemHashMap = args[0];
             super(itemHashMap);
-            this.constructor$0(itemHashMap);
+            this.constructor$Item$0(itemHashMap);
             
         }
         else if(args.length === 0) {
             super();
-            this.constructor$1();
+            this.constructor$Item$1();
             
         }
         
     }
     
-    private constructor$0(itemHashMap: HashMap<any, any>): void {
+    private constructor$Item$0(itemHashMap: HashMap<any, any>): void {
         
 
                             //For kotlin this is before the body of the constructor.
@@ -113,7 +113,7 @@ this.setData(itemHashMap);
 
     }
     
-    private constructor$1(): void {
+    private constructor$Item$1(): void {
         
     let EMPTY: string = StringUtil.getInstance()!.EMPTY_STRING;;
     

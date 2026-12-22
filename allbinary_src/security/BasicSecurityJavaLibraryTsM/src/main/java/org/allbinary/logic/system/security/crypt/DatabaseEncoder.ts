@@ -22,8 +22,6 @@
         
             import { Exception } from '../../../../../../java/lang/Exception.js';
         
-            const Byte = (globalThis.java?.lang?.Byte ?? class {}) as typeof globalThis.java.lang.Byte;
-        
 //not plain js import { NullUtil } 
 const NullUtil = globalThis.org.allbinary.logic.NullUtil;
 type NullUtil<T = any, U = any> = typeof NullUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof NullUtil;
@@ -79,8 +77,10 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$nfe(a: any): never { const e: any = new Error(a === null || a === undefined ? 'Cannot parse null string' : a === '' ? 'empty String' : 'For input string: "' + a + '"'); e.name = 'java.lang.NumberFormatException'; throw e; }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$num(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.doubleValue ? a.doubleValue() : a.longValue ? a.longValue() : a.valueOf(); }
+function jr$pi(a: any, limit: number): number { const b = /^[+-]?\d+$/.test(a) ? Number(a) : NaN; return b >= -limit && b < limit ? b + 0 : jr$nfe(a); }
 
 export class DatabaseEncoder
             extends Object
@@ -170,7 +170,7 @@ PreLogUtil.putOE(commonStrings!.EXCEPTION, "DatabaseEncoder", "decode", e);
         {
 byteOfData= vector.objectArray[index]! as string;
     
-decode[index]= number.parseByte(byteOfData);
+decode[index]= jr$pi(byteOfData, 128);
     
 }
 

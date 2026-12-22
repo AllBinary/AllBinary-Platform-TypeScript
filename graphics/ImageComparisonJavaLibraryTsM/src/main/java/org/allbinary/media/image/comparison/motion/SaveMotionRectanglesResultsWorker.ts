@@ -159,7 +159,7 @@ timeHelper!.setStartTimeTNT();
 
     let motionRectangles: MotionRectangles = motionRectanglesResultsEvent!.getMotionRectangles()!;;
     
-new MotionRectanglesImageInputOutput().save(motionRectangles, motionRectanglesResultsEvent!.getFrame());
+new MotionRectanglesImageInputOutput().save$overload2(motionRectangles, motionRectanglesResultsEvent!.getFrame());
     
 this.getMotionRectanglesVector()!.remove(motionRectangles);
     

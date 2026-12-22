@@ -115,11 +115,13 @@ import { LogConfigTypes } from '../../org/allbinary/logic/communication/log/conf
 function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
 function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
 function jr$btext(a: any, unbox: any, text: any): string { return a == null ? 'null' : text ? text(unbox(a)) : String(unbox(a)); }
+function jr$eq(a: any, b: any): boolean { if (a === null || a === undefined) jr$null(); if (typeof a === 'object') return typeof a.equals === 'function' ? a.equals(b) : a === b; return a === b || typeof a === 'number' && b !== null && typeof b === 'object' && typeof b.intValue === 'function' && b.intValue() === a; }
 function jr$int(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.intValue(); }
 function jr$long(a: any): any { const b = (globalThis as any).BigInt.asIntN(64, a); return b >= -9007199254740991 && b <= 9007199254740991 ? Number(b) : b; }
 function jr$lsub(a: any, b: any): any { if (typeof a === 'number' && typeof b === 'number') { const c = a - b; if (jr$safe(c)) return c; } return jr$long(jr$big(a) - jr$big(b)); }
 function jr$null(): never { throw new TypeError('null'); }
 function jr$safe(a: number): boolean { return a >= -9007199254740991 && a <= 9007199254740991; }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class FileAuthenticationTag extends CustomTagSupport {
         
@@ -187,7 +189,7 @@ this.roles= values;
 
 
     makeSessionValid(storedRole: BasicUserRole, userName: string){
-this.weblisketSession!.setAuthenticated();
+this.weblisketSession!.setAuthenticated$overload1();
     
 this.weblisketSession!.setRole(storedRole);
     
@@ -252,7 +254,7 @@ this.timeout= this.weblisketSession!.getTimeout();
     let newReenteredPassword: string = this.request.getParameter(WeblisketSessionData.REMOVABLEREENTERNEWPASSWORD)!;;
     
 
-                        if(newPassword!.compareTo(newReenteredPassword) != 0)
+                        if(jr$scmp(newPassword, newReenteredPassword) != 0)
                         
                                     {
                                     
@@ -422,7 +424,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isSessionOld()");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(true);
+                        return true.valueOf();;
     
 
                                     }
@@ -557,7 +559,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, "isRarelyUsedSession()");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(true);
+                        return true.valueOf();;
     
  }
  catch (caught: any) {
@@ -635,7 +637,7 @@ stringBuffer!.append("Trying New login<p>");
             
     invalidRole(): string{
 
- try { this.weblisketSession!.setAuthenticated(false);
+ try { this.weblisketSession!.setAuthenticated$overload2(false);
     
 
     let stringBuffer: StringMaker = new StringMaker();;
@@ -704,14 +706,14 @@ stringBuffer!.append("Trying New login<p>");
 
                         if(this.sessionUserName != 
                                     null
-                                 && (this.role === mustBeOfRole))
+                                 && jr$eq(this.role, mustBeOfRole))
                         
                                     {
                                     
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(true);
+                        return true.valueOf();;
     
 
                                     }
@@ -722,7 +724,7 @@ stringBuffer!.append("Trying New login<p>");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(false);
+                        return false.valueOf();;
     
 
                                     }
@@ -731,7 +733,7 @@ stringBuffer!.append("Trying New login<p>");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(false);
+                        return false.valueOf();;
     
  }
  catch (caught: any) {
@@ -768,7 +770,7 @@ stringBuffer!.append("Trying New login<p>");
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.TAGHELPERERROR))
                         
                                     {
-                                    this.logUtil!.putF("Starting for User: " +this.userName +" Attempt: " +jr$btext(this.weblisketSession!.getAttempts(), jr$int, null), this, "processIfNewLogin()");
+                                    this.logUtil!.putF("Starting for User: " +(this.userName ?? null) +" Attempt: " +jr$btext(this.weblisketSession!.getAttempts(), jr$int, null), this, "processIfNewLogin()");
     
 
                                     }
@@ -776,9 +778,9 @@ stringBuffer!.append("Trying New login<p>");
 
                         if(this.userName != 
                                     null
-                                 && this.userName!.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
+                                 && jr$scmp(this.userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
                                     null
-                                 && this.password.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0)
+                                 && jr$scmp(this.password, StringUtil.getInstance()!.EMPTY_STRING) != 0)
                         
                                     {
                                     
@@ -803,7 +805,7 @@ stringBuffer!.append("Trying New login<p>");
                         }
                             
 
-                        if(login.compareTo(GLOBALS2.LOGINSUCCESS) == 0)
+                        if(jr$scmp(login, GLOBALS2.LOGINSUCCESS) == 0)
                         
                                     {
                                     this.weblisketSession!.setAttempts(new Integer(0));
@@ -812,7 +814,7 @@ stringBuffer!.append("Trying New login<p>");
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(true);
+                        return true.valueOf();;
     
 
                                     }
@@ -823,7 +825,7 @@ this.nextAttempt();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(false);
+                        return false.valueOf();;
     
 
                                     }
@@ -834,7 +836,7 @@ this.nextAttempt();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(false);
+                        return false.valueOf();;
     
  }
  catch (caught: any) {
@@ -877,7 +879,7 @@ this.nextAttempt();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(true);
+                        return true.valueOf();;
     
 
                                     }
@@ -891,7 +893,7 @@ this.nextAttempt();
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return jr$bool(false);
+                        return false.valueOf();;
     
 
                             }
@@ -952,7 +954,7 @@ this.getFormData();
                         
                                     {
                                     
-                        if(this.command.compareTo(GLOBALS2.CHANGEPASSWORD) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.CHANGEPASSWORD) == 0)
                         
                                     {
                                     
@@ -995,7 +997,7 @@ this.getFormData();
                                     }
                                 
                              else 
-                        if(this.command.compareTo(WeblisketSessionData.INVALIDATESESSION) == 0)
+                        if(jr$scmp(this.command, WeblisketSessionData.INVALIDATESESSION) == 0)
                         
                                     {
                                     
@@ -1037,7 +1039,7 @@ this.getFormData();
 pageContext!.getOut()!.print("Please login again.<p>");
     
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1073,7 +1075,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                                     }
                                 
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1104,9 +1106,9 @@ pageContext!.getOut()!.print("Please login again.<p>");
 
                         if((this.userName == 
                                     null
-                                 || this.userName!.compareTo(stringUtil!.EMPTY_STRING) == 0) && (this.password == 
+                                 || jr$scmp(this.userName, stringUtil!.EMPTY_STRING) == 0) && (this.password == 
                                     null
-                                 || this.password.compareTo(stringUtil!.EMPTY_STRING) == 0) && this.roles != 
+                                 || jr$scmp(this.password, stringUtil!.EMPTY_STRING) == 0) && this.roles != 
                                     null
                                  && this.isAuthenticationSessionValid())
                         
@@ -1121,7 +1123,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
                                     }
                                 
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1179,7 +1181,7 @@ pageContext!.getOut()!.print("Please login again.<p>");
 pageContext!.getOut()!.print(this.validRole());
     
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1217,7 +1219,7 @@ pageContext!.getOut()!.print(this.validRole());
 pageContext!.getOut()!.print(this.invalidRole());
     
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     
@@ -1258,9 +1260,9 @@ pageContext!.getOut()!.print(this.invalidRole());
 
                         if(this.userName != 
                                     null
-                                 && this.userName!.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
+                                 && jr$scmp(this.userName, StringUtil.getInstance()!.EMPTY_STRING) != 0 && this.password != 
                                     null
-                                 && this.password.compareTo(StringUtil.getInstance()!.EMPTY_STRING) != 0)
+                                 && jr$scmp(this.password, StringUtil.getInstance()!.EMPTY_STRING) != 0)
                         
                                     {
                                     pageContext!.getOut()!.print("Sorry your username and/or password is invalid.<p>");
@@ -1296,7 +1298,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, this.tagStrings!.DO_START_TAG
                                     }
                                 
 
-                        if(this.command.compareTo(GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
+                        if(jr$scmp(this.command, GLOBALS2.PROCESSBODYIFAUTHENTICATED) == 0)
                         
                                     {
                                     

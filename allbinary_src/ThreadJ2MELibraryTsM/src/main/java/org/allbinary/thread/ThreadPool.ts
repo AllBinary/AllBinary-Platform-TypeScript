@@ -112,7 +112,7 @@ export class ThreadPool
 
     private threadID: number= 0;
 
-    private numThreads: number;
+    private numThreads: number= 0;
 
     runningTask: boolean= false;
 

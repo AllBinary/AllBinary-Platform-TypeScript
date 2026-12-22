@@ -100,20 +100,22 @@ export class AbeHttpRequestInfo
     private requestedFilePath: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof HashMap) {
+        
+        const index: number = args.length === 1 && args[0] instanceof HashMap ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$AbeHttpRequestInfo$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$AbeHttpRequestInfo$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(hashMap: HashMap<any, any>): void {
+    private constructor$AbeHttpRequestInfo$0(hashMap: HashMap<any, any>): void {
         
     let stringUtil: StringUtil = StringUtil.getInstance()!;;
     
@@ -132,7 +134,7 @@ this.requestedFilePath= stringUtil!.getNonNull(hashMap!.get(this.abeHttpRequestI
 
     }
     
-    private constructor$1(httpServletRequest: HttpServletRequest): void {
+    private constructor$AbeHttpRequestInfo$1(httpServletRequest: HttpServletRequest): void {
         
     let stringUtil: StringUtil = StringUtil.getInstance()!;;
     

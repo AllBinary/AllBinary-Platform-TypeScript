@@ -80,6 +80,7 @@ import { AlwaysActionScriptConditionData } from './AlwaysActionScriptConditionDa
 
 function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
 function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class AlwaysActionScriptCondition extends BasicProfileActionScriptCondition implements AlwaysActionScriptConditionInterface {
         
@@ -92,9 +93,37 @@ export class AlwaysActionScriptCondition extends BasicProfileActionScriptConditi
 
     private isOn: boolean= false;
 
-public constructor (node: Node){
-            super(AlwaysActionScriptCondition.NAME, node);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 0 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const node = args[0];
+            return [AlwaysActionScriptCondition.NAME, node];
+            }
+        
+            if(index === 1) {
+            return [AlwaysActionScriptCondition.NAME];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$AlwaysActionScriptCondition$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$AlwaysActionScriptCondition$1();
+            
+        }
+        
+    }
+    
+    private constructor$AlwaysActionScriptCondition$0(node: Node): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -121,11 +150,11 @@ public constructor (node: Node){
     let childNode: Node = nodeList!.item(index)!;;
     
 
-                        if(childNode!.getNodeName()!.compareTo(AlwaysActionScriptConditionData.IS_ON) == 0)
+                        if(jr$scmp(childNode!.getNodeName(), AlwaysActionScriptConditionData.IS_ON) == 0)
                         
                                     {
                                     
-    let booleanString: string = DomNodeHelper.getTextNodeValue(childNode)!;;
+    let booleanString: string = DomNodeHelper.getTextNodeValue$overload1(childNode)!;;
     
 this.setIsOn(jr$bool(('true' === (booleanString).toLowerCase())));
     
@@ -157,20 +186,19 @@ this.setIsOn(jr$bool(('true' === (booleanString).toLowerCase())));
                             
 this.init();
     
-}
 
-
-public constructor (){
-            super(AlwaysActionScriptCondition.NAME);
-                    
+    }
+    
+    private constructor$AlwaysActionScriptCondition$1(): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.init();
     
-}
 
-
+    }
+    
     init(){
 this.alwaysActionScriptConditionJPanel= new AlwaysActionScriptConditionJPanel(this);
     
@@ -203,7 +231,7 @@ this.alwaysActionScriptConditionJPanel!.getAlwaysActionJDialog()!.setVisible(tru
 
     let hashMap: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
     
-hashMap!.put(AlwaysActionScriptConditionData.IS_ON, Boolean.toString(this.isIsOn()));
+hashMap!.put(AlwaysActionScriptConditionData.IS_ON, String(this.isIsOn()));
     
 this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
     
@@ -222,7 +250,7 @@ this.logUtil!.putF("HashMap: " +hashMap!.toString(), this, "toHashMap()");
 
     let node: Node = super.toXmlNode(document)!;;
     
-node.appendChild(ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData.NAME, this.toHashMap()));
+node.appendChild(ModDomHelper.createNodeWithValueNodes$overload1(document, AlwaysActionScriptConditionData.NAME, this.toHashMap()));
     
 
 

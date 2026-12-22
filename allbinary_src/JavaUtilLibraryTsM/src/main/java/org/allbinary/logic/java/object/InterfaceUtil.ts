@@ -51,6 +51,8 @@ type CommonSeps<T = any, U = any> = typeof CommonSeps extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class InterfaceUtil
             extends Object
          {
@@ -156,7 +158,7 @@ static isImplemented(...args: any[]): any {
     let index: number = 0;index < classes.length; index++)
         {
 
-                        if(clazz.toString()!.compareTo(classes[index]!.getName()) == 0)
+                        if(jr$scmp(clazz.toString()!, classes[index]!.getName()) == 0)
                         
 
 

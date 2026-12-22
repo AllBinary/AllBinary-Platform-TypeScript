@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../../../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../../../../../../java/lang/Exception.js';
         
 import { DefaultListModelHelper } from '../../../../../../../../../org/allbinary/input/automation/module/DefaultListModelHelper.js';
@@ -148,15 +150,15 @@ this.newProfileActionJLabel!.setText("New Action Name");
     
 this.okNewProfileActionJButton!.setText("Ok");
     
-this.okNewProfileActionJButton!.addActionListener(new class extends ActionListener
+this.okNewProfileActionJButton!.addActionListener(((outer$GenericProfileActionsJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-okNewProfileActionJButtonActionPerformed(evt);
+outer$GenericProfileActionsJPanel!.okNewProfileActionJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let newProfileActionJDialogLayout: GroupLayout = new GroupLayout(this.newProfileActionJDialog!.getContentPane());;
@@ -169,53 +171,53 @@ newProfileActionJDialogLayout!.setVerticalGroup(newProfileActionJDialogLayout!.c
     
 this.genericProfileActionsJPanel!.setPreferredSize(new Dimension(10000, 10000));
     
-this.genericProfileActionsJList!.addListSelectionListener(new class extends ListSelectionListener
+this.genericProfileActionsJList!.addListSelectionListener(((outer$GenericProfileActionsJPanel: any) => new class extends ListSelectionListener
                                 {
                                 
     public valueChanged(evt: ListSelectionEvent){
-genericProfileActionsJListValueChanged(evt);
+outer$GenericProfileActionsJPanel!.genericProfileActionsJListValueChanged(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.genericProfileActionsJScrollPane!.setViewportView(this.genericProfileActionsJList);
     
 this.newActionJButton!.setText("New");
     
-this.newActionJButton!.addActionListener(new class extends ActionListener
+this.newActionJButton!.addActionListener(((outer$GenericProfileActionsJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-newActionJButtonActionPerformed(evt);
+outer$GenericProfileActionsJPanel!.newActionJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.deleteActionJButton!.setText("Delete");
     
-this.deleteActionJButton!.addActionListener(new class extends ActionListener
+this.deleteActionJButton!.addActionListener(((outer$GenericProfileActionsJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-deleteActionJButtonActionPerformed(evt);
+outer$GenericProfileActionsJPanel!.deleteActionJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.saveJButton!.setText("Save");
     
-this.saveJButton!.addActionListener(new class extends ActionListener
+this.saveJButton!.addActionListener(((outer$GenericProfileActionsJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-saveJButtonActionPerformed(evt);
+outer$GenericProfileActionsJPanel!.saveJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.blankGenericProfileActionJPanel!.setMinimumSize(new Dimension(500, 300));
     

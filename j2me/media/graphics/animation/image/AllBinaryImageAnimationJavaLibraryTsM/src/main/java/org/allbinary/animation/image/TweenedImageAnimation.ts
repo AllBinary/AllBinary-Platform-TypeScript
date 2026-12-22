@@ -77,7 +77,7 @@ export class TweenedImageAnimation extends IndexedAnimation {
 
     private readonly dy: number;
 
-    private totalFrames: number;
+    private totalFrames: number= 0;
 
     circularIndexUtil: CircularIndexUtil;
 

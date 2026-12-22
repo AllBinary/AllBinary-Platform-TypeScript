@@ -73,7 +73,7 @@ visit(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.visit(anyType as AbFile);
+                        return this.visit$overload2(anyType as AbFile);
     
 }
 

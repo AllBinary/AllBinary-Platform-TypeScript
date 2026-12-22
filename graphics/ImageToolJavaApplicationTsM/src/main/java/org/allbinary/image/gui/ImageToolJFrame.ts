@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { Integer } from '../../../../java/lang/Integer.js';
@@ -284,15 +286,15 @@ this.blueJLabel!.setText("Blue:");
     
 this.okJButton!.setText("OK");
     
-this.okJButton!.addActionListener(new class extends ActionListener
+this.okJButton!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-okJButtonActionPerformed(evt);
+outer$ImageToolJFrame!.okJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let analysisActionJDialogLayout: GroupLayout = new GroupLayout(this.analysisActionJDialog!.getContentPane());;
@@ -313,27 +315,27 @@ getContentPane()!.add(this.jPanel1);
     
 this.fileJMenu!.setText("File");
     
-this.fileJMenu!.addActionListener(new class extends ActionListener
+this.fileJMenu!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-fileJMenuActionPerformed(evt);
+outer$ImageToolJFrame!.fileJMenuActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.openImageJMenuItem!.setText("Open");
     
-this.openImageJMenuItem!.addActionListener(new class extends ActionListener
+this.openImageJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-openImageJMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.openImageJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.fileJMenu!.add(this.openImageJMenuItem);
     
@@ -341,153 +343,153 @@ this.mainJMenuBar!.add(this.fileJMenu);
     
 this.processingJMenu!.setText("Processing");
     
-this.processingJMenu!.addActionListener(new class extends ActionListener
+this.processingJMenu!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-processingJMenuActionPerformed(evt);
+outer$ImageToolJFrame!.processingJMenuActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.analyzeJMenuItem!.setText("Image Analyze");
     
-this.analyzeJMenuItem!.addActionListener(new class extends ActionListener
+this.analyzeJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-analyzeJMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.analyzeJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.analyzeJMenuItem);
     
 this.generateMirrorSpriteMenuItem!.setText("Mirror Sprite Generator");
     
-this.generateMirrorSpriteMenuItem!.addActionListener(new class extends ActionListener
+this.generateMirrorSpriteMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateMirrorSpriteMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.generateMirrorSpriteMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.generateMirrorSpriteMenuItem);
     
 this.generateRotationSpriteJMenuItem!.setText("Rotation Sprite Generator");
     
-this.generateRotationSpriteJMenuItem!.addActionListener(new class extends ActionListener
+this.generateRotationSpriteJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateRotationSpriteJMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.generateRotationSpriteJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.generateRotationSpriteJMenuItem);
     
 this.generateSpriteSplitterMenuItem!.setText("Sprite Splitter Generator");
     
-this.generateSpriteSplitterMenuItem!.addActionListener(new class extends ActionListener
+this.generateSpriteSplitterMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateSpriteSplitterMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.generateSpriteSplitterMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.generateSpriteSplitterMenuItem);
     
 this.generateRotationMenuItem!.setText("Rotate Image Generator");
     
-this.generateRotationMenuItem!.addActionListener(new class extends ActionListener
+this.generateRotationMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateRotationMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.generateRotationMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.generateRotationMenuItem);
     
 this.createStripImageJMenuItem!.setText("Multi Image Unifier");
     
-this.createStripImageJMenuItem!.addActionListener(new class extends ActionListener
+this.createStripImageJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-createStripImageJMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.createStripImageJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.createStripImageJMenuItem);
     
 this.mirrorJMenuItem!.setText("Mirror Image(s)");
     
-this.mirrorJMenuItem!.addActionListener(new class extends ActionListener
+this.mirrorJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-mirrorJMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.mirrorJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.mirrorJMenuItem);
     
 this.scaleImagesJMenuItem!.setText("Scale Image(s)");
     
-this.scaleImagesJMenuItem!.addActionListener(new class extends ActionListener
+this.scaleImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-scaleImagesJMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.scaleImagesJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.scaleImagesJMenuItem);
     
 this.canvasImagesJMenuItem!.setText("Canvas Image(s)");
     
-this.canvasImagesJMenuItem!.addActionListener(new class extends ActionListener
+this.canvasImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-canvasImagesJMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.canvasImagesJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.canvasImagesJMenuItem);
     
 this.createIconImagesJMenuItem!.setText("Create Icon Image(s)");
     
-this.createIconImagesJMenuItem!.addActionListener(new class extends ActionListener
+this.createIconImagesJMenuItem!.addActionListener(((outer$ImageToolJFrame: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-createIconsJMenuItemActionPerformed(evt);
+outer$ImageToolJFrame!.createIconsJMenuItemActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.processingJMenu!.add(this.createIconImagesJMenuItem);
     
@@ -532,7 +534,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "createStripImageJMenuIte
  try { this.logUtil!.putF("Starting", this, "okJButtonActionPerformed");
     
 
-    let imageAnalysisResultsArray: ImageAnalysisResults[] = ImageAnalysis.getInstance()!.process(this.imageProcessorInput!.getBufferedImageArray(), this.getColorRangeInterface())!;;
+    let imageAnalysisResultsArray: ImageAnalysisResults[] = ImageAnalysis.getInstance()!.process$overload1(this.imageProcessorInput!.getBufferedImageArray(), this.getColorRangeInterface())!;;
     
 this.jPanel1!.removeAll();
     
@@ -588,7 +590,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "openImageJMenuItemAction
 
  try { this.logUtil!.putF("Reading " +files.length +" files.", this, "onFiles");
     
-Arrays.sort(files, new class extends Comparator<File>
+Arrays.sort(files, new class extends Object 
                                 {
                                 
     public compare(file1: File, file2: File): number{
@@ -644,7 +646,7 @@ i= 0;
                                 }());
     
 
-    let bufferedImageArray: BufferedImage[] = new Array(files.length);;
+    let bufferedImageArray: BufferedImage[] = new Array(files.length).fill(null);;
     
 
 

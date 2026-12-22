@@ -110,20 +110,22 @@ export class UserEmailEventsConfigurationView
     private userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Node) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$UserEmailEventsConfigurationView$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$UserEmailEventsConfigurationView$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(node: Node): void {
+    private constructor$UserEmailEventsConfigurationView$0(node: Node): void {
         this.userEmailEventsConfigurationInterface= new UserEmailEventsConfiguration() as UserEmailEventsConfigurationInterface;
     
 
@@ -155,7 +157,7 @@ this.userEmailEventsConfigurationInterface!.addUserEmailEventConfiguration(userE
 
     }
     
-    private constructor$1(userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface): void {
+    private constructor$UserEmailEventsConfigurationView$1(userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface): void {
         this.userEmailEventsConfigurationInterface= userEmailEventsConfigurationInterface;
     
 

@@ -52,11 +52,11 @@ export class BufferedImageInfo
          {
         
 
-    private width: number;
+    private width: number= 0;
 
-    private height: number;
+    private height: number= 0;
 
-    private type: number;
+    private type: number= 0;
 
 public constructor (width: number, height: number, type: number){
 

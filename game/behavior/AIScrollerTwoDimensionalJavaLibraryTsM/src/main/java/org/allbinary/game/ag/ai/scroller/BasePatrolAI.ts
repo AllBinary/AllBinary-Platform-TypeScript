@@ -86,7 +86,7 @@ export class BasePatrolAI extends BasicAI {
 
     maxDistance: Integer;
 
-    currentDistance: number;
+    currentDistance: number= 0;
 
     xTotalDistance: number= 0;
 

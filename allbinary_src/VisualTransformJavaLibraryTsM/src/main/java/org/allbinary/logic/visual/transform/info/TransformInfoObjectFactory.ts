@@ -131,17 +131,17 @@ this.logUtil!.putF("Creating View: " +transformInfoInterface!.getName(), this, c
                                     }
                                 
 
-    let params: any[] = new Array(1);;
+    let params: any[] = new Array(1).fill(null);;
     
 
-    let classes: Function[] = new Array(1);;
+    let classes: Function[] = new Array(1).fill(null);;
     
 classes[0]= TransformInfoInterface;
     
 params[0]= transformInfoInterface;
     
 
-    let anyType: TransformInterface = AbeFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface!.getObjectFile(), classes, params) as TransformInterface;;
+    let anyType: TransformInterface = AbeFactory.getInstance$overload1()!.getInstance$overload3(abeClientInformation, transformInfoInterface!.getObjectFile(), classes, params) as TransformInterface;;
     
 
                         if(anyType == 

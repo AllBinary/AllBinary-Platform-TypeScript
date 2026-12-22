@@ -97,24 +97,52 @@ export class AbDatabaseManagement extends AbSqlBean {
 
     readonly ADD_TABLES_RESULTS_LABEL: string = "Add Table Results: ";
 
-public constructor (databaseConnectionInfoInterface: DatabaseConnectionInfoInterface){
-            super(databaseConnectionInfoInterface as DbConnectionInfo);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && args[0] instanceof DbConnectionInfo ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || args[0] instanceof DbConnectionInfo) ? 1 : args.length === 1 ? 0 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const databaseConnectionInfoInterface = args[0];
+            return [databaseConnectionInfoInterface as DbConnectionInfo];
+            }
+        
+            if(index === 1) {
+            const connectionInfo = args[0];
+            return [connectionInfo];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$AbDatabaseManagement$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$AbDatabaseManagement$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$AbDatabaseManagement$0(databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
-public constructor (connectionInfo: DbConnectionInfo){
-            super(connectionInfo);
-                    
+    }
+    
+    private constructor$AbDatabaseManagement$1(connectionInfo: DbConnectionInfo): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
+    }
+    
     getHostName(): string{
 
  try { 
@@ -198,7 +226,7 @@ super.executeSQLStatement(sqlStatement);
 
     addDbUser$overload2(db: string, userName: string, password: string): boolean{
 
- try { this.addDbUser(this.AT_LOCALHOST, db, userName, password);
+ try { this.addDbUser$overload1(this.AT_LOCALHOST, db, userName, password);
     
 
     let hostName: string = this.getHostName()!;;
@@ -209,7 +237,7 @@ super.executeSQLStatement(sqlStatement);
                                 )
                         
                                     {
-                                    this.addDbUser(hostName, db, userName, password);
+                                    this.addDbUser$overload1(hostName, db, userName, password);
     
 
                                     }

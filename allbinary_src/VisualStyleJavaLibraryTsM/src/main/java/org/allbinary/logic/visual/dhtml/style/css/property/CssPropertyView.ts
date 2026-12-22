@@ -66,37 +66,39 @@ export class CssPropertyView
     private cssProperty: CssProperty;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && typeof args[0] === 'string') {
+        
+        const index: number = args.length === 1 && typeof args[0] === 'string' ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && args[0] instanceof CssProperty ? 2 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 && (args[0] == null || args[0] instanceof CssProperty) ? 2 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
-            
-        }
-        else if(args.length === 1 && args[0] instanceof Node) {
-            
-            this.constructor$1(args[0]);
+            this.constructor$CssPropertyView$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0]);
+            this.constructor$CssPropertyView$1(args[0]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$CssPropertyView$2(args[0]);
             
         }
         
     }
     
-    private constructor$0(name: string): void {
+    private constructor$CssPropertyView$0(name: string): void {
         this.cssProperty= new CssProperty(name);
     
 
     }
     
-    private constructor$1(node: Node): void {
+    private constructor$CssPropertyView$1(node: Node): void {
         this.cssProperty= new CssProperty(node);
     
 
     }
     
-    private constructor$2(cssProperty: CssProperty): void {
+    private constructor$CssPropertyView$2(cssProperty: CssProperty): void {
         this.cssProperty= cssProperty;
     
 

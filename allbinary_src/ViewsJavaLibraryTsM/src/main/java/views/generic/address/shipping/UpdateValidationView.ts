@@ -56,6 +56,9 @@ import { Node } from '../../../../org/w3c/dom/Node.js';
         import { ShippingAddressView } from './ShippingAddressView.js';
 //sameFolderImports - not GWT import - same folder const ShippingAddressView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class UpdateValidationView extends ShippingAddressView implements ValidationComponentInterface {
         
 
@@ -74,7 +77,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
 this.streetAddress= new StreetAddress(this.getRequest());
     
 
-                        if(this.streetAddress!.isValid() == false)
+                        if(jr$bool(this.streetAddress!.isValid()) == false)
                         
                                     {
                                     

@@ -105,20 +105,22 @@ export class UserEmailConfigurationView
     private userEmailConfigurationInterface: UserEmailConfigurationInterface;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Node) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$UserEmailConfigurationView$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$UserEmailConfigurationView$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(node: Node): void {
+    private constructor$UserEmailConfigurationView$0(node: Node): void {
         
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.EMAILLOGGING))
                         
@@ -144,7 +146,7 @@ this.userEmailConfigurationInterface!.setUserEmailEventsConfigurationInterface(u
 
     }
     
-    private constructor$1(userEmailConfigurationInterface: UserEmailConfigurationInterface): void {
+    private constructor$UserEmailConfigurationView$1(userEmailConfigurationInterface: UserEmailConfigurationInterface): void {
         this.userEmailConfigurationInterface= userEmailConfigurationInterface;
     
 
@@ -170,7 +172,7 @@ this.userEmailConfigurationInterface!.setUserEmailEventsConfigurationInterface(u
     let hashMap: HashMap<any, any> = emailConfigurationMapping!.toHashMap()!;;
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, UserEmailConfigurationData.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, UserEmailConfigurationData.NAME, hashMap)!;;
     
 
     let userEmailConfigurationInterface: UserEmailConfigurationInterface = this.getEmailConfigurationInterface()!;;

@@ -120,7 +120,7 @@ this.propertiesHashMap= propertiesHashMap;
     
 this.pageContext= pageContext;
     
-this.validationDomNodeInterface= TransformFactory.getInstance()!.getInstance(this.abeClientInformation, propertiesHashMap, pageContext) as ValidationComponentInterface;
+this.validationDomNodeInterface= TransformFactory.getInstance$overload1()!.getInstance$overload3(this.abeClientInformation, propertiesHashMap, pageContext) as ValidationComponentInterface;
     
 }
 
@@ -179,7 +179,7 @@ this.validationDomNodeInterface= TransformFactory.getInstance()!.getInstance(thi
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Integer.valueOf(TagSupport.EVAL_BODY_INCLUDE);;
+                        return new Integer(TagSupport.EVAL_BODY_INCLUDE);
     
 
                                     }
@@ -191,7 +191,7 @@ this.validationDomNodeInterface= TransformFactory.getInstance()!.getInstance(thi
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return Integer.valueOf(TagSupport.SKIP_BODY);;
+                        return new Integer(TagSupport.SKIP_BODY);
     
 
                         }

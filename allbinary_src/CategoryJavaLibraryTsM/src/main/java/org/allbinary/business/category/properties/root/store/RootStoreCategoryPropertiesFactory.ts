@@ -85,48 +85,50 @@ export class RootStoreCategoryPropertiesFactory
     private categoryPropertiesInterface: CategoryPropertiesInterface;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof AbPath ? 1 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) ? 2 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof HashMap ? 3 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof AbPath) ? 1 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) ? 2 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof HashMap) ? 3 : args.length === 2 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
-            
-        }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof AbPath) {
-            
-            this.constructor$1(args[0], args[1]);
+            this.constructor$RootStoreCategoryPropertiesFactory$0(args[0]);
             
         }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof Node) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0], args[1]);
+            this.constructor$RootStoreCategoryPropertiesFactory$1(args[0], args[1]);
             
         }
-        else if(args.length === 2) {
+        else if(index === 2) {
             
-            this.constructor$3(args[0], args[1]);
+            this.constructor$RootStoreCategoryPropertiesFactory$2(args[0], args[1]);
+            
+        }
+        else if(index === 3) {
+            
+            this.constructor$RootStoreCategoryPropertiesFactory$3(args[0], args[1]);
             
         }
         
     }
     
-    private constructor$0(transformInfoInterface: TransformInfoInterface): void {
+    private constructor$RootStoreCategoryPropertiesFactory$0(transformInfoInterface: TransformInfoInterface): void {
         this.categoryPropertiesInterface= new RootStoreCategoryProperties(transformInfoInterface) as CategoryPropertiesInterface;
     
 
     }
     
-    private constructor$1(transformInfoInterface: TransformInfoInterface, abPath: AbPath): void {
+    private constructor$RootStoreCategoryPropertiesFactory$1(transformInfoInterface: TransformInfoInterface, abPath: AbPath): void {
         this.categoryPropertiesInterface= new RootStoreCategoryProperties(transformInfoInterface, abPath) as CategoryPropertiesInterface;
     
 
     }
     
-    private constructor$2(transformInfoInterface: TransformInfoInterface, node: Node): void {
+    private constructor$RootStoreCategoryPropertiesFactory$2(transformInfoInterface: TransformInfoInterface, node: Node): void {
         this.categoryPropertiesInterface= new RootStoreCategoryProperties(transformInfoInterface, node) as CategoryPropertiesInterface;
     
 
     }
     
-    private constructor$3(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
+    private constructor$RootStoreCategoryPropertiesFactory$3(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap<any, any>): void {
         this.categoryPropertiesInterface= new RootStoreCategoryProperties(transformInfoInterface, categoryPropertiesHashMap) as CategoryPropertiesInterface;
     
 

@@ -108,20 +108,22 @@ export class MetasValidation extends Validation implements DomNodeInterface {
     private metaValidationVector: BasicArrayList;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && typeof args[0] === 'string') {
+        
+        const index: number = args.length === 1 && typeof args[0] === 'string' ? 0 : args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 1 : args.length === 1 && (args[0] == null || typeof args[0] === 'string') ? 0 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$MetasValidation$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$MetasValidation$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(storeName: string): void {
+    private constructor$MetasValidation$0(storeName: string): void {
         this.storeFrontInterface= StoreFrontFactory.getInstance(storeName);
     
 this.metaValidationVector= new BasicArrayListD();
@@ -147,7 +149,7 @@ this.metaValidationVector!.add(descriptionMetaValidation);
 
     }
     
-    private constructor$1(document: Document): void {
+    private constructor$MetasValidation$1(document: Document): void {
         
 
 
@@ -159,7 +161,7 @@ this.metaValidationVector!.add(descriptionMetaValidation);
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
 
@@ -259,7 +261,7 @@ this.metaValidationVector!.add(descriptionMetaValidation);
     let node: Node = document.createElement(HtmlMetasData.getInstance()!.NAME)!;;
     
 
-    let metaArray: MetaValidation[] = this.metaValidationVector!.toArrayType(new Array(this.metaValidationVector!.size())) as MetaValidation[];;
+    let metaArray: MetaValidation[] = this.metaValidationVector!.toArrayType(new Array(this.metaValidationVector!.size()).fill(null)) as MetaValidation[];;
     
 
     let size: number = metaArray!.length

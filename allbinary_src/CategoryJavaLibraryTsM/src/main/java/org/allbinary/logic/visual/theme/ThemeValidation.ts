@@ -183,25 +183,27 @@ export class ThemeValidation
     private fileAbPath: AbPath;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 3) {
+        
+        const index: number = args.length === 3 ? 0 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && args[1] instanceof HashMap ? 1 : args.length === 2 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) && !/number|string|boolean|bigint|undefined/.test(typeof args[1]) ? 2 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || args[1] instanceof HashMap) ? 1 : args.length === 2 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) && (args[1] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[1])) ? 2 : args.length === 2 ? 1 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0], args[1], args[2]);
-            
-        }
-        else if(args.length === 2 && args[0] instanceof TransformInfoInterface && args[1] instanceof HashMap) {
-            
-            this.constructor$1(args[0], args[1]);
+            this.constructor$ThemeValidation$0(args[0], args[1], args[2]);
             
         }
-        else if(args.length === 2) {
+        else if(index === 1) {
             
-            this.constructor$2(args[0], args[1]);
+            this.constructor$ThemeValidation$1(args[0], args[1]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$ThemeValidation$2(args[0], args[1]);
             
         }
         
     }
     
-    private constructor$0(transformInfoInterface: TransformInfoInterface, cssStyleValidation: CssStyleValidation, categoryThemePath: string): void {
+    private constructor$ThemeValidation$0(transformInfoInterface: TransformInfoInterface, cssStyleValidation: CssStyleValidation, categoryThemePath: string): void {
         this.transformInfoInterface= transformInfoInterface;
     
 
@@ -216,12 +218,12 @@ this.themeName= pathData!.getNameFromPath(categoryThemePath);
     
 this.styleValidationInterface= cssStyleValidation;
     
-this.init();
+this.init$overload1();
     
 
     }
     
-    private constructor$1(transformInfoInterface: TransformInfoInterface, hashMap: HashMap<any, any>): void {
+    private constructor$ThemeValidation$1(transformInfoInterface: TransformInfoInterface, hashMap: HashMap<any, any>): void {
         this.transformInfoInterface= transformInfoInterface;
     
 
@@ -261,12 +263,12 @@ this.logUtil!.putF("Http Request Constructor", this, stringBuffer!.toString());
 
                                     }
                                 
-this.init();
+this.init$overload1();
     
 
     }
     
-    private constructor$2(storeThemeCategoryInterface: StoreThemeCategoryInterface, node: Node): void {
+    private constructor$ThemeValidation$2(storeThemeCategoryInterface: StoreThemeCategoryInterface, node: Node): void {
         this.transformInfoInterface= storeThemeCategoryInterface!.getTransformInfoInterface();
     
 this.categoryAbPath= storeThemeCategoryInterface!.getPath();
@@ -277,7 +279,7 @@ this.categoryAbPath= storeThemeCategoryInterface!.getPath();
 
     let valueNode: Node = DomSearchHelper.getNode(DomData.VALUE, themeNameNode!.getChildNodes())!;;
     
-this.themeName= DomNodeHelper.getTextNodeValue(valueNode);
+this.themeName= DomNodeHelper.getTextNodeValue$overload1(valueNode);
     
 
     let previewImageNameNode: Node = DomSearchHelper.getNode(ThemeData.getInstance()!.PREVIEW_IMAGE_NAME, node.getChildNodes())!;;
@@ -285,11 +287,11 @@ this.themeName= DomNodeHelper.getTextNodeValue(valueNode);
 
     let previewImageNameValueNode: Node = DomSearchHelper.getNode(DomData.VALUE, previewImageNameNode!.getChildNodes())!;;
     
-this.themePreviewImageName= DomNodeHelper.getTextNodeValue(previewImageNameValueNode);
+this.themePreviewImageName= DomNodeHelper.getTextNodeValue$overload1(previewImageNameValueNode);
     
 this.webAppAbPath= storeThemeCategoryInterface!.getWebAppPath();
     
-this.init(storeThemeCategoryInterface);
+this.init$overload2(storeThemeCategoryInterface);
     
 
     }
@@ -314,7 +316,7 @@ this.init(storeThemeCategoryInterface);
 
     let rootStoreThemeCategoryInterface: StoreThemeCategoryInterface = categoryFactoryInterface!.getRootInstance() as StoreThemeCategoryInterface;;
     
-this.init(rootStoreThemeCategoryInterface);
+this.init$overload2(rootStoreThemeCategoryInterface);
     
 }
 
@@ -391,13 +393,13 @@ this.webAppAbPath= storeThemeCategoryInterface!.getWebAppPath();
                         
                                     {
                                     
-    let cssStyleFileAbPath: AbPath = new AbPath(this.fileAbPath!.toString(), this.themeName +AbPathData.getInstance()!.EXTENSION_SEP +CategoryData.getInstance()!.UNCRYPTED_EXTENSION);;
+    let cssStyleFileAbPath: AbPath = new AbPath(this.fileAbPath!.toString(), (this.themeName ?? null) +AbPathData.getInstance()!.EXTENSION_SEP +CategoryData.getInstance()!.UNCRYPTED_EXTENSION);;
     
 
     let cryptFileReader: CryptFileReader = new CryptFileReader(CategoryData.getInstance()!.UNCRYPTED_EXTENSION, CategoryData.getInstance()!.ENCRYPTED_EXTENSION);;
     
 
-    let document: Document = DomDocumentHelper.create(cryptFileReader!.get(cssStyleFileAbPath))!;;
+    let document: Document = DomDocumentHelper.create$overload3(cryptFileReader!.get(cssStyleFileAbPath))!;;
     
 this.styleValidationInterface= new CssStyleValidation(document);
     
@@ -416,7 +418,7 @@ this.styleValidationInterface= new CssStyleValidation(document);
     public isValid(): Boolean{
 
  try { 
-    let isValid: Boolean = Boolean.TRUE;;
+    let isValid: Boolean = true;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
@@ -615,7 +617,7 @@ hashMap!.put(themeData!.PREVIEW_IMAGE_PATH, this.getPreviewImagePath());
             
     public toXmlNode(document: Document): Node{
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, ThemeData.getInstance()!.NAME, this.toHashMap())!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, ThemeData.getInstance()!.NAME, this.toHashMap())!;;
     
 
     let domNodeInterface: DomNodeInterface = this.getCssStyleValidation() as DomNodeInterface;;

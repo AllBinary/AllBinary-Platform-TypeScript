@@ -103,6 +103,8 @@ type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: a
 import { OpenGLFeature } from './OpenGLFeature.js';
 //sameFolderImports - not GWT import - same folder const OpenGLFeature
 
+function jr$srep(a: any, b: any, c: any): string { const d = String(b); const e = String(c); return d === '' ? e + a.split('').join(e) + (a === '' ? '' : e) : a.split(d).join(e); }
+
 export class OpenGLCapabilities
             extends Object
          {
@@ -259,7 +261,7 @@ this.glShaderVersionString= (fixedES ? null : gl.glGetString(GL_SHADING_LANGUAGE
 
                                     }
                                 
-this.shaderVersion= Integer.parseInt(this.glShaderVersionString!.replace(CommonSeps.getInstance()!.PERIOD, StringUtil.getInstance()!.EMPTY_STRING));
+this.shaderVersion= Integer.parseInt(jr$srep(this.glShaderVersionString, CommonSeps.getInstance()!.PERIOD, StringUtil.getInstance()!.EMPTY_STRING));
     
 
                                     }

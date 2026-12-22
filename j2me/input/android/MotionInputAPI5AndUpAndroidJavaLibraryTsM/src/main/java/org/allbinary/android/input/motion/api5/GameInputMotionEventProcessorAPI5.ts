@@ -109,7 +109,7 @@ private constructor (){
         
     let size: number = GameInputMotionInfoAPI5.getInstance()!.MAX_POINTERS;;
     
-this.motionRecognizerArray= new Array(size);
+this.motionRecognizerArray= new Array(size).fill(null);
     
 this.TOTAL_MINUS_ONE= size;
     

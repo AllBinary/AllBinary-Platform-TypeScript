@@ -152,7 +152,7 @@ whereHashMap!.put(StoreFrontData.getInstance()!.NAME, store);
 whereHashMap!.put(this.basicItemData!.KEYWORDS, keywords);
     
 
-    let file: string = super.getField(whereHashMap, SearchData.PAGE)!;;
+    let file: string = super.getField$overload2(whereHashMap, SearchData.PAGE)!;;
     
 
 
@@ -164,7 +164,7 @@ whereHashMap!.put(this.basicItemData!.KEYWORDS, keywords);
 
 
     public delete(keywords: string){
-super.deleteWhere(this.basicItemData!.KEYWORDS, keywords);
+super.deleteWhere$overload1(this.basicItemData!.KEYWORDS, keywords);
     
 }
 
@@ -183,7 +183,7 @@ super.deleteWhere(this.basicItemData!.KEYWORDS, keywords);
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(this.basicItemData!.KEYWORDS, updatedValues!.get(this.basicItemData!.KEYWORDS) as string, updatedValues);
+super.updateWhere$overload1(this.basicItemData!.KEYWORDS, updatedValues!.get(this.basicItemData!.KEYWORDS) as string, updatedValues);
     
 }
 
@@ -203,7 +203,11 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.TABLENAME)!.app
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 

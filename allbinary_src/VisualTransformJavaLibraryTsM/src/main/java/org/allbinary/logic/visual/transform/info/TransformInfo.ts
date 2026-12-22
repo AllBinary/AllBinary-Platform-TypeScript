@@ -196,33 +196,33 @@ export class TransformInfo
     public constructor(...args: any[]) {
         super();if(args.length === 0) {
             
-            this.constructor$0();
+            this.constructor$TransformInfo$0();
             
         }
         else if(args.length === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$TransformInfo$1(args[0]);
             
         }
         else if(args.length === 5) {
             
-            this.constructor$2(args[0], args[1], args[2], args[3], args[4]);
+            this.constructor$TransformInfo$2(args[0], args[1], args[2], args[3], args[4]);
             
         }
         
     }
     
-    private constructor$0(): void {
+    private constructor$TransformInfo$0(): void {
         
     }
     
-    private constructor$1(name: string): void {
+    private constructor$TransformInfo$1(name: string): void {
         this.setName(name);
     
 
     }
     
-    private constructor$2(name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string): void {
+    private constructor$TransformInfo$2(name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string): void {
         this.setName(name);
     
 this.setObjectFile(objectFileName);
@@ -653,7 +653,7 @@ this.objectConfigFileName= value;
     setObjectConfigFile(value: string){
 this.objectConfigFileName= value;
     
-this.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance()!.getInstance(this.abeClientInformation, this, this.getObjectConfigFilePath()));
+this.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance$overload1()!.getInstance$overload1(this.abeClientInformation, this, this.getObjectConfigFilePath()));
     
 }
 
@@ -662,9 +662,9 @@ this.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.get
             
     setObjectConfig(value: string){
 
-    let document: Document = DomDocumentHelper.create(value)!;;
+    let document: Document = DomDocumentHelper.create$overload3(value)!;;
     
-this.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance()!.getInstance(this.abeClientInformation, this, document));
+this.setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance$overload1()!.getInstance$overload3(this.abeClientInformation, this, document));
     
 }
 
@@ -840,7 +840,7 @@ this.data= fileData;
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR))
                         
                                     {
-                                    this.logUtil!.putF("Data: " +XmlDocumentHelper.toString(DomDocumentHelper.create(this.data)), this, "getData()");
+                                    this.logUtil!.putF("Data: " +XmlDocumentHelper.toString(DomDocumentHelper.create$overload3(this.data)), this, "getData()");
     
 
                                     }
@@ -936,14 +936,14 @@ stringBuffer!.append(this.getDataFilePath()!.toFileSystemString());
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return DomDocumentHelper.create();;
+                        return DomDocumentHelper.create$overload1();;
     
 
                                     }
                                 
                         else {
                             
-    let document: Document = DomDocumentHelper.create(localData)!;;
+    let document: Document = DomDocumentHelper.create$overload3(localData)!;;
     
 
 

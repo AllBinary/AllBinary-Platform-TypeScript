@@ -126,7 +126,7 @@ generate(...args: any[]): any {
                                     }
                                 
 
-    let componentInterface: TransformInterface = TransformFactory.getInstance()!.getInstance(abeClientInformation, transformInfoInterface!.getName(), ownerTransformInfoInterface)!;;
+    let componentInterface: TransformInterface = TransformFactory.getInstance$overload1()!.getInstance$overload2(abeClientInformation, transformInfoInterface!.getName(), ownerTransformInfoInterface)!;;
     
 
     let result: string = componentInterface!.view()!;;
@@ -183,7 +183,7 @@ new StoreFileGenerator(componentInterface!.getTransformInfoInterface()).process(
                 //@Throws(Exception.constructor)
             
     public generate$overload2(abeClientInformation: AbeClientInformationInterface, transformInfoDomNode: TransformInfoDomNode, ownerTransformInfoInterface: TransformInfoInterface){
-this.generate(abeClientInformation, transformInfoDomNode!.getTransformInfoInterface(), ownerTransformInfoInterface);
+this.generate$overload1(abeClientInformation, transformInfoDomNode!.getTransformInfoInterface(), ownerTransformInfoInterface);
     
 }
 

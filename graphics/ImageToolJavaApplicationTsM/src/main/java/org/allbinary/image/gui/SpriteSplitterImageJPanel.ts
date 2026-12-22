@@ -18,6 +18,8 @@
         
 
 
+            import { Object } from '../../../../java/lang/Object.js';
+        
             import { Exception } from '../../../../java/lang/Exception.js';
         
             import { Integer } from '../../../../java/lang/Integer.js';
@@ -164,7 +166,7 @@ this.imageProcessorInput= imageProcessorInput;
 
 
     public process(){
-new class extends Thread
+((outer$SpriteSplitterImageJPanel: any) => new class extends Thread
                                 {
                                 
     public run(){
@@ -176,25 +178,25 @@ new class extends Thread
     let spriteSplitterUtil: SpriteSplitterUtil = SpriteSplitterUtil.getInstance()!;;
     
 
-    let spriteType: string = spriteTypeJComboBox!.getSelectedItem() as string;;
+    let spriteType: string = outer$SpriteSplitterImageJPanel!.spriteTypeJComboBox!.getSelectedItem() as string;;
     
 
-    let totalFrames: Integer = Integer.valueOf(totalFramesJComboBox!.getSelectedItem() as string)!;;
+    let totalFrames: Integer = new Integer(outer$SpriteSplitterImageJPanel!.totalFramesJComboBox!.getSelectedItem() as string);;
     
 
-    let totalAnimations: Integer = Integer.valueOf(totalAnimationsJComboBox!.getSelectedItem() as string)!;;
+    let totalAnimations: Integer = new Integer(outer$SpriteSplitterImageJPanel!.totalAnimationsJComboBox!.getSelectedItem() as string);;
     
 
-    let widthReduction: number = jr$int(Integer.valueOf(widthReductionTextField!.getText()));;
+    let widthReduction: number = jr$int(new Integer(outer$SpriteSplitterImageJPanel!.widthReductionTextField!.getText()));;
     
 
-    let heightReduction: number = jr$int(Integer.valueOf(heightReductionTextField!.getText()));;
+    let heightReduction: number = jr$int(new Integer(outer$SpriteSplitterImageJPanel!.heightReductionTextField!.getText()));;
     
 
-    let increaseWidth: number = jr$int(Integer.valueOf(increaseWidthTextField!.getText()));;
+    let increaseWidth: number = jr$int(new Integer(outer$SpriteSplitterImageJPanel!.increaseWidthTextField!.getText()));;
     
 
-    let increaseHeight: number = jr$int(Integer.valueOf(increaseHeightTextField!.getText()));;
+    let increaseHeight: number = jr$int(new Integer(outer$SpriteSplitterImageJPanel!.increaseHeightTextField!.getText()));;
     
 spriteSplitterUtil!.process(outer$SpriteSplitterImageJPanel.getImageProcessorInput(), jr$int(totalFrames), jr$int(totalAnimations), widthReduction, heightReduction, increaseWidth, increaseHeight, spriteType, outer$SpriteSplitterImageJPanel);
     
@@ -203,7 +205,7 @@ spriteSplitterUtil!.process(outer$SpriteSplitterImageJPanel.getImageProcessorInp
  {
   const e = caught;
   
-logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
+logUtil!.put(outer$SpriteSplitterImageJPanel!.commonStrings!.EXCEPTION, this, outer$SpriteSplitterImageJPanel!.commonStrings!.RUN, e);
     
 
  }
@@ -211,7 +213,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
  
 }
 
-                                }().start();
+                                }())(this).start();
     
 }
 
@@ -223,7 +225,7 @@ this.widthReductionTextField= new JTextField();
     
 this.jLabel5= new JLabel();
     
-this.jPanel1= new class extends JPanel
+this.jPanel1= ((outer$SpriteSplitterImageJPanel: any) => new class extends JPanel
                                 {
                                 
     public paint(graphics: Graphics){
@@ -243,7 +245,7 @@ this.jPanel1= new class extends JPanel
                                 
 }
 
-                                }();
+                                }())(this);
     
 this.jLabel4= new JLabel();
     
@@ -263,7 +265,7 @@ this.totalFramesJComboBox= new JComboBox();
     let size: number = 70;;
     
 
-    let animationStringArray2: string[] = new Array(size -1);;
+    let animationStringArray2: string[] = new Array(size -1).fill(null);;
     
 
 
@@ -283,7 +285,7 @@ this.jLabel2= new JLabel();
 this.totalAnimationsJComboBox= new JComboBox();
     
 
-    let animationStringArray: string[] = new Array(size -1);;
+    let animationStringArray: string[] = new Array(size -1).fill(null);;
     
 
 
@@ -316,27 +318,27 @@ this.increaseHeightTextField= new JTextField();
     
 this.writeOverOriginalJCheckBox!.setText("Write Over Original");
     
-this.writeOverOriginalJCheckBox!.addActionListener(new class extends ActionListener
+this.writeOverOriginalJCheckBox!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-writeOverOriginalJCheckBoxActionPerformed(evt);
+outer$SpriteSplitterImageJPanel!.writeOverOriginalJCheckBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.widthReductionTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
     
-this.widthReductionTextField!.addActionListener(new class extends ActionListener
+this.widthReductionTextField!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-widthReductionTextFieldActionPerformed(evt);
+outer$SpriteSplitterImageJPanel!.widthReductionTextFieldActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel5!.setText("Less Width:");
     
@@ -357,55 +359,55 @@ this.heightReductionTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
     
 this.generateJButton!.setText("Generate");
     
-this.generateJButton!.addActionListener(new class extends ActionListener
+this.generateJButton!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-generateJButtonActionPerformed(evt);
+outer$SpriteSplitterImageJPanel!.generateJButtonActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel1!.setText("Row Total:");
     
 this.totalFramesJComboBox!.setSelectedIndex(1);
     
-this.totalFramesJComboBox!.addActionListener(new class extends ActionListener
+this.totalFramesJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-totalFramesJComboBoxActionPerformed(evt);
+outer$SpriteSplitterImageJPanel!.totalFramesJComboBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel2!.setText("Column Total :");
     
 this.totalAnimationsJComboBox!.setSelectedIndex(3);
     
-this.totalAnimationsJComboBox!.addActionListener(new class extends ActionListener
+this.totalAnimationsJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-totalAnimationsJComboBoxActionPerformed(evt);
+outer$SpriteSplitterImageJPanel!.totalAnimationsJComboBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel3!.setText("Type:");
     
-this.spriteTypeJComboBox!.addActionListener(new class extends ActionListener
+this.spriteTypeJComboBox!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-spriteTypeJComboBoxActionPerformed(evt);
+outer$SpriteSplitterImageJPanel!.spriteTypeJComboBoxActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 
     let jPanel2Layout: GroupLayout = new GroupLayout(this.jPanel2);;
@@ -420,15 +422,15 @@ this.jLabel7!.setText("More Width:");
     
 this.increaseWidthTextField!.setText(CommonPhoneStrings.getInstance()!.ZERO);
     
-this.increaseWidthTextField!.addActionListener(new class extends ActionListener
+this.increaseWidthTextField!.addActionListener(((outer$SpriteSplitterImageJPanel: any) => new class extends Object 
                                 {
                                 
     public actionPerformed(evt: ActionEvent){
-increaseWidthTextFieldActionPerformed(evt);
+outer$SpriteSplitterImageJPanel!.increaseWidthTextFieldActionPerformed(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 this.jLabel8!.setText("More Height:");
     

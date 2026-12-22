@@ -81,7 +81,7 @@ export class GraphicsAnalysisUtil
     let index: number = jr$int(max_x);index > jr$int(min_x); index= index -1 | 0)
         {
 
-    let colorInteger: Integer = Integer.valueOf(bufferedImage!.getRGB(index, jr$int(y)))!;;
+    let colorInteger: Integer = new Integer(bufferedImage!.getRGB(index, jr$int(y)));;
     
 
     let automaticCacheInterface: AutomaticCacheInterface = ColorCacheFactory.getInstance()!;;

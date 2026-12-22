@@ -70,6 +70,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         import { StoreFrontComponent } from './StoreFrontComponent.js';
 //sameFolderImports - not GWT import - same folder const StoreFrontComponent
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class DeleteValidationStoreFrontView extends StoreFrontComponent implements ValidationComponentInterface {
         
 
@@ -87,10 +90,10 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     public isValid(): Boolean{
 
  try { 
-    let valid: Boolean = Boolean.TRUE;;
+    let valid: Boolean = true;;
     
 
-                        if(this.newStoreFrontInterface!.isNameValid() == false)
+                        if(jr$bool(this.newStoreFrontInterface!.isNameValid()) == false)
                         
                                     {
                                     valid= false;
@@ -150,7 +153,7 @@ this.newStoreFrontInterface= StoreFrontFactory.getInstance(this.newStoreFrontInt
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(this.newStoreFrontInterface!.isNameValid() == false)
+                        if(jr$bool(this.newStoreFrontInterface!.isNameValid()) == false)
                         
                                     {
                                     stringBuffer!.append(this.newStoreFrontInterface!.nameValidationInfo());
@@ -164,7 +167,7 @@ this.newStoreFrontInterface= StoreFrontFactory.getInstance(this.newStoreFrontInt
                                 )
                         
                                     {
-                                    stringBuffer!.append(this.newStoreFrontInterface +" does not exist.<br>");
+                                    stringBuffer!.append((this.newStoreFrontInterface ?? null) +" does not exist.<br>");
     
 
                                     }

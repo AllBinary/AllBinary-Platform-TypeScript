@@ -173,9 +173,9 @@ this.scaleProperties= scaleProperties;
                         if(this.scaleProperties!.shouldScale)
                         
                                     {
-                                    this.scaleProperties!.scaleWidth= jr$d2i(jr$fround(this.animationFactoryInitializationVisitor!.width *this.scaleProperties!.scaleX));
+                                    this.scaleProperties!.scaleWidth= jr$d2i(jr$fround(jr$fround(this.animationFactoryInitializationVisitor!.width) *this.scaleProperties!.scaleX));
     
-this.scaleProperties!.scaleHeight= jr$d2i(jr$fround(this.animationFactoryInitializationVisitor!.height *this.scaleProperties!.scaleY));
+this.scaleProperties!.scaleHeight= jr$d2i(jr$fround(jr$fround(this.animationFactoryInitializationVisitor!.height) *this.scaleProperties!.scaleY));
     
 
                                     }

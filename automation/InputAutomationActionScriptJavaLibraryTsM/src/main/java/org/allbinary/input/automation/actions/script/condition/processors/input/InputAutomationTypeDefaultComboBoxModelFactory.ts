@@ -64,7 +64,7 @@ export class InputAutomationTypeDefaultComboBoxModelFactory
     let defaultComboBoxModel: DefaultComboBoxModel = new DefaultComboBoxModel();;
     
 
-    let set: Set = InputRobotFactory.getInstance()!.get()!.keySet()!;;
+    let set: Set = InputRobotFactory.getInstance()!.get$overload1()!.keySet()!;;
     
 
     let nameArray: any[] = set.toArray()!;;

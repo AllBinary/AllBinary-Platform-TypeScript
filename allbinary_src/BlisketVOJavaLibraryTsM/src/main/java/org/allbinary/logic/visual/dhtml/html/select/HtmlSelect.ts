@@ -61,6 +61,8 @@ import { HtmlTag } from '../../../../../../../org/allbinary/logic/visual/dhtml/h
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class HtmlSelect extends HtmlTag {
         
 
@@ -196,7 +198,7 @@ this.isMultipleSelect= value;
 
                         if(value != 
                                     null
-                                 && value.compareTo(stringUtil!.EMPTY_STRING) != 0)
+                                 && jr$scmp(value, stringUtil!.EMPTY_STRING) != 0)
                         
                                     {
                                     result += this.STARTOPTION;
@@ -267,7 +269,7 @@ result += "\" ";
 
                         if(value != 
                                     null
-                                 && value.compareTo(stringUtil!.EMPTY_STRING) != 0)
+                                 && jr$scmp(value, stringUtil!.EMPTY_STRING) != 0)
                         
                                     {
                                     result += key;

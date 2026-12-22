@@ -74,9 +74,39 @@ export class TransformStoreDocument extends TransformHttpRequestDocument {
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (pageContext: PageContext, weblisketSession: WeblisketSession){
-            super(pageContext, weblisketSession);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 2 ? 0 : args.length === 1 ? 1 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const pageContext = args[0];
+            const weblisketSession = args[1];
+            return [pageContext, weblisketSession];
+            }
+        
+            if(index === 1) {
+            const searchRequest = args[0];
+            return [searchRequest];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$TransformStoreDocument$0(args[0], args[1]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$TransformStoreDocument$1(args[0]);
+            
+        }
+        
+    }
+    
+    private constructor$TransformStoreDocument$0(pageContext: PageContext, weblisketSession: WeblisketSession): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -120,12 +150,11 @@ this.getBaseNode()!.appendChild(new RequestParams(pageContext!.getRequest() as H
  }
    }
  
-}
 
-
-public constructor (searchRequest: SearchRequest){
-            super(searchRequest);
-                    
+    }
+    
+    private constructor$TransformStoreDocument$1(searchRequest: SearchRequest): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -157,8 +186,8 @@ this.getBaseNode()!.appendChild(searchRequest!.getParams()!.getParamsNode(this.g
  }
    }
  
-}
 
-
+    }
+    
 }
 

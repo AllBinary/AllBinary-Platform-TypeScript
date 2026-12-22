@@ -116,7 +116,7 @@ private constructor (){
     let file: AbFile = vector.get(index) as AbFile;;
     
 
-    let fileLock: FileLock = this.getLock(file)!;;
+    let fileLock: FileLock = this.getLock$overload1(file)!;;
     
 
                         if(fileLock != 
@@ -225,7 +225,7 @@ getLock(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.getLock(AbFileOutputStream.createFromAbFileAppend(file, true));;
+                        return this.getLock$overload2(AbFileOutputStream.createFromAbFileAppend(file, true));;
     
  }
  catch (caught: any) {
@@ -252,7 +252,7 @@ this.logUtil!.put("Exception returns null", this, "getLock", e);
     public getLock$overload2(fileOutputStream: AbFileOutputStream): FileLock{
 
  try { 
-    let fileLock: FileLock = this.getLock(fileOutputStream!.getChannel())!;;
+    let fileLock: FileLock = this.getLock$overload3(fileOutputStream!.getChannel())!;;
     
 
 

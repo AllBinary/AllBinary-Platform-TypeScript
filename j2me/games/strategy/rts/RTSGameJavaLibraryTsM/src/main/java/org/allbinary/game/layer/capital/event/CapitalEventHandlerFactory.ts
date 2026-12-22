@@ -49,7 +49,7 @@ export class CapitalEventHandlerFactory
          {
         
 
-    private static readonly capitalEventHandlerArray: CapitalEventHandler[] = new Array(10);
+    private static readonly capitalEventHandlerArray: CapitalEventHandler[] = new Array(10).fill(null);
 
                 private static initResult: number = CapitalEventHandlerFactory.init();
                 private static init(): number { 

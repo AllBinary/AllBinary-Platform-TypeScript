@@ -98,7 +98,7 @@ likelyhoodIntegerArray[Canvas.KEY_NUM1]![0]= smallIntegerSingletonFactory!.getAt
 likelyhoodIntegerArray[Canvas.KEY_NUM1]![1]= smallIntegerSingletonFactory!.getAt(40);
     
 
-    let repeatLikelyhoodIntegerArray: Integer[] = new Array(Canvas.KEY_NUM9 +1);;
+    let repeatLikelyhoodIntegerArray: Integer[] = new Array(Canvas.KEY_NUM9 +1).fill(null);;
     
 repeatLikelyhoodIntegerArray[Canvas.UP]= smallIntegerSingletonFactory!.getAt(0);
     

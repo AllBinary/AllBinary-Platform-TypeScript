@@ -76,6 +76,8 @@ import { LogConfigTypes } from '../../../../../../../../org/allbinary/logic/comm
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class UploadMediaSingleton
             extends Object
          {
@@ -260,7 +262,7 @@ isMedia(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.isMedia(mediaFileType, aMediaType, this.readerFileTypesHashMap);;
+                        return this.isMedia$overload2(mediaFileType, aMediaType, this.readerFileTypesHashMap);;
     
 }
 
@@ -270,7 +272,7 @@ isMedia(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.isMedia(mediaFileType, aMediaType, this.writerFileTypesHashMap);;
+                        return this.isMedia$overload2(mediaFileType, aMediaType, this.writerFileTypesHashMap);;
     
 }
 
@@ -284,7 +286,7 @@ isMedia(...args: any[]): any {
     let mediaType: string = hashMap!.get(mediaFileType) as string;;
     
 
-                        if(mediaType!.compareTo(aMediaType) == 0)
+                        if(jr$scmp(mediaType, aMediaType) == 0)
                         
                                     {
                                     

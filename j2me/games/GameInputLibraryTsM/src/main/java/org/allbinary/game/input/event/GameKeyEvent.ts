@@ -67,7 +67,7 @@ export class GameKeyEvent extends AllBinaryEventObject {
 
     private repeated: boolean= false;
 
-    private key: number;
+    private key: number= 0;
 
     private gameActionKey: number= 0;
 

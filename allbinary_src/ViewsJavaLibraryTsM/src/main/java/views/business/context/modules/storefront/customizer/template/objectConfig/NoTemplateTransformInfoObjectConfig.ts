@@ -91,37 +91,77 @@ export class NoTemplateTransformInfoObjectConfig extends TransformInfoObjectConf
 
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
-public constructor (transformInfoInterface: Object){
-            super(transformInfoInterface);
-                    
+    public constructor(...args: any[]) {
+        
+        const index: number = args.length === 1 ? 0 : args.length === 2 ? 1 : args.length === 3 ? 2 : -1;
+    const superArguments = (args: any[], index: number): any[] => {
+        
+            if(index === 0) {
+            const transformInfoInterface = args[0];
+            return [transformInfoInterface];
+            }
+        
+            if(index === 1) {
+            const transformInfoInterface = args[0];
+            const document = args[1];
+            return [transformInfoInterface, document];
+            }
+        
+            if(index === 2) {
+            const transformInfoInterface = args[0];
+            const name = args[1];
+            const type = args[2];
+            return [transformInfoInterface, name, type];
+            }
+        
+            return []; };
+        //@ts-ignore
+        super(...superArguments(args, index));if(index === 0) {
+            
+            this.constructor$NoTemplateTransformInfoObjectConfig$0(args[0]);
+            
+        }
+        else if(index === 1) {
+            
+            this.constructor$NoTemplateTransformInfoObjectConfig$1(args[0], args[1]);
+            
+        }
+        else if(index === 2) {
+            
+            this.constructor$NoTemplateTransformInfoObjectConfig$2(args[0], args[1], args[2]);
+            
+        }
+        
+    }
+    
+    private constructor$NoTemplateTransformInfoObjectConfig$0(transformInfoInterface: Object): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
-}
 
-
-public constructor (transformInfoInterface: Object, document: Object){
-            super(transformInfoInterface, document);
-                    
+    }
+    
+    private constructor$NoTemplateTransformInfoObjectConfig$1(transformInfoInterface: Object, document: Object): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.setDocument(this.generate(this.toXmlDoc()));
     
-}
 
-
-public constructor (transformInfoInterface: Object, name: string, type: string){
-            super(transformInfoInterface, name, type);
-                    
+    }
+    
+    private constructor$NoTemplateTransformInfoObjectConfig$2(transformInfoInterface: Object, name: string, type: string): void {
+        
 
                             //For kotlin this is before the body of the constructor.
                     
 this.setDocument(this.generate(this.toXmlDoc()));
     
-}
 
-
+    }
+    
                 //@Throws(Exception.constructor)
             
     generate(objectConfigDocument: Document): Document{
@@ -162,7 +202,7 @@ hashMap!.put(VARKEY +TransformInfoData.getInstance()!.PARTIAL, pageName);
     let replace: Replace = new Replace(hashMap);;
     
 
-    let newObjectConfigDocument: Document = DomDocumentHelper.create(replace.all(docString))!;;
+    let newObjectConfigDocument: Document = DomDocumentHelper.create$overload3(replace.all(docString))!;;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))

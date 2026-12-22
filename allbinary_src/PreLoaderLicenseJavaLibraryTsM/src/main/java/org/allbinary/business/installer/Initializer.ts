@@ -182,20 +182,22 @@ export class Initializer
     private staticPagesPort: string;
 
     public constructor(...args: any[]) {
-        super();if(args.length === 1 && args[0] instanceof Map) {
+        
+        const index: number = args.length === 1 && !/number|string|boolean|bigint|undefined/.test(typeof args[0]) ? 0 : args.length === 1 && args[0] instanceof HashMap ? 1 : args.length === 1 && (args[0] == null || !/number|string|boolean|bigint|undefined/.test(typeof args[0])) ? 0 : args.length === 1 && (args[0] == null || args[0] instanceof HashMap) ? 1 : args.length === 1 ? 0 : -1;
+    super();if(index === 0) {
             
-            this.constructor$0(args[0]);
+            this.constructor$Initializer$0(args[0]);
             
         }
-        else if(args.length === 1) {
+        else if(index === 1) {
             
-            this.constructor$1(args[0]);
+            this.constructor$Initializer$1(args[0]);
             
         }
         
     }
     
-    private constructor$0(map: Map): void {
+    private constructor$Initializer$0(map: Map): void {
         
     let stringBuffer: StringMaker = new StringMaker();;
     
@@ -246,7 +248,7 @@ this.getFormData(hashMap);
 
     }
     
-    private constructor$1(initHashMap: HashMap<any, any>): void {
+    private constructor$Initializer$1(initHashMap: HashMap<any, any>): void {
         this.getFormData(initHashMap);
     
 

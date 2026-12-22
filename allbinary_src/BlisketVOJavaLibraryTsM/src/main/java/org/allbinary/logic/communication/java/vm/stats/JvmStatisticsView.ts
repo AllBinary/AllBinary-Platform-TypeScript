@@ -77,7 +77,7 @@ public constructor (){
     let hashMap: HashMap<any, any> = this.toHashMap()!;;
     
 
-    let node: Node = ModDomHelper.createNameValueNodes(document, JvmStatisticsData.NAME, hashMap)!;;
+    let node: Node = ModDomHelper.createNameValueNodes$overload3(document, JvmStatisticsData.NAME, hashMap)!;;
     
 
 

@@ -223,12 +223,12 @@ this.logUtil!.putF("Processing Rows from Cells", this, this.commonStrings!.RUN);
 
     let imageUnifierProperties: ImageUnifierProperties = new ImageUnifierProperties();;
     
-imageUnifierProperties!.setRows(.valueOf());
+imageUnifierProperties!.setRows(new Integer(1));
     
-imageUnifierProperties!.setColumns(columns.valueOf());
+imageUnifierProperties!.setColumns(new Integer(columns));
     
 
-    let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell(Integer.valueOf((cellWidth -(2 *widthReduction) | 0))Integer.valueOf((cellHeight -(2 *heightReduction) | 0)));;
+    let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell(new Integer((cellWidth -(2 *widthReduction) | 0)), new Integer((cellHeight -(2 *heightReduction) | 0)));;
     
 imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
     
@@ -242,7 +242,7 @@ imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
 y= jr$imul(cellHeight, index2);
     
 
-    let tempBufferedImageArray: BufferedImage[] = new Array(columns);;
+    let tempBufferedImageArray: BufferedImage[] = new Array(columns).fill(null);;
     
 
 
@@ -349,12 +349,12 @@ visitor.visit(generatedBufferedImageArray[index2]![index3]!, nameEnding, index);
 
     let imageUnifierProperties: ImageUnifierProperties = new ImageUnifierProperties();;
     
-imageUnifierProperties!.setRows(.valueOf());
+imageUnifierProperties!.setRows(new Integer(1));
     
-imageUnifierProperties!.setColumns(columns.valueOf());
+imageUnifierProperties!.setColumns(new Integer(columns));
     
 
-    let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell((jr$int(Integer.valueOf((cellWidth -(2 *widthReduction) | 0))) +increaseWidth | 0), Integer.valueOf((cellHeight -(2 *heightReduction) +increaseHeight | 0)));;
+    let imageUnifierCell: ImageUnifierCell = new ImageUnifierCell((jr$int(new Integer((cellWidth -(2 *widthReduction) | 0))) +increaseWidth | 0), new Integer((cellHeight -(2 *heightReduction) +increaseHeight | 0)));;
     
 imageUnifierProperties!.setImageUnifierCell(imageUnifierCell);
     
@@ -370,7 +370,7 @@ this.logUtil!.putF("Processing Rows from Cells for each Direction", this, this.c
 y= jr$imul(cellHeight, index2);
     
 
-    let tempBufferedImageArray: BufferedImage[] = new Array(columns);;
+    let tempBufferedImageArray: BufferedImage[] = new Array(columns).fill(null);;
     
 
 

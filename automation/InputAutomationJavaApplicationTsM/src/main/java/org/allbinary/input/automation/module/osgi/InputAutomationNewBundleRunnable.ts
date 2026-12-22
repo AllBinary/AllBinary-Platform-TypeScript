@@ -121,6 +121,8 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class InputAutomationNewBundleRunnable
             extends Object
          implements RunnableInterface {
@@ -325,7 +327,7 @@ this.logUtil!.putF("File: " +file.getAbsolutePath() +" isDirectory: " +file.isDi
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return SubDirectory.getInstance()!.search(jarFileFilter, FileWrapperUtil.wrapFile(file));;
+                        return SubDirectory.getInstance()!.search$overload1(jarFileFilter, FileWrapperUtil.wrapFile(file));;
     
 }
 
@@ -402,7 +404,7 @@ this.logUtil!.putF(CommonLabels.getInstance()!.START +symbolicName, this, "isIns
 nextSymbolicName= list.get(index) as string;
     
 
-                        if(nextSymbolicName!.compareTo(symbolicName) == 0)
+                        if(jr$scmp(nextSymbolicName, symbolicName) == 0)
                         
                                     {
                                     

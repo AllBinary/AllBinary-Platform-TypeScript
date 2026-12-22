@@ -121,7 +121,7 @@ logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e);
     readonly logUtil: LogUtil = LogUtil.getInstance()!;
 
     public makeToast(view: View, context: Context, message: string, time: number){
-view.post(new this.MakeToast(context, message, time));
+view.post(new ToastUtil.MakeToast(context, message, time));
     
 }
 

@@ -93,7 +93,11 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.app
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 
@@ -103,8 +107,9 @@ stringBuffer!.append(this.sqlStrings!.CREATE_TABLE)!.append(this.tableName)!.app
 }
 
 
-    public deleteWhere(key: string, value: string){
-super.deleteWhere(key, value);
+ 
+    public deleteWhere$overload1(key: string, value: string){
+super.deleteWhere$overload1(key, value);
     
 }
 

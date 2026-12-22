@@ -76,7 +76,7 @@ export class CancelTouchButtonInputFactory
 }
 
 
-    private readonly cancelInputArray: TouchButtonInput[] = new Array(InputFactory.getInstance()!.MAX);
+    private readonly cancelInputArray: TouchButtonInput[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
 private constructor (){
 

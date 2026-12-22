@@ -153,7 +153,7 @@ this.setTableName(this.tableName);
 
     public delete(value: string){
 
- try { super.deleteWhere(this.basicItemData!.ID, value);
+ try { super.deleteWhere$overload1(this.basicItemData!.ID, value);
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLLOGGING))
@@ -204,7 +204,7 @@ this.setTableName(this.tableName);
     let keysAndValues: HashMap<any, any> = StdUtil.getInstance()!.createHashMap()!;;
     
 
-    let itemHashMapVector: BasicArrayList = super.getRows(keysAndValues)!;;
+    let itemHashMapVector: BasicArrayList = super.getRows$overload1(keysAndValues)!;;
     
 
     let size: number = itemHashMapVector!.size()!;;
@@ -295,7 +295,7 @@ keysAndValues!.put(this.basicItemData!.ID, id);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.getField(this.basicItemData!.ID, id, this.basicItemData!.WEIGHT);;
+                        return super.getField$overload1(this.basicItemData!.ID, id, this.basicItemData!.WEIGHT);;
     
 }
 
@@ -441,7 +441,11 @@ stringBuffer!.append(this.sqlStrings!.END);
 }
 
 
-    public createTable(): string{
+ createTable(...args: any[]): any {
+    if (args.length === 0) return this.createTable$overload1();
+    return (super.createTable as any)(...args); }
+
+    public createTable$overload1(): string{
 
 
 
@@ -452,7 +456,7 @@ stringBuffer!.append(this.sqlStrings!.END);
 
 
     public update(updatedValues: HashMap<any, any>){
-super.updateWhere(this.basicItemData!.ID, updatedValues!.get(this.basicItemData!.ID) as string, updatedValues);
+super.updateWhere$overload1(this.basicItemData!.ID, updatedValues!.get(this.basicItemData!.ID) as string, updatedValues);
     
 }
 
@@ -467,8 +471,9 @@ super.updateWhere(this.basicItemData!.ID, updatedValues!.get(this.basicItemData!
 }
 
 
-    public deleteWhere(key: string, value: string){
-super.deleteWhere(key, value);
+ 
+    public deleteWhere$overload1(key: string, value: string){
+super.deleteWhere$overload1(key, value);
     
 }
 

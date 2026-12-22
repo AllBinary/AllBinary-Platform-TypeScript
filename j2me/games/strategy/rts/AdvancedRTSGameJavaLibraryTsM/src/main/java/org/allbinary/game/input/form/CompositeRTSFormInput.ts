@@ -102,7 +102,7 @@ this.itemIndex= itemIndex;
     
 this.isPrimaryWaypointCreator= isPrimaryWaypointCreator;
     
-this.rtsFormInputArray= new Array(2);
+this.rtsFormInputArray= new Array(2).fill(null);
     
 this.rtsFormInputArray[0]= new WaypointRTSFormInput(this.groupInterfaceArray, isPrimaryWaypointCreator);
     

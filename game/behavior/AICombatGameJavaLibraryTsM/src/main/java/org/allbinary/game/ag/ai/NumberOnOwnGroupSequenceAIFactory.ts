@@ -165,7 +165,7 @@ this.logUtil!.putF(stringBuffer!.toString(), this, commonStrings!.GET_INSTANCE);
                                     }
                                 
 
-    let numberOnSameTeam: Integer[] = new Array(list.size());;
+    let numberOnSameTeam: Integer[] = new Array(list.size()).fill(null);;
     
 
 

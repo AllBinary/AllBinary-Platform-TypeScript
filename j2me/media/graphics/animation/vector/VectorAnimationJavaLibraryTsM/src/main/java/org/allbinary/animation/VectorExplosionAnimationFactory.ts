@@ -64,7 +64,7 @@ export class VectorExplosionAnimationFactory
          implements ProceduralAnimationInterfaceFactoryInterface {
         
 
-    private readonly vectorExplosionGenerator: VectorExplosionGenerator = VectorExplosionGenerator.getInstance()!;
+    private readonly vectorExplosionGenerator: VectorExplosionGenerator = VectorExplosionGenerator.getInstance$overload1()!;
 
     private basicColor: BasicColor = BasicColorFactory.getInstance()!.WHITE;
 
@@ -93,7 +93,7 @@ this.setBasicColorP(basicColor);
     let framePoints: number[][] = vectorRotationAnimationInterface!.getPoints(frame)!;;
     
 
-    let points: number[][][] = this.vectorExplosionGenerator!.getInstance(framePoints, 6, this.vectorExplosionGenerator!.ROTATION)!;;
+    let points: number[][][] = this.vectorExplosionGenerator!.getInstance$overload2(framePoints, 6, this.vectorExplosionGenerator!.ROTATION)!;;
     
 
 

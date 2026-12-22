@@ -99,7 +99,7 @@ data[i]= i;
     
 console.log(ORIGINAL_DATA_LABEL);
     
-permutationVisitor!.print(data, new StringMaker());
+permutationVisitor!.print$overload2(data, new StringMaker());
     
 OrderedIntArrayPermutationUtil.getInstance()!.generate(data, permutationVisitor);
     

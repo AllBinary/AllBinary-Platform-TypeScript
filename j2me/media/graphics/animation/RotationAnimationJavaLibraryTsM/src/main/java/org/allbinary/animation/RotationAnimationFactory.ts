@@ -84,9 +84,9 @@ export class RotationAnimationFactory
 }
 
 
-    private totalAngle: number;
+    private totalAngle: number= 0;
 
-    private angleIncrement: number;
+    private angleIncrement: number= 0;
 
 public constructor (totalAngle: number, angleIncrement: number){
 

@@ -98,7 +98,7 @@ static isCollision(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return RectangleCollisionUtil.isCollision(rectangle1.x, rectangle1.y, (rectangle1.x +rectangle1.width | 0), (rectangle1.y +rectangle1.height | 0), rectangle2.x, rectangle2.y, (rectangle2.x +rectangle2.width | 0), (rectangle2.y +rectangle2.height | 0));;
+                        return RectangleCollisionUtil.isCollision$overload3(rectangle1.x, rectangle1.y, (rectangle1.x +rectangle1.width | 0), (rectangle1.y +rectangle1.height | 0), rectangle2.x, rectangle2.y, (rectangle2.x +rectangle2.width | 0), (rectangle2.y +rectangle2.height | 0));;
     
 }
 

@@ -90,7 +90,7 @@ public constructor (){
 
             super();
         
- try { this.document= DomDocumentHelper.create();
+ try { this.document= DomDocumentHelper.create$overload1();
     
 
     let allbinaryNode: Node = this.document.createElement("allbinary")!;;

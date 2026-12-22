@@ -276,7 +276,7 @@ export class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
 
     public readonly showMoreCaptionStates: boolean = this.debug;
 
-    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX);
+    readonly inputProcessorArray: GameInputProcessor[] = new Array(InputFactory.getInstance()!.MAX).fill(null);
 
     public rtsLayer2LogHelper: RTSLayer2LogHelper = RTSLayer2LogHelper.getInstance()!;
 

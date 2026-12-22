@@ -96,6 +96,10 @@ import { LogConfigTypes } from '../../../../org/allbinary/logic/communication/lo
         import { ShippingAddressView } from './ShippingAddressView.js';
 //sameFolderImports - not GWT import - same folder const ShippingAddressView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class AddTaxValidationView extends ShippingAddressView implements ValidationComponentInterface {
         
 
@@ -120,7 +124,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getTransformInfoInterface()!.getStoreName())!;;
     
 
-    let taxInterface: TaxModuleInterface = TaxFactory.getInstance()!.getInstance(this.abeClientInformation, storeFrontInterface)!;;
+    let taxInterface: TaxModuleInterface = TaxFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, storeFrontInterface)!;;
     
 
                         if(taxInterface == 
@@ -138,7 +142,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
                                     }
                                 
 
-                        if(taxInterface!.isValid(this.streetAddress, storeFrontInterface) == false)
+                        if(jr$bool(taxInterface!.isValid(this.streetAddress, storeFrontInterface)) == false)
                         
                                     {
                                     
@@ -154,7 +158,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let billingAddressesEntity: ShippingAddressesEntity = new ShippingAddressesEntity(this.getWeblisketSession()!.getUserName());;
     
 
-    let streetAddressList: BasicArrayList = billingAddressesEntity!.get()!;;
+    let streetAddressList: BasicArrayList = billingAddressesEntity!.get$overload1()!;;
     
 
                         if(streetAddressList == 
@@ -185,7 +189,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let aStreetAddress: StreetAddress = streetAddressList!.get(index) as StreetAddress;;
     
 
-                        if(aStreetAddress!.getName()!.compareTo(ShippingAddressData.TAX) == 0)
+                        if(jr$scmp(aStreetAddress!.getName(), ShippingAddressData.TAX) == 0)
                         
                                     {
                                     
@@ -243,7 +247,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getTransformInfoInterface()!.getStoreName())!;;
     
 
-    let taxInterface: TaxModuleInterface = TaxFactory.getInstance()!.getInstance(this.abeClientInformation, storeFrontInterface)!;;
+    let taxInterface: TaxModuleInterface = TaxFactory.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, storeFrontInterface)!;;
     
 
                         if(taxInterface == 
@@ -258,7 +262,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
                                 
                         else {
                             
-                        if(taxInterface!.isValid(this.streetAddress, storeFrontInterface) == false)
+                        if(jr$bool(taxInterface!.isValid(this.streetAddress, storeFrontInterface)) == false)
                         
                                     {
                                     stringBuffer!.append("Unable to validate address with Tax Component<br/>");
@@ -273,7 +277,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let billingAddressesEntity: ShippingAddressesEntity = new ShippingAddressesEntity(this.getWeblisketSession()!.getUserName());;
     
 
-    let streetAddressList: BasicArrayList = billingAddressesEntity!.get()!;;
+    let streetAddressList: BasicArrayList = billingAddressesEntity!.get$overload1()!;;
     
 
     let size: number = streetAddressList!.size()!;;
@@ -289,7 +293,7 @@ public constructor (transformInfoInterface: TransformInfoInterface){
     let aStreetAddress: StreetAddress = streetAddressList!.get(index) as StreetAddress;;
     
 
-                        if(aStreetAddress!.getName()!.compareTo(ShippingAddressData.TAX) == 0)
+                        if(jr$scmp(aStreetAddress!.getName(), ShippingAddressData.TAX) == 0)
                         
                                     {
                                     stringBuffer!.append("Not a valid tax location<br/>");

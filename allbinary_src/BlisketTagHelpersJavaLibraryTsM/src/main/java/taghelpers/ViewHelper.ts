@@ -98,7 +98,7 @@ export class ViewHelper
 public constructor (hashMap: HashMap<any, any>, pageContext: PageContext){
 
             super();
-        this.componentInterface= TransformFactory.getInstance()!.getInstance(this.abeClientInformation, hashMap, pageContext);
+        this.componentInterface= TransformFactory.getInstance$overload1()!.getInstance$overload3(this.abeClientInformation, hashMap, pageContext);
     
 }
 

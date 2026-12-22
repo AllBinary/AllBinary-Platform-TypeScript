@@ -177,7 +177,7 @@ this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.renderStrings!.ON_SU
 
  try { loadTextures!.load(gl);
     
-OpenGLLogUtil.getInstance()!.logError(gl);
+OpenGLLogUtil.getInstance()!.logError$overload1(gl);
     
  }
  catch (caught: any) {

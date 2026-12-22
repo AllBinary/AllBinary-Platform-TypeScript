@@ -94,9 +94,9 @@ export class AllBinaryJ2SEImageRotationAnimation extends ImageBaseRotationAnimat
 
     private readonly realOriginalImage: Image;
 
-    private readonly originalImageArray: Image[] = new Array(1);
+    private readonly originalImageArray: Image[] = new Array(1).fill(null);
 
-    private readonly twoImages: Image[] = new Array(2);
+    private readonly twoImages: Image[] = new Array(2).fill(null);
 
     private imageToShow: Image;
 

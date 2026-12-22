@@ -70,7 +70,7 @@ public constructor (animationInterface: AnimationInterface, healthInterface: Hea
 
                             //For kotlin this is before the body of the constructor.
                     
-this.image= new Array(this.healthInterface!.getMaxHealth());
+this.image= new Array(this.healthInterface!.getMaxHealth()).fill(null);
     
 
     let imageCacheFactory: ImageCacheFactory = ImageCacheFactory.getInstance()!;;

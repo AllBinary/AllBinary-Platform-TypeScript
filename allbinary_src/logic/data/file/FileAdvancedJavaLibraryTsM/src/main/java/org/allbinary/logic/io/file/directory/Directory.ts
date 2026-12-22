@@ -104,7 +104,7 @@ create(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.create(directoryAbPath!.toFileSystemString());;
+                        return this.create$overload2(directoryAbPath!.toFileSystemString());;
     
 }
 
@@ -120,7 +120,7 @@ remove(...args: any[]): any {
                 //@Throws(Exception.constructor)
             
     public remove$overload1(existingDirectoryAbPath: AbPath){
-this.remove(existingDirectoryAbPath!.toFileSystemString());
+this.remove$overload2(existingDirectoryAbPath!.toFileSystemString());
     
 }
 
@@ -253,7 +253,7 @@ search(...args: any[]): any {
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.search(fileFilter, file, false);;
+                        return this.search$overload2(fileFilter, file, false);;
     
 }
 
@@ -322,7 +322,7 @@ fileList!.add(files[index]!);
                         if(isRecursiveSearch)
                         
                                     {
-                                    recursiveFileList= this.search(fileFilter, files[index]!, isRecursiveSearch);
+                                    recursiveFileList= this.search$overload2(fileFilter, files[index]!, isRecursiveSearch);
     
 fileList!.addAllList(recursiveFileList);
     
@@ -348,7 +348,7 @@ fileList!.addAllList(recursiveFileList);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.search(file, false);;
+                        return this.search$overload4(file, false);;
     
 }
 
@@ -413,7 +413,7 @@ fileList!.add(files[index]!);
                         if(isRecursiveSearch)
                         
                                     {
-                                    recursiveFileList= this.search(files[index]!, isRecursiveSearch);
+                                    recursiveFileList= this.search$overload4(files[index]!, isRecursiveSearch);
     
 fileList!.addAllList(recursiveFileList);
     
@@ -439,7 +439,7 @@ fileList!.addAllList(recursiveFileList);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.search(searchValue, file, false);;
+                        return this.search$overload6(searchValue, file, false);;
     
 }
 
@@ -511,7 +511,7 @@ fileList!.addAllList(recursiveFileList);
                         if(isRecursiveSearch)
                         
                                     {
-                                    recursiveFileList= this.search(searchValue, files[index]!, isRecursiveSearch);
+                                    recursiveFileList= this.search$overload6(searchValue, files[index]!, isRecursiveSearch);
     
 fileList!.addAllList(recursiveFileList);
     
@@ -537,7 +537,7 @@ fileList!.addAllList(recursiveFileList);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.search(level, file, false);;
+                        return this.search$overload8(level, file, false);;
     
 }
 
@@ -611,7 +611,7 @@ fileList!.add(files[index]!);
 
                                     }
                                 
-recursiveFileList= this.search((level -1 | 0), files[index]!, isRecursiveSearch);
+recursiveFileList= this.search$overload8((level -1 | 0), files[index]!, isRecursiveSearch);
     
 fileList!.addAllList(recursiveFileList);
     

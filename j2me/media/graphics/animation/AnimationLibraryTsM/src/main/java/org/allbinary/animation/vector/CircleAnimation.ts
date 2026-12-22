@@ -57,9 +57,9 @@ export class CircleAnimation extends Animation implements ColorCompositeInterfac
 
     readonly TOTAL_ANGLE: number = AngleFactory.getInstance()!.TOTAL_ANGLE;
 
-    width: number;
+    width: number= 0;
 
-    height: number;
+    height: number= 0;
 
 public constructor (width: number, height: number, basicColor: BasicColor){
 

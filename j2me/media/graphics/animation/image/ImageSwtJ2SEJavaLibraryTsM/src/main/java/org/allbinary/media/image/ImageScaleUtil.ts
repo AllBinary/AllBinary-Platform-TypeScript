@@ -144,7 +144,7 @@ private constructor (){
     let scaleY: number = jr$fround(scaleNominatorY /scaleDenominatorY);;
     
 
-    let scaledImage: Image = this.imageCopyUtil!.createImageWH(originalImage, jr$d2i(jr$fround(scaleX *width)), jr$d2i(jr$fround(scaleY *height)), mutable)!;;
+    let scaledImage: Image = this.imageCopyUtil!.createImageWH(originalImage, jr$d2i(jr$fround(scaleX *jr$fround(width))), jr$d2i(jr$fround(scaleY *jr$fround(height))), mutable)!;;
     
 
 
@@ -173,7 +173,7 @@ this.scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX,
     let height: number = originalImage!.getHeight()!;;
     
 
-    let scaledImage: Image = this.imageCopyUtil!.createImageWH(originalImage, jr$d2i(jr$fround(scaleX *width)), jr$d2i(jr$fround(scaleY *height)), mutable)!;;
+    let scaledImage: Image = this.imageCopyUtil!.createImageWH(originalImage, jr$d2i(jr$fround(scaleX *jr$fround(width))), jr$d2i(jr$fround(scaleY *jr$fround(height))), mutable)!;;
     
 originalImageArray[0]= scaledImage;
     

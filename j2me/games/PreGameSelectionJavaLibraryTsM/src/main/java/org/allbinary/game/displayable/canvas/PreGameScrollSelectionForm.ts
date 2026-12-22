@@ -69,9 +69,13 @@ public constructor (title: string, items: ABCustomItem[], formPaintableFactory: 
 }
 
 
+ init(...args: any[]): any {
+    if (args.length === 1) return this.init$overload1(args[0]);
+    return (super.init as any)(...args); }
+
                 //@Throws(Exception.constructor)
             
-    public init(rectangle: Rectangle){
+    public init$overload1(rectangle: Rectangle){
 super.init(rectangle, FormTypeFactory.getInstance()!.TEMP_HORIZONTAL_FORM);
     
 }

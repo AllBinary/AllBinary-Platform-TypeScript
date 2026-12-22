@@ -285,7 +285,7 @@ values.add(time);
 BasicOptionItemsEntityFactory.getInstance()!.getBasicOptionItemsEntityInstance()!.insert(values);
     
 
-    let success: string = "Successfully inserted " +this.id +" into items table";;
+    let success: string = "Successfully inserted " +(this.id ?? null) +" into items table";;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGS))
@@ -308,7 +308,7 @@ BasicOptionItemsEntityFactory.getInstance()!.getBasicOptionItemsEntityInstance()
   const e = caught;
   
 
-    let error: string = "Failed to insert " +this.id +" into items table";;
+    let error: string = "Failed to insert " +(this.id ?? null) +" into items table";;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))
@@ -415,7 +415,7 @@ BasicOptionItemsEntityFactory.getInstance()!.getBasicOptionItemsEntityInstance()
   const e = caught;
   
 
-    let error: string = "Failed to update: " +this.id;;
+    let error: string = "Failed to update: " +(this.id ?? null);;
     
 
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.SQLTAGSERROR))

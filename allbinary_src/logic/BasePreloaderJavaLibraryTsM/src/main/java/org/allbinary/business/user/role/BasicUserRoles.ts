@@ -51,6 +51,8 @@ type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract
         import { BasicUserRole } from './BasicUserRole.js';
 //sameFolderImports - not GWT import - same folder const BasicUserRole
 
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class BasicUserRoles
             extends Object
          {
@@ -90,7 +92,7 @@ export class BasicUserRoles
     let userRole: BasicUserRole = roleVector!.get(index) as BasicUserRole;;
     
 
-                        if(role.compareTo(userRole!.toString()) == 0)
+                        if(jr$scmp(role, userRole!.toString()) == 0)
                         
                                     {
                                     

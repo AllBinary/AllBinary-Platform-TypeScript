@@ -178,18 +178,18 @@ export class WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface, M
     public constructor(...args: any[]) {
         super();if(args.length === 4) {
             
-            this.constructor$0(args[0], args[1], args[2], args[3]);
+            this.constructor$WorkAreaJPanel$0(args[0], args[1], args[2], args[3]);
             
         }
         else if(args.length === 2) {
             
-            this.constructor$1(args[0], args[1]);
+            this.constructor$WorkAreaJPanel$1(args[0], args[1]);
             
         }
         
     }
     
-    private constructor$0(name: string, dimension: Dimension, x: number, y: number): void {
+    private constructor$WorkAreaJPanel$0(name: string, dimension: Dimension, x: number, y: number): void {
         
  try { this.initComponents();
     
@@ -227,7 +227,7 @@ this.canvasHolderJPanel!.add(canvasJPanel as Component);
 
     }
     
-    private constructor$1(workAreaDom: WorkAreaDom, dimension: Dimension): void {
+    private constructor$WorkAreaJPanel$1(workAreaDom: WorkAreaDom, dimension: Dimension): void {
         
  try { this.initComponents();
     
@@ -545,7 +545,7 @@ canvasJPanel!.getGrid()!.setZoom((canvasJPanel!.getGrid()!.getZoom() +factor | 0
                                     {
                                     this.canvasJPanelList!.add(newCanvasJPanel);
     
-this.select((this.canvasJPanelList!.size() -1 | 0));
+this.select$overload2((this.canvasJPanelList!.size() -1 | 0));
     
 
                                     }
@@ -581,7 +581,7 @@ duplicate(...args: any[]): any {
 
     let canvasJPanel: CanvasJPanel = this.canvasJPanelList!.get(jr$int(frameInteger)) as CanvasJPanel;;
     
-this.initDuplicate(canvasJPanel!.duplicate());
+this.initDuplicate(canvasJPanel!.duplicate$overload1());
     
 
                                     }
@@ -606,7 +606,7 @@ this.initDuplicate(canvasJPanel!.duplicate());
     let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as CanvasJPanel;;
     
 
-    let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
+    let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate$overload1()!;;
     
 newCanvasJPanel!.setAngle(jr$imul(incrementAngle, index));
     
@@ -648,7 +648,7 @@ autoExplode(...args: any[]): any {
     let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as CanvasJPanel;;
     
 
-    let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
+    let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate$overload1()!;;
     
 newCanvasJPanel!.explode((index +1 | 0), explodeType);
     
@@ -666,7 +666,7 @@ this.initDuplicate(newCanvasJPanel);
     let canvasJPanel: CanvasJPanel = this.getCurrentFrame() as CanvasJPanel;;
     
 
-    let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate()!;;
+    let newCanvasJPanel: CanvasJPanel = canvasJPanel!.duplicate$overload1()!;;
     
 newCanvasJPanel!.mirror();
     
@@ -724,7 +724,7 @@ canvasJPanel!.repaint();
                                 )
                         
                                     {
-                                    this.select(jr$int(frameInteger));
+                                    this.select$overload2(jr$int(frameInteger));
     
 
                                     }
@@ -735,7 +735,7 @@ canvasJPanel!.repaint();
                 //@Throws(Exception.constructor)
             
     public toDocument(): Document{
-WorkAreaJPanel.document= DomHelper.getInstance()!.createDocument();
+WorkAreaJPanel.document= DomHelper.getInstance()!.createDocument$overload1();
     
 
     let workAreaNode: Node = WorkAreaJPanel.document.createElement("workArea")!;;
@@ -788,25 +788,25 @@ this.innerJPanel= new JPanel();
     
 setLayout(new GridLayout(1, 1));
     
-this.innerJPanel!.addKeyListener(new class extends KeyAdapter
+this.innerJPanel!.addKeyListener(((outer$WorkAreaJPanel: any) => new class extends KeyAdapter
                                 {
                                 
     public keyTyped(evt: KeyEvent){
-innerJPanelKeyTyped(evt);
+outer$WorkAreaJPanel!.innerJPanelKeyTyped(evt);
     
 }
 
     public keyPressed(evt: KeyEvent){
-innerJPanelKeyPressed(evt);
+outer$WorkAreaJPanel!.innerJPanelKeyPressed(evt);
     
 }
 
     public keyReleased(evt: KeyEvent){
-innerJPanelKeyReleased(evt);
+outer$WorkAreaJPanel!.innerJPanelKeyReleased(evt);
     
 }
 
-                                }());
+                                }())(this));
     
 add(this.innerJPanel);
     
@@ -858,9 +858,9 @@ this.getCurrentFrame()!.keyPressed(keyEvent);
 
     let frameInt: Integer = canvasJPanelHashMap!.get(evt.getTreeNode()) as Integer;;
     
-this.canvasJPanelList!.remove(jr$int(frameInt));
+this.canvasJPanelList!.removeByIndex(jr$int(frameInt));
     
-this.select(jr$int(frameInt));
+this.select$overload2(jr$int(frameInt));
     
 
                                     }
@@ -905,7 +905,7 @@ StatusFactory.getInstance()!.setStatus("Frame Selected");
                                     {
                                     canvasJPanel!.addAngle(evt.getAngle());
     
-this.select(jr$int(frameInt));
+this.select$overload2(jr$int(frameInt));
     
 
                                     }
@@ -924,7 +924,7 @@ this.explodeAll();
                 //@Throws(Exception.constructor)
             
     public autoExplode$overload2(evt: MyCanvasEvent){
-this.autoExplode(10, 0);
+this.autoExplode$overload1(10, 0);
     
 }
 
@@ -951,7 +951,7 @@ canvasJPanel!.center();
                 //@Throws(Exception.constructor)
             
     public center$overload2(evt: MyCanvasEvent){
-this.center();
+this.center$overload1();
     
 }
 
@@ -985,7 +985,7 @@ this.center();
 
                                     }
                                 
-this.select(index);
+this.select$overload2(index);
     
 Thread.sleep(100);
     

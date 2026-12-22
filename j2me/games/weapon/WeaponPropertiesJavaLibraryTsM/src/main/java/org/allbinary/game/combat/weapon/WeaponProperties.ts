@@ -204,7 +204,7 @@ this.speed= speed;
     let index: number = 0;;
     
 
-    let stringArray: string[] = new Array(3);;
+    let stringArray: string[] = new Array(3).fill(null);;
     
 
     let stringBuffer: StringMaker = new StringMaker();;

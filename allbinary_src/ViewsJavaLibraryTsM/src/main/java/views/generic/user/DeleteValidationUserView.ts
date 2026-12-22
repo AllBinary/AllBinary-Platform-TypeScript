@@ -82,6 +82,9 @@ import { LogConfigTypes } from '../../../org/allbinary/logic/communication/log/c
         import { UserView } from './UserView.js';
 //sameFolderImports - not GWT import - same folder const UserView
 
+function jr$bool(a: any): any { return typeof a !== 'object' && a !== undefined ? a : a == null ? jr$null() : a.booleanValue ? a.booleanValue() : a.valueOf(); }
+function jr$null(): never { throw new TypeError('null'); }
+
 export class DeleteValidationUserView extends UserView implements ValidationComponentInterface {
         
 
@@ -107,7 +110,7 @@ this.userName= new UserName(hashMap).get();
                         if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance()!.VIEW))
                         
                                     {
-                                    this.logUtil!.putF("User Name: " +this.userName, this, this.commonStrings!.CONSTRUCTOR);
+                                    this.logUtil!.putF("User Name: " +(this.userName ?? null), this, this.commonStrings!.CONSTRUCTOR);
     
 
                                     }
@@ -118,7 +121,7 @@ this.userName= new UserName(hashMap).get();
     public isValid(): Boolean{
 
  try { 
-                        if(UserName.getInstance()!.isValid(this.userName) == true)
+                        if(jr$bool(UserName.getInstance()!.isValid$overload2(this.userName)) == true)
                         
                                     {
                                     this.user= UserEntityFactory.getInstance()!.getUser(this.userName);
@@ -185,7 +188,7 @@ this.userName= new UserName(hashMap).get();
     let stringBuffer: StringMaker = new StringMaker();;
     
 
-                        if(UserName.getInstance()!.isValid(this.userName) == true)
+                        if(jr$bool(UserName.getInstance()!.isValid$overload2(this.userName)) == true)
                         
                                     {
                                     this.user= UserEntityFactory.getInstance()!.getUser(this.userName);

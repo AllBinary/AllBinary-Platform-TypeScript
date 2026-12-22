@@ -117,7 +117,7 @@ LogUtil.getInstance()!.putF(stringMaker!.toString(), "main", "main");
 
     public readonly QUARTER_TOTAL_ANGLE: number = 90;
 
-    private readonly angleArray: Angle[] = new Array(this.TOTAL_ANGLE);
+    private readonly angleArray: Angle[] = new Array(this.TOTAL_ANGLE).fill(null);
 
     private readonly NEGATIVE_ONE: number =  -1;
 

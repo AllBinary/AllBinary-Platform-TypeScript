@@ -136,7 +136,7 @@ this.notifyUser();
     let emailSubject: string = "New Password For User: " +this.userInterface!.getUserName();;
     
 
-    let emailBody: string = "New Password: " +this.newPassword;;
+    let emailBody: string = "New Password: " +(this.newPassword ?? null);;
     
 
     let basicEmailInfo: BasicEmailInfo = new AdminEmailInfo(emailSubject, emailBody) as BasicEmailInfo;;
@@ -145,7 +145,7 @@ this.notifyUser();
     let emailInfo: EmailInfo = new EmailInfo(basicEmailInfo);;
     
 
-    let adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD)!;;
+    let adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD)!;;
     
 adminUserEmailEventHandler!.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD, emailInfo);
     
@@ -187,7 +187,7 @@ adminUserEmailEventHandler!.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD,
     let subject: string = "New Password";;
     
 
-    let body: string = "New Password: " +this.newPassword;;
+    let body: string = "New Password: " +(this.newPassword ?? null);;
     
 
     let basicEmailInfo: BasicEmailInfo = new AdminEmailInfo(subject, body) as BasicEmailInfo;;
@@ -196,7 +196,7 @@ adminUserEmailEventHandler!.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD,
     let emailInfo: EmailInfo = new EmailInfo(basicEmailInfo);;
     
 
-    let userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance()!.getInstance(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD, this.userInterface)!;;
+    let userEmailEventHandler: UserEmailEventHandler = UserEmailEventHandlerSingletons.getInstance$overload1()!.getInstance$overload2(this.abeClientInformation, UserEmailEventNameData.NEWPASSWORD, this.userInterface)!;;
     
 userEmailEventHandler!.receiveEmailInfo(UserEmailEventNameData.NEWPASSWORD, emailInfo);
     

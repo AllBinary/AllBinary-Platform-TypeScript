@@ -115,7 +115,7 @@ this.workFlowName= httpTransformInfoInterface!.getPageContext()!.getRequest()!.g
                                     }
                                 
 
-                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get(this.workFlowName, this.getTransformInfoInterface()!.getStoreName()) == 
+                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get$overload1(this.workFlowName, this.getTransformInfoInterface()!.getStoreName()) == 
                                     null
                                 )
                         
@@ -188,7 +188,7 @@ this.workFlowName= httpTransformInfoInterface!.getPageContext()!.getRequest()!.g
                                     }
                                 
 
-                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get(this.workFlowName, this.getTransformInfoInterface()!.getStoreName()) == 
+                        if(WorkFlowEntityFactory.getInstance()!.create2()!.get$overload1(this.workFlowName, this.getTransformInfoInterface()!.getStoreName()) == 
                                     null
                                 )
                         
